@@ -154,7 +154,7 @@ public class Player_Stat
                     break;
 
                 case Player_Stat_Modifier_Type.PercentMult:
-                    percentMult *= modifier.Value;
+                    percentMult *= 1f + modifier.Value;
                     break;
             }
         }

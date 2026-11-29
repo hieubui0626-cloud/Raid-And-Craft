@@ -16,6 +16,9 @@ using Random = UnityEngine.Random; // Fixes the ambiguity
 /// </summary>
 public static class Combat_Formulas
 {
+    /// <summary>Random = đòn thật (có roll chí mạng). Min/Max = xem trước cho tooltip (không chí mạng).</summary>
+    public enum Damage_Roll { Random, Min, Max }
+
     // ------------------------------------------------------------------
     // HẰNG SỐ CÂN BẰNG
     // ------------------------------------------------------------------
@@ -166,7 +169,8 @@ public static class Combat_Formulas
     public static float RollDamage(
         Character_Stats stats,
         Damage_Type type,
-        object excludedSource)
+        object excludedSource,
+        Damage_Roll roll = Damage_Roll.Random)
     {
         GetDamageRange(
             stats,
@@ -176,6 +180,8 @@ public static class Combat_Formulas
             out float max
         );
 
+        if (roll == Damage_Roll.Min) return min;
+        if (roll == Damage_Roll.Max) return max;
         return Random.Range(min, max);
     }
 
@@ -268,7 +274,8 @@ public static class Combat_Formulas
         Character_Stats attacker,
         float multiplier,
         Damage_Scaling_Profile profile,
-        object excludedSource)
+        object excludedSource,
+        Damage_Roll roll = Damage_Roll.Random)
     {
         var info = new Damage_Info
         {
@@ -292,40 +299,15 @@ public static class Combat_Formulas
                 RollDamage(
                     attacker,
                     type,
-                    excludedSource
+                    excludedSource,
+                    roll
                 ) *
                 safeMultiplier *
                 typeMultiplier
             );
         }
 
-        info = attacker.ApplyDamageConversionAndExtra(
-            info
-        );
-
-        info.accuracy = attacker.GetValue(
-            Player_Stat_Type.Accuracy
-        );
-
-        float critChance = CritProbability(
-            attacker.GetValue(
-                Player_Stat_Type.CriticalChance
-            )
-        );
-
-        if (UnityEngine.Random.value < critChance)
-        {
-            info.isCritical = true;
-            info = info.Scaled(
-                CritMultiplier(
-                    attacker.GetValue(
-                        Player_Stat_Type.CriticalDamage
-                    )
-                )
-            );
-        }
-
-        return info;
+        return FinishAttack(info, attacker, excludedSource, roll);
     }
 
     /// <summary>
@@ -339,7 +321,8 @@ public static class Combat_Formulas
         List<Skill_Damage_Entry> entries,
         Damage_Type[] availableSources = null,
         object excludedSource = null,
-        float flatDamageScale = 1f)
+        float flatDamageScale = 1f,
+        Damage_Roll roll = Damage_Roll.Random)
     {
         var info = new Damage_Info
         {
@@ -391,7 +374,8 @@ public static class Combat_Formulas
                         ? RollDamage(
                             attacker,
                             entry.damageType,
-                            excludedSource
+                            excludedSource,
+                            roll
                         ) *
                           sourceMultiplier
                         : 0f;
@@ -407,32 +391,24 @@ public static class Combat_Formulas
             }
         }
 
-        info = attacker.ApplyDamageConversionAndExtra(
-            info
-        );
+        return FinishAttack(info, attacker, excludedSource, roll);
+    }
 
-        info.accuracy = attacker.GetValue(
-            Player_Stat_Type.Accuracy
-        );
+    // Bước chung của mọi đòn: Convert/Extra -> Accuracy -> chí mạng (chỉ đòn thật).
+    private static Damage_Info FinishAttack(
+        Damage_Info info,
+        Character_Stats attacker,
+        object excludedSource,
+        Damage_Roll roll)
+    {
+        info = attacker.ApplyDamageConversionAndExtra(info, excludedSource);
+        info.accuracy = attacker.GetValue(Player_Stat_Type.Accuracy);
 
-
-        float critChance = CritProbability(
-            attacker.GetValue(
-                Player_Stat_Type.CriticalChance
-            )
-        );
-
-        if (UnityEngine.Random.value < critChance)
+        if (roll == Damage_Roll.Random &&
+            Random.value < CritProbability(attacker.GetValue(Player_Stat_Type.CriticalChance)))
         {
             info.isCritical = true;
-
-            info = info.Scaled(
-                CritMultiplier(
-                    attacker.GetValue(
-                        Player_Stat_Type.CriticalDamage
-                    )
-                )
-            );
+            info = info.Scaled(CritMultiplier(attacker.GetValue(Player_Stat_Type.CriticalDamage)));
         }
 
         return info;

@@ -86,7 +86,7 @@ public class Skill_Tooltip_UI : MonoBehaviour
             sb.Append(line.Label).Append(": <color=").Append(LineColor(line.Label)).Append('>')
               .Append(line.Value).Append("</color>\n");
 
-            if (line.Label == "Damage") hasDamage = true;
+            if (line.Label.StartsWith("Damage")) hasDamage = true;
         }
 
         if (hasDamage) sb.Append("<size=80%><color=#8A8A8A>Per target, before enemy defence.</color></size>");
@@ -103,10 +103,11 @@ public class Skill_Tooltip_UI : MonoBehaviour
     // Màu theo nhãn; effect mới có nhãn lạ thì dùng màu trắng, không cần sửa file này.
     private static string LineColor(string label)
     {
+        if (label.StartsWith("Damage")) return "#FFD27F";
+        if (label.StartsWith("Critical")) return "#FFB347";
+
         switch (label)
         {
-            case "Damage": return "#FFD27F";
-            case "Critical": return "#FFB347";
             case "Heal": return "#7FE08A";
             default: return "#FFFFFF";
         }

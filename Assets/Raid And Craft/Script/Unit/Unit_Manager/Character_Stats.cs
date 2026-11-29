@@ -447,128 +447,69 @@ public class Character_Stats : MonoBehaviour, IDamageable
         foreach (Player_Stat stat in stats.Values) stat.RemoveModifiersFromSource(source);
     }
 
+    private static readonly (Damage_Type target, Player_Stat_Type convert, Player_Stat_Type extra)[] PhysicalDamageRules =
+    {
+        (Damage_Type.Fire, Player_Stat_Type.PhysicalConvertToFire, Player_Stat_Type.PhysicalExtraAsFire),
+        (Damage_Type.Cold, Player_Stat_Type.PhysicalConvertToCold, Player_Stat_Type.PhysicalExtraAsCold),
+        (Damage_Type.Lightning, Player_Stat_Type.PhysicalConvertToLightning, Player_Stat_Type.PhysicalExtraAsLightning),
+        (Damage_Type.Chaos, Player_Stat_Type.PhysicalConvertToChaos, Player_Stat_Type.PhysicalExtraAsChaos),
+    };
+
+    private static readonly (Damage_Type target, Player_Stat_Type convert, Player_Stat_Type extra)[] MagicDamageRules =
+    {
+        (Damage_Type.Fire, Player_Stat_Type.MagicConvertToFire, Player_Stat_Type.MagicExtraAsFire),
+        (Damage_Type.Cold, Player_Stat_Type.MagicConvertToCold, Player_Stat_Type.MagicExtraAsCold),
+        (Damage_Type.Lightning, Player_Stat_Type.MagicConvertToLightning, Player_Stat_Type.MagicExtraAsLightning),
+        (Damage_Type.Chaos, Player_Stat_Type.MagicConvertToChaos, Player_Stat_Type.MagicExtraAsChaos),
+    };
+
     /// <summary>
-    /// Áp dụng Physical/Magic Convert và Extra lên một đòn damage đã roll.
-    /// Convert làm giảm damage nguồn và chuyển sang damage đích.
-    /// Extra giữ nguyên damage nguồn và cộng thêm damage đích.
-    /// Giá trị stat dùng đơn vị phần trăm: 30 = 30%.
+    /// Áp dụng Physical/Magic Convert và Extra lên một đòn damage (chưa chí mạng). Giá trị stat: 30 = 30%.
+    /// - Convert và Extra đều tính trên damage nguồn GỐC, nên không phụ thuộc thứ tự nguyên tố.
+    /// - Tổng Convert của một nguồn tối đa 100%; vượt quá thì chia theo tỉ lệ.
+    /// - excludedSource: bỏ modifier của vũ khí tay còn lại.
     /// </summary>
     public Damage_Info ApplyDamageConversionAndExtra(
-        Damage_Info damage)
+        Damage_Info damage,
+        object excludedSource = null)
     {
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Physic,
-            Player_Stat_Type.PhysicalConvertToFire,
-            Player_Stat_Type.PhysicalExtraAsFire,
-            Damage_Type.Fire
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Physic,
-            Player_Stat_Type.PhysicalConvertToCold,
-            Player_Stat_Type.PhysicalExtraAsCold,
-            Damage_Type.Cold
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Physic,
-            Player_Stat_Type.PhysicalConvertToLightning,
-            Player_Stat_Type.PhysicalExtraAsLightning,
-            Damage_Type.Lightning
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Physic,
-            Player_Stat_Type.PhysicalConvertToChaos,
-            Player_Stat_Type.PhysicalExtraAsChaos,
-            Damage_Type.Chaos
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Magic,
-            Player_Stat_Type.MagicConvertToFire,
-            Player_Stat_Type.MagicExtraAsFire,
-            Damage_Type.Fire
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Magic,
-            Player_Stat_Type.MagicConvertToCold,
-            Player_Stat_Type.MagicExtraAsCold,
-            Damage_Type.Cold
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Magic,
-            Player_Stat_Type.MagicConvertToLightning,
-            Player_Stat_Type.MagicExtraAsLightning,
-            Damage_Type.Lightning
-        );
-
-        ApplyDamageSourceRules(
-            ref damage,
-            Damage_Type.Magic,
-            Player_Stat_Type.MagicConvertToChaos,
-            Player_Stat_Type.MagicExtraAsChaos,
-            Damage_Type.Chaos
-        );
-
+        ApplyDamageSourceRules(ref damage, Damage_Type.Physic, PhysicalDamageRules, excludedSource);
+        ApplyDamageSourceRules(ref damage, Damage_Type.Magic, MagicDamageRules, excludedSource);
         return damage;
     }
 
     private void ApplyDamageSourceRules(
         ref Damage_Info damage,
         Damage_Type sourceType,
-        Player_Stat_Type convertStat,
-        Player_Stat_Type extraStat,
-        Damage_Type targetType)
+        (Damage_Type target, Player_Stat_Type convert, Player_Stat_Type extra)[] rules,
+        object excludedSource)
     {
         float sourceDamage = damage.Get(sourceType);
 
         if (sourceDamage <= 0f)
             return;
 
-        float convertPercent = Mathf.Clamp(
-            GetValue(convertStat),
-            0f,
-            100f
-        );
+        float totalConvert = 0f;
 
-        float extraPercent = Mathf.Max(
-            0f,
-            GetValue(extraStat)
-        );
+        foreach (var rule in rules)
+            totalConvert += Mathf.Max(0f, GetValueExcludingSource(rule.convert, excludedSource));
 
-        float convertedDamage =
-            sourceDamage *
-            convertPercent /
-            100f;
+        float convertScale = totalConvert > 100f ? 100f / totalConvert : 1f;
 
-        float extraDamage =
-            sourceDamage *
-            extraPercent /
-            100f;
+        foreach (var rule in rules)
+        {
+            float convert = Mathf.Max(0f, GetValueExcludingSource(rule.convert, excludedSource)) * convertScale;
+            float extra = Mathf.Max(0f, GetValueExcludingSource(rule.extra, excludedSource));
 
-        damage.Set(
-            targetType,
-            damage.Get(targetType) +
-            convertedDamage +
-            extraDamage
-        );
+            damage.Set(
+                rule.target,
+                damage.Get(rule.target) + sourceDamage * (convert + extra) / 100f
+            );
+        }
 
         damage.Set(
             sourceType,
-            Mathf.Max(
-                0f,
-                sourceDamage - convertedDamage
-            )
+            sourceDamage * (1f - Mathf.Min(totalConvert, 100f) / 100f)
         );
     }
 
