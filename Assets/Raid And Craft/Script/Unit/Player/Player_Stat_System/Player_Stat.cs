@@ -139,7 +139,18 @@ public class Player_Stat
                     break;
 
                 case Player_Stat_Modifier_Type.PercentAdd:
-                    percentAdd += modifier.Value;
+                    if (IsDamageConversionStat(Type))
+                    {
+                        // 0.3 = 30%.
+                        // Conversion/Extra là phần trăm điểm,
+                        // không phụ thuộc vào baseValue.
+                        flat += modifier.Value * 100f;
+                    }
+                    else
+                    {
+                        percentAdd += modifier.Value;
+                    }
+
                     break;
 
                 case Player_Stat_Modifier_Type.PercentMult:
@@ -154,5 +165,36 @@ public class Player_Stat
             (1f + percentAdd) *
             percentMult
         );
+    }
+
+
+
+    private static bool IsDamageConversionStat(
+    Player_Stat_Type type)
+    {
+        switch (type)
+        {
+            case Player_Stat_Type.PhysicalConvertToFire:
+            case Player_Stat_Type.PhysicalExtraAsFire:
+            case Player_Stat_Type.PhysicalConvertToCold:
+            case Player_Stat_Type.PhysicalExtraAsCold:
+            case Player_Stat_Type.PhysicalConvertToLightning:
+            case Player_Stat_Type.PhysicalExtraAsLightning:
+            case Player_Stat_Type.PhysicalConvertToChaos:
+            case Player_Stat_Type.PhysicalExtraAsChaos:
+
+            case Player_Stat_Type.MagicConvertToFire:
+            case Player_Stat_Type.MagicExtraAsFire:
+            case Player_Stat_Type.MagicConvertToCold:
+            case Player_Stat_Type.MagicExtraAsCold:
+            case Player_Stat_Type.MagicConvertToLightning:
+            case Player_Stat_Type.MagicExtraAsLightning:
+            case Player_Stat_Type.MagicConvertToChaos:
+            case Player_Stat_Type.MagicExtraAsChaos:
+                return true;
+
+            default:
+                return false;
+        }
     }
 }

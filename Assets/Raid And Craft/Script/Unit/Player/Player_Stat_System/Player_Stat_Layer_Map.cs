@@ -36,6 +36,75 @@ public static class Player_Stat_Layer_Map
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.CriticalChance,  Player_Stat_Layer.Offence),
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.CriticalDamage,  Player_Stat_Layer.Offence),
 
+        
+        // Physical Damage Conversion / Extra Damage
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalConvertToFire,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalExtraAsFire,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalConvertToCold,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalExtraAsCold,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalConvertToLightning,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalExtraAsLightning,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalConvertToChaos,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.PhysicalExtraAsChaos,
+            Player_Stat_Layer.Offence
+        ),
+
+        // Magic Damage Conversion / Extra Damage
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicConvertToFire,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicExtraAsFire,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicConvertToCold,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicExtraAsCold,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicConvertToLightning,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicExtraAsLightning,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicConvertToChaos,
+            Player_Stat_Layer.Offence
+        ),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(
+            Player_Stat_Type.MagicExtraAsChaos,
+            Player_Stat_Layer.Offence
+        ),
+
         // Layer: Defence
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.Armor,        Player_Stat_Layer.Defence),
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.Evade,        Player_Stat_Layer.Defence),

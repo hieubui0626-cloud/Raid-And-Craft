@@ -43,4 +43,23 @@ public enum Player_Stat_Type
     ChainProjectile = 30, // Số lần đạn nảy sang mục tiêu khác
     AreaModifier = 31,    // % tăng vùng tác động (đơn vị %: 10 = +10%)
 
+    // Damage Conversion / Extra Damage
+    PhysicalConvertToFire = 32,
+    PhysicalExtraAsFire = 33,
+    PhysicalConvertToCold = 34,
+    PhysicalExtraAsCold = 35,
+    PhysicalConvertToLightning = 36,
+    PhysicalExtraAsLightning = 37,
+    PhysicalConvertToChaos = 38,
+    PhysicalExtraAsChaos = 39,
+
+    MagicConvertToFire = 40,
+    MagicExtraAsFire = 41,
+    MagicConvertToCold = 42,
+    MagicExtraAsCold = 43,
+    MagicConvertToLightning = 44,
+    MagicExtraAsLightning = 45,
+    MagicConvertToChaos = 46,
+    MagicExtraAsChaos = 47,
+
 }

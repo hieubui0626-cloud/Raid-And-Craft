@@ -95,6 +95,25 @@ public class Character_Stats : MonoBehaviour, IDamageable
         new Default_Stat(Player_Stat_Type.CriticalChance, 5f),
         new Default_Stat(Player_Stat_Type.CriticalDamage, 50f),
 
+                // Damage Conversion / Extra Damage
+        new Default_Stat(Player_Stat_Type.PhysicalConvertToFire, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalExtraAsFire, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalConvertToCold, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalExtraAsCold, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalConvertToLightning, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalExtraAsLightning, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalConvertToChaos, 0f),
+        new Default_Stat(Player_Stat_Type.PhysicalExtraAsChaos, 0f),
+
+        new Default_Stat(Player_Stat_Type.MagicConvertToFire, 0f),
+        new Default_Stat(Player_Stat_Type.MagicExtraAsFire, 0f),
+        new Default_Stat(Player_Stat_Type.MagicConvertToCold, 0f),
+        new Default_Stat(Player_Stat_Type.MagicExtraAsCold, 0f),
+        new Default_Stat(Player_Stat_Type.MagicConvertToLightning, 0f),
+        new Default_Stat(Player_Stat_Type.MagicExtraAsLightning, 0f),
+        new Default_Stat(Player_Stat_Type.MagicConvertToChaos, 0f),
+        new Default_Stat(Player_Stat_Type.MagicExtraAsChaos, 0f),
+
         // Layer: Defence
         new Default_Stat(Player_Stat_Type.Armor, 5f),
         new Default_Stat(Player_Stat_Type.Evade, 2f),
@@ -428,6 +447,131 @@ public class Character_Stats : MonoBehaviour, IDamageable
         foreach (Player_Stat stat in stats.Values) stat.RemoveModifiersFromSource(source);
     }
 
+    /// <summary>
+    /// Áp dụng Physical/Magic Convert và Extra lên một đòn damage đã roll.
+    /// Convert làm giảm damage nguồn và chuyển sang damage đích.
+    /// Extra giữ nguyên damage nguồn và cộng thêm damage đích.
+    /// Giá trị stat dùng đơn vị phần trăm: 30 = 30%.
+    /// </summary>
+    public Damage_Info ApplyDamageConversionAndExtra(
+        Damage_Info damage)
+    {
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Physic,
+            Player_Stat_Type.PhysicalConvertToFire,
+            Player_Stat_Type.PhysicalExtraAsFire,
+            Damage_Type.Fire
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Physic,
+            Player_Stat_Type.PhysicalConvertToCold,
+            Player_Stat_Type.PhysicalExtraAsCold,
+            Damage_Type.Cold
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Physic,
+            Player_Stat_Type.PhysicalConvertToLightning,
+            Player_Stat_Type.PhysicalExtraAsLightning,
+            Damage_Type.Lightning
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Physic,
+            Player_Stat_Type.PhysicalConvertToChaos,
+            Player_Stat_Type.PhysicalExtraAsChaos,
+            Damage_Type.Chaos
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Magic,
+            Player_Stat_Type.MagicConvertToFire,
+            Player_Stat_Type.MagicExtraAsFire,
+            Damage_Type.Fire
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Magic,
+            Player_Stat_Type.MagicConvertToCold,
+            Player_Stat_Type.MagicExtraAsCold,
+            Damage_Type.Cold
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Magic,
+            Player_Stat_Type.MagicConvertToLightning,
+            Player_Stat_Type.MagicExtraAsLightning,
+            Damage_Type.Lightning
+        );
+
+        ApplyDamageSourceRules(
+            ref damage,
+            Damage_Type.Magic,
+            Player_Stat_Type.MagicConvertToChaos,
+            Player_Stat_Type.MagicExtraAsChaos,
+            Damage_Type.Chaos
+        );
+
+        return damage;
+    }
+
+    private void ApplyDamageSourceRules(
+        ref Damage_Info damage,
+        Damage_Type sourceType,
+        Player_Stat_Type convertStat,
+        Player_Stat_Type extraStat,
+        Damage_Type targetType)
+    {
+        float sourceDamage = damage.Get(sourceType);
+
+        if (sourceDamage <= 0f)
+            return;
+
+        float convertPercent = Mathf.Clamp(
+            GetValue(convertStat),
+            0f,
+            100f
+        );
+
+        float extraPercent = Mathf.Max(
+            0f,
+            GetValue(extraStat)
+        );
+
+        float convertedDamage =
+            sourceDamage *
+            convertPercent /
+            100f;
+
+        float extraDamage =
+            sourceDamage *
+            extraPercent /
+            100f;
+
+        damage.Set(
+            targetType,
+            damage.Get(targetType) +
+            convertedDamage +
+            extraDamage
+        );
+
+        damage.Set(
+            sourceType,
+            Mathf.Max(
+                0f,
+                sourceDamage - convertedDamage
+            )
+        );
+    }
+
     // ------------------------------------------------------------------
     // MÁU / MANA hiện tại
     // ------------------------------------------------------------------
@@ -565,6 +709,5 @@ public class Character_Stats : MonoBehaviour, IDamageable
     // ĐỌC - không tính modifier
     // ------------------------------------------------------------------
 
-    /// <summary>Giá trị gốc (chưa tính modifier), bao gồm cả nguồn bị loại trừ.</summary>
     
-}
+ }

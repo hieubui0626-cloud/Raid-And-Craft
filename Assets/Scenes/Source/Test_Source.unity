@@ -927,6 +927,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 2367550111858774975, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: hideZeroStats
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: weapon
       value: 
@@ -1613,7 +1617,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 183225339859694739, guid: ee4988a3d4b5f624e9f664a1ef305a09, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1994264889576403738, guid: ee4988a3d4b5f624e9f664a1ef305a09, type: 3}
       propertyPath: weapon

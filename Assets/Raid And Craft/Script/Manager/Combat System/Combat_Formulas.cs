@@ -225,10 +225,19 @@ public static class Combat_Formulas
         Damage_Type[] carried = (types == null || types.Length == 0) ? Damage_Info.AllTypes : types;
         foreach (Damage_Type type in carried)
         {
-            info.Set(type, RollDamage(attacker, type) * multiplier);
+            info.Set(
+                type,
+                RollDamage(attacker, type) * multiplier
+            );
         }
 
-        info.accuracy = attacker.GetValue(Player_Stat_Type.Accuracy);
+        info = attacker.ApplyDamageConversionAndExtra(
+            info
+        );
+
+        info.accuracy = attacker.GetValue(
+            Player_Stat_Type.Accuracy
+        );
 
         float critChance = CritProbability(attacker.GetValue(Player_Stat_Type.CriticalChance));
         if (critRoll < critChance)
@@ -289,6 +298,10 @@ public static class Combat_Formulas
                 typeMultiplier
             );
         }
+
+        info = attacker.ApplyDamageConversionAndExtra(
+            info
+        );
 
         info.accuracy = attacker.GetValue(
             Player_Stat_Type.Accuracy
@@ -373,12 +386,14 @@ public static class Combat_Formulas
                     ) >= 0;
 
                 float rolledSourceDamage =
-                    sourceMultiplier > 0f && sourceAvailable
+                    sourceMultiplier > 0f &&
+                    sourceAvailable
                         ? RollDamage(
                             attacker,
                             entry.damageType,
                             excludedSource
-                        ) * sourceMultiplier
+                        ) *
+                          sourceMultiplier
                         : 0f;
 
                 float value =
@@ -392,9 +407,14 @@ public static class Combat_Formulas
             }
         }
 
+        info = attacker.ApplyDamageConversionAndExtra(
+            info
+        );
+
         info.accuracy = attacker.GetValue(
             Player_Stat_Type.Accuracy
         );
+
 
         float critChance = CritProbability(
             attacker.GetValue(
@@ -505,4 +525,9 @@ public static class Combat_Formulas
     {
         return MitigateByType(info, defender).TotalRaw;
     }
+
+    
+    
+
+    
 }

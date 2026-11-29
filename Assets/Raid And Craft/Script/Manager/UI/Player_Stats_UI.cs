@@ -46,6 +46,14 @@ public class Player_Stats_UI : MonoBehaviour
     [SerializeField] private TextMeshProUGUI Combat_UI_Text_Mana;
     [SerializeField] private GameObject Combat_UI_Mana_Bar;
 
+    [Tooltip("Bật để tạm ẩn các chỉ số có giá trị bằng 0.")]
+    [SerializeField] private bool hideZeroStats = true;
+
+    [Tooltip("Các stat trong danh sách này vẫn được hiển thị dù có giá trị bằng 0.")]
+    [SerializeField]
+    private List<Player_Stat_Type> zeroValueStatExceptions =
+    new List<Player_Stat_Type>();
+
     // Tách "PhysicAttack" thành "Physic Attack" (không chèn khoảng trắng ở đầu chuỗi).
     private static readonly Regex CamelCaseSplitter = new Regex("(?<!^)([A-Z])", RegexOptions.Compiled);
 
@@ -157,7 +165,8 @@ public class Player_Stats_UI : MonoBehaviour
         stats_Text.text = sb.ToString();
     }
 
-    // Thêm các dòng chỉ số của một Layer vào sb. Trả về false nếu Layer không có chỉ số nào.
+    // Thêm các dòng chỉ số của một Layer vào sb.
+    // Trả về false nếu Layer không có chỉ số hiển thị.
     private bool AppendLayer(
         Player_Stat_Layer layer,
         bool withTitle)
@@ -168,6 +177,8 @@ public class Player_Stats_UI : MonoBehaviour
         if (statsInLayer.Count == 0)
             return false;
 
+        int layerStart = sb.Length;
+
         if (withTitle)
         {
             sb.AppendLine(
@@ -177,6 +188,9 @@ public class Player_Stats_UI : MonoBehaviour
 
         foreach (Player_Stat stat in statsInLayer)
         {
+            if (ShouldHideStat(stat))
+                continue;
+
             if (stat.Type == Player_Stat_Type.PhysicDamageMin)
             {
                 if (AppendWeaponDamageLines(
@@ -204,6 +218,10 @@ public class Player_Stats_UI : MonoBehaviour
             if (line != null)
                 sb.AppendLine(line);
         }
+
+        // Nếu Layer chỉ có các stat bằng 0 thì xóa luôn cả tiêu đề Layer.
+        if (sb.Length == layerStart)
+            return false;
 
         return true;
     }
@@ -360,7 +378,7 @@ public class Player_Stats_UI : MonoBehaviour
     {
         switch (stat.Type)
         {
-            
+
             case Player_Stat_Type.PhysicDamageMin:
                 return DamageRangeLine("Physic Damage", stat.Value, player_Stats.GetValue(Player_Stat_Type.PhysicDamageMax));
             case Player_Stat_Type.MagicDamageMin:
@@ -368,6 +386,9 @@ public class Player_Stats_UI : MonoBehaviour
             case Player_Stat_Type.PhysicDamageMax:
             case Player_Stat_Type.MagicDamageMax:
                 return null; // đã hiện chung dòng Min
+            
+            
+
             case Player_Stat_Type.Strength:
                 return $"  Strength: <color=Red>{FormatValue(stat.Value)}</color>";
             case Player_Stat_Type.Agility:
@@ -414,8 +435,41 @@ public class Player_Stats_UI : MonoBehaviour
             case Player_Stat_Type.AreaModifier:
                 return $"  Area Modifier: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
 
+            case Player_Stat_Type.PhysicalConvertToFire:
+                return $"  Physical Convert To Fire: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalExtraAsFire:
+                return $"  Physical Extra As Fire: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalConvertToCold:
+                return $"  Physical Convert To Cold: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalExtraAsCold:
+                return $"  Physical Extra As Cold: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalConvertToLightning:
+                return $"  Physical Convert To Lightning: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalExtraAsLightning:
+                return $"  Physical Extra As Lightning: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalConvertToChaos:
+                return $"  Physical Convert To Chaos: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.PhysicalExtraAsChaos:
+                return $"  Physical Extra As Chaos: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicConvertToFire:
+                return $"  Magic Convert To Fire: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicExtraAsFire:
+                return $"  Magic Extra As Fire: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicConvertToCold:
+                return $"  Magic Convert To Cold: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicExtraAsCold:
+                return $"  Magic Extra As Cold: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicConvertToLightning:
+                return $"  Magic Convert To Lightning: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicExtraAsLightning:
+                return $"  Magic Extra As Lightning: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicConvertToChaos:
+                return $"  Magic Convert To Chaos: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+            case Player_Stat_Type.MagicExtraAsChaos:
+                return $"  Magic Extra As Chaos: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
             default:
                 return $"  {SplitCamelCase(stat.Type.ToString())}: <color=#FFFFFF>{FormatValue(stat.Value)}</color>";
+            
         }
     }
 
@@ -435,11 +489,56 @@ public class Player_Stats_UI : MonoBehaviour
         return $"  {label}: <color=#FFFFFF>{FormatValue(Mathf.Min(a, b))} - {FormatValue(Mathf.Max(a, b))}</color>";
     }
 
+    
+
     private void HandleEquipmentChanged(
         Equipment_Slot slot,
         Item_Instance oldItem,
         Item_Instance newItem)
     {
         Update_Overview_UI();
+    }
+
+    private bool ShouldHideStat(Player_Stat stat)
+    {
+        if (!hideZeroStats)
+            return false;
+
+        if (zeroValueStatExceptions != null &&
+            zeroValueStatExceptions.Contains(stat.Type))
+        {
+            return false;
+        }
+
+        // Damage Min/Max được hiển thị chung trên một dòng.
+        if (stat.Type == Player_Stat_Type.PhysicDamageMin)
+        {
+            return Mathf.Approximately(stat.Value, 0f) &&
+                   Mathf.Approximately(
+                       player_Stats.GetValue(
+                           Player_Stat_Type.PhysicDamageMax
+                       ),
+                       0f
+                   );
+        }
+
+        if (stat.Type == Player_Stat_Type.PhysicDamageMax)
+            return true;
+
+        if (stat.Type == Player_Stat_Type.MagicDamageMin)
+        {
+            return Mathf.Approximately(stat.Value, 0f) &&
+                   Mathf.Approximately(
+                       player_Stats.GetValue(
+                           Player_Stat_Type.MagicDamageMax
+                       ),
+                       0f
+                   );
+        }
+
+        if (stat.Type == Player_Stat_Type.MagicDamageMax)
+            return true;
+
+        return Mathf.Approximately(stat.Value, 0f);
     }
 }
