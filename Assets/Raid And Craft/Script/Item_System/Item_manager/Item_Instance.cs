@@ -174,7 +174,7 @@ public sealed class Item_Instance
     public void SetInflu(
         Influ_Data newInflu,
         float newRoll,
-        int newVariantIndex)
+        int newVariantIndex = -1)
     {
         if (influ == newInflu &&
             Mathf.Approximately(influRoll, newRoll) &&
@@ -182,7 +182,7 @@ public sealed class Item_Instance
         {
             return;
         }
-
+        Influ = newInflu;
         influ = newInflu;
         influRoll = newRoll;
         influVariantIndex = newVariantIndex;

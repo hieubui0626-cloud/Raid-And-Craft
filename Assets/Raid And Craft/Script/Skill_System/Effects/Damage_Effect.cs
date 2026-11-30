@@ -39,10 +39,13 @@ public class Damage_Effect : Skill_Effect
 
     public override void Execute(Skill_Context context)
     {
-        if (!useWeaponAttack ||
-            context.Skill.attackMode == Skill_Attack_Mode.WeaponIndependent)
+        if (!UsesWeapon(context.Skill))
         {
-            ExecuteIndependentEvent(context);
+            ExecuteDamageEvent(
+                context,
+                delivery,
+                BuildIndependent(context.Stats, context.Skill, Combat_Formulas.Damage_Roll.Random)
+            );
             return;
         }
 
@@ -56,9 +59,14 @@ public class Damage_Effect : Skill_Effect
 
         if (sources.Count == 0)
         {
+            // Tay không: giữ hành vi cũ của Alternate.
             if (context.Skill.attackMode == Skill_Attack_Mode.Alternate)
             {
-                ExecuteLegacyWeaponFallback(context);
+                ExecuteDamageEvent(
+                    context,
+                    delivery,
+                    BuildUnarmed(context.Stats, context.Skill, Combat_Formulas.Damage_Roll.Random)
+                );
             }
 
             return;
@@ -68,17 +76,16 @@ public class Damage_Effect : Skill_Effect
         {
             Skill_Attack_Source source = sources[i];
 
-            float flatDamageScale =
+            Damage_Info info = BuildWeaponDamageInfo(
+                context.Stats,
+                context.Skill,
+                source.Attack,
                 GetFlatDamageScale(
                     context.Skill.flatDamageDistribution,
                     source.Slot,
                     sources.Count
-                );
-
-            Damage_Info info = BuildWeaponDamageInfo(
-                context,
-                source.Attack,
-                flatDamageScale
+                ),
+                Combat_Formulas.Damage_Roll.Random
             );
 
             ExecuteDamageEvent(
@@ -89,107 +96,94 @@ public class Damage_Effect : Skill_Effect
         }
     }
 
-    private void ExecuteLegacyWeaponFallback(Skill_Context context)
+    // ------------------------------------------------------------------
+    // DỰNG ĐÒN: dùng chung cho combat và tooltip
+    // ------------------------------------------------------------------
+
+    private bool UsesWeapon(Skill_Data skill)
     {
-        Resolve(
-            context.Caster,
-            true,
-            out Skill_Delivery resolvedDelivery,
-            out Damage_Type[] resolvedTypes,
-            out float resolvedMultiplier,
-            out bool resolvedUseProfile,
-            out Damage_Scaling_Profile_Type resolvedProfileType,
-            out Damage_Type[] resolvedAttackSources,
-            out object resolvedExcludedStatSource
-        );
+        return useWeaponAttack &&
+               skill.attackMode != Skill_Attack_Mode.WeaponIndependent;
+    }
 
-        Damage_Info info;
-
-        if (context.Skill.useSkillDamageConfiguration)
+    private Damage_Info BuildIndependent(
+        Character_Stats stats,
+        Skill_Data skill,
+        Combat_Formulas.Damage_Roll roll)
+    {
+        if (skill.useSkillDamageConfiguration)
         {
-            info = Combat_Formulas.BuildSkillAttack(
-                context.Stats,
-                resolvedMultiplier,
-                context.Skill.damageEntries,
-                resolvedAttackSources,
-                resolvedExcludedStatSource
+            return Combat_Formulas.BuildSkillAttack(
+                stats,
+                damageMultiplier,
+                skill.damageEntries,
+                roll: roll
             );
         }
-        else
-        {
-            info = resolvedUseProfile
-                ? Combat_Formulas.BuildAttack(
-                    context.Stats,
-                    resolvedMultiplier,
-                    GetProfile(resolvedProfileType),
-                    resolvedExcludedStatSource
-                )
-                : Combat_Formulas.BuildAttack(
-                    context.Stats,
-                    resolvedMultiplier,
-                    resolvedTypes
-                );
-        }
 
-        ExecuteDamageEvent(
-            context,
-            resolvedDelivery,
-            info
+        return Combat_Formulas.BuildAttack(
+            stats,
+            damageMultiplier,
+            useBalanceProfile
+                ? GetProfile(scalingProfile)
+                : ToProfile(damageTypes),
+            null,
+            roll
         );
     }
 
-    private void ExecuteIndependentEvent(Skill_Context context)
+    private Damage_Info BuildUnarmed(
+        Character_Stats stats,
+        Skill_Data skill,
+        Combat_Formulas.Damage_Roll roll)
     {
-        Damage_Info info;
-
-        if (context.Skill.useSkillDamageConfiguration)
+        if (skill.useSkillDamageConfiguration)
         {
-            info = Combat_Formulas.BuildSkillAttack(
-                context.Stats,
+            return Combat_Formulas.BuildSkillAttack(
+                stats,
                 damageMultiplier,
-                context.Skill.damageEntries
+                skill.damageEntries,
+                DefaultPhysicalAttackSources,
+                roll: roll
             );
         }
-        else
-        {
-            info = useBalanceProfile
-                ? Combat_Formulas.BuildAttack(
-                    context.Stats,
-                    damageMultiplier,
-                    GetProfile(scalingProfile)
-                )
-                : Combat_Formulas.BuildAttack(
-                    context.Stats,
-                    damageMultiplier,
-                    damageTypes
-                );
-        }
 
-        ExecuteDamageEvent(
-            context,
-            delivery,
-            info
+        return Combat_Formulas.BuildAttack(
+            stats,
+            damageMultiplier,
+            GetProfile(Damage_Scaling_Profile_Type.PhysicalWeapon),
+            null,
+            roll
         );
     }
 
     private Damage_Info BuildWeaponDamageInfo(
-        Skill_Context context,
+        Character_Stats stats,
+        Skill_Data skill,
         Skill_Weapon_Attack attack,
-        float flatDamageScale)
+        float flatDamageScale,
+        Combat_Formulas.Damage_Roll roll)
     {
         float multiplier =
             damageMultiplier *
             attack.DamageMultiplier;
 
-        if (context.Skill.useSkillDamageConfiguration)
+        if (skill.useSkillDamageConfiguration)
         {
+            // Vũ khí để trống Attack Sources -> suy ra theo Archetype.
+            Damage_Type[] attackSources =
+                attack.AttackSources != null && attack.AttackSources.Length > 0
+                    ? attack.AttackSources
+                    : GetLegacyAttackSources(attack.Archetype);
+
             return Combat_Formulas.BuildSkillAttack(
-                context.Stats,
+                stats,
                 multiplier,
-                context.Skill.damageEntries,
-                attack.AttackSources,
+                skill.damageEntries,
+                attackSources,
                 attack.ExcludedStatSource,
-                flatDamageScale
+                flatDamageScale,
+                roll
             );
         }
 
@@ -199,10 +193,27 @@ public class Damage_Effect : Skill_Effect
                 : Damage_Scaling_Profile_Type.PhysicalWeapon;
 
         return Combat_Formulas.BuildAttack(
-            context.Stats,
+            stats,
             multiplier,
             GetProfile(profileType),
-            attack.ExcludedStatSource
+            attack.ExcludedStatSource,
+            roll
+        );
+    }
+
+    // Danh sách loại sát thương -> profile hệ số 1. Trống = mọi loại.
+    private static Damage_Scaling_Profile ToProfile(Damage_Type[] types)
+    {
+        float Has(Damage_Type type) =>
+            types == null || types.Length == 0 || Array.IndexOf(types, type) >= 0 ? 1f : 0f;
+
+        return new Damage_Scaling_Profile(
+            Has(Damage_Type.Physic),
+            Has(Damage_Type.Magic),
+            Has(Damage_Type.Fire),
+            Has(Damage_Type.Cold),
+            Has(Damage_Type.Lightning),
+            Has(Damage_Type.Chaos)
         );
     }
 
@@ -261,21 +272,27 @@ public class Damage_Effect : Skill_Effect
 
     public override float GetReach(Skill_Caster caster, Skill_Data skill)
     {
-        Resolve(
-            caster,
-            false,
-            out Skill_Delivery d,
-            out _,
-            out _,
-            out _,
-            out _,
-            out _,
-            out _
-        );
+        Skill_Delivery d = delivery;
+
+        if (useWeaponAttack &&
+            caster.WeaponSource != null &&
+            caster.WeaponSource.TryGetWeaponAttack(out Skill_Weapon_Attack weapon))
+        {
+            d = weapon.Delivery;
+        }
 
         return d.type == Skill_Delivery_Type.Melee_Arc
             ? d.range
             : projectileReach * 0.9f;
+    }
+
+    // Một đòn xem trước: khoảng damage sau Convert/Extra, chưa chí mạng.
+    private struct Preview_Hit
+    {
+        public string suffix;
+        public Damage_Info min;
+        public Damage_Info max;
+        public Skill_Delivery delivery;
     }
 
     public override void Describe(
@@ -287,184 +304,44 @@ public class Damage_Effect : Skill_Effect
         if (stats == null)
             return;
 
-        Resolve(
-            caster,
-            false,
-            out Skill_Delivery d,
-            out Damage_Type[] types,
-            out float multiplier,
-            out bool useProfile,
-            out Damage_Scaling_Profile_Type profileType,
-            out Damage_Type[] attackSources,
-            out object excludedStatSource
-            );
-
-        float totalMin = 0f;
-        float totalMax = 0f;
-        var parts = new List<string>();
-
-        if (skill.useSkillDamageConfiguration)
+        List<Preview_Hit> hits = BuildPreviewHits(caster, skill);
+        if (hits.Count == 0)
         {
-            if (skill.damageEntries != null)
-            {
-                foreach (Skill_Damage_Entry entry in skill.damageEntries)
-                {
-                    if (entry == null)
-                        continue;
-
-                    Combat_Formulas.GetDamageRange(
-                        stats,
-                        entry.damageType,
-                        excludedStatSource,
-                        out float lo,
-                        out float hi
-                    );
-
-                    bool sourceAvailable =
-                        !useWeaponAttack ||
-                        attackSources == null ||
-                        Array.IndexOf(
-                            attackSources,
-                            entry.damageType
-                        ) >= 0;
-
-                    lo =
-                        (
-                            lo *
-                            (
-                                sourceAvailable
-                                    ? Mathf.Max(
-                                        0f,
-                                        entry.damageMultiplier
-                                    )
-                                    : 0f
-                            )
-                            + Mathf.Max(0f, entry.flatDamage)
-                        )
-                        * multiplier;
-
-                    hi =
-                        (
-                            hi *
-                            (
-                                sourceAvailable
-                                    ? Mathf.Max(
-                                        0f,
-                                        entry.damageMultiplier
-                                    )
-                                    : 0f
-                            )
-                            + Mathf.Max(0f, entry.flatDamage)
-                        )
-                        * multiplier;
-
-                    totalMin += lo;
-                    totalMax += hi;
-
-                    if (lo > 0f || hi > 0f)
-                    {
-                        parts.Add(
-                            Mathf.Approximately(lo, hi)
-                                ? $"{lo:0.##} {entry.damageType}"
-                                : $"{lo:0.##}-{hi:0.##} {entry.damageType}"
-                        );
-                    }
-                }
-            }
-        }
-        else if (useProfile)
-        {
-            Damage_Scaling_Profile profile = GetProfile(profileType);
-
-            foreach (Damage_Type type in Damage_Info.AllTypes)
-            {
-                float typeMultiplier =
-                    multiplier * profile.GetMultiplier(type);
-
-                if (typeMultiplier <= 0f)
-                    continue;
-
-                Combat_Formulas.GetDamageRange(
-                    stats,
-                    type,
-                    out float lo,
-                    out float hi
-                );
-
-                lo *= typeMultiplier;
-                hi *= typeMultiplier;
-
-                totalMin += lo;
-                totalMax += hi;
-
-                parts.Add(
-                    Mathf.Approximately(lo, hi)
-                        ? $"{lo:0.##} {type}"
-                        : $"{lo:0.##}-{hi:0.##} {type}"
-                );
-            }
-        }
-        else if (types != null)
-        {
-            foreach (Damage_Type type in types)
-            {
-                Combat_Formulas.GetDamageRange(
-                    stats,
-                    type,
-                    excludedStatSource,
-                    out float lo,
-                    out float hi
-                );
-
-                lo *= multiplier;
-                hi *= multiplier;
-
-                totalMin += lo;
-                totalMax += hi;
-
-                parts.Add(
-                    Mathf.Approximately(lo, hi)
-                        ? $"{lo:0.##} {type}"
-                        : $"{lo:0.##}-{hi:0.##} {type}"
-                );
-            }
-        }
-
-        if (totalMax <= 0f)
-        {
-            preview.Add("Damage", "0 (damage stat is 0)");
+            preview.Add("Damage", "0 (no usable weapon)");
             return;
         }
 
-        string range = Mathf.Approximately(totalMin, totalMax)
-            ? $"{totalMax:0.##}"
-            : $"{totalMin:0.##}-{totalMax:0.##}";
+        float crit = Combat_Formulas.CritMultiplier(
+            stats.GetValue(Player_Stat_Type.CriticalDamage));
+        float averageSum = 0f;
 
-        preview.Add(
-            "Damage",
-            parts.Count > 1
-                ? $"{range} ({string.Join(" + ", parts)})"
-                : range
-        );
-
-        float crit =
-            1f + stats.GetValue(Player_Stat_Type.CriticalDamage) / 100f;
-
-        preview.Add(
-            "Critical",
-            $"{totalMin * crit:0.##}-{totalMax * crit:0.##}"
-        );
-
-        float average = (totalMin + totalMax) * 0.5f;
-
-        if (preview.Cooldown > 0f)
+        foreach (Preview_Hit hit in hits)
         {
-            preview.Add(
-                "DPS",
-                $"{average / preview.Cooldown:0.##}"
-            );
+            float min = hit.min.TotalRaw;
+            float max = hit.max.TotalRaw;
+            averageSum += (min + max) * 0.5f;
+
+            if (max <= 0f)
+            {
+                preview.Add("Damage" + hit.suffix, "0 (damage stat is 0)");
+                continue;
+            }
+
+            preview.Add("Damage" + hit.suffix, FormatRange(min, max) + FormatByType(hit.min, hit.max));
+            preview.Add("Critical" + hit.suffix, FormatRange(min * crit, max * crit));
         }
 
+        // Alternate đánh luân phiên: DPS lấy trung bình hai tay; các chế độ khác cộng mọi đòn.
+        float perUse = skill.attackMode == Skill_Attack_Mode.Alternate
+            ? averageSum / hits.Count
+            : averageSum;
+
+        if (perUse > 0f && preview.Cooldown > 0f)
+        {
+            preview.Add("DPS", $"{perUse / preview.Cooldown:0.##}");
+        }
+
+        Skill_Delivery d = hits[0].delivery;
         preview.Add(
             "Delivery",
             d.type == Skill_Delivery_Type.Melee_Arc
@@ -473,81 +350,114 @@ public class Damage_Effect : Skill_Effect
         );
     }
 
+    // Không gọi Skill_Attack_Source_Resolver cho Alternate vì nó đổi lượt tay đánh.
+    private List<Preview_Hit> BuildPreviewHits(Skill_Caster caster, Skill_Data skill)
+    {
+        var hits = new List<Preview_Hit>();
+        Character_Stats stats = caster.Stats;
+
+        if (!UsesWeapon(skill))
+        {
+            hits.Add(new Preview_Hit
+            {
+                suffix = "",
+                min = BuildIndependent(stats, skill, Combat_Formulas.Damage_Roll.Min),
+                max = BuildIndependent(stats, skill, Combat_Formulas.Damage_Roll.Max),
+                delivery = delivery
+            });
+            return hits;
+        }
+
+        var weapons = new List<Skill_Weapon_Attack>();
+        ISkill_Weapon_Source source = caster.WeaponSource;
+
+        if (source != null)
+        {
+            if (skill.attackMode != Skill_Attack_Mode.OffHand &&
+                source.TryGetWeaponAttack(Skill_Weapon_Source_Slot.MainHand, out Skill_Weapon_Attack main))
+                weapons.Add(main);
+
+            if (skill.attackMode != Skill_Attack_Mode.MainHand &&
+                source.TryGetWeaponAttack(Skill_Weapon_Source_Slot.OffHand, out Skill_Weapon_Attack off))
+                weapons.Add(off);
+        }
+
+        foreach (Skill_Weapon_Attack weapon in weapons)
+        {
+            // Alternate: mỗi lần chỉ có một đòn nên flat không bị chia.
+            int eventCount = skill.attackMode == Skill_Attack_Mode.Alternate ? 1 : weapons.Count;
+            float flatScale = GetFlatDamageScale(skill.flatDamageDistribution, weapon.SourceSlot, eventCount);
+
+            hits.Add(new Preview_Hit
+            {
+                suffix = weapons.Count < 2
+                    ? ""
+                    : weapon.SourceSlot == Skill_Weapon_Source_Slot.MainHand ? " (Main)" : " (Off)",
+                min = BuildWeaponDamageInfo(stats, skill, weapon, flatScale, Combat_Formulas.Damage_Roll.Min),
+                max = BuildWeaponDamageInfo(stats, skill, weapon, flatScale, Combat_Formulas.Damage_Roll.Max),
+                delivery = weapon.Delivery
+            });
+        }
+
+        if (hits.Count == 0 && skill.attackMode == Skill_Attack_Mode.Alternate)
+        {
+            hits.Add(new Preview_Hit
+            {
+                suffix = "",
+                min = BuildUnarmed(stats, skill, Combat_Formulas.Damage_Roll.Min),
+                max = BuildUnarmed(stats, skill, Combat_Formulas.Damage_Roll.Max),
+                delivery = delivery
+            });
+        }
+
+        return hits;
+    }
+
+    private static string FormatRange(float min, float max)
+    {
+        return Mathf.Approximately(min, max)
+            ? $"{max:0.##}"
+            : $"{min:0.##}-{max:0.##}";
+    }
+
+    // Mỗi loại damage một dòng, tô màu theo nguyên tố.
+    private static string FormatByType(Damage_Info min, Damage_Info max)
+    {
+        var text = new System.Text.StringBuilder();
+
+        foreach (Damage_Type type in Damage_Info.AllTypes)
+        {
+            if (max.Get(type) <= 0f)
+                continue;
+
+            text.Append("\n  <color=").Append(TypeColor(type)).Append('>')
+                .Append(FormatRange(min.Get(type), max.Get(type)))
+                .Append(' ').Append(type == Damage_Type.Physic ? "Physical" : type.ToString())
+                .Append("</color>");
+        }
+
+        return text.ToString();
+    }
+
+    private static string TypeColor(Damage_Type type)
+    {
+        switch (type)
+        {
+            case Damage_Type.Magic: return "#B48CFF";
+            case Damage_Type.Fire: return "#FF7A45";
+            case Damage_Type.Cold: return "#7FD4FF";
+            case Damage_Type.Lightning: return "#FFE95C";
+            case Damage_Type.Chaos: return "#D45CC8";
+            default: return "#E0E0E0";
+        }
+    }
+
     private Damage_Scaling_Profile GetProfile(
         Damage_Scaling_Profile_Type type)
     {
         return balanceConfig != null
             ? balanceConfig.GetProfile(type)
             : Damage_Balance_Config.GetBuiltInProfile(type);
-    }
-
-    private void Resolve(
-        Skill_Caster caster,
-        bool useAlternateAttack,
-        out Skill_Delivery d,
-        out Damage_Type[] types,
-        out float multiplier,
-        out bool useProfile,
-        out Damage_Scaling_Profile_Type profileType,
-        out Damage_Type[] attackSources,
-        out object excludedStatSource)
-    {
-        d = delivery;
-        types = damageTypes;
-        multiplier = damageMultiplier;
-        useProfile = useBalanceProfile;
-        profileType = scalingProfile;
-        attackSources = null;
-        excludedStatSource = null;
-
-        if (!useWeaponAttack)
-            return;
-
-        useProfile = true;
-        profileType =
-            Damage_Scaling_Profile_Type.PhysicalWeapon;
-
-        attackSources = DefaultPhysicalAttackSources;
-
-        ISkill_Weapon_Source source = caster.WeaponSource;
-        Skill_Weapon_Attack weapon = default;
-        bool hasWeaponAttack = false;
-
-        if (source != null)
-        {
-            hasWeaponAttack = useAlternateAttack
-                ? source.TryGetAlternateWeaponAttack(
-                    out weapon
-                )
-                : source.TryGetWeaponAttack(
-                    out weapon
-                );
-        }
-
-        if (!hasWeaponAttack)
-            return;
-
-        d = weapon.Delivery;
-        multiplier =
-            damageMultiplier *
-            weapon.DamageMultiplier;
-
-        profileType =
-            weapon.Archetype ==
-            Weapon_Attack_Archetype.Magic
-                ? Damage_Scaling_Profile_Type.MagicWeapon
-                : Damage_Scaling_Profile_Type.PhysicalWeapon;
-
-        attackSources =
-            weapon.AttackSources != null &&
-            weapon.AttackSources.Length > 0
-                ? weapon.AttackSources
-                : GetLegacyAttackSources(
-                    weapon.Archetype
-                );
-
-        excludedStatSource =
-            weapon.ExcludedStatSource;
     }
 
     private static readonly Damage_Type[] DefaultPhysicalAttackSources =

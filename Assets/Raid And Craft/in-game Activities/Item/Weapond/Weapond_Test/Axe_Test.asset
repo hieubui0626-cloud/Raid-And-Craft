@@ -35,9 +35,6 @@ MonoBehaviour:
   - stat: 7
     modifierType: 1
     value: 0.05
-  - stat: 32
-    modifierType: 1
-    value: 0.3
   baseRolls:
   - stat: 5
     modifierType: 0

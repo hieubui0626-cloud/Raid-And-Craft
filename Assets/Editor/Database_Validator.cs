@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Menu Raid And Craft -> Kiểm tra Database: với Item_Database, Influ_Database, Affix_Database báo
+/// Menu Raid And Craft -> Kiểm tra Database: với Item_Database, Influ_Database, Affix_Database, Recipe_Database báo
 /// (1) asset trong project chưa được thêm vào database, (2) ô trống, (3) id trùng nhau.
 /// </summary>
 public static class Database_Validator
@@ -22,6 +22,12 @@ public static class Database_Validator
 
         foreach (Affix_Database db in LoadAll<Affix_Database>())
             problems += Check(db, db.Affixes, "Affix_Data", a => a.AffixId);
+
+        foreach (Recipe_Database db in LoadAll<Recipe_Database>())
+        {
+            problems += Check(db, db.CraftRecipes, "Craft_Recipe", r => r.RecipeId);
+            problems += Check(db, db.ForgeOperations, "Forge_Operation", o => o.OperationId);
+        }
 
         if (problems == 0) Debug.Log("[Database_Validator] Không có vấn đề nào.");
         else Debug.LogWarning($"[Database_Validator] {problems} vấn đề, xem các dòng ở trên. Mỗi database có menu chuột phải 'Thu thập mọi ...' để bổ sung.");

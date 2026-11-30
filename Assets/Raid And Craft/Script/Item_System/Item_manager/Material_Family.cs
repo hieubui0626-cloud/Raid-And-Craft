@@ -14,6 +14,12 @@ public class Material_Family : ScriptableObject
 
     public IReadOnlyList<Material_Item_Data> Items => items;
 
+    /// <summary>Nguyên liệu này thuộc họ không.</summary>
+    public bool Contains(Material_Item_Data material)
+    {
+        return material != null && items.Contains(material);
+    }
+
     /// <summary>
     /// Món của bậc tier: đúng bậc nếu có, không thì bậc cao nhất không vượt tier, không thì bậc thấp nhất của họ
     /// (họ chỉ có T3 mà Scene đòi T1 thì vẫn rơi T3 thay vì không rơi gì). Null nếu họ trống.

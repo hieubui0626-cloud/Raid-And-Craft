@@ -87,14 +87,18 @@
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Usage.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Quick_Use.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Table.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Exit_Gate.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Wallet.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Info.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Service.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Inputs.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Animation_Config.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Recipe.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Inventory.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Type.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Context.cs" />
@@ -107,12 +111,14 @@
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Button.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_UI_Metrics.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Rank.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Debug_Tester.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Combat_Info_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Experience.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Roll_Rules.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Forge_Operation.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit_Layout.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
@@ -135,6 +141,7 @@
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Inventory_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Player_Save.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Recipe_Database.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Data.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Scene_System\Basic_Scene_Rule_Modifier.cs" />
@@ -191,6 +198,7 @@
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Animation\Skill_Animation_Driver.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\ISave_Provider.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Delivery.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Plan.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Preview.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Database.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
@@ -234,6 +242,7 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Blade_Storm_Effect.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Filter.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Effect.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Category.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
