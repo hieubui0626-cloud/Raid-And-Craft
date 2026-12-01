@@ -20,9 +20,9 @@ MonoBehaviour:
   stackType: 0
   maxStack: 50
   gridSize: {x: 1, y: 1}
-  allowedUsage: 0
+  allowedUsage: 8
   rarityTier: 4
-  craftRole: 2
+  craftRole: 3
   affixPool:
   - {fileID: 11400000, guid: e84fc1509ba561c498a4f2dd302b1226, type: 2}
   - {fileID: 11400000, guid: d3bcf959e220d37459e2d353075e344d, type: 2}

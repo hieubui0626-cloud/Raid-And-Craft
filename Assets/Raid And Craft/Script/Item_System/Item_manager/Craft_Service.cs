@@ -113,6 +113,7 @@ public static class Craft_Service
         Roll_Rules.Affix_Roll affixRoll = default;
         Influ_Data newInflu = null;
         float influRoll = 1f;
+        int influVariant = -1;
 
         switch (op.Type)
         {
@@ -121,7 +122,7 @@ public static class Craft_Service
                 break;
 
             case Forge_Operation_Type.ChangeInflu:
-                if (!Roll_Rules.TryRollInflu(plan.EffectMaterial, rng, out newInflu, out influRoll)) return Craft_Result.Fail(Craft_Error.RollFailed);
+                if (!Roll_Rules.TryRollInflu(plan.EffectMaterial, rng, out newInflu, out influRoll, out influVariant)) return Craft_Result.Fail(Craft_Error.RollFailed);
                 break;
 
             case Forge_Operation_Type.RollBase:
@@ -165,7 +166,7 @@ public static class Craft_Service
                 target.Tier = plan.Tier;
                 break;
             case Forge_Operation_Type.ChangeInflu:
-                target.SetInflu(newInflu, influRoll);
+                target.SetInflu(newInflu, influRoll, influVariant);
                 break;
             case Forge_Operation_Type.RemoveInflu:
                 target.SetInflu(null, 1f);

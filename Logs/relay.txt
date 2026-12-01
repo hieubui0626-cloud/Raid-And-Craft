@@ -10350,3 +10350,351 @@
 [2026-11-30T12:44:24.145Z] [INFO] log Shutdown request received from client editor-4892-zsx9ox
 [2026-11-30T12:44:24.146Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
 [2026-11-30T12:44:24.147Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-11-30T12:56:15.649Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=17812
+[2026-11-30T12:56:15.655Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.99)
+[2026-11-30T12:56:15.678Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=87 bundledCAs=145
+[2026-11-30T12:56:15.678Z] [INFO] log Starting relay server...
+[2026-11-30T12:56:15.679Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","17812","--shutdown-delay","180","--log-dir","D:\\Hieu\\software\\Unity\\RPG_Prototype\\RPG_Prototype\\Logs"]
+[2026-11-30T12:56:15.679Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"17812","shutdownDelaySeconds":180}
+[2026-11-30T12:56:15.681Z] [INFO] log Initializing relay components...
+[2026-11-30T12:56:15.681Z] [INFO] log Creating RelayEditor...
+[2026-11-30T12:56:15.710Z] [INFO] log WebSocket server started
+[2026-11-30T12:56:15.711Z] [INFO] log Relay server initialization completed
+[2026-11-30T12:56:15.711Z] [INFO] log MCP Client initialized at port: 9002
+[2026-11-30T12:56:15.720Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-11-30T12:56:15.744Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-11-30T12:56:16.099Z] [INFO] log Unity client connected with ID: editor-17812-r1ws12 (relay 1.0.12-build.99)
+[2026-11-30T12:56:16.099Z] [INFO] connection.established clientId=editor-17812-r1ws12 port=9001
+[2026-11-30T12:59:08.965Z] [INFO] log Domain reload signal received from client editor-17812-r1ws12
+[2026-11-30T12:59:08.982Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-11-30T12:59:08.986Z] [DEBUG] acp.queue.pause depth=0
+[2026-11-30T12:59:10.307Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-11-30T12:59:10.308Z] [DEBUG] acp.queue.pause depth=0
+[2026-11-30T12:59:10.310Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-11-30T12:59:10.311Z] [WARN] connection.lost clientId=null
+[2026-11-30T12:59:10.313Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-11-30T12:59:10.315Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-11-30T12:59:59.135Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-11-30T12:59:59.136Z] [INFO] log Unity client connected with ID: editor-17812-v78ulx (relay 1.0.12-build.99)
+[2026-11-30T12:59:59.136Z] [INFO] connection.established clientId=editor-17812-v78ulx port=9001
+[2026-11-30T13:00:04.472Z] [INFO] log Shutdown request received from client editor-17812-v78ulx
+[2026-11-30T13:00:04.473Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[2026-11-30T13:00:04.474Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-12-01T14:08:52.936Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=14024
+[2026-12-01T14:08:52.937Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.99)
+[2026-12-01T14:08:52.947Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=87 bundledCAs=145
+[2026-12-01T14:08:52.947Z] [INFO] log Starting relay server...
+[2026-12-01T14:08:52.947Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","14024","--shutdown-delay","180","--log-dir","D:\\Hieu\\software\\Unity\\RPG_Prototype\\RPG_Prototype\\Logs"]
+[2026-12-01T14:08:52.948Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"14024","shutdownDelaySeconds":180}
+[2026-12-01T14:08:52.948Z] [INFO] log Initializing relay components...
+[2026-12-01T14:08:52.949Z] [INFO] log Creating RelayEditor...
+[2026-12-01T14:08:52.954Z] [INFO] log WebSocket server started
+[2026-12-01T14:08:52.955Z] [INFO] log Relay server initialization completed
+[2026-12-01T14:08:52.960Z] [INFO] log MCP Client initialized at port: 9002
+[2026-12-01T14:08:52.968Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-12-01T14:08:52.999Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-12-01T14:08:53.389Z] [INFO] log Unity client connected with ID: editor-14024-4y0p9u (relay 1.0.12-build.99)
+[2026-12-01T14:08:53.390Z] [INFO] connection.established clientId=editor-14024-4y0p9u port=9001
+[2026-12-01T14:09:42.208Z] [INFO] log Domain reload signal received from client editor-14024-4y0p9u
+[2026-12-01T14:09:42.209Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:09:42.209Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:09:42.735Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:09:42.735Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:09:42.735Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:09:42.736Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:09:42.736Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:09:42.736Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:09:48.646Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:09:48.646Z] [INFO] log Unity client connected with ID: editor-14024-bjnnbl (relay 1.0.12-build.99)
+[2026-12-01T14:09:48.646Z] [INFO] connection.established clientId=editor-14024-bjnnbl port=9001
+[2026-12-01T14:10:36.987Z] [INFO] log Domain reload signal received from client editor-14024-bjnnbl
+[2026-12-01T14:10:36.988Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:10:36.988Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:10:37.498Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:10:37.498Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:10:37.498Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:10:37.499Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:10:37.499Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:10:37.500Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:10:43.513Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:10:43.513Z] [INFO] log Unity client connected with ID: editor-14024-j5lfkh (relay 1.0.12-build.99)
+[2026-12-01T14:10:43.513Z] [INFO] connection.established clientId=editor-14024-j5lfkh port=9001
+[2026-12-01T14:12:06.430Z] [INFO] log Domain reload signal received from client editor-14024-j5lfkh
+[2026-12-01T14:12:06.431Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:12:06.431Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:12:06.967Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:12:06.967Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:12:06.967Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:12:06.968Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:12:06.968Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:12:06.968Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:12:36.071Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:12:36.071Z] [INFO] log Unity client connected with ID: editor-14024-f869sn (relay 1.0.12-build.99)
+[2026-12-01T14:12:36.072Z] [INFO] connection.established clientId=editor-14024-f869sn port=9001
+[2026-12-01T14:15:23.861Z] [INFO] log Domain reload signal received from client editor-14024-f869sn
+[2026-12-01T14:15:23.862Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:15:23.862Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:15:24.384Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:15:24.385Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:15:24.386Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:15:24.386Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:15:24.386Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:15:24.387Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:15:30.002Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:15:30.002Z] [INFO] log Unity client connected with ID: editor-14024-acgptj (relay 1.0.12-build.99)
+[2026-12-01T14:15:30.002Z] [INFO] connection.established clientId=editor-14024-acgptj port=9001
+[2026-12-01T14:18:41.462Z] [INFO] log Domain reload signal received from client editor-14024-acgptj
+[2026-12-01T14:18:41.462Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:18:41.463Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:18:41.961Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:18:41.962Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:18:41.962Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:18:41.962Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:18:41.963Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:18:41.963Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:18:47.778Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:18:47.778Z] [INFO] log Unity client connected with ID: editor-14024-94m9t3 (relay 1.0.12-build.99)
+[2026-12-01T14:18:47.778Z] [INFO] connection.established clientId=editor-14024-94m9t3 port=9001
+[2026-12-01T14:19:58.830Z] [INFO] log Domain reload signal received from client editor-14024-94m9t3
+[2026-12-01T14:19:58.830Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:19:58.830Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:19:59.303Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:19:59.303Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:19:59.303Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:19:59.303Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:19:59.304Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:19:59.304Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:20:05.390Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:20:05.390Z] [INFO] log Unity client connected with ID: editor-14024-zhexqw (relay 1.0.12-build.99)
+[2026-12-01T14:20:05.391Z] [INFO] connection.established clientId=editor-14024-zhexqw port=9001
+[2026-12-01T14:22:02.239Z] [INFO] log Domain reload signal received from client editor-14024-zhexqw
+[2026-12-01T14:22:02.239Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:22:02.239Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:22:02.769Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:22:02.769Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:22:02.770Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:22:02.770Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:22:02.770Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:22:02.770Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:22:09.154Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:22:09.155Z] [INFO] log Unity client connected with ID: editor-14024-g8k8c2 (relay 1.0.12-build.99)
+[2026-12-01T14:22:09.155Z] [INFO] connection.established clientId=editor-14024-g8k8c2 port=9001
+[2026-12-01T14:27:08.503Z] [INFO] log Domain reload signal received from client editor-14024-g8k8c2
+[2026-12-01T14:27:08.504Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:27:08.504Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:27:09.029Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:27:09.029Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:27:09.030Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:27:09.030Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:27:09.030Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:27:09.031Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:27:15.944Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:27:15.944Z] [INFO] log Unity client connected with ID: editor-14024-0tcp5t (relay 1.0.12-build.99)
+[2026-12-01T14:27:15.946Z] [INFO] connection.established clientId=editor-14024-0tcp5t port=9001
+[2026-12-01T14:35:26.785Z] [INFO] log Domain reload signal received from client editor-14024-0tcp5t
+[2026-12-01T14:35:26.786Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:35:26.788Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:35:27.755Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:35:27.756Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:35:27.757Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:35:27.757Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:35:27.758Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:35:27.758Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:35:56.758Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:35:56.759Z] [INFO] log Unity client connected with ID: editor-14024-9nn6hg (relay 1.0.12-build.99)
+[2026-12-01T14:35:56.760Z] [INFO] connection.established clientId=editor-14024-9nn6hg port=9001
+[2026-12-01T14:35:58.759Z] [INFO] log Domain reload signal received from client editor-14024-9nn6hg
+[2026-12-01T14:35:58.760Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:35:58.760Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:35:59.308Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:35:59.311Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:35:59.312Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:35:59.313Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:35:59.313Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:35:59.314Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:36:05.667Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:36:05.667Z] [INFO] log Unity client connected with ID: editor-14024-yw18zp (relay 1.0.12-build.99)
+[2026-12-01T14:36:05.668Z] [INFO] connection.established clientId=editor-14024-yw18zp port=9001
+[2026-12-01T14:39:02.330Z] [INFO] log Domain reload signal received from client editor-14024-yw18zp
+[2026-12-01T14:39:02.331Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:39:02.331Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:39:02.863Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:39:02.864Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:39:02.864Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:39:02.864Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:39:02.864Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:39:02.865Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:39:09.294Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:39:09.294Z] [INFO] log Unity client connected with ID: editor-14024-c18zbg (relay 1.0.12-build.99)
+[2026-12-01T14:39:09.295Z] [INFO] connection.established clientId=editor-14024-c18zbg port=9001
+[2026-12-01T14:40:02.991Z] [INFO] log Domain reload signal received from client editor-14024-c18zbg
+[2026-12-01T14:40:02.991Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:40:02.991Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:40:03.552Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:40:03.553Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:40:03.553Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:40:03.553Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:40:03.553Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:40:03.554Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:40:09.759Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:40:09.759Z] [INFO] log Unity client connected with ID: editor-14024-fppgpm (relay 1.0.12-build.99)
+[2026-12-01T14:40:09.760Z] [INFO] connection.established clientId=editor-14024-fppgpm port=9001
+[2026-12-01T14:40:44.450Z] [INFO] log Domain reload signal received from client editor-14024-fppgpm
+[2026-12-01T14:40:44.451Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:40:44.452Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:40:44.973Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:40:44.973Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:40:44.974Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:40:44.974Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:40:44.975Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:40:44.975Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:40:51.302Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:40:51.302Z] [INFO] log Unity client connected with ID: editor-14024-ayyqit (relay 1.0.12-build.99)
+[2026-12-01T14:40:51.302Z] [INFO] connection.established clientId=editor-14024-ayyqit port=9001
+[2026-12-01T14:45:26.882Z] [INFO] log Domain reload signal received from client editor-14024-ayyqit
+[2026-12-01T14:45:26.883Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:45:26.883Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:45:27.410Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:45:27.411Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:45:27.411Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:45:27.412Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:45:27.412Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:45:27.411Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:45:33.895Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:45:33.895Z] [INFO] log Unity client connected with ID: editor-14024-y2zmi3 (relay 1.0.12-build.99)
+[2026-12-01T14:45:33.895Z] [INFO] connection.established clientId=editor-14024-y2zmi3 port=9001
+[2026-12-01T14:51:50.700Z] [INFO] log Domain reload signal received from client editor-14024-y2zmi3
+[2026-12-01T14:51:50.701Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:51:50.701Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:51:51.328Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:51:51.330Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:51:51.331Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:51:51.331Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:51:51.332Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:51:51.332Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:51:56.463Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:51:56.463Z] [INFO] log Unity client connected with ID: editor-14024-lweo4n (relay 1.0.12-build.99)
+[2026-12-01T14:51:56.464Z] [INFO] connection.established clientId=editor-14024-lweo4n port=9001
+[2026-12-01T14:51:59.937Z] [INFO] log Domain reload signal received from client editor-14024-lweo4n
+[2026-12-01T14:51:59.937Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:51:59.937Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:52:00.484Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T14:52:00.484Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T14:52:00.485Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T14:52:00.485Z] [WARN] connection.lost clientId=null
+[2026-12-01T14:52:00.485Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T14:52:00.485Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T14:52:06.500Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T14:52:06.501Z] [INFO] log Unity client connected with ID: editor-14024-qdo1cj (relay 1.0.12-build.99)
+[2026-12-01T14:52:06.501Z] [INFO] connection.established clientId=editor-14024-qdo1cj port=9001
+[2026-12-01T15:00:27.157Z] [INFO] log Domain reload signal received from client editor-14024-qdo1cj
+[2026-12-01T15:00:27.158Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:00:27.158Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:00:27.864Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:00:27.865Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:00:27.865Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:00:27.865Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:00:27.866Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:00:27.867Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:00:33.241Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:00:33.241Z] [INFO] log Unity client connected with ID: editor-14024-n76y80 (relay 1.0.12-build.99)
+[2026-12-01T15:00:33.242Z] [INFO] connection.established clientId=editor-14024-n76y80 port=9001
+[2026-12-01T15:00:36.959Z] [INFO] log Domain reload signal received from client editor-14024-n76y80
+[2026-12-01T15:00:36.959Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:00:36.961Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:00:37.524Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:00:37.524Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:00:37.524Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:00:37.525Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:00:37.525Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:00:37.525Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:00:43.712Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:00:43.712Z] [INFO] log Unity client connected with ID: editor-14024-vnbax8 (relay 1.0.12-build.99)
+[2026-12-01T15:00:43.712Z] [INFO] connection.established clientId=editor-14024-vnbax8 port=9001
+[2026-12-01T15:04:59.853Z] [INFO] log Domain reload signal received from client editor-14024-vnbax8
+[2026-12-01T15:04:59.854Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:04:59.854Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:05:00.460Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:05:00.462Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:05:00.462Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:05:00.463Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:05:00.465Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:05:00.466Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:05:05.394Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:05:05.395Z] [INFO] log Unity client connected with ID: editor-14024-7lqzdr (relay 1.0.12-build.99)
+[2026-12-01T15:05:05.395Z] [INFO] connection.established clientId=editor-14024-7lqzdr port=9001
+[2026-12-01T15:05:09.540Z] [INFO] log Domain reload signal received from client editor-14024-7lqzdr
+[2026-12-01T15:05:09.541Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:05:09.541Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:05:10.077Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:05:10.078Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:05:10.078Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:05:10.079Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:05:10.079Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:05:10.079Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:05:16.155Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:05:16.155Z] [INFO] log Unity client connected with ID: editor-14024-4cnohb (relay 1.0.12-build.99)
+[2026-12-01T15:05:16.155Z] [INFO] connection.established clientId=editor-14024-4cnohb port=9001
+[2026-12-01T15:10:05.614Z] [INFO] log Domain reload signal received from client editor-14024-4cnohb
+[2026-12-01T15:10:05.615Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:10:05.615Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:10:06.432Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:10:06.433Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:10:06.434Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:10:06.434Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:10:06.434Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:10:06.435Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:10:11.215Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:10:11.216Z] [INFO] log Unity client connected with ID: editor-14024-qjsmso (relay 1.0.12-build.99)
+[2026-12-01T15:10:11.216Z] [INFO] connection.established clientId=editor-14024-qjsmso port=9001
+[2026-12-01T15:10:27.406Z] [INFO] log Domain reload signal received from client editor-14024-qjsmso
+[2026-12-01T15:10:27.406Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:10:27.407Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:10:27.949Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:10:27.950Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:10:27.950Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:10:27.950Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:10:27.951Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:10:27.951Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:10:34.337Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:10:34.337Z] [INFO] log Unity client connected with ID: editor-14024-2qjpi3 (relay 1.0.12-build.99)
+[2026-12-01T15:10:34.337Z] [INFO] connection.established clientId=editor-14024-2qjpi3 port=9001
+[2026-12-01T15:12:14.115Z] [INFO] log Domain reload signal received from client editor-14024-2qjpi3
+[2026-12-01T15:12:14.115Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:12:14.115Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:12:14.648Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:12:14.649Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:12:14.649Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:12:14.649Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:12:14.649Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:12:14.650Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:12:20.472Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:12:20.473Z] [INFO] log Unity client connected with ID: editor-14024-140xd0 (relay 1.0.12-build.99)
+[2026-12-01T15:12:20.473Z] [INFO] connection.established clientId=editor-14024-140xd0 port=9001
+[2026-12-01T15:13:21.910Z] [INFO] log Domain reload signal received from client editor-14024-140xd0
+[2026-12-01T15:13:21.911Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:13:21.911Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:13:22.406Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:13:22.407Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:13:22.407Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:13:22.407Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:13:22.407Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:13:22.407Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:13:28.438Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:13:28.439Z] [INFO] log Unity client connected with ID: editor-14024-rgw0n2 (relay 1.0.12-build.99)
+[2026-12-01T15:13:28.439Z] [INFO] connection.established clientId=editor-14024-rgw0n2 port=9001
+[2026-12-01T15:17:32.909Z] [INFO] log Domain reload signal received from client editor-14024-rgw0n2
+[2026-12-01T15:17:32.910Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:17:32.910Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:17:33.473Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-01T15:17:33.474Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-01T15:17:33.474Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-01T15:17:33.475Z] [WARN] connection.lost clientId=null
+[2026-12-01T15:17:33.475Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-01T15:17:33.475Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-01T15:17:40.030Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-01T15:17:40.031Z] [INFO] log Unity client connected with ID: editor-14024-y3ped7 (relay 1.0.12-build.99)
+[2026-12-01T15:17:40.032Z] [INFO] connection.established clientId=editor-14024-y3ped7 port=9001
+[2026-12-01T15:19:57.683Z] [INFO] log Shutdown request received from client editor-14024-y3ped7
+[2026-12-01T15:19:57.683Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[2026-12-01T15:19:57.688Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client

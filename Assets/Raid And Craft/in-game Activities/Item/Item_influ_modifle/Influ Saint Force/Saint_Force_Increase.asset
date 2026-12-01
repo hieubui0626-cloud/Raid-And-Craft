@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   influId: Saint_Force_Increase_Stat
   displayName: 'Saint Force '
-  description: Support by Moutain Saint increase stat
+  description: Support by Mountain Saint increase {rollPercent} all Damage
   minRoll: 0
   maxRoll: 1
   clusters:

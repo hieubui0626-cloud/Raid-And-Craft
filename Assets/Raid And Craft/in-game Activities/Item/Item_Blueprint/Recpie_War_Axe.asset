@@ -16,7 +16,11 @@ MonoBehaviour:
   blueprint: {fileID: 11400000, guid: 96475074688d997478fbe3cd17eabf0a, type: 2}
   requirements:
   - family: {fileID: 11400000, guid: 510e5de0e940b9944beb90662600fcbd, type: 2}
-    count: 15
+    count: 5
+  - family: {fileID: 11400000, guid: 2d46cd48c3988004e9bb725aa6dbcc3b, type: 2}
+    count: 5
+  - family: {fileID: 11400000, guid: 9140e42766c5d364c88c8b84ec94c384, type: 2}
+    count: 5
   result: {fileID: 11400000, guid: 3ace20a0a4cf32c4d8a3f5021623c94f, type: 2}
   maxTier: 5
   coinCost: 100

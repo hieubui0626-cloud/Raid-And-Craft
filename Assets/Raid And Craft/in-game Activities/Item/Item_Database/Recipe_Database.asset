@@ -15,4 +15,7 @@ MonoBehaviour:
   craftRecipes:
   - {fileID: 11400000, guid: 6e0472ad5a6259b4da4b9ed622162f3b, type: 2}
   forgeOperations:
+  - {fileID: 11400000, guid: d3d4ea780b7f2664f8986786b83be33a, type: 2}
+  - {fileID: 11400000, guid: a351b0e08999de24b8ba2b5bc2e52b8b, type: 2}
+  - {fileID: 11400000, guid: 6bebed00c3d62fb48abb34c552728b50, type: 2}
   - {fileID: 11400000, guid: 0962c2ccc845fda4b8532957159c1b3d, type: 2}

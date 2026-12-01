@@ -107,7 +107,11 @@ public class Item_Tooltip_UI : MonoBehaviour
 
         if (instanceToShow.Influ != null)
         {
-            sb.Append("<color=").Append(InfluColor).Append('>').Append(instanceToShow.Influ.Describe(instanceToShow.InfluRoll)).Append("</color>\n");
+            sb.Append("<color=").Append(InfluColor).Append('>')
+              .Append(instanceToShow.Influ.Describe(
+                  instanceToShow.InfluRoll,
+                  instanceToShow.InfluVariantIndex))
+              .Append("</color>\n");
         }
 
         AppendFooter(footer);
