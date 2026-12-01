@@ -134,7 +134,8 @@ public static class Craft_Filter
     /// Roll Base khi base không có Base Rolls, Roll Affix khi pool của Material rỗng, Đổi Influ khi Material không có Influ nào).
     /// affixDatabase dùng áp nhóm loại trừ khi tính pool Affix (null = bỏ qua loại trừ).
     /// </summary>
-    public static void FilterForge(Craft_Inputs inputs, IReadOnlyList<Forge_Operation> operations, Affix_Database affixDatabase, List<Forge_Operation> result)
+    public static void FilterForge(Craft_Inputs inputs, IReadOnlyList<Forge_Operation> operations, Affix_Database affixDatabase,
+        IReadOnlyList<Craft_Recipe> recipes, List<Forge_Operation> result)
     {
         result.Clear();
         if (inputs == null || inputs.Conflict || inputs.Equipment == null || inputs.Blueprint != null) return;
@@ -142,18 +143,19 @@ public static class Craft_Filter
         foreach (Forge_Operation op in operations)
         {
             if (op == null) continue;
-            if (IsForgeVisible(op, inputs, affixDatabase)) result.Add(op);
+            if (IsForgeVisible(op, inputs, affixDatabase, recipes)) result.Add(op);
         }
     }
 
     /// <summary>Dựng kế hoạch Forge nếu thao tác hiện được và đủ nguyên liệu (chưa tính Coin). False nếu thiếu.</summary>
-    public static bool TryBuildForgePlan(Forge_Operation op, Craft_Inputs inputs, Affix_Database affixDatabase, out Craft_Plan plan)
+    public static bool TryBuildForgePlan(Forge_Operation op, Craft_Inputs inputs, Affix_Database affixDatabase, IReadOnlyList<Craft_Recipe> recipes,
+        out Craft_Plan plan)
     {
         plan = null;
         if (op == null || inputs == null) return false;
-        if (!IsForgeVisible(op, inputs, affixDatabase)) return false;
+        if (!IsForgeVisible(op, inputs, affixDatabase, recipes)) return false;
 
-        BuildForgePreview(op, inputs, out Craft_Plan preview, out bool enough);
+        BuildForgePreview(op, inputs, recipes, out Craft_Plan preview, out bool enough);
         if (!enough) return false;
 
         plan = preview;
@@ -161,8 +163,8 @@ public static class Craft_Filter
     }
 
     /// <summary>Trạng thái nút Forge (cùng quy tắc với EvaluateCraft).</summary>
-    public static Craft_Status EvaluateForge(IReadOnlyList<Forge_Operation> matches, Craft_Inputs inputs, Affix_Database affixDatabase, int coins,
-        Forge_Operation chosen, out Forge_Operation selected, out Craft_Plan plan)
+    public static Craft_Status EvaluateForge(IReadOnlyList<Forge_Operation> matches, Craft_Inputs inputs, Affix_Database affixDatabase,
+        IReadOnlyList<Craft_Recipe> recipes, int coins, Forge_Operation chosen, out Forge_Operation selected, out Craft_Plan plan)
     {
         selected = null;
         plan = null;
@@ -173,12 +175,12 @@ public static class Craft_Filter
         else if (chosen != null && Contains(matches, chosen)) selected = chosen;
         else return Craft_Status.Multiple;
 
-        if (!TryBuildForgePlan(selected, inputs, affixDatabase, out plan)) return Craft_Status.NeedMaterials;
+        if (!TryBuildForgePlan(selected, inputs, affixDatabase, recipes, out plan)) return Craft_Status.NeedMaterials;
         if (coins < plan.CoinCost) return Craft_Status.NeedCoin;
         return Craft_Status.Ready;
     }
 
-    private static bool IsForgeVisible(Forge_Operation op, Craft_Inputs inputs, Affix_Database affixDatabase)
+    private static bool IsForgeVisible(Forge_Operation op, Craft_Inputs inputs, Affix_Database affixDatabase, IReadOnlyList<Craft_Recipe> recipes)
     {
         Item_Instance item = inputs.Equipment;
         if (item == null || inputs.Conflict || inputs.Blueprint != null) return false;
@@ -195,6 +197,9 @@ public static class Craft_Filter
             foreach (Material_Stack m in inputs.Materials)
             {
                 if (!m.material.HasRole(required)) return false;
+
+                // Material không dùng được với món có Tier cao hơn Tier của Material.
+                if (m.material.RarityTier < item.Tier) return false;
             }
         }
 
@@ -207,12 +212,25 @@ public static class Craft_Filter
             case Forge_Operation_Type.RemoveInflu:
                 if (item.Influ == null) return false;
                 break;
+
+            case Forge_Operation_Type.RaiseTier:
+            {
+                // Nâng Tier theo công thức của chính món: nguyên liệu thuộc họ trong Requirements và có Tier CAO HƠN Tier món.
+                Craft_Recipe recipe = FindRecipeFor(item.Base, recipes);
+                if (recipe == null || item.Tier >= recipe.MaxTier) return false;
+
+                foreach (Material_Stack m in inputs.Materials)
+                {
+                    if (!recipe.AcceptsMaterial(m.material) || m.material.RarityTier <= item.Tier) return false;
+                }
+                break;
+            }
         }
 
         // Kiểm tra theo Material đã bỏ (chưa bỏ gì thì giữ nguyên hiện).
         if (op.NeedsMaterial && inputs.Materials.Count > 0)
         {
-            BuildForgePreview(op, inputs, out Craft_Plan preview, out _);
+            BuildForgePreview(op, inputs, recipes, out Craft_Plan preview, out _);
             Material_Item_Data effect = preview.EffectMaterial;
             if (effect == null) return false;
 
@@ -235,7 +253,7 @@ public static class Craft_Filter
                 }
 
                 case Forge_Operation_Type.RaiseTier:
-                    if (!Tier_Rules.TryForgeTier(item.Tier, ToAmounts(preview.ConsumedMaterials), out _)) return false;
+                    if (preview.Tier <= item.Tier) return false;
                     break;
             }
         }
@@ -244,12 +262,18 @@ public static class Craft_Filter
     }
 
     // Kế hoạch từ những nguyên liệu đang có (có thể chưa đủ): enough = đã đủ MaterialCount.
-    private static void BuildForgePreview(Forge_Operation op, Craft_Inputs inputs, out Craft_Plan plan, out bool enough)
+    private static void BuildForgePreview(Forge_Operation op, Craft_Inputs inputs, IReadOnlyList<Craft_Recipe> recipes, out Craft_Plan plan, out bool enough)
     {
         plan = new Craft_Plan { Operation = op, CoinCost = op.CoinCost, Tier = inputs.Equipment != null ? inputs.Equipment.Tier : 1 };
         enough = true;
 
         if (!op.NeedsMaterial) return;
+
+        if (op.Type == Forge_Operation_Type.RaiseTier)
+        {
+            BuildRaiseTierPreview(inputs, recipes, plan, out enough);
+            return;
+        }
 
         var pool = new List<Material_Item_Data>();
         var remaining = new Dictionary<Material_Item_Data, int>();
@@ -279,12 +303,81 @@ public static class Craft_Filter
         plan.ConsumedMaterials.AddRange(consumed);
         plan.EffectMaterial = last;
         enough = need <= 0;
+    }
 
-        if (op.Type == Forge_Operation_Type.RaiseTier && inputs.Equipment != null &&
-            Tier_Rules.TryForgeTier(inputs.Equipment.Tier, ToAmounts(consumed), out int newTier))
+    // Nâng Tier: số lượng và họ nguyên liệu lấy từ công thức của món (Requirements), chỉ nhận Material có Tier cao hơn Tier món,
+    // trừ từ Tier thấp lên cao. Tier mới = trung bình theo trọng số phần tiêu thụ, kẹp bởi maxTier của công thức.
+    private static void BuildRaiseTierPreview(Craft_Inputs inputs, IReadOnlyList<Craft_Recipe> recipes, Craft_Plan plan, out bool enough)
+    {
+        enough = false;
+        Item_Instance item = inputs.Equipment;
+        Craft_Recipe recipe = item != null ? FindRecipeFor(item.Base, recipes) : null;
+        if (recipe == null) return;
+
+        var remaining = new Dictionary<Material_Item_Data, int>();
+        foreach (Material_Stack m in inputs.Materials)
         {
-            plan.Tier = newTier;
+            if (m.material.RarityTier > item.Tier) remaining[m.material] = m.count;
         }
+
+        var consumed = new List<Material_Stack>();
+        enough = true;
+
+        foreach (Craft_Recipe.Material_Requirement req in recipe.Requirements)
+        {
+            if (req.family == null) { enough = false; continue; }
+
+            var pool = new List<Material_Item_Data>();
+            foreach (KeyValuePair<Material_Item_Data, int> kv in remaining)
+            {
+                if (kv.Value > 0 && req.family.Contains(kv.Key) && kv.Key.HasRole(Material_Item_Data.Craft_Role.Base)) pool.Add(kv.Key);
+            }
+
+            SortLowTierFirst(pool);
+
+            int need = Math.Max(1, req.count);
+            foreach (Material_Item_Data material in pool)
+            {
+                if (need <= 0) break;
+
+                int take = Math.Min(remaining[material], need);
+                remaining[material] -= take;
+                need -= take;
+                AddConsumed(consumed, material, take);
+                plan.EffectMaterial = material;
+            }
+
+            if (need > 0) enough = false;
+        }
+
+        plan.ConsumedMaterials.AddRange(consumed);
+        if (consumed.Count > 0) plan.Tier = Math.Max(item.Tier, Tier_Rules.CraftTier(ToAmounts(consumed), recipe.MaxTier));
+    }
+
+    /// <summary>Công thức làm ra loại món này (dùng cho Nâng Tier). Null nếu không có.</summary>
+    public static Craft_Recipe FindRecipeFor(Item_Data item, IReadOnlyList<Craft_Recipe> recipes)
+    {
+        if (item == null || recipes == null) return null;
+
+        foreach (Craft_Recipe recipe in recipes)
+        {
+            if (recipe != null && recipe.Result == item) return recipe;
+        }
+
+        return null;
+    }
+
+    /// <summary>Trên bàn có Material Tier thấp hơn Tier món không (UI dùng để báo lý do không có thao tác).</summary>
+    public static bool HasLowerTierMaterial(Craft_Inputs inputs)
+    {
+        if (inputs == null || inputs.Equipment == null) return false;
+
+        foreach (Material_Stack m in inputs.Materials)
+        {
+            if (m.material.RarityTier < inputs.Equipment.Tier) return true;
+        }
+
+        return false;
     }
 
     // ------------------------------------------------------------------

@@ -12,7 +12,7 @@ using UnityEngine.UI;
 /// Cách chơi (click-nhấc / click-thả):
 ///   - Chuột trái vào vật phẩm: nhấc lên con trỏ. Chuột trái vào lưới khi đang cầm: thả xuống
 ///     (ô trống = đặt, đè đúng một chồng cùng loại = gộp tới Max Stack và phần dư ở lại con trỏ, đè đúng một chồng khác = đổi chỗ).
-///   - Chuột phải vào trang bị (không cầm gì): mặc luôn.
+///   - Ctrl + chuột trái vào trang bị (không cầm gì): mặc luôn. Đang mở bảng Craft/Forge và món phù hợp thì đưa vào bàn.
 ///   - Rê chuột vào vật phẩm: tooltip. Đang cầm vật phẩm: vùng thả hiện xanh (được) hoặc đỏ (không được).
 ///   - Đóng panel thì vật phẩm đang cầm tự về lại Inventory.
 /// Ô trang bị là Equipment_Slot_UI riêng.
@@ -24,7 +24,7 @@ public class Inventory_UI : MonoBehaviour
     [Tooltip("Bỏ trống thì tự tìm Inventory trong Scene (Player).")]
     [SerializeField] private Inventory inventory;
 
-    [Tooltip("Bỏ trống thì lấy Character_Equipment cùng object với Inventory (dùng cho chuột phải để mặc).")]
+    [Tooltip("Bỏ trống thì lấy Character_Equipment cùng object với Inventory (dùng cho Ctrl + chuột trái để mặc).")]
     [SerializeField] private Character_Equipment equipment;
 
     [Header("Bố cục")]
@@ -243,17 +243,17 @@ public class Inventory_UI : MonoBehaviour
         Vector2Int cell = CellAt(gridPixel);
         if (!inventory.TryGetPlacementAt(cell, out Grid_Placement placement)) return;
 
-        if (eventData.button == PointerEventData.InputButton.Left)
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+
+        if (Craft_UI.CtrlHeld)
         {
-            if (inventory.TryRemoveAt(cell, out Grid_Placement removed))
+            // Ctrl + chuột trái: nếu bảng Craft/Forge đang mở và món phù hợp thì đưa vào bàn, không thì mặc trang bị.
+            if (Craft_UI.IsShowing && Craft_UI.Instance.TryQuickAdd(placement))
             {
                 Item_Tooltip_UI.HideIfExists();
-                drag.SetHeld(removed);
+                return;
             }
-        }
-        else if (eventData.button == PointerEventData.InputButton.Right)
-        {
-            // Chuột phải: mặc trang bị.
+
             if (placement.Instance != null &&
                 equipment != null &&
                 equipment.CanEquip(placement.Instance.Base))
@@ -261,6 +261,13 @@ public class Inventory_UI : MonoBehaviour
                 Item_Tooltip_UI.HideIfExists();
                 equipment.TryEquip(placement.Instance);
             }
+            return;
+        }
+
+        if (inventory.TryRemoveAt(cell, out Grid_Placement removed))
+        {
+            Item_Tooltip_UI.HideIfExists();
+            drag.SetHeld(removed);
         }
     }
 

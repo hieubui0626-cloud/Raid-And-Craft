@@ -104,8 +104,8 @@ public class Craft_Debug_Tester : MonoBehaviour
     {
         matches = new List<Forge_Operation>();
         inputs = Craft_Inputs.From(table);
-        Craft_Filter.FilterForge(inputs, recipes.ForgeOperations, affixDatabase, matches);
-        return Craft_Filter.EvaluateForge(matches, inputs, affixDatabase, Coins, chosenOperation, out selected, out plan);
+        Craft_Filter.FilterForge(inputs, recipes.ForgeOperations, affixDatabase, recipes.CraftRecipes, matches);
+        return Craft_Filter.EvaluateForge(matches, inputs, affixDatabase, recipes.CraftRecipes, Coins, chosenOperation, out selected, out plan);
     }
 
     private bool Ready()

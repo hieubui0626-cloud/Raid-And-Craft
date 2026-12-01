@@ -1,6 +1,7 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
+using UnityEngine.InputSystem;
 
 /// <summary>
 /// Một ô trang bị trong khung Equipment (Character Overview). Gắn lên MỖI object ô trang bị đã có sẵn trong UI,
@@ -190,18 +191,19 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
 
         if (drag.Held.IsEmpty)
         {
-            if (eventData.button == PointerEventData.InputButton.Left)
+            if (eventData.button != PointerEventData.InputButton.Left) return;
+
+            if (Keyboard.current != null && Keyboard.current.ctrlKey.isPressed)
             {
-                if (equipment.TryTakeEquipped(slot, out Item_Instance taken))
-                {
-                    Item_Tooltip_UI.HideIfExists();
-                    drag.SetHeldInstance(taken);
-                }
-            }
-            else if (eventData.button == PointerEventData.InputButton.Right)
-            {
+                // Ctrl + chuột trái: tháo món về Inventory.
                 equipment.TryUnequip(slot);
                 if (pointerInside) ShowTooltip();
+            }
+            else if (equipment.TryTakeEquipped(slot, out Item_Instance taken))
+            {
+                // Chuột trái: nhấc món đang mặc lên con trỏ.
+                Item_Tooltip_UI.HideIfExists();
+                drag.SetHeldInstance(taken);
             }
             return;
         }

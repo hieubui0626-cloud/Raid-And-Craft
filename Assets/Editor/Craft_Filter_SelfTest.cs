@@ -156,11 +156,13 @@ public static class Craft_Filter_SelfTest
 
         Material_Item_Data baseT1 = MakeMaterial("fb1", 1, Material_Item_Data.Craft_Role.Base);
         Material_Item_Data baseT3 = MakeMaterial("fb3", 3, Material_Item_Data.Craft_Role.Base);
-        Material_Item_Data emptyAffix = MakeMaterial("fa_empty", 1, Material_Item_Data.Craft_Role.Affix);
+        Material_Item_Data emptyAffix = MakeMaterial("fa_empty", 2, Material_Item_Data.Craft_Role.Affix);
+        // Nâng Tier dùng công thức của chính món: 1 đơn vị nguyên liệu thuộc họ (T1, T3), Tier cao nhất 5.
+        var forgeRecipes = new List<Craft_Recipe> { Recipe("f_recipe", Make<Blueprint_Item_Data>("f_rbp"), sword, 5, 0, (Family(baseT1, baseT3), 1)) };
 
         Stat_Influ_Data influ = Make<Stat_Influ_Data>("influ");
         var option = new Material_Item_Data.Influ_Option { influ = influ, minRoll = 1, maxRoll = 1, weight = 10 };
-        Material_Item_Data influMat = MakeMaterial("fi", 1, Material_Item_Data.Craft_Role.Influ);
+        Material_Item_Data influMat = MakeMaterial("fi", 2, Material_Item_Data.Craft_Role.Influ);
         SetField(influMat, "influOptions", new List<Material_Item_Data.Influ_Option> { option });
 
         Item_Instance item = Item_Instance.Create(sword);
@@ -168,51 +170,61 @@ public static class Craft_Filter_SelfTest
 
         // Chỉ có món: mọi thao tác trừ Gỡ Influ (món chưa có Influ)
         var onlyItem = new Craft_Inputs(); onlyItem.SetEquipment(item);
-        Craft_Filter.FilterForge(onlyItem, ops, null, matches);
+        Craft_Filter.FilterForge(onlyItem, ops, null, forgeRecipes, matches);
         Check("Chỉ có món: 4 thao tác, không có Gỡ Influ", matches.Count == 4 && !matches.Contains(removeInflu));
 
         // Món có Influ: hiện Gỡ Influ, đủ điều kiện không cần Material
         item.SetInflu(influ, 1f);
-        Craft_Filter.FilterForge(onlyItem, ops, null, matches);
+        Craft_Filter.FilterForge(onlyItem, ops, null, forgeRecipes, matches);
         Check("Món có Influ: hiện Gỡ Influ", matches.Contains(removeInflu));
         Check("Gỡ Influ không cần Material, chỉ tốn Coin",
-            Craft_Filter.TryBuildForgePlan(removeInflu, onlyItem, null, out Craft_Plan removePlan) && removePlan.CoinCost == 5
-            && Craft_Filter.EvaluateForge(new List<Forge_Operation> { removeInflu }, onlyItem, null, 4, null, out _, out _) == Craft_Status.NeedCoin);
+            Craft_Filter.TryBuildForgePlan(removeInflu, onlyItem, null, forgeRecipes, out Craft_Plan removePlan) && removePlan.CoinCost == 5
+            && Craft_Filter.EvaluateForge(new List<Forge_Operation> { removeInflu }, onlyItem, null, forgeRecipes, 4, null, out _, out _) == Craft_Status.NeedCoin);
         item.SetInflu(null, 1f);
 
         // Bỏ Material Influ: chỉ còn Đổi Influ
         var withInflu = new Craft_Inputs(); withInflu.SetEquipment(item); withInflu.AddMaterial(influMat, 1);
-        Craft_Filter.FilterForge(withInflu, ops, null, matches);
+        Craft_Filter.FilterForge(withInflu, ops, null, forgeRecipes, matches);
         Check("Material Influ: chỉ còn Đổi Influ", matches.Count == 1 && matches[0] == changeInflu);
         Check("Đổi Influ đủ nguyên liệu = Ready",
-            Craft_Filter.EvaluateForge(matches, withInflu, null, 40, null, out _, out Craft_Plan influPlan) == Craft_Status.Ready && influPlan.EffectMaterial == influMat);
+            Craft_Filter.EvaluateForge(matches, withInflu, null, forgeRecipes, 40, null, out _, out Craft_Plan influPlan) == Craft_Status.Ready && influPlan.EffectMaterial == influMat);
 
         // Material Base T3 trên món Tier 2: Roll Base + Nâng Tier ((2+3)/2 = 2.5 -> 3)
         var withBase3 = new Craft_Inputs(); withBase3.SetEquipment(item); withBase3.AddMaterial(baseT3, 1);
-        Craft_Filter.FilterForge(withBase3, ops, null, matches);
+        Craft_Filter.FilterForge(withBase3, ops, null, forgeRecipes, matches);
         Check("Material Base T3: Roll Base + Nâng Tier", matches.Count == 2 && matches.Contains(rollBase) && matches.Contains(raiseTier));
         Check("Nâng Tier ra Tier 3",
-            Craft_Filter.TryBuildForgePlan(raiseTier, withBase3, null, out Craft_Plan tierPlan) && tierPlan.Tier == 3);
+            Craft_Filter.TryBuildForgePlan(raiseTier, withBase3, null, forgeRecipes, out Craft_Plan tierPlan) && tierPlan.Tier == 3);
 
-        // Material Base T1 trên món Tier 2: (2+1)/2 = 1.5 -> 2, không lớn hơn => ẩn Nâng Tier
+        // Material Base T1 trên món Tier 2: Material thấp hơn Tier món không dùng được => không có thao tác nào
         var withBase1 = new Craft_Inputs(); withBase1.SetEquipment(item); withBase1.AddMaterial(baseT1, 1);
-        Craft_Filter.FilterForge(withBase1, ops, null, matches);
-        Check("Material Base T1 trên món Tier 2: ẩn Nâng Tier", matches.Count == 1 && matches[0] == rollBase);
+        Craft_Filter.FilterForge(withBase1, ops, null, forgeRecipes, matches);
+        Check("Material Base T1 trên món Tier 2: không dùng được", matches.Count == 0);
+        Check("HasLowerTierMaterial báo đúng", Craft_Filter.HasLowerTierMaterial(withBase1) && !Craft_Filter.HasLowerTierMaterial(withBase3));
 
         // Material Affix có pool rỗng: ẩn Roll Affix
         var withAffix = new Craft_Inputs(); withAffix.SetEquipment(item); withAffix.AddMaterial(emptyAffix, 1);
-        Craft_Filter.FilterForge(withAffix, ops, null, matches);
+        Craft_Filter.FilterForge(withAffix, ops, null, forgeRecipes, matches);
         Check("Material Affix pool rỗng: không có thao tác", matches.Count == 0);
+
+        // Nâng Tier chỉ nhận Material Tier CAO HƠN món: món Tier 3 + Material T3 không nâng được
+        Item_Instance item3 = Item_Instance.Create(sword); item3.Tier = 3;
+        var sameTier = new Craft_Inputs(); sameTier.SetEquipment(item3); sameTier.AddMaterial(baseT3, 1);
+        Craft_Filter.FilterForge(sameTier, ops, null, forgeRecipes, matches);
+        Check("Material cùng Tier món: ẩn Nâng Tier", !matches.Contains(raiseTier) && matches.Contains(rollBase));
+
+        // Món không có công thức: không Nâng Tier
+        Check("Không có công thức của món: ẩn Nâng Tier", Craft_Filter.FindRecipeFor(Make<Weapon_Data>("f_other"), forgeRecipes) == null);
 
         // Bàn Forge có Blueprint: không kết quả
         var withBp = new Craft_Inputs(); withBp.SetEquipment(item); withBp.SetBlueprint(Make<Blueprint_Item_Data>("fbp"));
-        Craft_Filter.FilterForge(withBp, ops, null, matches);
+        Craft_Filter.FilterForge(withBp, ops, null, forgeRecipes, matches);
         Check("Bàn Forge có Blueprint: không có", matches.Count == 0);
 
-        // Thiếu Material: Roll Base cần 2 đơn vị nhưng chỉ có 1
+        // Thiếu Material: Roll Base cần 2 đơn vị nhưng chỉ có 1 (T3)
         Forge_Operation rollBase2 = Forge("op_base2", Forge_Operation_Type.RollBase, 2, 10);
         Check("Thiếu Material (cần 2, có 1) = NeedMaterials",
-            Craft_Filter.EvaluateForge(new List<Forge_Operation> { rollBase2 }, withBase1, null, 999, null, out _, out _) == Craft_Status.NeedMaterials);
+            Craft_Filter.EvaluateForge(new List<Forge_Operation> { rollBase2 }, withBase3, null, forgeRecipes, 999, null, out _, out _) == Craft_Status.NeedMaterials);
     }
 
     // ------------------------------------------------------------------
@@ -233,6 +245,7 @@ public static class Craft_Filter_SelfTest
         Craft_Recipe recipe = Recipe("s_recipe", bp, sword, 3, 100, (iron, 3));
         var recipes = new List<Craft_Recipe> { recipe };
         var matches = new List<Craft_Recipe>();
+        var forgeRecipes = new List<Craft_Recipe> { Recipe("s_forge", Make<Blueprint_Item_Data>("s_fbp"), sword, 5, 0, (Family(ore, baseT3), 1)) };
 
         // Craft thành công: trừ đúng Blueprint + 3 quặng (dư 2 giữ nguyên), trừ 100 Coin
         var table = new Fake_Container();
@@ -286,8 +299,8 @@ public static class Craft_Filter_SelfTest
         var ops = new List<Forge_Operation> { raise };
         var fmatches = new List<Forge_Operation>();
         Craft_Inputs finputs = Craft_Inputs.From(ftable.Placements());
-        Craft_Filter.FilterForge(finputs, ops, null, fmatches);
-        Craft_Filter.EvaluateForge(fmatches, finputs, null, wallet.Coins, null, out _, out Craft_Plan fplan);
+        Craft_Filter.FilterForge(finputs, ops, null, forgeRecipes, fmatches);
+        Craft_Filter.EvaluateForge(fmatches, finputs, null, forgeRecipes, wallet.Coins, null, out _, out Craft_Plan fplan);
         r = Craft_Service.TryForge(fplan, item, ftable, wallet, null, new System.Random(1));
         Check("Forge Nâng Tier: Tier 3, trừ 1 nguyên liệu và 30 Coin", r.Success && item.Tier == 3 && ftable.CountOf(baseT3) == 1 && wallet.Coins == 70);
 
@@ -299,23 +312,23 @@ public static class Craft_Filter_SelfTest
         ftable.stacks.Remove(baseT3);
         Stat_Influ_Data influ = Make<Stat_Influ_Data>("sv_influ_asset");
         var option = new Material_Item_Data.Influ_Option { influ = influ, minRoll = 1, maxRoll = 1, weight = 10 };
-        Material_Item_Data influMat = MakeMaterial("sv_im", 1, Material_Item_Data.Craft_Role.Influ);
+        Material_Item_Data influMat = MakeMaterial("sv_im", 3, Material_Item_Data.Craft_Role.Influ);
         SetField(influMat, "influOptions", new List<Material_Item_Data.Influ_Option> { option });
         ftable.stacks[influMat] = 1;
         wallet.SetCoins(100);
 
         finputs = Craft_Inputs.From(ftable.Placements());
         var changeOnly = new List<Forge_Operation> { change };
-        Craft_Filter.FilterForge(finputs, changeOnly, null, fmatches);
-        Craft_Filter.EvaluateForge(fmatches, finputs, null, wallet.Coins, null, out _, out fplan);
+        Craft_Filter.FilterForge(finputs, changeOnly, null, forgeRecipes, fmatches);
+        Craft_Filter.EvaluateForge(fmatches, finputs, null, forgeRecipes, wallet.Coins, null, out _, out fplan);
         r = Craft_Service.TryForge(fplan, item, ftable, wallet, null, new System.Random(1));
         Check("Forge Đổi Influ: món có Influ, trừ Material và 40 Coin", r.Success && item.Influ == influ && ftable.CountOf(influMat) == 0 && wallet.Coins == 60);
 
         // Gỡ Influ: chỉ tốn Coin (bàn không được có Material)
         var removeOnly = new List<Forge_Operation> { remove };
         finputs = Craft_Inputs.From(ftable.Placements());
-        Craft_Filter.FilterForge(finputs, removeOnly, null, fmatches);
-        Craft_Filter.EvaluateForge(fmatches, finputs, null, wallet.Coins, null, out _, out fplan);
+        Craft_Filter.FilterForge(finputs, removeOnly, null, forgeRecipes, fmatches);
+        Craft_Filter.EvaluateForge(fmatches, finputs, null, forgeRecipes, wallet.Coins, null, out _, out fplan);
         r = Craft_Service.TryForge(fplan, item, ftable, wallet, null, new System.Random(1));
         Check("Forge Gỡ Influ: món hết Influ, chỉ trừ 5 Coin", r.Success && item.Influ == null && wallet.Coins == 55);
 
@@ -328,15 +341,15 @@ public static class Craft_Filter_SelfTest
             ranges = new List<Affix_Data.Tier_Range> { new Affix_Data.Tier_Range { tier = 1, min = 3, max = 5 } },
         };
         Affix_Data affix = Make<Affix_Data>("sv_affix_asset", ("components", new List<Affix_Data.Affix_Component> { comp }));
-        Material_Item_Data affixMat = MakeMaterial("sv_am", 1, Material_Item_Data.Craft_Role.Affix);
+        Material_Item_Data affixMat = MakeMaterial("sv_am", 3, Material_Item_Data.Craft_Role.Affix);
         SetField(affixMat, "affixPool", new List<Affix_Data> { affix });
         ftable.stacks[affixMat] = 1;
         wallet.SetCoins(100);
 
         finputs = Craft_Inputs.From(ftable.Placements());
         var affixOnly = new List<Forge_Operation> { affixOp };
-        Craft_Filter.FilterForge(finputs, affixOnly, null, fmatches);
-        Craft_Filter.EvaluateForge(fmatches, finputs, null, wallet.Coins, null, out _, out fplan);
+        Craft_Filter.FilterForge(finputs, affixOnly, null, forgeRecipes, fmatches);
+        Craft_Filter.EvaluateForge(fmatches, finputs, null, forgeRecipes, wallet.Coins, null, out _, out fplan);
         r = Craft_Service.TryForge(fplan, item, ftable, wallet, null, new System.Random(1));
         Check("Forge Roll Affix: thêm 1 dòng trong khoảng 3-5, trừ Material và 20 Coin",
             r.Success && item.AffixLines.Count == 1 && item.AffixLines[0].Modifiers[0].value >= 3 && item.AffixLines[0].Modifiers[0].value <= 5

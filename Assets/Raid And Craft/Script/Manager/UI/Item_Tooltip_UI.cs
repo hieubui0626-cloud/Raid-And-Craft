@@ -53,6 +53,14 @@ public class Item_Tooltip_UI : MonoBehaviour
     private TextMeshProUGUI text;
     private readonly StringBuilder sb = new StringBuilder();
 
+    private bool showRanges;
+    private Item_Instance shownInstance;
+    private string shownFooter;
+    private bool shownAlways;
+    private bool shownAlt;
+
+    private static bool AltHeld => Keyboard.current != null && Keyboard.current.altKey.isPressed;
+
     public bool IsVisible => canvas != null && canvas.gameObject.activeSelf;
 
     private void Awake()
@@ -69,11 +77,17 @@ public class Item_Tooltip_UI : MonoBehaviour
 
     private void LateUpdate()
     {
-        if (IsVisible) FollowCursor();
+        if (!IsVisible) return;
+
+        // Bấm/nhả Alt khi đang rê chuột: dựng lại tooltip ngay.
+        if (shownInstance != null && !shownAlways && AltHeld != shownAlt) Show(shownInstance, shownFooter, false);
+
+        FollowCursor();
     }
 
     public void Hide()
     {
+        shownInstance = null;
         if (canvas != null) canvas.gameObject.SetActive(false);
     }
 
@@ -90,9 +104,16 @@ public class Item_Tooltip_UI : MonoBehaviour
     }
 
     /// <summary>Tooltip của một món trang bị cụ thể (chỉ số riêng của món đó).</summary>
-    public void Show(Item_Instance instanceToShow, string footer = null)
+    public void Show(Item_Instance instanceToShow, string footer = null, bool alwaysShowRanges = false)
     {
         if (instanceToShow == null) return;
+
+        shownInstance = instanceToShow;
+        shownFooter = footer;
+        shownAlways = alwaysShowRanges;
+        shownAlt = AltHeld;
+        showRanges = alwaysShowRanges || shownAlt;
+
 
         sb.Clear();
         AppendHeader(instanceToShow.Base, instanceToShow.Tier, instanceToShow.Base.EquipSlot != Equipment_Slot.None
@@ -102,16 +123,34 @@ public class Item_Tooltip_UI : MonoBehaviour
         AppendDescription(instanceToShow.Base);
         AppendWeaponInfo(instanceToShow.Base as Weapon_Data);
 
-        AppendModifiers(instanceToShow.BaseModifiers, BaseColor);
-        foreach (Affix_Line line in instanceToShow.AffixLines) AppendAffixLine(line, AffixColor);
+        // Ba khối: Base (khoảng roll theo Tier món), Affix (khoảng roll + Tier từng dòng), Influ (khoảng roll của Influ).
+        if (instanceToShow.BaseModifiers.Count > 0)
+        {
+            AppendSection("BASE");
+            AppendModifiers(instanceToShow.BaseModifiers, BaseColor, BuildBaseRanges(instanceToShow));
+        }
+
+        if (instanceToShow.AffixLines.Count > 0)
+        {
+            AppendSection("AFFIX");
+            foreach (Affix_Line line in instanceToShow.AffixLines) AppendAffixLine(line, AffixColor);
+        }
 
         if (instanceToShow.Influ != null)
         {
+            AppendSection("INFLU");
             sb.Append("<color=").Append(InfluColor).Append('>')
               .Append(instanceToShow.Influ.Describe(
                   instanceToShow.InfluRoll,
                   instanceToShow.InfluVariantIndex))
               .Append("</color>\n");
+            AppendRangeSuffix(InfluRange(instanceToShow.Influ, instanceToShow.InfluVariantIndex));
+            sb.Append('\n');
+        }
+
+        if (!showRanges && (instanceToShow.BaseModifiers.Count > 0 || instanceToShow.AffixLines.Count > 0 || instanceToShow.Influ != null))
+        {
+            sb.Append("<size=45%>\n</size><size=75%><color=").Append(MutedColor).Append(">Hold Alt: view details</color></size>\n");
         }
 
         AppendFooter(footer);
@@ -122,6 +161,7 @@ public class Item_Tooltip_UI : MonoBehaviour
     public void Show(Item_Data item, int count, string footer = null)
     {
         if (item == null) return;
+        shownInstance = null;
 
         sb.Clear();
         AppendHeader(item, 1, null);
@@ -220,11 +260,22 @@ public class Item_Tooltip_UI : MonoBehaviour
 
     // Flat: "+5 Stat" | PercentAdd: "+10% Stat" (giá trị x100) | PercentMult: "x1.1 Stat".
     // Một dòng Affix: có Format thì hiện MỘT dòng theo mẫu ({0}, {1}... là giá trị từng chỉ số), không thì mỗi chỉ số một dòng.
+    // Sau dòng: khoảng roll (xám nhỏ) và Tier của dòng.
     private void AppendAffixLine(Affix_Line line, string color)
     {
+        var ranges = new List<string>(line.Modifiers.Count);
+        for (int i = 0; i < line.Modifiers.Count; i++)
+        {
+            ranges.Add(i < line.MinRolls.Count && i < line.MaxRolls.Count
+                ? RangeText(line.MinRolls[i], line.MaxRolls[i], line.Modifiers[i].modifierType)
+                : null);
+        }
+
+        string tierText = " <size=80%><color=" + MutedColor + ">T" + Mathf.Max(1, line.tier) + "</color></size>";
+
         if (string.IsNullOrEmpty(line.format))
         {
-            AppendModifiers(line.Modifiers, color);
+            AppendModifiers(line.Modifiers, color, ranges, tierText);
             return;
         }
 
@@ -238,11 +289,98 @@ public class Item_Tooltip_UI : MonoBehaviour
             text = text.Replace("{" + i + "}", value);
         }
 
-        sb.Append("<color=").Append(color).Append('>').Append(text).Append("</color>\n");
+        sb.Append("<color=").Append(color).Append('>').Append(text).Append("</color>");
+        AppendRangeSuffix(JoinRanges(ranges));
+        sb.Append(tierText).Append('\n');
+    }
+
+    private void AppendSection(string title)
+    {
+        // Dòng trống nhỏ trước mỗi khối (trừ khối đầu).
+        if (sb.Length > 0) sb.Append("<size=45%>\n</size>");
+        sb.Append("<size=75%><color=").Append(MutedColor).Append('>').Append(title).Append("</color></size>\n");
+    }
+
+    // Khoảng roll: Flat "a-b"; phần trăm nhân 100 và thêm "%".
+    private static string RangeText(float min, float max, Player_Stat_Modifier_Type type)
+    {
+        if (Mathf.Approximately(min, max) && Mathf.Approximately(min, 0f)) return null;
+
+        if (type == Player_Stat_Modifier_Type.Flat) return min.ToString("0.##") + "-" + max.ToString("0.##");
+        if (type == Player_Stat_Modifier_Type.PercentMult) return min.ToString("0.##") + "-" + max.ToString("0.##");
+        return (min * 100f).ToString("0.##") + "-" + (max * 100f).ToString("0.##") + "%";
+    }
+
+    private static string JoinRanges(List<string> ranges)
+    {
+        var parts = new List<string>();
+        foreach (string r in ranges)
+        {
+            if (!string.IsNullOrEmpty(r)) parts.Add(r);
+        }
+        return parts.Count == 0 ? null : string.Join(", ", parts);
+    }
+
+    private void AppendRangeSuffix(string range)
+    {
+        if (!showRanges || string.IsNullOrEmpty(range)) return;
+        sb.Append(" <size=80%><color=").Append(MutedColor).Append(">(").Append(range).Append(")</color></size>");
+    }
+
+    private static readonly Regex NumberToken = new Regex(@"-?\d+(?:[.,]\d+)?%?");
+
+    // Giới hạn của Influ: so mô tả ở Min Roll và Max Roll, số nào khác nhau thì thành "min-max".
+    // Không cần Influ_Data tự khai báo; mô tả đổi theo giá trị roll là đủ.
+    private static string InfluRange(Influ_Data influ, int variantIndex)
+    {
+        MatchCollection lo = NumberToken.Matches(influ.Describe(influ.MinRoll, variantIndex));
+        MatchCollection hi = NumberToken.Matches(influ.Describe(influ.MaxRoll, variantIndex));
+        if (lo.Count != hi.Count) return null;
+
+        var parts = new List<string>();
+        for (int i = 0; i < lo.Count; i++)
+        {
+            string a = lo[i].Value, b = hi[i].Value;
+            if (a == b) continue;
+
+            if (a.EndsWith("%") && b.EndsWith("%")) a = a.TrimEnd('%');
+            parts.Add(a + "-" + b);
+        }
+
+        return parts.Count == 0 ? null : string.Join(", ", parts);
+    }
+
+    // Khoảng roll Base của từng chỉ số (cùng thứ tự BaseModifiers) theo Tier món; null nếu chỉ số đó không roll.
+    private static List<string> BuildBaseRanges(Item_Instance instance)
+    {
+        var result = new List<string>(instance.BaseModifiers.Count);
+        var asset = instance.Base as Equippable_Item_Data;
+
+        foreach (Stat_Modifier_Entry m in instance.BaseModifiers)
+        {
+            string text = null;
+            if (asset != null)
+            {
+                foreach (Equippable_Item_Data.Base_Roll_Line line in asset.BaseRolls)
+                {
+                    if (line.stat != m.stat || line.modifierType != m.modifierType) continue;
+
+                    if (Roll_Rules.TryGetTierRange(line.ranges, instance.Tier, out float min, out float max))
+                    {
+                        text = RangeText(min, max, m.modifierType);
+                    }
+                    break;
+                }
+            }
+            result.Add(text);
+        }
+
+        return result;
     }
 
     // Nhiều dòng chỉ số: cặp Min/Max sát thương (cùng loại, cùng Flat) gộp thành MỘT dòng "Adds 8 to 12 Physic Damage".
-    private void AppendModifiers(IEnumerable<Stat_Modifier_Entry> modifiers, string color)
+    // ranges (tuỳ chọn): khoảng roll cùng thứ tự modifiers, thêm sau mỗi dòng. suffix: chữ thêm cuối dòng (Tier).
+    private void AppendModifiers(IEnumerable<Stat_Modifier_Entry> modifiers, string color, IList<string> ranges = null, string suffix = null)
     {
         var list = new List<Stat_Modifier_Entry>(modifiers);
         var used = new bool[list.Count];
@@ -266,13 +404,18 @@ public class Item_Tooltip_UI : MonoBehaviour
                     sb.Append("<color=").Append(color).Append(">Adds ")
                       .Append(list[minIndex].value.ToString("0.##")).Append(" to ")
                       .Append(list[maxIndex].value.ToString("0.##")).Append(' ').Append(label)
-                      .Append("</color>\n");
+                      .Append("</color>");
+
+                    string minRange = RangeAt(ranges, minIndex);
+                    string maxRange = RangeAt(ranges, maxIndex);
+                    if (minRange != null && maxRange != null) AppendRangeSuffix(minRange + " to " + maxRange);
+                    sb.Append(suffix).Append('\n');
                     continue;
                 }
             }
 
             used[i] = true;
-            AppendModifier(m, color);
+            AppendModifier(m, color, RangeAt(ranges, i), suffix);
         }
     }
 
@@ -306,7 +449,12 @@ public class Item_Tooltip_UI : MonoBehaviour
         }
     }
 
-    private void AppendModifier(Stat_Modifier_Entry m, string color)
+    private static string RangeAt(IList<string> ranges, int index)
+    {
+        return ranges != null && index >= 0 && index < ranges.Count ? ranges[index] : null;
+    }
+
+    private void AppendModifier(Stat_Modifier_Entry m, string color, string range = null, string suffix = null)
     {
         string stat = Humanize(m.stat.ToString());
         string line;
@@ -324,7 +472,9 @@ public class Item_Tooltip_UI : MonoBehaviour
                 break;
         }
 
-        sb.Append("<color=").Append(color).Append('>').Append(line).Append("</color>\n");
+        sb.Append("<color=").Append(color).Append('>').Append(line).Append("</color>");
+        AppendRangeSuffix(range);
+        sb.Append(suffix).Append('\n');
     }
 
     private static string Signed(float value)

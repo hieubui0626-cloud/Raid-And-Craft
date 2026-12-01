@@ -7,7 +7,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Giao diện Craft/Forge của Npc_Craft (hai tab, mỗi tab một bàn Craft_Table riêng). Tự dựng bằng code, không cần đặt vào Scene.
-/// - Bàn lưới: click trái nhấc / thả (dùng Item_Drag_Controller như Inventory). Chỉ nhận vật phẩm có công dụng Crafting. Chuột phải: trả món về Inventory.
+/// - Bàn lưới: click trái nhấc / thả (dùng Item_Drag_Controller như Inventory). Chỉ nhận vật phẩm có công dụng Crafting. Ctrl + chuột trái: chuyển nhanh món giữa Inventory và bàn.
 /// - Danh sách kết quả lọc dần theo nội dung bàn (Craft_Filter). Còn nhiều dòng thì click một dòng để chốt.
 /// - Nút Craft/Forge chỉ sáng khi trạng thái Ready (đủ nguyên liệu và Coin). Craft: thành phẩm vào Inventory. Forge: sửa món ngay trong bàn.
 /// - Đóng (X, Esc, đi xa NPC): đồ trên bàn và trên con trỏ trả về Inventory.
@@ -18,9 +18,11 @@ public class Craft_UI : MonoBehaviour
     private const float CellGap = 1f;
     private const float MinPanelWidth = 440f;
     private const float CloseExtraDistance = 1.5f;
-    private const float PreviewWidth = 340f;
+    private const float PreviewMinWidth = 260f;
+    private const float PreviewMaxWidth = 560f;
     private const int MaxResultRows = 5;
-    private const float RowHeight = 30f;
+    private const float RowHeight = 26f;
+    private const float ResultColumnWidth = 150f;
 
     private static readonly Color CellColor = new Color(1f, 1f, 1f, 0.07f);
     private static readonly Color ItemBackColor = new Color(0.12f, 0.15f, 0.22f, 0.9f);
@@ -81,6 +83,7 @@ public class Craft_UI : MonoBehaviour
 
     // Panel xem trước nằm bên trái bảng: món đang Craft/Forge (cập nhật theo bàn) và khối "trước khi / vừa craft" để so sánh.
     private TextMeshProUGUI previewText, lowerLabel, lowerText;
+    private RectTransform previewPanel;
     private string lowerString;
     private bool lowerIsForge;
     private Item_Instance lowerTarget;
@@ -280,13 +283,14 @@ public class Craft_UI : MonoBehaviour
 
         if (forgeTab)
         {
-            Craft_Filter.FilterForge(inputs, npc.Recipes.ForgeOperations, npc.AffixDatabase, forgeMatches);
+            Craft_Filter.FilterForge(inputs, npc.Recipes.ForgeOperations, npc.AffixDatabase, npc.Recipes.CraftRecipes, forgeMatches);
             if (chosenOperation != null && !forgeMatches.Contains(chosenOperation)) chosenOperation = null;
-            status = Craft_Filter.EvaluateForge(forgeMatches, inputs, npc.AffixDatabase, coins, chosenOperation, out Forge_Operation selected, out plan);
-            BuildResultRows(forgeMatches.Count, i => forgeMatches[i].DisplayName + "  (" + forgeMatches[i].CoinCost + " Coin)",
+            status = Craft_Filter.EvaluateForge(forgeMatches, inputs, npc.AffixDatabase, npc.Recipes.CraftRecipes, coins, chosenOperation, out Forge_Operation selected, out plan);
+            BuildResultRows(forgeMatches.Count, i => forgeMatches[i].DisplayName,
                 i => forgeMatches[i] == (chosenOperation != null ? chosenOperation : (forgeMatches.Count == 1 ? forgeMatches[0] : null)),
                 i => { chosenOperation = forgeMatches[i]; Refresh(); });
-            infoText.text = Describe(selected != null ? selected.DisplayName : null, selected != null ? selected.CoinCost : 0, inputs);
+            infoText.text = Describe(selected != null ? selected.DisplayName : null, selected != null ? selected.CoinCost : 0, inputs)
+                          + (selected != null && forgeTarget != null ? "\n" + ForgeRequirementsText(selected, inputs, forgeTarget) : string.Empty);
             preview = forgeTarget;
         }
         else
@@ -326,7 +330,7 @@ public class Craft_UI : MonoBehaviour
         if (instance == null) return string.Empty;
 
         Item_Tooltip_UI tip = Item_Tooltip_UI.Instance;
-        tip.Show(instance);
+        tip.Show(instance, null, true);
         TextMeshProUGUI tmp = tip.GetComponentInChildren<TextMeshProUGUI>(true);
         string result = tmp != null ? tmp.text : string.Empty;
         tip.Hide();
@@ -357,6 +361,45 @@ public class Craft_UI : MonoBehaviour
             lowerLabel.text = lowerIsForge ? "BEFORE LAST FORGE" : "LAST CRAFTED";
             lowerText.text = "<alpha=#B0>" + lowerString;
         }
+
+        LayoutPreview(hasLower);
+    }
+
+    // Rộng theo dòng dài nhất, cao theo nội dung: hai khối xếp nối nhau từ trên xuống, không đè lên nhau.
+    private void LayoutPreview(bool hasLower)
+    {
+        float textWidth = previewText.GetPreferredValues(previewText.text, 10000f, 0f).x;
+        if (hasLower) textWidth = Mathf.Max(textWidth, lowerText.GetPreferredValues(lowerText.text, 10000f, 0f).x);
+
+        float width = Mathf.Clamp(textWidth + Padding * 2f + 8f, PreviewMinWidth, PreviewMaxWidth);
+        float inner = width - Padding * 2f;
+
+        float y = Padding;
+        float h1 = previewText.GetPreferredValues(previewText.text, inner, 0f).y;
+        SetBlock(previewText.rectTransform, y, h1);
+        y += h1;
+
+        if (hasLower)
+        {
+            y += 12f;
+            SetBlock(lowerLabel.rectTransform, y, 20f);
+            y += 22f;
+
+            float h2 = lowerText.GetPreferredValues(lowerText.text, inner, 0f).y;
+            SetBlock(lowerText.rectTransform, y, h2);
+            y += h2;
+        }
+
+        previewPanel.sizeDelta = new Vector2(width, y + Padding);
+    }
+
+    private static void SetBlock(RectTransform rect, float top, float height)
+    {
+        rect.anchorMin = new Vector2(0f, 1f);
+        rect.anchorMax = new Vector2(1f, 1f);
+        rect.pivot = new Vector2(0.5f, 1f);
+        rect.offsetMin = new Vector2(Padding, -(top + height));
+        rect.offsetMax = new Vector2(-Padding, -top);
     }
 
     // Mỗi dòng Requirements của công thức: tên họ nguyên liệu, số đang có trên bàn / số cần (xanh khi đủ, đỏ khi thiếu).
@@ -374,13 +417,63 @@ public class Craft_UI : MonoBehaviour
                 }
             }
 
-            string familyName = r.family != null ? r.family.name.Replace("_Material_Family", string.Empty).Replace("_Family", string.Empty).Replace('_', ' ') : "?";
+            string familyName = FamilyName(r.family);
             sb.Append("<color=").Append(have >= r.count ? "#7FE08A" : "#FF6B6B").Append('>')
               .Append(familyName).Append(": ").Append(have).Append(" / ").Append(r.count)
               .Append("</color>\n");
         }
 
         return sb.ToString().TrimEnd('\n');
+    }
+
+    private static string FamilyName(Material_Family family)
+    {
+        return family != null ? family.name.Replace("_Material_Family", string.Empty).Replace("_Family", string.Empty).Replace('_', ' ') : "?";
+    }
+
+    // Yêu cầu nguyên liệu của thao tác Forge đang chọn.
+    // Nâng Tier: họ và số lượng theo công thức của món, chỉ tính Material có Tier cao hơn món.
+    // Thao tác khác: số đơn vị Material (đúng vai trò, Tier không thấp hơn món).
+    private string ForgeRequirementsText(Forge_Operation op, Craft_Inputs inputs, Item_Instance item)
+    {
+        if (!op.NeedsMaterial) return "<color=#8FA8C8>No materials needed.</color>";
+
+        var sb = new System.Text.StringBuilder();
+
+        if (op.Type == Forge_Operation_Type.RaiseTier)
+        {
+            Craft_Recipe recipe = Craft_Filter.FindRecipeFor(item.Base, npc.Recipes.CraftRecipes);
+            if (recipe == null) return "<color=#FF6B6B>This item has no recipe, so it cannot be raised.</color>";
+
+            foreach (Craft_Recipe.Material_Requirement r in recipe.Requirements)
+            {
+                int have = 0;
+                if (r.family != null)
+                {
+                    foreach (Material_Stack m in inputs.Materials)
+                    {
+                        if (m.material.RarityTier > item.Tier && r.family.Contains(m.material)) have += m.count;
+                    }
+                }
+
+                sb.Append("<color=").Append(have >= r.count ? "#7FE08A" : "#FF6B6B").Append('>')
+                  .Append(FamilyName(r.family)).Append(" (Tier > ").Append(item.Tier).Append("): ").Append(have).Append(" / ").Append(r.count)
+                  .Append("</color>\n");
+            }
+
+            return sb.ToString().TrimEnd('\n');
+        }
+
+        int owned = 0;
+        foreach (Material_Stack m in inputs.Materials)
+        {
+            if (m.material.HasRole(op.RequiredRole) && m.material.RarityTier >= item.Tier) owned += m.count;
+        }
+
+        sb.Append("<color=").Append(owned >= op.MaterialCount ? "#7FE08A" : "#FF6B6B").Append('>')
+          .Append(op.RequiredRole).Append(" material (Tier >= ").Append(item.Tier).Append("): ").Append(owned).Append(" / ").Append(op.MaterialCount)
+          .Append("</color>");
+        return sb.ToString();
     }
 
     private static int MaxRequirementLines(Recipe_Database database)
@@ -405,10 +498,11 @@ public class Craft_UI : MonoBehaviour
         {
             case Craft_Status.NoResult:
                 if (inputs.Conflict) return "<color=#FF6B6B>Table has items that cannot be used here.</color>";
+                if (forgeTab && Craft_Filter.HasLowerTierMaterial(inputs)) return "<color=#FF6B6B>Materials of a lower Tier than the item cannot be used on it.</color>";
                 return forgeTab ? "Place ONE piece of equipment and the materials for an operation."
                                 : "Place a Blueprint to see what it needs.";
             case Craft_Status.Multiple:
-                return "Several results match. Click one below to choose.";
+                return "Several operations match. Click one on the right to choose.";
             case Craft_Status.NeedMaterials:
                 return "<color=#FF6B6B>Not enough materials for " + selectedName + ".</color>";
             case Craft_Status.NeedCoin:
@@ -447,16 +541,20 @@ public class Craft_UI : MonoBehaviour
             button.targetGraphic = image;
             button.onClick.AddListener(() => onClick(index));
 
-            TextMeshProUGUI text = UI_Builder.CreateText("Label", go.transform, 18f, TextAlignmentOptions.MidlineLeft);
+            TextMeshProUGUI text = UI_Builder.CreateText("Label", go.transform, 16f, TextAlignmentOptions.MidlineLeft);
             text.text = label(i);
-            UI_Builder.Stretch((RectTransform)text.transform, 8f);
+            // Chỉ thụt hai bên: dòng chỉ cao 26, thụt cả trên/dưới làm ô chữ thấp hơn một dòng nên chữ biến mất.
+            var textRect = (RectTransform)text.transform;
+            UI_Builder.Stretch(textRect);
+            textRect.offsetMin = new Vector2(6f, 0f);
+            textRect.offsetMax = new Vector2(-6f, 0f);
         }
 
         if (count > shown)
         {
             // Quá nhiều dòng: nhắc thu hẹp bằng cách bỏ bớt đồ trên bàn.
             TextMeshProUGUI more = UI_Builder.CreateText("More", resultsRoot, 16f, TextAlignmentOptions.MidlineLeft);
-            more.text = "+" + (count - shown) + " more. Add items to narrow down.";
+            more.text = "+" + (count - shown) + " more";
             var r = (RectTransform)more.transform;
             r.anchorMin = new Vector2(0f, 1f);
             r.anchorMax = new Vector2(1f, 1f);
@@ -604,28 +702,90 @@ public class Craft_UI : MonoBehaviour
         Vector2Int cell = CellAt(gridPixel);
         if (!Table.TryGetPlacementAt(cell, out Grid_Placement placement)) return;
 
-        if (eventData.button == PointerEventData.InputButton.Left)
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+
+        if (CtrlHeld)
         {
-            if (Table.TryRemoveAt(cell, out Grid_Placement removed))
-            {
-                Item_Tooltip_UI.HideIfExists();
-                drag.SetHeld(removed);
-            }
-        }
-        else if (eventData.button == PointerEventData.InputButton.Right && inventory != null)
-        {
-            // Chuột phải: trả thẳng về Inventory.
-            if (placement.Instance != null)
-            {
-                if (inventory.AddInstance(placement.Instance)) Table.TryRemoveInstance(placement.Instance);
-            }
-            else
-            {
-                int left = inventory.Add(placement.Item, placement.Count);
-                if (left < placement.Count) Table.TryRemove(placement.Item, placement.Count - left);
-            }
+            // Ctrl + chuột trái: trả thẳng về Inventory.
+            ReturnPlacementToInventory(placement);
             Item_Tooltip_UI.HideIfExists();
+            return;
         }
+
+        if (Table.TryRemoveAt(cell, out Grid_Placement removed))
+        {
+            Item_Tooltip_UI.HideIfExists();
+            drag.SetHeld(removed);
+        }
+    }
+
+    private void ReturnPlacementToInventory(Grid_Placement placement)
+    {
+        if (inventory == null) return;
+
+        if (placement.Instance != null)
+        {
+            if (inventory.AddInstance(placement.Instance)) Table.TryRemoveInstance(placement.Instance);
+            else ShowMessage("Inventory is full.", false);
+        }
+        else
+        {
+            int left = inventory.Add(placement.Item, placement.Count);
+            if (left < placement.Count) Table.TryRemove(placement.Item, placement.Count - left);
+            if (left > 0) ShowMessage("Inventory is full.", false);
+        }
+    }
+
+    // ------------------------------------------------------------------
+    // CTRL + CLICK TỪ INVENTORY
+    // ------------------------------------------------------------------
+
+    /// <summary>Đang giữ Ctrl (phím tắt chuyển nhanh đồ: Inventory -> bàn, bàn -> Inventory, mặc đồ).</summary>
+    public static bool CtrlHeld => Keyboard.current != null && Keyboard.current.ctrlKey.isPressed;
+
+    /// <summary>Bảng Craft/Forge đang mở (không tự tạo UI).</summary>
+    public static bool IsShowing => instance != null && instance.IsOpen;
+
+    /// <summary>
+    /// Chuyển nhanh một chồng/món từ Inventory sang bàn của tab đang mở nếu phù hợp:
+    /// tab Craft nhận Blueprint và nguyên liệu; tab Forge nhận đúng MỘT món trang bị và nguyên liệu.
+    /// False nếu không phù hợp hoặc bàn hết chỗ (có báo lý do trên bảng); khi đó người gọi có thể làm việc khác (mặc đồ...).
+    /// </summary>
+    public bool TryQuickAdd(Grid_Placement placement)
+    {
+        if (!IsOpen || inventory == null || placement.IsEmpty) return false;
+
+        Item_Data item = placement.Item;
+        if (!item.CanBeUsedFor(Item_Usage.Crafting)) return false;
+
+        bool suitable = forgeTab
+            ? item is Material_Item_Data || item is Equippable_Item_Data
+            : item is Material_Item_Data || item is Blueprint_Item_Data;
+        if (!suitable) return false;
+
+        if (forgeTab && item is Equippable_Item_Data && Craft_Inputs.From(Table).Equipment != null)
+        {
+            ShowMessage("Only one piece of equipment on the Forge table.", false);
+            return true;
+        }
+
+        if (placement.Instance != null)
+        {
+            if (!Table.CanAddInstance(placement.Instance))
+            {
+                ShowMessage("The table is full.", false);
+                return true;
+            }
+
+            if (inventory.TryRemoveInstance(placement.Instance) && !Table.AddInstance(placement.Instance)) inventory.AddInstance(placement.Instance);
+            return true;
+        }
+
+        int left = Table.Add(item, placement.Count);
+        int moved = placement.Count - left;
+        if (moved > 0) inventory.TryRemove(item, moved);
+        if (left > 0) ShowMessage("The table is full.", false);
+        return true;
     }
 
     private bool TryGetGridPixel(Vector2 screenPosition, out Vector2 gridPixel)
@@ -671,24 +831,23 @@ public class Craft_UI : MonoBehaviour
 
         float gridW = npc.TableColumns * cellStep;
         float gridH = npc.TableRows * cellStep;
-        float width = Mathf.Max(MinPanelWidth, gridW + Padding * 2f);
+        // Tab Forge: các nút chọn thao tác nằm bên PHẢI lưới. Tab Craft: Blueprint quyết định món ra nên không có danh sách.
+        float width = forgeTab
+            ? gridW + ResultColumnWidth + Padding * 3f
+            : Mathf.Max(MinPanelWidth, gridW + Padding * 2f);
 
-        // Từ trên xuống: tiêu đề + tab + coin, lưới, kết quả, thông tin, nút, thông báo.
+        // Từ trên xuống: tiêu đề + tab + coin, lưới (kèm cột nút ở tab Forge), thông tin, nút, thông báo.
         float gridTop = 128f;
-        float resultsTop = gridTop + gridH + 10f;
-        // Tab Craft: Blueprint quyết định món ra nên không có danh sách chọn. Chỉ Forge cần chọn thao tác.
-        float resultsH = forgeTab ? MaxResultRows * (RowHeight + 2f) + 22f : 0f;
         resultsRoot.gameObject.SetActive(forgeTab);
-        float infoTop = resultsTop + resultsH + 4f;
-        // Tab Craft: thêm chỗ cho các dòng yêu cầu nguyên liệu (theo công thức nhiều dòng nhất).
-        float infoH = forgeTab ? 46f : 46f + MaxRequirementLines(npc.Recipes) * 24f;
+        float infoTop = gridTop + gridH + 12f;
+        float infoH = 46f + MaxRequirementLines(npc.Recipes) * 24f;
         float buttonTop = infoTop + infoH + 4f;
         float messageTop = buttonTop + 48f;
 
         panel.sizeDelta = new Vector2(width, messageTop + 34f);
 
         gridRect.anchoredPosition = new Vector2(Padding, -gridTop);
-        SetTopRect(resultsRoot, Padding, Padding, resultsH, resultsTop);
+        SetTopRect(resultsRoot, Padding + gridW + Padding, Padding, gridH, gridTop);
         SetTopRect((RectTransform)infoText.transform, Padding, Padding, infoH, infoTop);
         SetTopRect((RectTransform)actionButton.transform, Padding, Padding, 40f, buttonTop);
         SetTopRect((RectTransform)messageText.transform, Padding, Padding, 28f, messageTop);
@@ -866,36 +1025,19 @@ public class Craft_UI : MonoBehaviour
         go.transform.SetParent(panel, false);
         go.transform.SetAsFirstSibling();
 
-        var rect = (RectTransform)go.transform;
-        rect.anchorMin = new Vector2(0f, 0f);
-        rect.anchorMax = new Vector2(0f, 1f);
-        rect.pivot = new Vector2(1f, 0.5f);
-        rect.anchoredPosition = new Vector2(-6f, 0f);
-        rect.sizeDelta = new Vector2(PreviewWidth, 0f);
+        previewPanel = (RectTransform)go.transform;
+        previewPanel.anchorMin = previewPanel.anchorMax = new Vector2(0f, 1f); // dán góc trên-trái của bảng, cao theo nội dung
+        previewPanel.pivot = new Vector2(1f, 1f);
+        previewPanel.anchoredPosition = new Vector2(-6f, 0f);
+        previewPanel.sizeDelta = new Vector2(PreviewMinWidth, 100f);
         go.GetComponent<Image>().color = new Color(0.05f, 0.06f, 0.09f, 0.96f);
 
-        previewText = UI_Builder.CreateText("Preview_Text", rect, 18f, TextAlignmentOptions.TopLeft, true);
-        var textRect = (RectTransform)previewText.transform;
-        textRect.anchorMin = new Vector2(0f, 0.5f);
-        textRect.anchorMax = new Vector2(1f, 1f);
-        textRect.offsetMin = new Vector2(Padding, 0f);
-        textRect.offsetMax = new Vector2(-Padding, -Padding);
+        previewText = UI_Builder.CreateText("Preview_Text", previewPanel, 18f, TextAlignmentOptions.Center, true);
 
-        lowerLabel = UI_Builder.CreateText("Lower_Label", rect, 14f, TextAlignmentOptions.TopLeft, true);
+        lowerLabel = UI_Builder.CreateText("Lower_Label", previewPanel, 14f, TextAlignmentOptions.Center, true);
         lowerLabel.color = new Color(0.56f, 0.66f, 0.78f);
-        var labelRect = (RectTransform)lowerLabel.transform;
-        labelRect.anchorMin = new Vector2(0f, 0.5f);
-        labelRect.anchorMax = new Vector2(1f, 0.5f);
-        labelRect.pivot = new Vector2(0.5f, 1f);
-        labelRect.offsetMin = new Vector2(Padding, -22f);
-        labelRect.offsetMax = new Vector2(-Padding, -2f);
 
-        lowerText = UI_Builder.CreateText("Lower_Text", rect, 18f, TextAlignmentOptions.TopLeft, true);
-        var lowerRect = (RectTransform)lowerText.transform;
-        lowerRect.anchorMin = new Vector2(0f, 0f);
-        lowerRect.anchorMax = new Vector2(1f, 0.5f);
-        lowerRect.offsetMin = new Vector2(Padding, Padding);
-        lowerRect.offsetMax = new Vector2(-Padding, -24f);
+        lowerText = UI_Builder.CreateText("Lower_Text", previewPanel, 18f, TextAlignmentOptions.Center, true);
 
         lowerLabel.gameObject.SetActive(false);
         lowerText.gameObject.SetActive(false);
