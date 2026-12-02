@@ -27,6 +27,7 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
     [SerializeField, Min(0f)] private float iconInset = 4f;
 
     [SerializeField] private Color fitColor = new Color(0.2f, 0.9f, 0.3f, 0.3f);
+    [SerializeField] private Color lockedColor = new Color(0.95f, 0.2f, 0.2f, 0.35f);
     [SerializeField] private Color hoverColor = new Color(1f, 1f, 1f, 0.15f);
 
     private Image iconImage;
@@ -122,6 +123,7 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
 
         iconImage.sprite = sprite;
         iconImage.enabled = sprite != null;
+        iconImage.color = equipment != null && equipment.IsSuppressed(slot) ? new Color(1f, 0.35f, 0.35f, 1f) : Color.white;
     }
 
     // Sáng xanh khi con trỏ đang cầm một trang bị hợp ô này, sáng nhẹ khi rê chuột.
@@ -139,7 +141,7 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
             equipment != null &&
             equipment.CanEquip(held.Instance.Base, slot))
         {
-            color = fitColor;
+            color = equipment.MeetsRequirements(held.Instance, slot) ? fitColor : lockedColor;
             show = true;
         }
         else if (pointerInside)

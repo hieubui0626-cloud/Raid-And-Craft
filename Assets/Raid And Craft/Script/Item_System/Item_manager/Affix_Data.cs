@@ -134,12 +134,36 @@ public class Affix_Data : ScriptableObject
             maxs[i] = max;
         }
 
+        Fix_Min_Max_Pairs(entries);
+
         return new Affix_Line(entries, mins, maxs, AffixId, tier, format);
     }
 
     private static float NextT(System.Random rng)
     {
         return rng != null ? (float)rng.NextDouble() : UnityEngine.Random.value;
+    }
+
+    // Cặp XxxMin / XxxMax roll riêng có thể ra Min > Max (khoảng chồng nhau) -> đổi chỗ cho đúng.
+    private static void Fix_Min_Max_Pairs(Stat_Modifier_Entry[] entries)
+    {
+        for (int i = 0; i < entries.Length; i++)
+        {
+            string name = entries[i].stat.ToString();
+            if (!name.EndsWith("Min")) continue;
+
+            string maxName = name.Substring(0, name.Length - 3) + "Max";
+            for (int j = 0; j < entries.Length; j++)
+            {
+                if (j == i || entries[j].modifierType != entries[i].modifierType) continue;
+                if (entries[j].stat.ToString() != maxName) continue;
+
+                if (entries[i].value > entries[j].value)
+                {
+                    (entries[i].value, entries[j].value) = (entries[j].value, entries[i].value);
+                }
+            }
+        }
     }
 
     private void OnValidate()

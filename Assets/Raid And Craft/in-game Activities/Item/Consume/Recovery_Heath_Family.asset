@@ -13,4 +13,4 @@ MonoBehaviour:
   m_Name: Recovery_Heath_Family
   m_EditorClassIdentifier: 
   displayName: Potion
-  cooldown: 5
+  cooldown: 15

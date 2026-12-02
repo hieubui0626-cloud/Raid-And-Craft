@@ -218,6 +218,11 @@ public class Player_Save : MonoBehaviour
 
         // Vật phẩm đang CẦM trên con trỏ đã rời khỏi Inventory, nếu không lưu thì mất. Lưu không kèm vị trí (nạp sẽ tự tìm chỗ trống).
         AddPlacement(save, Item_Drag_Controller.PeekHeld, false);
+
+        // Đồ đang nằm trên bàn Craft/Forge (bảng đang mở) cũng đã rời Inventory: lưu không kèm vị trí.
+        var onTables = new System.Collections.Generic.List<Grid_Placement>();
+        Craft_UI.CollectTableItems(onTables);
+        foreach (Grid_Placement placement in onTables) AddPlacement(save, placement, false);
     }
 
     private void AddPlacement(Inventory_Save save, Grid_Placement placement, bool hasPosition)
@@ -315,6 +320,7 @@ public class Player_Save : MonoBehaviour
         ok &= Section("chuẩn bị", () =>
         {
             Item_Drag_Controller.DiscardHeldIfAny(); // bản save đã chứa vật phẩm từng cầm trên tay
+            Craft_UI.DiscardTablesIfAny();           // và đồ từng nằm trên bàn Craft/Forge
             if (circuitActive) circuit.ResetState();
         });
 

@@ -189,6 +189,9 @@ public class Item_Instance_Save
     /// <summary>InfluId, chuỗi rỗng = không có Influ.</summary>
     public string influId;
     public float influRoll = 1f;
+
+    /// <summary>Cụm/biến thể Influ đã roll (Stat_Influ_Data chọn một cụm stat). -1 = không có; save cũ chưa có field này nhận -1.</summary>
+    public int influVariantIndex = -1;
 }
 
 /// <summary>

@@ -135,6 +135,7 @@ MonoBehaviour:
   weapon: {fileID: 0}
   startingEquipment:
   - {fileID: 11400000, guid: 5e4124d3181df9245b52b018a14fc758, type: 2}
+  tierRequirements: {fileID: 11400000, guid: e6ae6d566b518694cafbf169715fad0f, type: 2}
   showAttackSourceDebug: 1
 --- !u!114 &603003315755472178
 MonoBehaviour:
@@ -1339,8 +1340,13 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects:
     - {fileID: 2875468349210287038, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
+    - {fileID: 2907764249465074702, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
+    - {fileID: 2863554058318298808, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
     m_AddedGameObjects: []
     m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 8880701905975311761, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 5400861617496237328}
     - targetCorrespondingSourceObject: {fileID: 4475529608252260535, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
       insertIndex: -1
       addedObject: {fileID: 5337156255558033330}
@@ -1367,6 +1373,27 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: f4688fdb7df04437aeb418b961361dc5, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
+--- !u!1 &3903527795124911333 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 8880701905975311761, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
+  m_PrefabInstance: {fileID: 5553653632228016500}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &5400861617496237328
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 3903527795124911333}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9fcf067d8e41bd24fb4d815f85e9f932, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  target: {fileID: 1172134268808376540}
+  slots: []
+  slotCount: 10
+  hideEmptySlots: 1
 --- !u!114 &3924331055575379859 stripped
 MonoBehaviour:
   m_CorrespondingSourceObject: {fileID: 8891386321773850343, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}

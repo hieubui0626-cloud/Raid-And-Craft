@@ -112,6 +112,14 @@ public class Inventory_UI : MonoBehaviour
 
     private bool subscribed;
 
+    [Header("Điều kiện mặc")]
+    [Tooltip("Màu nhân vào ô vật phẩm không đủ điều kiện mặc.")]
+    [SerializeField] private Color lockedTint = new Color(1f, 0.35f, 0.35f, 1f);
+
+    private readonly System.Collections.Generic.List<(Image back, Color baseColor, Item_Instance instance)> instanceViews =
+        new System.Collections.Generic.List<(Image, Color, Item_Instance)>();
+    private float tintTimer;
+
     private bool TryResolve()
     {
         if (inventory == null) inventory = FindFirstObjectByType<Inventory>();
@@ -154,6 +162,13 @@ public class Inventory_UI : MonoBehaviour
         {
             if (TryResolve()) Subscribe();
             return;
+        }
+
+        tintTimer -= Time.unscaledDeltaTime;
+        if (tintTimer <= 0f)
+        {
+            tintTimer = 0.25f;
+            RefreshLockedTint();
         }
 
         if (!pointerInside)
@@ -445,6 +460,8 @@ public class Inventory_UI : MonoBehaviour
     {
         if (inventory == null || itemsRoot == null) return;
 
+        instanceViews.Clear();
+
         foreach (Transform child in itemsRoot)
         {
             child.gameObject.SetActive(false);
@@ -454,6 +471,20 @@ public class Inventory_UI : MonoBehaviour
         for (int i = 0; i < inventory.PlacementCount; i++)
         {
             CreateItemView(inventory.GetPlacement(i));
+        }
+
+        RefreshLockedTint();
+    }
+
+    // Món không đủ điều kiện mặc thì nhuộm đỏ (cập nhật định kỳ vì chỉ số/cấp có thể đổi).
+    private void RefreshLockedTint()
+    {
+        foreach (var v in instanceViews)
+        {
+            if (v.back == null) continue;
+
+            bool locked = equipment != null && !equipment.MeetsRequirements(v.instance);
+            v.back.color = locked ? v.baseColor * lockedTint : v.baseColor;
         }
     }
 
@@ -467,6 +498,7 @@ public class Inventory_UI : MonoBehaviour
         var back = go.GetComponent<Image>();
         ApplyVisual(back, itemBackSprite, itemBackColor);
         back.raycastTarget = false;
+        if (placement.Instance != null) instanceViews.Add((back, back.color, placement.Instance));
         PlaceRect(back.rectTransform, placement.Origin, placement.Size);
 
         Sprite sprite = placement.Item.Icon;

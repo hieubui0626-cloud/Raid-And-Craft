@@ -9,40 +9,53 @@ MonoBehaviour:
   m_GameObject: {fileID: 0}
   m_Enabled: 1
   m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 6cd6602a076d58b4dbc2044e687fd2c9, type: 3}
+  m_Script: {fileID: 11500000, guid: 39d96d99f6f63aa45a3c88be8feedc8e, type: 3}
   m_Name: Saint_Force_Increase
   m_EditorClassIdentifier: 
   influId: Saint_Force_Increase_Stat
   displayName: 'Saint Force '
-  description: Support by Mountain Saint increase {rollPercent} all Damage
+  description: 'Support by Mountain Saint {rule0} '
   minRoll: 0
   maxRoll: 1
-  clusters:
-  - weight: 1
-    displayName: Increase all Damage
-    description: Support by Moutain Saint increase {rollPercent} to all Damage
-    modifiers:
-    - stat: 5
-      modifierType: 1
-      value: 0.2
-    - stat: 28
-      modifierType: 1
-      value: 0.2
-    - stat: 6
-      modifierType: 1
-      value: 0.2
-    - stat: 29
-      modifierType: 1
-      value: 0.2
-    - stat: 21
-      modifierType: 1
-      value: 0.2
-    - stat: 22
-      modifierType: 1
-      value: 0.2
-    - stat: 23
-      modifierType: 1
-      value: 0.2
-    - stat: 23
-      modifierType: 1
-      value: 0.2
+  rules:
+  - trigger: 0
+    chance: 0
+    internalCooldown: 0
+    conditions: []
+    actions:
+    - rid: 8601839063078535328
+  references:
+    version: 2
+    RefIds:
+    - rid: 8601839063078535328
+      type: {class: Influ_Action_Add_Stats, ns: , asm: Assembly-CSharp}
+      data:
+        allowedSlots: 01000000020000000700000008000000090000000a000000
+        label: all Damage
+        modifiers:
+        - stat: 5
+          modifierType: 1
+          value: 0.2
+        - stat: 28
+          modifierType: 1
+          value: 0.2
+        - stat: 6
+          modifierType: 1
+          value: 0.2
+        - stat: 29
+          modifierType: 1
+          value: 0.2
+        - stat: 21
+          modifierType: 1
+          value: 0.2
+        - stat: 22
+          modifierType: 1
+          value: 0.2
+        - stat: 23
+          modifierType: 1
+          value: 0.2
+        - stat: 24
+          modifierType: 1
+          value: 0.2
+        duration: 4
+        stackMode: 0

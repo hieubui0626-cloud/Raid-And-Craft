@@ -37,6 +37,12 @@ public abstract class Equippable_Item_Data : Item_Data
     [Tooltip("Ô trang bị vật phẩm này mặc vào.")]
     [SerializeField] private Equipment_Slot equipSlot = Equipment_Slot.MainHand;
 
+    [Header("Điều kiện mặc")]
+    [Tooltip("Tổng chỉ số cần đạt để mặc/giữ tác dụng. Yêu cầu = Value + (Tier - 1) * Per Tier. Cấp độ: stat CharacterLevel.")]
+    [SerializeField] private List<Equip_Requirement> requirements = new List<Equip_Requirement>();
+
+    public IReadOnlyList<Equip_Requirement> Requirements => requirements;
+
     [Header("Chỉ số base mặc định (món tạo từ asset sao chép dòng này làm Base Modifier; món craft tự roll riêng)")]
     public List<Stat_Modifier_Entry> statModifiers = new List<Stat_Modifier_Entry>();
 

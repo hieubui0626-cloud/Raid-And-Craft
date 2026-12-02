@@ -355,7 +355,8 @@ public static class Roll_Rules
         System.Random rng,
         out Influ_Data influ,
         out float roll,
-        out int variantIndex)
+        out int variantIndex,
+        Equipment_Slot? slot = null)
     {
         influ = null;
         roll = 1f;
@@ -365,6 +366,7 @@ public static class Roll_Rules
 
         var options = new List<Material_Item_Data.Influ_Option>();
         material.GetInfluOptions(options);
+        if (slot.HasValue) options.RemoveAll(o => o.influ == null || !o.influ.CanApplyTo(slot.Value));
 
         if (options.Count == 0) return false;
 
@@ -417,5 +419,14 @@ public static class Roll_Rules
         variantIndex = result.variantIndex;
 
         return true;
+    }
+
+    /// <summary>Material có ít nhất một Influ gắn được lên ô này không.</summary>
+    public static bool HasApplicableInflu(Material_Item_Data material, Equipment_Slot slot)
+    {
+        if (material == null) return false;
+        var options = new List<Material_Item_Data.Influ_Option>();
+        material.GetInfluOptions(options);
+        return options.Exists(o => o.influ != null && o.influ.CanApplyTo(slot));
     }
 }

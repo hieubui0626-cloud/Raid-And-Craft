@@ -153,8 +153,34 @@ public class Item_Tooltip_UI : MonoBehaviour
             sb.Append("<size=45%>\n</size><size=75%><color=").Append(MutedColor).Append(">Hold Alt: view details</color></size>\n");
         }
 
+        AppendRequirements(instanceToShow);
         AppendFooter(footer);
         Display();
+    }
+
+    private Character_Equipment playerEquipment;
+    private readonly System.Collections.Generic.List<Requirement_Result> requirementBuffer = new System.Collections.Generic.List<Requirement_Result>();
+
+    // Khối REQUIREMENTS: đủ thì màu thường, thiếu thì đỏ.
+    private void AppendRequirements(Item_Instance inst)
+    {
+        if (playerEquipment == null)
+        {
+            Inventory inv = FindFirstObjectByType<Inventory>();
+            if (inv != null) playerEquipment = inv.GetComponent<Character_Equipment>();
+        }
+        if (playerEquipment == null) return;
+
+        playerEquipment.GetRequirementResults(inst, inst.Base.EquipSlot, requirementBuffer);
+        if (requirementBuffer.Count == 0) return;
+
+        AppendSection("REQUIREMENTS");
+        foreach (Requirement_Result r in requirementBuffer)
+        {
+            string label = r.stat == Player_Stat_Type.CharacterLevel ? "Level" : Humanize(r.stat.ToString());
+            sb.Append("<color=").Append(r.Met ? MutedColor : "#FF6B6B").Append('>')
+              .Append(label).Append(' ').Append(Mathf.CeilToInt(r.required)).Append("</color>\n");
+        }
     }
 
     /// <summary>Tooltip của vật phẩm xếp chồng (không có instance): Rune, Spell Stone, thuốc, nguyên liệu.</summary>
@@ -189,6 +215,14 @@ public class Item_Tooltip_UI : MonoBehaviour
             if (potion.ManaRestore > 0f) sb.Append("Restore <color=#7FB2FF>").Append(potion.ManaRestore.ToString("0.#")).Append("</color> Mana\n");
         }
 
+        if (item is Effect_Consumable_Data effectItem)
+        {
+            foreach (Consumable_Effect effect in effectItem.Effects)
+            {
+                if (effect != null) sb.Append(effect.Describe()).Append('\n');
+            }
+        }
+
         if (item is Consumable_Item_Data consumable && consumable.Family != null && consumable.Family.Cooldown > 0f)
         {
             sb.Append("Cooldown: <color=#FFD27F>").Append(consumable.Family.Cooldown.ToString("0.#")).Append("s</color> <color=")
@@ -201,6 +235,17 @@ public class Item_Tooltip_UI : MonoBehaviour
         }
 
         AppendFooter(footer);
+        Display();
+    }
+
+    /// <summary>Tooltip chữ tuỳ ý (rich text), ví dụ buff.</summary>
+    public void ShowText(string richText)
+    {
+        if (string.IsNullOrEmpty(richText)) return;
+
+        shownInstance = null;
+        sb.Clear();
+        sb.Append(richText);
         Display();
     }
 

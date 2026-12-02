@@ -20,6 +20,9 @@ public sealed class Skill_Context
     /// <summary>Hướng ngang (đã chuẩn hoá) từ người cast tới điểm nhắm.</summary>
     public Vector3 Direction { get; }
 
+    /// <summary>Lần cast do Influ/hiệu ứng kích hoạt (CastTriggered). Damage sinh ra mang isTriggered = true.</summary>
+    public bool IsTriggered { get; }
+
     /// <summary>Các mục tiêu đã bị hiệu ứng trước đó trúng (đòn tức thời; đạn bay không tính).</summary>
     public List<Character_Stats> HitTargets { get; } = new List<Character_Stats>();
 
@@ -37,11 +40,12 @@ public sealed class Skill_Context
     /// </summary>
     public bool IsAlive => !IsCancelled && Caster != null && Stats != null && !Stats.IsDead;
 
-    public Skill_Context(Skill_Caster caster, Skill_Data skill, Vector3 aimPoint)
+    public Skill_Context(Skill_Caster caster, Skill_Data skill, Vector3 aimPoint, bool isTriggered = false)
     {
         Caster = caster;
         Skill = skill;
         AimPoint = aimPoint;
+        IsTriggered = isTriggered;
         Direction = caster.GetHorizontalDirection(aimPoint);
     }
 

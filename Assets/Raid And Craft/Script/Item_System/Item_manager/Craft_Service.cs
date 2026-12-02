@@ -15,6 +15,8 @@ public enum Craft_Error
     NoSpace,
     /// <summary>Không bốc được Affix/Influ (pool rỗng) hoặc roll Base không áp dụng được.</summary>
     RollFailed,
+    /// <summary>Influ của Material không gắn được lên ô của món.</summary>
+    InfluNotAllowed,
 }
 
 /// <summary>Kết quả một lần Craft/Forge. Item: món craft ra (Craft) hoặc món đã sửa (Forge).</summary>
@@ -29,6 +31,7 @@ public readonly struct Craft_Result
         Success = success;
         Error = error;
         Item = item;
+
     }
 
     public static Craft_Result Fail(Craft_Error error) => new Craft_Result(false, error, null);
@@ -122,7 +125,8 @@ public static class Craft_Service
                 break;
 
             case Forge_Operation_Type.ChangeInflu:
-                if (!Roll_Rules.TryRollInflu(plan.EffectMaterial, rng, out newInflu, out influRoll, out influVariant)) return Craft_Result.Fail(Craft_Error.RollFailed);
+                if (!Roll_Rules.HasApplicableInflu(plan.EffectMaterial, target.Base.EquipSlot)) return Craft_Result.Fail(Craft_Error.InfluNotAllowed);
+                if (!Roll_Rules.TryRollInflu(plan.EffectMaterial, rng, out newInflu, out influRoll, out influVariant, target.Base.EquipSlot)) return Craft_Result.Fail(Craft_Error.RollFailed);
                 break;
 
             case Forge_Operation_Type.RollBase:

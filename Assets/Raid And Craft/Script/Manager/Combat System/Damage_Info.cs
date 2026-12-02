@@ -40,6 +40,12 @@ public struct Damage_Info
     /// <summary>Đánh dấu damage tick theo thời gian; hiện chỉ là metadata, không tự đổi công thức damage.</summary>
     public bool isDamageOverTime;
 
+    /// <summary>
+    /// Đòn sinh ra từ Influ/hiệu ứng kích hoạt (Skill_Caster.CastTriggered), không phải do bấm skill.
+    /// Character_Influ_Handler bỏ qua đòn này để Influ không tự kích hoạt lại vô hạn.
+    /// </summary>
+    public bool isTriggered;
+
     public float Get(Damage_Type type)
     {
         switch (type)

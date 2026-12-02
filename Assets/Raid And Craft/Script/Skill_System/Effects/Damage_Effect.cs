@@ -250,6 +250,9 @@ public class Damage_Effect : Skill_Effect
         Skill_Delivery damageDelivery,
         Damage_Info info)
     {
+        // Cast do Influ kích hoạt: đánh dấu để đòn này không kích hoạt Influ lần nữa.
+        if (context.IsTriggered) info.isTriggered = true;
+
         switch (damageDelivery.type)
         {
             case Skill_Delivery_Type.Melee_Arc:

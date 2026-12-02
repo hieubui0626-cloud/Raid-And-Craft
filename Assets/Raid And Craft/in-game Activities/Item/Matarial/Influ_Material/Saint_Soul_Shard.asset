@@ -10,7 +10,7 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 1d342cfcc07f7eb40aaf78098fd973c8, type: 3}
-  m_Name: Saint_Soul_Shark
+  m_Name: Saint_Soul_Shard
   m_EditorClassIdentifier: 
   itemId: Saint_Soul_Shard
   displayName: Saint Soul Shard
@@ -21,11 +21,11 @@ MonoBehaviour:
   maxStack: 20
   gridSize: {x: 1, y: 1}
   allowedUsage: -1
-  rarityTier: 1
+  rarityTier: 5
   craftRole: 4
   affixPool: []
   influOptions:
-  - influ: {fileID: 11400000, guid: 3b393cc620d60db45a7edb16e2e2ad20, type: 2}
+  - influ: {fileID: 11400000, guid: dbd3832568529554bacbbee131874a44, type: 2}
     minRoll: 0
     maxRoll: 1
     weight: 1

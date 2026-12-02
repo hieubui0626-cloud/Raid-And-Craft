@@ -507,6 +507,9 @@ public class Craft_UI : MonoBehaviour
                 return "<color=#FF6B6B>Not enough materials for " + selectedName + ".</color>";
             case Craft_Status.NeedCoin:
                 return "<color=#FF6B6B>Not enough Coin (" + cost + " needed).</color>";
+            case Craft_Status.InfluNotAllowed:
+                string slot = forgeTarget != null ? Influ_Text.Humanize(forgeTarget.Base.EquipSlot.ToString()) : "this item";
+                return "<color=#FF6B6B>This Influ cannot be applied to " + slot + ".</color>";
             default:
                 string tier = plan != null ? "  |  Tier " + plan.Tier : string.Empty;
                 return "<color=#7FE08A>" + selectedName + tier + "  |  Cost " + cost + " Coin</color>";
@@ -613,6 +616,7 @@ public class Craft_UI : MonoBehaviour
             case Craft_Error.MissingItems: return "Missing items on the table.";
             case Craft_Error.NoSpace: return "Inventory is full.";
             case Craft_Error.RollFailed: return "Nothing to roll with these materials.";
+            case Craft_Error.InfluNotAllowed: return "This Influ cannot be applied to this item slot.";
             default: return "Cannot do that. Nothing changed.";
         }
     }
@@ -742,6 +746,34 @@ public class Craft_UI : MonoBehaviour
 
     /// <summary>Đang giữ Ctrl (phím tắt chuyển nhanh đồ: Inventory -> bàn, bàn -> Inventory, mặc đồ).</summary>
     public static bool CtrlHeld => Keyboard.current != null && Keyboard.current.ctrlKey.isPressed;
+
+    /// <summary>
+    /// Save dùng: đồ đang nằm trên hai bàn Craft/Forge (đã rời Inventory, không lưu thì mất khi thoát lúc đang mở bảng).
+    /// Không tự tạo UI.
+    /// </summary>
+    public static void CollectTableItems(List<Grid_Placement> result)
+    {
+        if (instance == null) return;
+
+        AddTablePlacements(instance.craftTable, result);
+        AddTablePlacements(instance.forgeTable, result);
+    }
+
+    /// <summary>Nạp save xong: bỏ đồ còn trên bàn (bản save đã chứa đủ vật phẩm), tránh nhân đôi.</summary>
+    public static void DiscardTablesIfAny()
+    {
+        if (instance == null) return;
+
+        if (instance.craftTable != null) instance.craftTable.ClearAll();
+        if (instance.forgeTable != null) instance.forgeTable.ClearAll();
+    }
+
+    private static void AddTablePlacements(Craft_Table table, List<Grid_Placement> result)
+    {
+        if (table == null) return;
+
+        for (int i = 0; i < table.PlacementCount; i++) result.Add(table.GetPlacement(i));
+    }
 
     /// <summary>Bảng Craft/Forge đang mở (không tự tạo UI).</summary>
     public static bool IsShowing => instance != null && instance.IsOpen;

@@ -17,6 +17,7 @@ public static class Save_Codec
             tier = instance.Tier,
             influId = instance.Influ != null ? instance.Influ.InfluId : string.Empty,
             influRoll = instance.InfluRoll,
+            influVariantIndex = instance.InfluVariantIndex,
         };
 
         foreach (Stat_Modifier_Entry m in instance.BaseModifiers) save.baseModifiers.Add(ToSave(m));
@@ -61,8 +62,7 @@ public static class Save_Codec
             }
             else
             {
-                instance.Influ = influ;
-                instance.InfluRoll = save.influRoll;
+                instance.SetInflu(influ, save.influRoll, save.influVariantIndex);
             }
         }
 

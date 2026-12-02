@@ -34,6 +34,7 @@ public class Skill_Slot_UI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
     [SerializeField] private Color unavailableWeaponColor = new Color(0.35f, 0.35f, 0.35f);
 
     private TextMeshProUGUI countText;
+    private TextMeshProUGUI cooldownText;
     private Button button;
     private Skill_Data skill;
     private Item_Data quickItem;
@@ -146,9 +147,16 @@ public class Skill_Slot_UI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         // Ô vật phẩm tiêu hao: hồi chiêu dùng chung theo family (Consumable_Family_Data).
         if (skill == null)
         {
-            if (quickItem is Consumable_Item_Data consumable) SetCooldownFraction(consumable.GetCooldownFraction(stats));
+            if (quickItem is Consumable_Item_Data consumable)
+            {
+                SetCooldownFraction(consumable.GetCooldownFraction(stats));
+                SetCooldownText(consumable.GetCooldownRemaining(stats));
+            }
+            else SetCooldownText(0f);
             return;
         }
+
+        SetCooldownText(0f);
 
         if (caster == null) return;
 
@@ -177,6 +185,15 @@ public class Skill_Slot_UI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
         bool visible = fraction > 0.001f;
         if (cooldownOverlay.gameObject.activeSelf != visible) cooldownOverlay.gameObject.SetActive(visible);
         if (visible) cooldownOverlay.anchorMax = new Vector2(1f, fraction);
+    }
+
+    private void SetCooldownText(float remaining)
+    {
+        if (cooldownText == null) return;
+
+        cooldownText.text = remaining <= 0f
+            ? string.Empty
+            : remaining >= 10f ? Mathf.CeilToInt(remaining).ToString() : remaining.ToString("0.0");
     }
 
     // ------------------------------------------------------------------
@@ -241,6 +258,16 @@ public class Skill_Slot_UI : MonoBehaviour, IPointerEnterHandler, IPointerExitHa
             countText.fontStyle = FontStyles.Bold;
             countText.raycastTarget = false;
         }
+
+        if (cooldownText == null)
+        {
+            cooldownText = UI_Builder.CreateText("Cooldown_Text", transform, 20f, TextAlignmentOptions.Center);
+            UI_Builder.Stretch(cooldownText.rectTransform, 0f);
+            cooldownText.fontStyle = FontStyles.Bold;
+            cooldownText.raycastTarget = false;
+            cooldownText.text = string.Empty;
+        }
+        cooldownText.transform.SetAsLastSibling();
 
         // Hotkey và cooldown nằm trên cùng để luôn thấy.
         hotkeyText.transform.SetAsLastSibling();

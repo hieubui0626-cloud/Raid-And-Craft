@@ -218,6 +218,20 @@ public class Skill_Caster : MonoBehaviour
         return true;
     }
 
+    /// <summary>
+    /// Thi triển "miễn phí" do Influ/hiệu ứng khác kích hoạt: chạy thẳng các effect của skill.
+    /// Không tốn mana, không đặt hồi chiêu, không đổi State, không ngắt skill đang dùng, không xoay người.
+    /// Damage sinh ra mang isTriggered = true nên không kích hoạt Influ thêm lần nữa.
+    /// </summary>
+    public bool CastTriggered(Skill_Data skill, Vector3 aimPoint)
+    {
+        if (skill == null || !skill.HasEffects || stats == null || stats.IsDead) return false;
+
+        var context = new Skill_Context(this, skill, aimPoint, isTriggered: true);
+        ExecuteEffects(context);
+        return true;
+    }
+
     private IEnumerator Run(Skill_Context context)
     {
         Skill_Data skill = context.Skill;

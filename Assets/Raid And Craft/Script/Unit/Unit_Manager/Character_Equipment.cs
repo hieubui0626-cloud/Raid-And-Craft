@@ -37,6 +37,15 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
     [Tooltip("Các trang bị khác mặc sẵn (giáp, mũ, nhẫn...). Mỗi món vào ô Equip Slot của nó.")]
     [SerializeField] private List<Equippable_Item_Data> startingEquipment = new List<Equippable_Item_Data>();
 
+    [Header("Điều kiện mặc")]
+    [Tooltip("Bảng điều kiện chung theo Tier (ví dụ Tier 3 cần Level 20). Bỏ trống = chỉ dùng điều kiện riêng của từng món.")]
+    [SerializeField] private Equip_Tier_Requirement_Table tierRequirements;
+
+    private readonly List<Requirement_Result> requirementBuffer = new List<Requirement_Result>();
+    private bool requirementsDirty;
+    private bool reevaluating;
+    private const int MaxReevaluatePasses = 8;
+
     private readonly Dictionary<Equipment_Slot, Item_Instance> equipped = new Dictionary<Equipment_Slot, Item_Instance>();
     private bool initialized;
     private bool nextAlternateIsOffHand;
@@ -57,7 +66,7 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
     public IReadOnlyDictionary<Equipment_Slot, Item_Instance> Equipped => equipped;
 
     /// <summary>Vũ khí (loại) đang cầm ở ô MainHand (null nếu tay không).</summary>
-    public Weapon_Data Weapon => GetEquipped(Equipment_Slot.MainHand)?.Base as Weapon_Data;
+    public Weapon_Data Weapon => IsSuppressed(Equipment_Slot.MainHand) ? null : GetEquipped(Equipment_Slot.MainHand)?.Base as Weapon_Data;
 
     public Item_Instance GetEquipped(Equipment_Slot slot)
     {
@@ -82,6 +91,8 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
                     as Weapon_Data;
                 break;
         }
+
+        if (IsSuppressed(sourceSlot == Skill_Weapon_Source_Slot.MainHand ? Equipment_Slot.MainHand : Equipment_Slot.OffHand)) w = null;
 
         if (w == null)
         {
@@ -223,6 +234,93 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
     private void Awake()
     {
         EnsureInitialized();
+        if (stats != null) stats.OnStatsChanged += MarkRequirementsDirty;
+    }
+
+    private void OnDestroy()
+    {
+        if (stats != null) stats.OnStatsChanged -= MarkRequirementsDirty;
+    }
+
+    private void LateUpdate()
+    {
+        if (!requirementsDirty) return;
+        requirementsDirty = false;
+        ReevaluateRequirements();
+    }
+
+    private void MarkRequirementsDirty()
+    {
+        if (!reevaluating) requirementsDirty = true;
+    }
+
+    // ------------------------------------------------------------------
+    // ĐIỀU KIỆN MẶC
+    // ------------------------------------------------------------------
+
+    /// <summary>Món này (Tier hiện tại) đủ điều kiện mặc vào ô không. So bằng TỔNG chỉ số, bỏ phần cộng của món đang ở ô đó.</summary>
+    public bool MeetsRequirements(Item_Instance item)
+    {
+        return item != null && MeetsRequirements(item, item.Base.EquipSlot);
+    }
+
+    public bool MeetsRequirements(Item_Instance item, Equipment_Slot slot)
+    {
+        GetRequirementResults(item, slot, requirementBuffer);
+        foreach (Requirement_Result r in requirementBuffer)
+        {
+            if (!r.Met) return false;
+        }
+        return true;
+    }
+
+    /// <summary>Từng điều kiện của món (cần bao nhiêu, đang có bao nhiêu) cho tooltip/UI.</summary>
+    public void GetRequirementResults(Item_Instance item, Equipment_Slot slot, List<Requirement_Result> results)
+    {
+        results.Clear();
+        if (item == null || !(item.Base is Equippable_Item_Data equippable)) return;
+        EnsureInitialized();
+
+        object excluded = null;
+        if (equipped.TryGetValue(slot, out Item_Instance current) && applied.TryGetValue(current, out Applied_Item record))
+            excluded = record.Source;
+
+        Equip_Requirement_Checker.Evaluate(equippable, item.Tier, tierRequirements, stats, excluded, results);
+    }
+
+    /// <summary>Món đang mặc nhưng bị khoá vì thiếu điều kiện (không có modifier/Influ). Chỉ Player (có Inventory).</summary>
+    public bool IsSuppressed(Equipment_Slot slot)
+    {
+        return inventory != null && equipped.TryGetValue(slot, out Item_Instance item) && !applied.ContainsKey(item);
+    }
+
+    // Khoá/mở lại tác dụng của các món đang mặc theo điều kiện hiện tại. Lặp tới khi ổn định (món này khoá làm món khác thiếu theo).
+    private void ReevaluateRequirements()
+    {
+        if (inventory == null) return; // chỉ Player
+
+        reevaluating = true;
+        for (int pass = 0; pass < MaxReevaluatePasses; pass++)
+        {
+            bool changed = false;
+
+            foreach (KeyValuePair<Equipment_Slot, Item_Instance> pair in new List<KeyValuePair<Equipment_Slot, Item_Instance>>(equipped))
+            {
+                Item_Instance item = pair.Value;
+                bool active = applied.ContainsKey(item);
+                bool met = MeetsRequirements(item, pair.Key);
+                if (met == active) continue;
+
+                if (met) ApplyItem(item);
+                else RemoveItem(item);
+
+                changed = true;
+                OnEquipmentChanged?.Invoke(pair.Key, item, item); // UI vẽ lại ô
+            }
+
+            if (!changed) break;
+        }
+        reevaluating = false;
     }
 
     // Khởi tạo lười: script khác gọi sớm hơn Awake của Character_Equipment vẫn an toàn.
@@ -303,6 +401,7 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
         Equipment_Slot slot = item.Base.EquipSlot;
         equipped.TryGetValue(slot, out Item_Instance oldItem);
         if (oldItem == item) return false;
+        if (!MeetsRequirements(item, slot)) return false;
 
         // Món mới ra khỏi kho trước, món cũ vào kho sau; đổi cùng lúc nên kho đầy vẫn đổi được nếu chỗ trống của món mới đủ cho món cũ.
         bool moved = oldItem == null
@@ -382,6 +481,9 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
 
         // Kiểm tra theo slot người chơi thực sự thả vào.
         if (!CanEquip(held.Base, targetSlot))
+            return false;
+
+        if (!MeetsRequirements(held, targetSlot))
             return false;
 
         if (inventory != null && inventory.HasInstance(held))
@@ -547,7 +649,7 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
     // Món đang mặc đổi (Tier/Affix/Influ): áp bản mới TRƯỚC rồi gỡ bản cũ, để máu hiện tại không tụt khi max máu đổi.
     private void HandleItemChanged(Item_Instance item)
     {
-        if (!applied.TryGetValue(item, out Applied_Item oldRecord)) return;
+        if (!applied.TryGetValue(item, out Applied_Item oldRecord)) { requirementsDirty = true; return; }
 
         ApplyItem(item); // ghi đè applied[item] bằng bản mới
         RemoveRecord(oldRecord);

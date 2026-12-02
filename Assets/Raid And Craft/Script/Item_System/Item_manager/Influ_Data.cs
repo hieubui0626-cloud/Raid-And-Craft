@@ -8,11 +8,13 @@ public readonly struct Influ_Context
 {
     public readonly Character_Stats Stats;
     public readonly Character_Equipment Equipment;
+    public readonly Equipment_Slot Slot;
 
-    public Influ_Context(Character_Stats stats, Character_Equipment equipment)
+    public Influ_Context(Character_Stats stats, Character_Equipment equipment, Equipment_Slot slot = Equipment_Slot.None)
     {
         Stats = stats;
         Equipment = equipment;
+        Slot = slot;
     }
 
     public GameObject Owner => Stats != null ? Stats.gameObject : null;
@@ -48,6 +50,12 @@ public abstract class Influ_Data : ScriptableObject
     [Header("Giới hạn roll")]
     [SerializeField] private float minRoll = 0f;
     [SerializeField] private float maxRoll = 1f;
+
+    /// <summary>Influ gắn được lên món ở ô này không. Mặc định: mọi ô. Class con tự giới hạn.</summary>
+    public virtual bool CanApplyTo(Equipment_Slot slot) => true;
+
+    /// <summary>Mô tả theo ô của món. Mặc định bỏ qua ô.</summary>
+    public virtual string Describe(float roll, int variantIndex, Equipment_Slot slot) => Describe(roll, variantIndex);
 
     public string InfluId => string.IsNullOrEmpty(influId) ? name : influId;
     public string DisplayName => string.IsNullOrEmpty(displayName) ? name : displayName;

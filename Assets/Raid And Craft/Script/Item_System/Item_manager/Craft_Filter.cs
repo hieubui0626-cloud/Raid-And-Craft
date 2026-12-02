@@ -14,6 +14,8 @@ public enum Craft_Status
     NeedCoin,
     /// <summary>Sáng nút: bấm được.</summary>
     Ready,
+    /// <summary>Influ của Material không hợp ô của món: chặn.</summary>
+    InfluNotAllowed,
 }
 
 /// <summary>
@@ -176,8 +178,14 @@ public static class Craft_Filter
         else return Craft_Status.Multiple;
 
         if (!TryBuildForgePlan(selected, inputs, affixDatabase, recipes, out plan)) return Craft_Status.NeedMaterials;
+        if (selected.Type == Forge_Operation_Type.ChangeInflu &&
+            !Roll_Rules.HasApplicableInflu(plan.EffectMaterial, inputs.Equipment.Base.EquipSlot))
+            return Craft_Status.InfluNotAllowed;
         if (coins < plan.CoinCost) return Craft_Status.NeedCoin;
+
         return Craft_Status.Ready;
+
+        
     }
 
     private static bool IsForgeVisible(Forge_Operation op, Craft_Inputs inputs, Affix_Database affixDatabase, IReadOnlyList<Craft_Recipe> recipes)
