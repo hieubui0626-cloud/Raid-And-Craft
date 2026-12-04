@@ -1,0 +1,44 @@
+# Devlog - Raid And Craft
+
+Ghi chú tiến độ theo ngày. Mới nhất ở trên.
+
+## 2026-12-04 - Scene system S1-S2
+
+Commit: `71b95fb` (Scene system S1-S2: modifier database, modifier HUD, enemy family spawn director)
+
+### Đã xong
+**S1 - Scene modifier**
+- `Scene_Rule_Modifier`: `modifierId`, bốc theo Rank (`Weight`, `Min Rank`, `Exclusion Group`, `Max Stacks`), tách phần khó / phần thưởng. Tích `Rollable By Rank` mà thiếu một trong hai phần thì Console cảnh báo.
+- `Basic_Scene_Rule_Modifier`: chỉ số quái (`enemyStatModifiers`), hệ số `maxAlive` / `killQuota` / `spawnInterval`, thêm family quái, số family trộn.
+- `Scene_Modifier_Database`: tra theo id, báo trùng id, bốc theo Rank có trọng số và luật loại trừ.
+- `Scene_Info`: modifier có nguồn (`Starting`, `Relic`, `Rank`, `Other`); `RollRankModifier`, `ClearSource`, `SetModifiers(list, source)`.
+- `Enemy_Scene_Level`: áp chỉ số modifier lên quái mới rồi hồi đầy. Quái đã có giữ chỉ số cũ.
+- Đã test: +50% Max Health cho 150 -> 225 HP trên quái mới.
+
+**HUD modifier**
+- `Scene_Modifier_HUD`: giữ Tab để hiện bảng ở mép phải, rộng theo dòng dài nhất; liệt kê modifier (đỏ = khó, vàng = thưởng) và phần Tổng.
+
+**S2 - Enemy Family và Spawn Director**
+- `Enemy_Family`: creep + boss (có `Min Rank`). `Enemy_Family_Database` tra theo id.
+- `Enemy_Pool`: lớp trộn family của Rank hiện tại (family đầu là family chính, boss lấy từ đây trước).
+- `Encounter_Profile`: chỉ còn nhịp spawn (Max Alive, Interval, Kill Quota, khoảng cách Player), dùng chung nhiều Scene.
+- `Scene_Spawn_Director`: chế độ `BossRush` / `Farming`, danh sách family, `Families Per Rank`, tránh lặp family. Farming spawn dần có giới hạn sống cùng lúc, đếm kill.
+- `Enemy_Spawn_Point`: thêm `Role` (`Fixed` = như cũ, `Creep`, `Boss` lấy từ family). Farming chỉ dùng làm điểm neo.
+- `Enemy_AI.AlwaysHunt` cho creep Farming.
+- Asset: 5 family (Arcane, Beast, Golem, Inferno, Void) + boss prefab.
+
+### Quyết định đã chốt
+- Mỗi Rank một family; có tuỳ chọn trộn và tránh lặp family của Rank trước.
+- Boss lấy từ family đang chơi theo `Min Rank`; không boss nào đủ Rank thì lấy boss có `Min Rank` thấp nhất.
+- Lên Rank: quái family cũ vẫn sống, chỉ quái mới thuộc family mới.
+- Family không quy định đồ rơi (vẫn do `Scene_Rules`).
+- Boss Rush cũng dùng family; modifier có thể thêm family đặc biệt (mở rộng cho World Map).
+
+### Lưu ý
+- `Scene_Info` không gán Rules thì mọi modifier bị bỏ qua (`Values` = null). Director log cảnh báo, HUD hiện dòng đỏ.
+- Vào lại Scene Boss Rush đang dở sẽ bốc lại family: S4 phải lưu family của lượt theo id.
+- Lỗi `NoSubscription` trong Console đến từ package Unity AI Assistant, không liên quan code game.
+
+### Tiếp theo
+- **S3 - Vòng Farming**: đủ kill -> gọi boss (dừng spawn creep) -> hạ boss -> lên Rank, bốc family mới + modifier, reset kill; HUD kill / Rank.
+- Sau đó: S4 lưu lượt, Continue / Reset, `Run_Loot_Bag`.
