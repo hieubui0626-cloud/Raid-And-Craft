@@ -201,6 +201,8 @@ MonoBehaviour:
   inventory: {fileID: 0}
   weapon: {fileID: 0}
   startingEquipment: []
+  tierRequirements: {fileID: 0}
+  showAttackSourceDebug: 0
 --- !u!114 &5661501012242298720
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -235,7 +237,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: ffc75bb711433ad47b3d5a0661356db7, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  stats: {fileID: 0}
+  stats: {fileID: 5840006190946009864}
   config: {fileID: 11400000, guid: 120a227f8077a2c47a1a548973867e69, type: 2}
 --- !u!114 &5386266101837663526
 MonoBehaviour:

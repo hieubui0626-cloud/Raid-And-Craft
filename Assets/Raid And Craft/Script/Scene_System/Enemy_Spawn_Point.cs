@@ -12,9 +12,14 @@ using UnityEngine.AI;
 /// </summary>
 public class Enemy_Spawn_Point : MonoBehaviour
 {
+    public enum Spawn_Point_Role { Fixed = 0, Creep = 1, Boss = 2 }
+
     private static readonly List<Enemy_Spawn_Point> All = new List<Enemy_Spawn_Point>();
 
     [SerializeField] private GameObject enemyPrefab;
+
+    [Tooltip("Fixed: dùng Enemy Prefab. Creep/Boss: lấy từ family của Scene_Spawn_Director.")]
+    [SerializeField] private Spawn_Point_Role role = Spawn_Point_Role.Fixed;
 
     [Tooltip("Id ổn định của điểm này (để lưu 'đã hạ'). Trống = tự tạo từ tên + toạ độ.")]
     [SerializeField] private string spawnId;
@@ -27,6 +32,8 @@ public class Enemy_Spawn_Point : MonoBehaviour
 
     private Character_Stats spawned;
 
+    
+
     public string Id => string.IsNullOrEmpty(spawnId)
         ? $"{name}@{Mathf.RoundToInt(transform.position.x)},{Mathf.RoundToInt(transform.position.y)},{Mathf.RoundToInt(transform.position.z)}"
         : spawnId;
@@ -34,6 +41,8 @@ public class Enemy_Spawn_Point : MonoBehaviour
     /// <summary>Mọi điểm spawn trong Scene đều đã bị hạ (và Scene có ít nhất một điểm).</summary>
     public static bool AllDead()
     {
+        
+        if (Scene_Spawn_Director.IsFarming) return false;
         if (All.Count == 0) return false;
 
         foreach (Enemy_Spawn_Point point in All)
@@ -63,13 +72,14 @@ public class Enemy_Spawn_Point : MonoBehaviour
 
     private void Start()
     {
-        if (enemyPrefab == null)
-        {
-            Debug.LogError($"[{nameof(Enemy_Spawn_Point)}] '{name}': chưa gán Enemy Prefab.", this);
-            return;
-        }
+        if (Scene_Spawn_Director.IsFarming) return;
+        if (Scene_Spawn_Director.IsFarming) return; // Farming: chỉ làm điểm neo
+        if (Scene_State_Store.IsDead(Id)) return;
 
-        if (Scene_State_Store.IsDead(Id)) return; // đã hạ ở lượt này, chưa reset
+        GameObject prefab = ResolvePrefab();
+        if (prefab == null) return;
+
+        
 
         if (!TryPickPosition(out Vector3 position))
         {
@@ -77,7 +87,7 @@ public class Enemy_Spawn_Point : MonoBehaviour
             return;
         }
 
-        GameObject enemy = Instantiate(enemyPrefab, position, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
+        GameObject enemy = Instantiate(prefab, position, Quaternion.Euler(0f, Random.Range(0f, 360f), 0f));
         NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
         if (agent != null && agent.isOnNavMesh) agent.Warp(position);
 
@@ -131,5 +141,21 @@ public class Enemy_Spawn_Point : MonoBehaviour
             Gizmos.color = new Color(0.9f, 0.3f, 0.2f, 0.35f);
             Gizmos.DrawWireSphere(transform.position, scatterRadius);
         }
+    }
+
+    private GameObject ResolvePrefab()
+    {
+        if (role == Spawn_Point_Role.Fixed)
+        {
+            if (enemyPrefab == null) Debug.LogError($"[{nameof(Enemy_Spawn_Point)}] '{name}': chưa gán Enemy Prefab.", this);
+            return enemyPrefab;
+        }
+
+        Scene_Spawn_Director director = Scene_Spawn_Director.Active;
+        if (director == null) { Debug.LogError($"[{nameof(Enemy_Spawn_Point)}] '{name}' dùng Role {role} nhưng Scene không có Scene_Spawn_Director.", this); return null; }
+
+        GameObject prefab = role == Spawn_Point_Role.Boss ? director.CurrentPool.PickBoss(director.CurrentRank) : director.CurrentPool.PickCreep();
+        if (prefab == null) Debug.LogError($"[{nameof(Enemy_Spawn_Point)}] '{name}': family '{director.CurrentPool.DisplayName}' không có {role} hợp lệ.", this);
+        return prefab;
     }
 }

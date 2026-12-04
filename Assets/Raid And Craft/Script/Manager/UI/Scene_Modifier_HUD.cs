@@ -1,0 +1,94 @@
+﻿using System.Collections.Generic;
+using System.Text;
+using TMPro;
+using UnityEngine;
+using UnityEngine.InputSystem;
+
+/// <summary>
+/// Bảng modifier của Scene: giữ Tab để hiện, thả ra thì ẩn. Gắn lên Panel (cần CanvasGroup).
+/// Chiều ngang co giãn theo dòng dài nhất (Content Size Fitter trên Panel, Text tắt Wrapping).
+/// </summary>
+[RequireComponent(typeof(CanvasGroup))]
+public class Scene_Modifier_HUD : MonoBehaviour
+{
+    [SerializeField] private TMP_Text text;
+    [SerializeField] private Key holdKey = Key.Tab;
+    [Tooltip("Hiện phần tổng (Level, EXP, Coin, rơi đồ sau khi cộng mọi modifier).")]
+    [SerializeField] private bool showTotals = true;
+
+    private CanvasGroup group;
+    private Scene_Info bound;
+    private bool dirty = true;
+    private readonly List<string> lines = new List<string>();
+    private readonly StringBuilder sb = new StringBuilder();
+
+    private void Awake()
+    {
+        group = GetComponent<CanvasGroup>();
+        SetVisible(false);
+    }
+
+    private void OnDisable() => Bind(null);
+
+    private void Update()
+    {
+        if (bound != Scene_Info.Active) Bind(Scene_Info.Active);
+
+        bool held = Keyboard.current != null && Keyboard.current[holdKey].isPressed;
+        if (held && dirty) Rebuild();
+        SetVisible(held);
+    }
+
+    private void Bind(Scene_Info info)
+    {
+        if (bound != null) bound.OnRulesChanged -= MarkDirty;
+        bound = info;
+        if (bound != null) bound.OnRulesChanged += MarkDirty;
+        dirty = true;
+    }
+
+    private void MarkDirty() => dirty = true;
+
+    private void SetVisible(bool visible)
+    {
+        group.alpha = visible ? 1f : 0f;
+        group.blocksRaycasts = false; // chỉ để xem, không chặn chuột
+    }
+
+    private void Rebuild()
+    {
+        dirty = false;
+        sb.Clear();
+        sb.Append("<b>MODIFIER CỦA SCENE</b>");
+
+        if (bound == null || bound.Modifiers.Count == 0)
+        {
+            sb.Append("\n<color=#9A9A9A>Không có modifier</color>");
+        }
+        else
+        {
+            foreach (Scene_Rule_Modifier m in bound.Modifiers)
+            {
+                if (m == null) continue;
+                sb.Append("\n\n<b>").Append(m.DisplayName).Append("</b>");
+                lines.Clear();
+                m.GetEffectLines(lines);
+                foreach (string l in lines) sb.Append("\n  ").Append(l);
+            }
+
+            if (bound.Rules == null)
+                sb.Append("\n\n<color=#FF4D4D>Scene chưa gán Rules: modifier KHÔNG có tác dụng.</color>");
+        }
+
+        Scene_Rule_Values v = bound != null ? bound.Values : null;
+        if (showTotals && v != null)
+        {
+            sb.Append("\n\n<b>TỔNG</b>");
+            sb.Append($"\n  Level quái: {v.Level}   Tier đồ: {v.MainTier}");
+            sb.Append($"\n  EXP x{v.expMultiplier:0.##}   Coin x{v.coinMultiplier:0.##}");
+            sb.Append($"\n  Tỉ lệ rơi x{v.dropChanceMultiplier:0.##}   Số lượng rơi x{v.dropCountMultiplier:0.##}");
+        }
+
+        text.text = sb.ToString();
+    }
+}

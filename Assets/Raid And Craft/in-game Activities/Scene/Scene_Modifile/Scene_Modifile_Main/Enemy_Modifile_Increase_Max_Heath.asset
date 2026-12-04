@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 315b43aa26763d5498735c914e113d32, type: 3}
+  m_Name: Enemy_Modifile_Increase_Max_Heath
+  m_EditorClassIdentifier: 
+  modifierId: Enemy_Modifile_Increase_Max_Heath
+  displayName: Enemy modifile Increase Maximum Heath
+  description: Grant increase maximum heath
+  rollableByRank: 1
+  weight: 1
+  minRank: 1
+  exclusionGroup: Enemy_Buff
+  maxStacks: 1
+  levelOffset: 0
+  tierOffset: 0
+  expMultiplier: 1.2
+  coinMultiplier: 1
+  dropChanceMultiplier: 1
+  dropCountMultiplier: 1
+  extraFamilies: []
+  enemyStatModifiers:
+  - stat: 3
+    modifierType: 1
+    value: 0.5
+  maxAliveMultiplier: 1
+  killQuotaMultiplier: 1
+  spawnIntervalMultiplier: 1

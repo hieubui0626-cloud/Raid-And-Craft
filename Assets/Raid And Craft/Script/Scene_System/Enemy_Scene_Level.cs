@@ -19,6 +19,15 @@ public class Enemy_Scene_Level : MonoBehaviour
         level.SetLevel(rules.Level);
 
         var stats = GetComponent<Character_Stats>();
-        if (stats != null && !stats.IsDead) stats.RestoreFull();
+        if (stats != null)
+        {
+            stats.RemoveModifiersFromSource(this); // phòng khi dùng lại quái (pool)
+            foreach (Stat_Modifier_Entry e in rules.enemyStatModifiers)
+                stats.AddModifier(e.stat, new Player_Stat_Modifier(e.value, e.modifierType, this));
+
+            if (!stats.IsDead) stats.RestoreFull();
+        }
+
+
     }
 }

@@ -1,0 +1,25 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: acc1bd078bec310409100395e2c89318, type: 3}
+  m_Name: Family_Arcane
+  m_EditorClassIdentifier: 
+  familyId: Arcane
+  displayName: Arcane Orb
+  creeps:
+  - prefab: {fileID: 2136123812293462009, guid: 1419a7b38a1f2cc4aaaf51d37f65e928, type: 3}
+    weight: 2
+  - prefab: {fileID: 1950532887808180446, guid: b1dd865f972dfe04f9381a51b03c7a18, type: 3}
+    weight: 1
+  bosses:
+  - prefab: {fileID: 6017843957422283055, guid: 8000a0de8b5201e4d9dedbdeab4bd7ce, type: 3}
+    weight: 1
+    minRank: 1

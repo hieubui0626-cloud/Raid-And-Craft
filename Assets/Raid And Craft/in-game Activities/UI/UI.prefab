@@ -1201,6 +1201,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &1298356853992018851
 GameObject:
@@ -1762,6 +1763,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &2101099750354236773
 GameObject:
@@ -3904,6 +3906,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &3541034504658114237
 GameObject:
@@ -4193,6 +4196,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &3823143808165730633
 GameObject:
@@ -6433,6 +6437,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &5971745394716988135
 GameObject:
@@ -6558,6 +6563,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &6240050908285048859
 GameObject:
@@ -7262,6 +7268,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &6819320644240019394
 GameObject:
@@ -7387,6 +7394,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &6866337105091158978
 GameObject:
@@ -7539,6 +7547,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   player_Stats: {fileID: 1172134268808376540, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+  player_Equipment: {fileID: 0}
   player_Level: {fileID: 0}
   layerViews:
   - layer: 0
@@ -7557,6 +7566,8 @@ MonoBehaviour:
   Combat_UI_Health_Bar: {fileID: 9044564227546470795}
   Combat_UI_Text_Mana: {fileID: 8938368480325923535}
   Combat_UI_Mana_Bar: {fileID: 347428792592558447}
+  hideZeroStats: 1
+  zeroValueStatExceptions: 
 --- !u!114 &7853990306518929667
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7612,6 +7623,7 @@ MonoBehaviour:
   hoverColor: {r: 1, g: 1, b: 1, a: 0.18}
   dropOkColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.35}
   dropBadColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
+  lockedTint: {r: 1, g: 0.35, b: 0.35, a: 1}
 --- !u!1 &6919790383403358655
 GameObject:
   m_ObjectHideFlags: 0
@@ -8058,6 +8070,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &7149569156327989588
 GameObject:
@@ -9121,6 +9134,7 @@ MonoBehaviour:
   equipment: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
   iconInset: 4
   fitColor: {r: 0.2, g: 0.9, b: 0.3, a: 0.3}
+  lockedColor: {r: 0.95, g: 0.2, b: 0.2, a: 0.35}
   hoverColor: {r: 1, g: 1, b: 1, a: 0.15}
 --- !u!1 &8413156879285915002
 GameObject:

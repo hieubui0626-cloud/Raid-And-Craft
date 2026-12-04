@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a46cc6d3bb3134480efd543ca1a4a0, type: 3}
+  m_Name: Void_Lash
+  m_EditorClassIdentifier: 
+  skillId: Void_Lash
+  displayName: Void Lash
+  icon: {fileID: 0}
+  description: "Qu\u1EA5t roi h\u01B0 kh\xF4ng h\xECnh qu\u1EA1t r\u1ED9ng."
+  category: 0
+  weaponRequirement:
+    mode: 0
+    allowedFamilies: 
+    allowUnarmed: 1
+  attackMode: 4
+  flatDamageDistribution: 0
+  useSkillDamageConfiguration: 0
+  damageEntries: []
+  manaCost: 0
+  usesActionSpeed: 1
+  cooldown: 1
+  faceAimDirection: 1
+  timing:
+    windupTime: 0.3
+    fireOnAnimationEvent: 0
+    recoveryTime: 0.2
+    scaleWithActionSpeed: 1
+    windupLock: 7
+    channelLock: 7
+    recoveryLock: 5
+    interruptible: 1
+  animationConfig:
+    animationType: 1
+    useWeaponAnimation: 0
+    scaleSpeedWithActionSpeed: 1
+  effects:
+  - {fileID: 11400000, guid: 704b301aaf2bea14bb6c191686b05ad1, type: 2}

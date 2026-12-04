@@ -24,6 +24,19 @@ public class Scene_Rule_Values
     /// <summary>Họ nguyên liệu thêm vào (ví dụ modifier "Hầm mỏ" thêm họ quặng) - cộng vào danh sách của Scene_Rules.</summary>
     public readonly List<Scene_Family_Entry> extraFamilies = new List<Scene_Family_Entry>();
 
+    /// <summary>Chỉ số cộng cho quái xuất hiện SAU khi modifier có hiệu lực.</summary>
+    public readonly List<Stat_Modifier_Entry> enemyStatModifiers = new List<Stat_Modifier_Entry>();
+
+    // Dùng ở S2 (Encounter_Profile). Mặc định 1 = không đổi.
+    public float maxAliveMultiplier = 1f;
+    public float killQuotaMultiplier = 1f;
+    public float spawnIntervalMultiplier = 1f; // nhỏ hơn 1 = spawn nhanh hơn
+
+    /// <summary>Family do modifier thêm vào danh sách bốc (family đặc biệt).</summary>
+    public readonly List<Enemy_Family_Entry> extraEnemyFamilies = new List<Enemy_Family_Entry>();
+    /// <summary>Số family trộn thêm mỗi Rank.</summary>
+    public int extraMixedFamilies;
+
     public Scene_Rule_Values(Scene_Rules baseRules)
     {
         Base = baseRules;

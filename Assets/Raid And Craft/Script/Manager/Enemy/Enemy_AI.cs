@@ -90,6 +90,8 @@ public class Enemy_AI : MonoBehaviour
 
     private const float ReturnArriveDistance = 0.5f;
 
+    public bool AlwaysHunt { get; set; }
+
     private void Awake()
     {
         stats = GetComponent<Character_Stats>();
@@ -189,7 +191,7 @@ public class Enemy_AI : MonoBehaviour
         if (!TargetAlive) return;
 
         float distance = PlanarDistance(transform.position, target.transform.position);
-        if (distance <= aggroRange) state = State.Chase;
+        if (AlwaysHunt || distance <= aggroRange) state = State.Chase;
     }
 
     private void UpdateChase()
@@ -201,7 +203,7 @@ public class Enemy_AI : MonoBehaviour
         }
 
         float distance = PlanarDistance(transform.position, target.transform.position);
-        if (distance > loseRange)
+        if (!AlwaysHunt && distance > loseRange)
         {
             EnterReturn();
             return;
@@ -261,6 +263,8 @@ public class Enemy_AI : MonoBehaviour
 
         MoveTo(spawnPosition);
     }
+
+    
 
     // ------------------------------------------------------------------
     // CHỌN SKILL
