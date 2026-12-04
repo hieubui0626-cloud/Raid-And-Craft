@@ -8,7 +8,7 @@ using UnityEngine.InputSystem;
 /// <summary>
 /// Tương tác với thế giới của Player: nhặt vật phẩm trên đất, nói chuyện với NPC bán hàng (mọi IWorld_Interactable),
 /// và thả vật phẩm xuống đất. Player_Controller tự thêm component này nếu chưa có.
-/// - Click vào IWorld_Interactable (World_Item, Npc_Shop): Player đi tới, đủ gần thì tương tác (nhặt / mở cửa hàng).
+/// - Click vào IWorld_Interactable (World_Item, Npc_Manager): Player đi tới, đủ gần thì tương tác (nhặt / mở bảng tương tác NPC).
 /// - Đang cầm vật phẩm trên con trỏ (nhấc từ Inventory/ô trang bị) mà click ra thế giới: thả xuống đất,
 ///   tại điểm click nhưng không xa quá Max Drop Distance quanh Player.
 /// Cũng tự thêm Player_Wallet (ví Coin) nếu Player chưa có.
