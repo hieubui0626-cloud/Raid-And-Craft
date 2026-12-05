@@ -3,34 +3,36 @@ using UnityEngine;
 
 /// <summary>
 /// Quy chế Scene SAU KHI áp modifier (dữ liệu chạy, không lưu). Scene_Info dựng ra từ Scene_Rules gốc + danh sách Scene_Rule_Modifier.
-/// Modifier chỉ cần chỉnh các field public ở đây; mọi hệ số cộng dồn bằng phép NHÂN, level/tier bằng phép CỘNG.
+/// Modifier chỉ cần chỉnh các field public ở đây; mọi bonus CỘNG DỒN (phần thưởng có trần theo Scene_Rules, phần khó không trần).
 /// Enemy_Reward / Enemy_Scene_Level chỉ đọc lớp này, nên thêm modifier mới không phải sửa code quái.
 /// </summary>
 public class Scene_Rule_Values
 {
     public Scene_Rules Base { get; }
 
-    /// <summary>Cộng vào level Scene (âm = giảm). Level cuối tối thiểu 1.</summary>
+    /// <summary>Cộng vào level Scene (âm = giảm). Level cuối tối thiểu 1. Không có trần.</summary>
     public int levelOffset;
 
-    /// <summary>Cộng vào tier chính của món rơi (độc lập với level). Tier cuối tối thiểu 1.</summary>
+    /// <summary>Cộng vào tier chính của món rơi (trước trần). Dùng TierOffset để lấy giá trị đã kẹp theo Scene_Rules.</summary>
     public int tierOffset;
 
-    public float expMultiplier = 1f;
-    public float coinMultiplier = 1f;
-    public float dropChanceMultiplier = 1f;
-    public float dropCountMultiplier = 1f;
+    // PHẦN THƯỞNG: bonus CỘNG DỒN (0.1 = +10%). Hệ số cuối = hệ số Scene x min(1 + bonus, trần của Scene_Rules).
+    public float expBonus;
+    public float coinBonus;
+    public float dropChanceBonus;
+    public float dropCountBonus;
 
     /// <summary>Họ nguyên liệu thêm vào (ví dụ modifier "Hầm mỏ" thêm họ quặng) - cộng vào danh sách của Scene_Rules.</summary>
     public readonly List<Scene_Family_Entry> extraFamilies = new List<Scene_Family_Entry>();
 
-    /// <summary>Chỉ số cộng cho quái xuất hiện SAU khi modifier có hiệu lực.</summary>
+    // PHẦN KHÓ: không có trần.
+    /// <summary>Chỉ số cộng cho quái xuất hiện SAU khi modifier có hiệu lực (đã nhân số stack).</summary>
     public readonly List<Stat_Modifier_Entry> enemyStatModifiers = new List<Stat_Modifier_Entry>();
 
-    // Dùng ở S2 (Encounter_Profile). Mặc định 1 = không đổi.
-    public float maxAliveMultiplier = 1f;
-    public float killQuotaMultiplier = 1f;
-    public float spawnIntervalMultiplier = 1f; // nhỏ hơn 1 = spawn nhanh hơn
+    /// <summary>+% số quái sống cùng lúc, +% kill để gọi boss, +% tốc độ spawn (cộng dồn).</summary>
+    public float maxAliveBonus;
+    public float killQuotaBonus;
+    public float spawnRateBonus;
 
     /// <summary>Family do modifier thêm vào danh sách bốc (family đặc biệt).</summary>
     public readonly List<Enemy_Family_Entry> extraEnemyFamilies = new List<Enemy_Family_Entry>();
@@ -40,15 +42,35 @@ public class Scene_Rule_Values
     public Scene_Rule_Values(Scene_Rules baseRules)
     {
         Base = baseRules;
-        expMultiplier = baseRules.ExpMultiplier;
-        coinMultiplier = baseRules.CoinMultiplier;
-        dropChanceMultiplier = baseRules.DropChanceMultiplier;
-        dropCountMultiplier = baseRules.DropCountMultiplier;
     }
 
     public int Level => Mathf.Max(1, Base.SceneLevel + levelOffset);
 
-    public int MainTier => Mathf.Max(1, 1 + (Level - 1) / Base.LevelsPerTier + tierOffset);
+    /// <summary>Tier offset sau trần của Scene (Max Tier Offset).</summary>
+    public int TierOffset => Mathf.Min(tierOffset, Base.MaxTierOffset);
+
+    public int MainTier => Mathf.Max(1, 1 + (Level - 1) / Base.LevelsPerTier + TierOffset);
+
+    // ------------------------------------------------------------------
+    // Hệ số cuối
+    // ------------------------------------------------------------------
+
+    /// <summary>1 + bonus, kẹp trong [0, trần thưởng của Scene].</summary>
+    private float RewardFactor(float bonus) => Mathf.Clamp(1f + bonus, 0f, Base.MaxRewardMultiplier);
+
+    public float ExpMultiplier => Base.ExpMultiplier * RewardFactor(expBonus);
+    public float CoinMultiplier => Base.CoinMultiplier * RewardFactor(coinBonus);
+    public float DropChanceMultiplier => Base.DropChanceMultiplier * RewardFactor(dropChanceBonus);
+    public float DropCountMultiplier => Base.DropCountMultiplier * RewardFactor(dropCountBonus);
+
+    /// <summary>Phần thưởng này đang chạm trần chưa (để HUD báo).</summary>
+    public bool IsRewardCapped(float bonus) => bonus > 0f && 1f + bonus >= Base.MaxRewardMultiplier;
+    public bool IsTierCapped => tierOffset > 0 && tierOffset >= Base.MaxTierOffset;
+
+    public float MaxAliveMultiplier => Mathf.Max(0.1f, 1f + maxAliveBonus);
+    public float KillQuotaMultiplier => Mathf.Max(0.1f, 1f + killQuotaBonus);
+    /// <summary>Nhân vào khoảng nghỉ giữa 2 lần spawn: +100% tốc độ = 0.5.</summary>
+    public float SpawnIntervalMultiplier => 1f / Mathf.Max(0.1f, 1f + spawnRateBonus);
 
     // ------------------------------------------------------------------
     // Thưởng theo hạng quái
@@ -56,25 +78,25 @@ public class Scene_Rule_Values
 
     public int ScaleExp(int baseExp, Enemy_Rank rank)
     {
-        return Mathf.Max(0, Mathf.RoundToInt(baseExp * expMultiplier * Base.GetRankRule(rank).expMultiplier));
+        return Mathf.Max(0, Mathf.RoundToInt(baseExp * ExpMultiplier * Base.GetRankRule(rank).expMultiplier));
     }
 
     public int ScaleCoin(int baseCoin, Enemy_Rank rank)
     {
-        return Mathf.Max(0, Mathf.RoundToInt(baseCoin * coinMultiplier * Base.GetRankRule(rank).coinMultiplier));
+        return Mathf.Max(0, Mathf.RoundToInt(baseCoin * CoinMultiplier * Base.GetRankRule(rank).coinMultiplier));
     }
 
     /// <summary>Xác suất rơi cuối của một ô: chance gốc x Scene x modifier x hạng, kẹp 0..1.</summary>
     public float ScaleDropChance(float chance, Enemy_Rank rank)
     {
-        return Mathf.Clamp01(chance * dropChanceMultiplier * Base.GetRankRule(rank).dropChanceMultiplier);
+        return Mathf.Clamp01(chance * DropChanceMultiplier * Base.GetRankRule(rank).dropChanceMultiplier);
     }
 
     /// <summary>Hệ số xác suất tổng (cho Loot_Table).</summary>
-    public float DropChanceFactor(Enemy_Rank rank) => dropChanceMultiplier * Base.GetRankRule(rank).dropChanceMultiplier;
+    public float DropChanceFactor(Enemy_Rank rank) => DropChanceMultiplier * Base.GetRankRule(rank).dropChanceMultiplier;
 
     /// <summary>Hệ số số lượng tổng (cho Loot_Table).</summary>
-    public float DropCountFactor(Enemy_Rank rank) => dropCountMultiplier * Base.GetRankRule(rank).dropCountMultiplier;
+    public float DropCountFactor(Enemy_Rank rank) => DropCountMultiplier * Base.GetRankRule(rank).dropCountMultiplier;
 
     /// <summary>Nhân số lượng, phần lẻ làm tròn ngẫu nhiên (1.5 -> 1 hoặc 2, trung bình 1.5). Tối thiểu 1 nếu count >= 1 và hệ số > 0.</summary>
     public int ScaleCount(int count, Enemy_Rank rank)

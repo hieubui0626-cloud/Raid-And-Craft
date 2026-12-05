@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 315b43aa26763d5498735c914e113d32, type: 3}
+  m_Name: Reward_Modifile_Increase_Coin
+  m_EditorClassIdentifier: 
+  modifierId: Reward_Modifile_Increase_Coin
+  displayName: Reward Increase Coin
+  description: Tăng Coin nhận được
+  kind: 1
+  rollableByRank: 1
+  weight: 1
+  minRank: 1
+  exclusionGroup: 
+  maxStacks: 0
+  levelOffset: 0
+  enemyStatModifiers: []
+  maxAliveBonus: 0
+  killQuotaBonus: 0
+  spawnRateBonus: 0
+  addEnemyFamilies: []
+  extraMixedFamilies: 0
+  tierOffset: 0
+  expBonus: 0
+  coinBonus: 0.1
+  dropChanceBonus: 0
+  dropCountBonus: 0
+  extraFamilies: []
