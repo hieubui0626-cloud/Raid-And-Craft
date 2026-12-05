@@ -32,9 +32,8 @@ public class Scene_Info : MonoBehaviour
     [SerializeField] private Scene_Modifier_Database modifierDatabase;
 
     private static Scene_Info active;
-    // Hai list song song: modifiers[i] đến từ sources[i].
-    private readonly List<Scene_Rule_Modifier> modifiers = new List<Scene_Rule_Modifier>();
-    private readonly List<Scene_Modifier_Source> sources = new List<Scene_Modifier_Source>();
+    private readonly List<Active_Scene_Modifier> entries = new List<Active_Scene_Modifier>();
+    private readonly List<Scene_Rule_Modifier> modifierView = new List<Scene_Rule_Modifier>();
     private Scene_Rule_Values values;
     private bool modifiersInitialized;
 
@@ -62,95 +61,93 @@ public class Scene_Info : MonoBehaviour
             if (values == null && rules != null)
             {
                 values = new Scene_Rule_Values(rules);
-                foreach (Scene_Rule_Modifier m in modifiers) if (m != null) m.Apply(values);
+                foreach (Active_Scene_Modifier e in entries) if (e.Modifier != null) e.Modifier.Apply(values, e.Magnitude);
             }
 
             return values;
         }
     }
 
-    /// <summary>Mọi modifier đang bật (mọi nguồn).</summary>
+    /// <summary>Mọi modifier đang bật, mỗi dòng kèm nguồn, số stack và tổng hệ số.</summary>
+    public IReadOnlyList<Active_Scene_Modifier> Entries
+    {
+        get { EnsureModifiers(); return entries; }
+    }
+
+    /// <summary>Các modifier đang bật (mỗi dòng một lần, không lặp theo stack).</summary>
     public IReadOnlyList<Scene_Rule_Modifier> Modifiers
     {
-        get { EnsureModifiers(); return modifiers; }
+        get { EnsureModifiers(); return modifierView; }
     }
 
-    /// <summary>Modifier đang bật của một nguồn.</summary>
-    public List<Scene_Rule_Modifier> GetModifiers(Scene_Modifier_Source source)
+    /// <summary>Dòng modifier đang bật của một nguồn.</summary>
+    public List<Active_Scene_Modifier> GetEntries(Scene_Modifier_Source source)
     {
         EnsureModifiers();
-        var result = new List<Scene_Rule_Modifier>();
-        for (int i = 0; i < modifiers.Count; i++) if (sources[i] == source) result.Add(modifiers[i]);
-        return result;
+        return entries.FindAll(e => e.Source == source);
     }
 
-    public void AddModifier(Scene_Rule_Modifier modifier, Scene_Modifier_Source source = Scene_Modifier_Source.Other)
+    /// <summary>Tổng số stack của một modifier (mọi nguồn).</summary>
+    public int GetStacks(Scene_Rule_Modifier modifier)
+    {
+        EnsureModifiers();
+        int stacks = 0;
+        foreach (Active_Scene_Modifier e in entries) if (e.Modifier == modifier) stacks += e.Stacks;
+        return stacks;
+    }
+
+    /// <summary>Thêm 1 stack (cùng modifier + cùng nguồn thì cộng dồn vào dòng đã có). Scale = hệ số chốt của stack này.</summary>
+    public void AddModifier(Scene_Rule_Modifier modifier, Scene_Modifier_Source source = Scene_Modifier_Source.Other, float scale = 1f)
     {
         if (modifier == null) return;
         EnsureModifiers();
-        modifiers.Add(modifier);
-        sources.Add(source);
+        AddStackInternal(modifier, source, scale);
         Changed();
     }
 
-    /// <summary>Gỡ một bản (bản thêm sau cùng) của modifier này.</summary>
+    /// <summary>Gỡ cả dòng modifier này (mọi stack, mọi nguồn).</summary>
     public bool RemoveModifier(Scene_Rule_Modifier modifier)
     {
         EnsureModifiers();
-        int index = modifiers.LastIndexOf(modifier);
-        if (index < 0) return false;
-        modifiers.RemoveAt(index);
-        sources.RemoveAt(index);
+        if (entries.RemoveAll(e => e.Modifier == modifier) == 0) return false;
         Changed();
         return true;
     }
 
-    /// <summary>Xoá mọi modifier của một nguồn (ví dụ Reset lượt: xoá Rank và Relic, giữ Starting).</summary>
+    /// <summary>Xoá mọi modifier của một nguồn (ví dụ Reset lượt: xoá Rank và Relic, giữ Starting). Trả về số dòng đã xoá.</summary>
     public int ClearSource(Scene_Modifier_Source source)
     {
         EnsureModifiers();
-        int removed = 0;
-        for (int i = modifiers.Count - 1; i >= 0; i--)
-        {
-            if (sources[i] != source) continue;
-            modifiers.RemoveAt(i);
-            sources.RemoveAt(i);
-            removed++;
-        }
-
+        int removed = entries.RemoveAll(e => e.Source == source);
         if (removed > 0) Changed();
         return removed;
     }
 
-    /// <summary>Thay toàn bộ modifier của MỘT nguồn, nguồn khác giữ nguyên (ví dụ dùng relic mới khi mở lượt).</summary>
+    /// <summary>Thay toàn bộ modifier của MỘT nguồn bằng danh sách mới (mỗi phần tử 1 stack hệ số 1; lặp lại = nhiều stack).</summary>
     public void SetModifiers(IEnumerable<Scene_Rule_Modifier> list, Scene_Modifier_Source source)
     {
         EnsureModifiers();
-        for (int i = modifiers.Count - 1; i >= 0; i--)
-        {
-            if (sources[i] != source) continue;
-            modifiers.RemoveAt(i);
-            sources.RemoveAt(i);
-        }
-
+        entries.RemoveAll(e => e.Source == source);
         if (list != null)
-        {
-            foreach (Scene_Rule_Modifier m in list)
-            {
-                if (m == null) continue;
-                modifiers.Add(m);
-                sources.Add(source);
-            }
-        }
+            foreach (Scene_Rule_Modifier m in list) if (m != null) AddStackInternal(m, source, 1f);
+        Changed();
+    }
 
+    /// <summary>Khôi phục một dòng đã lưu (S4: load lượt). Thay dòng cùng modifier + nguồn nếu có.</summary>
+    public void RestoreEntry(Scene_Rule_Modifier modifier, Scene_Modifier_Source source, int stacks, float magnitude)
+    {
+        if (modifier == null || stacks <= 0) return;
+        EnsureModifiers();
+        entries.RemoveAll(e => e.Modifier == modifier && e.Source == source);
+        entries.Add(new Active_Scene_Modifier(modifier, source, stacks, magnitude));
         Changed();
     }
 
     /// <summary>
-    /// Bốc 1 modifier theo Rank từ database (xét mọi modifier đang bật cho MaxStacks/ExclusionGroup) và bật nó với nguồn Rank.
-    /// Trả về modifier đã thêm, null nếu không có database hoặc không còn món hợp lệ.
+    /// Bốc 1 modifier loại <paramref name="kind"/> theo Rank, chốt hệ số theo bậc Rank và cộng vào nguồn Rank.
+    /// Trả về modifier đã thêm; null nếu không có database hoặc không còn món hợp lệ.
     /// </summary>
-    public Scene_Rule_Modifier RollRankModifier(int rank)
+    public Scene_Rule_Modifier RollRankModifier(int rank, Scene_Modifier_Kind kind)
     {
         if (modifierDatabase == null)
         {
@@ -159,9 +156,22 @@ public class Scene_Info : MonoBehaviour
         }
 
         EnsureModifiers();
-        Scene_Rule_Modifier picked = modifierDatabase.RollForRank(rank, modifiers);
-        if (picked != null) AddModifier(picked, Scene_Modifier_Source.Rank);
+        Scene_Rule_Modifier picked = modifierDatabase.RollForRank(rank, kind, entries);
+        if (picked != null) AddModifier(picked, Scene_Modifier_Source.Rank, modifierDatabase.ScaleForRank(rank));
         return picked;
+    }
+
+    /// <summary>Lên Rank: bốc 1 dòng khó + 1 dòng thưởng. Phần tử null = không còn món hợp lệ của loại đó.</summary>
+    public (Scene_Rule_Modifier difficulty, Scene_Rule_Modifier reward) RollRankUp(int rank)
+    {
+        return (RollRankModifier(rank, Scene_Modifier_Kind.Difficulty), RollRankModifier(rank, Scene_Modifier_Kind.Reward));
+    }
+
+    private void AddStackInternal(Scene_Rule_Modifier modifier, Scene_Modifier_Source source, float scale)
+    {
+        Active_Scene_Modifier entry = entries.Find(e => e.Modifier == modifier && e.Source == source);
+        if (entry != null) entry.AddStack(scale);
+        else entries.Add(new Active_Scene_Modifier(modifier, source, 1, scale));
     }
 
     private void EnsureModifiers()
@@ -169,15 +179,19 @@ public class Scene_Info : MonoBehaviour
         if (modifiersInitialized) return;
         modifiersInitialized = true;
         foreach (Scene_Rule_Modifier m in startingModifiers)
-        {
-            if (m == null) continue;
-            modifiers.Add(m);
-            sources.Add(Scene_Modifier_Source.Starting);
-        }
+            if (m != null) AddStackInternal(m, Scene_Modifier_Source.Starting, 1f);
+        RebuildView();
+    }
+
+    private void RebuildView()
+    {
+        modifierView.Clear();
+        foreach (Active_Scene_Modifier e in entries) if (e.Modifier != null) modifierView.Add(e.Modifier);
     }
 
     private void Changed()
     {
+        RebuildView();
         values = null;
         OnRulesChanged?.Invoke();
     }
@@ -186,18 +200,27 @@ public class Scene_Info : MonoBehaviour
     [Header("Test (chỉ Editor)")]
     [SerializeField, Min(1)] private int debugRank = 1;
 
-    [ContextMenu("Test: bốc modifier theo Debug Rank")]
-    private void DebugRoll()
+    [ContextMenu("Test: lên Rank (bốc 1 khó + 1 thưởng)")]
+    private void DebugRankUp()
     {
-        Scene_Rule_Modifier m = RollRankModifier(debugRank);
-        Debug.Log($"Rank {debugRank}: {(m != null ? m.DisplayName : "null")}", this);
+        var (difficulty, reward) = RollRankUp(debugRank);
+        Debug.Log($"Rank {debugRank}: khó = {(difficulty != null ? difficulty.DisplayName : "null")}, thưởng = {(reward != null ? reward.DisplayName : "null")}", this);
+        debugRank++;
+        DebugList();
+    }
+
+    [ContextMenu("Test: lên Rank 10 lần")]
+    private void DebugRankUp10()
+    {
+        for (int i = 0; i < 10; i++) { RollRankUp(debugRank); debugRank++; }
         DebugList();
     }
 
     [ContextMenu("Test: xoá modifier nguồn Rank")]
     private void DebugClearRank()
     {
-        Debug.Log($"Đã xoá {ClearSource(Scene_Modifier_Source.Rank)} modifier Rank.", this);
+        Debug.Log($"Đã xoá {ClearSource(Scene_Modifier_Source.Rank)} dòng modifier Rank.", this);
+        debugRank = 1;
         DebugList();
     }
 
@@ -205,9 +228,12 @@ public class Scene_Info : MonoBehaviour
     private void DebugList()
     {
         EnsureModifiers();
-        var sb = new System.Text.StringBuilder($"{modifiers.Count} modifier đang bật:");
-        for (int i = 0; i < modifiers.Count; i++)
-            sb.Append($"\n- [{sources[i]}] {(modifiers[i] != null ? modifiers[i].DisplayName : "null")}");
+        var sb = new System.Text.StringBuilder($"{entries.Count} dòng modifier đang bật:");
+        foreach (Active_Scene_Modifier e in entries)
+            sb.Append($"\n- [{e.Source}] {(e.Modifier != null ? e.Modifier.DisplayName : "null")} x{e.Stacks} (hệ số {e.Magnitude:0.##})");
+        Scene_Rule_Values v = Values;
+        if (v != null)
+            sb.Append($"\nEXP x{v.ExpMultiplier:0.##}  Coin x{v.CoinMultiplier:0.##}  Rơi x{v.DropChanceMultiplier:0.##}/x{v.DropCountMultiplier:0.##}  Tier +{v.TierOffset}  Level {v.Level}");
         Debug.Log(sb.ToString(), this);
     }
 #endif

@@ -1,4 +1,4 @@
-﻿using UnityEngine;
+using UnityEngine;
 
 public enum Scene_Spawn_Mode { BossRush = 0, Farming = 1 }
 
@@ -18,7 +18,7 @@ public class Encounter_Profile : ScriptableObject
     public float AnchorRadius => anchorRadius;
     public float MinPlayerDistance => minPlayerDistance;
 
-    public int MaxAlive(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(maxAlive * (v != null ? v.maxAliveMultiplier : 1f)));
-    public float SpawnInterval(Scene_Rule_Values v) => Mathf.Max(0.05f, spawnInterval * (v != null ? v.spawnIntervalMultiplier : 1f));
-    public int KillQuota(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(killQuota * (v != null ? v.killQuotaMultiplier : 1f)));
+    public int MaxAlive(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(maxAlive * (v != null ? v.MaxAliveMultiplier : 1f)));
+    public float SpawnInterval(Scene_Rule_Values v) => Mathf.Max(0.05f, spawnInterval * (v != null ? v.SpawnIntervalMultiplier : 1f));
+    public int KillQuota(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(killQuota * (v != null ? v.KillQuotaMultiplier : 1f)));
 }

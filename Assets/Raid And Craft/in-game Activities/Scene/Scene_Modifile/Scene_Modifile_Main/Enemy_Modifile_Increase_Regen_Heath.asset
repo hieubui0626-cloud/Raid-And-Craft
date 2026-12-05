@@ -14,23 +14,26 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierId: Enemy_Modifile_Increase_Life_Regen
   displayName: Enemy modifile Increase Life Regen
-  description: Grant increase maximum heath
+  description: Quái mới tăng hồi máu
+  kind: 0
   rollableByRank: 1
   weight: 1
   minRank: 3
-  exclusionGroup: Enemy_Buff
-  maxStacks: 1
+  exclusionGroup: 
+  maxStacks: 0
   levelOffset: 0
-  tierOffset: 0
-  expMultiplier: 1.2
-  coinMultiplier: 1
-  dropChanceMultiplier: 1
-  dropCountMultiplier: 1
-  extraFamilies: []
   enemyStatModifiers:
   - stat: 14
     modifierType: 1
-    value: 0.15
-  maxAliveMultiplier: 1
-  killQuotaMultiplier: 1
-  spawnIntervalMultiplier: 1
+    value: 0.1
+  maxAliveBonus: 0
+  killQuotaBonus: 0
+  spawnRateBonus: 0
+  addEnemyFamilies: []
+  extraMixedFamilies: 0
+  tierOffset: 0
+  expBonus: 0
+  coinBonus: 0
+  dropChanceBonus: 0
+  dropCountBonus: 0
+  extraFamilies: []

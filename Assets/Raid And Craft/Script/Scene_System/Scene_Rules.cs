@@ -78,6 +78,13 @@ public class Scene_Rules : ScriptableObject
     [Tooltip("Nhân vào số lượng rơi trong Scene này.")]
     [SerializeField, Min(0f)] private float dropCountMultiplier = 1f;
 
+    [Header("Trần phần thưởng từ modifier (phần khó không có trần)")]
+    [Tooltip("Hệ số tối đa mà modifier đẩy được cho EXP / Coin / tỉ lệ rơi / số lượng rơi (3 = tối đa x3, tức +200%). Nhân với hệ số của Scene ở trên.")]
+    [SerializeField, Min(1f)] private float maxRewardMultiplier = 3f;
+
+    [Tooltip("Tier Offset tối đa mà modifier cộng được vào tier đồ rơi của Scene.")]
+    [SerializeField, Min(0)] private int maxTierOffset = 2;
+
     [Tooltip("Hệ số riêng cho từng HẠNG quái (nhân thêm vào hệ số chung ở trên). Mặc định: boss rơi chắc hơn, nhiều hơn, thưởng nhiều hơn.")]
     [SerializeField] private List<Rank_Rule> rankRules = new List<Rank_Rule>
     {
@@ -106,6 +113,8 @@ public class Scene_Rules : ScriptableObject
     public bool ResetWhenCleared => resetWhenCleared;
     public float DropChanceMultiplier => dropChanceMultiplier;
     public float DropCountMultiplier => dropCountMultiplier;
+    public float MaxRewardMultiplier => Mathf.Max(1f, maxRewardMultiplier);
+    public int MaxTierOffset => Mathf.Max(0, maxTierOffset);
     public IReadOnlyList<Scene_Family_Entry> MaterialFamilies => materialFamilies;
     public int LevelsPerTier => Mathf.Max(1, levelsPerTier);
     public float HigherTierChance => higherTierChance;

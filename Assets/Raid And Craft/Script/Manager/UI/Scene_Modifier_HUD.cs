@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
@@ -61,18 +61,19 @@ public class Scene_Modifier_HUD : MonoBehaviour
         sb.Clear();
         sb.Append("<b>MODIFIER CỦA SCENE</b>");
 
-        if (bound == null || bound.Modifiers.Count == 0)
+        if (bound == null || bound.Entries.Count == 0)
         {
             sb.Append("\n<color=#9A9A9A>Không có modifier</color>");
         }
         else
         {
-            foreach (Scene_Rule_Modifier m in bound.Modifiers)
+            foreach (Active_Scene_Modifier e in bound.Entries)
             {
-                if (m == null) continue;
-                sb.Append("\n\n<b>").Append(m.DisplayName).Append("</b>");
+                if (e.Modifier == null) continue;
+                sb.Append("\n\n<b>").Append(e.Modifier.DisplayName).Append("</b>");
+                if (e.Stacks > 1) sb.Append(" <color=#9A9A9A>x").Append(e.Stacks).Append("</color>");
                 lines.Clear();
-                m.GetEffectLines(lines);
+                e.Modifier.GetEffectLines(lines, e.Magnitude);
                 foreach (string l in lines) sb.Append("\n  ").Append(l);
             }
 
@@ -84,11 +85,13 @@ public class Scene_Modifier_HUD : MonoBehaviour
         if (showTotals && v != null)
         {
             sb.Append("\n\n<b>TỔNG</b>");
-            sb.Append($"\n  Level quái: {v.Level}   Tier đồ: {v.MainTier}");
-            sb.Append($"\n  EXP x{v.expMultiplier:0.##}   Coin x{v.coinMultiplier:0.##}");
-            sb.Append($"\n  Tỉ lệ rơi x{v.dropChanceMultiplier:0.##}   Số lượng rơi x{v.dropCountMultiplier:0.##}");
+            sb.Append($"\n  Level quái: {v.Level}   Tier đồ: {v.MainTier}{Cap(v.IsTierCapped)}");
+            sb.Append($"\n  EXP x{v.ExpMultiplier:0.##}{Cap(v.IsRewardCapped(v.expBonus))}   Coin x{v.CoinMultiplier:0.##}{Cap(v.IsRewardCapped(v.coinBonus))}");
+            sb.Append($"\n  Tỉ lệ rơi x{v.DropChanceMultiplier:0.##}{Cap(v.IsRewardCapped(v.dropChanceBonus))}   Số lượng rơi x{v.DropCountMultiplier:0.##}{Cap(v.IsRewardCapped(v.dropCountBonus))}");
         }
 
         text.text = sb.ToString();
     }
+
+    private static string Cap(bool capped) => capped ? " <color=#9A9A9A>(trần)</color>" : "";
 }

@@ -15,3 +15,13 @@ MonoBehaviour:
   modifiers:
   - {fileID: 11400000, guid: 717eacc38aff375459806751ad865fac, type: 2}
   - {fileID: 11400000, guid: 6afaaf8848026364c933b0218bbd1ec4, type: 2}
+  - {fileID: 11400000, guid: 88a580b34f6b4ae2a2a7679586547524, type: 2}
+  - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+  rankTiers:
+  - fromRank: 1
+    scale: 1
+  - fromRank: 5
+    scale: 1.5
+  - fromRank: 10
+    scale: 2
+  stackWeightDecay: 0.8
