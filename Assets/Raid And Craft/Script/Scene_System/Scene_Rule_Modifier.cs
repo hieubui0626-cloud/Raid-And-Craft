@@ -60,12 +60,18 @@ public abstract class Scene_Rule_Modifier : ScriptableObject
     /// </summary>
     public virtual void GetEffectLines(List<string> hard, List<string> reward, float magnitude, Scene_Rule_Values values = null) { }
 
-    /// <summary>Ghi chú "(trần xN)" khi tổng bonus loại này đã chạm trần thưởng của Scene.</summary>
-    protected static string CapNote(Scene_Rule_Values values, float totalBonus)
+    /// <summary>
+    /// Mọi phần thưởng của modifier này đã chạm trần của Scene chưa. Modifier Reward đã chạm trần thì không được bốc thêm stack.
+    /// Mặc định false (lớp con ghi đè).
+    /// </summary>
+    public virtual bool IsRewardCapped(Scene_Rule_Values values) => false;
+
+    /// <summary>Bonus hiển thị: kẹp ở trần thưởng của Scene và gắn " MAX" khi chạm trần.</summary>
+    protected static string CappedBonus(float lineBonus, float totalBonus, string label, Scene_Rule_Values values)
     {
-        return values != null && values.IsRewardCapped(totalBonus)
-            ? $" <color=#9A9A9A>(trần x{values.Base.MaxRewardMultiplier:0.##})</color>"
-            : "";
+        if (values == null || !values.IsRewardCapped(totalBonus)) return Bonus(lineBonus, label);
+        float capBonus = values.Base.MaxRewardMultiplier - 1f;
+        return Bonus(Mathf.Min(lineBonus, capBonus), label) + " <b>MAX</b>";
     }
 
     /// <summary>"+10% EXP" từ một bonus dạng 0.1.</summary>

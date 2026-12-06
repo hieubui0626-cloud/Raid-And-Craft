@@ -106,5 +106,5 @@ public class Scene_Modifier_HUD : MonoBehaviour
         }
     }
 
-    private static string Cap(bool capped) => capped ? " <color=#9A9A9A>(trần)</color>" : "";
+    private static string Cap(bool capped) => capped ? " <b>MAX</b>" : "";
 }

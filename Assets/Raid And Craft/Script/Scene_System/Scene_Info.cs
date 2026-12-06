@@ -156,7 +156,7 @@ public class Scene_Info : MonoBehaviour
         }
 
         EnsureModifiers();
-        Scene_Rule_Modifier picked = modifierDatabase.RollForRank(rank, kind, entries);
+        Scene_Rule_Modifier picked = modifierDatabase.RollForRank(rank, kind, entries, Values);
         if (picked != null) AddModifier(picked, Scene_Modifier_Source.Rank, modifierDatabase.ScaleForRank(rank));
         return picked;
     }

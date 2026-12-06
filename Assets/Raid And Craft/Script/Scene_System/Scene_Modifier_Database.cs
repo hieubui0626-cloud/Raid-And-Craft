@@ -60,9 +60,9 @@ public class Scene_Modifier_Database : ScriptableObject
 
     /// <summary>
     /// Bốc 1 modifier loại <paramref name="kind"/> cho Rank này. Bỏ qua: không Rollable, khác loại, chưa đủ MinRank, Weight = 0,
-    /// đã đủ MaxStacks (0 = không giới hạn), hoặc một modifier KHÁC cùng ExclusionGroup đang bật. Null nếu không còn món hợp lệ.
+    /// đã đủ MaxStacks (0 = không giới hạn), một modifier KHÁC cùng ExclusionGroup đang bật, hoặc modifier Reward đã chạm trần của Scene. Null nếu không còn món hợp lệ.
     /// </summary>
-    public Scene_Rule_Modifier RollForRank(int rank, Scene_Modifier_Kind kind, IReadOnlyList<Active_Scene_Modifier> current)
+    public Scene_Rule_Modifier RollForRank(int rank, Scene_Modifier_Kind kind, IReadOnlyList<Active_Scene_Modifier> current, Scene_Rule_Values values = null)
     {
         candidates.Clear();
         candidateWeights.Clear();
@@ -72,6 +72,7 @@ public class Scene_Modifier_Database : ScriptableObject
         {
             if (m == null || !m.RollableByRank || m.Kind != kind || m.Weight <= 0f || rank < m.MinRank) continue;
             if (!IsAllowed(m, current, out int stacks)) continue;
+            if (m.Kind == Scene_Modifier_Kind.Reward && m.IsRewardCapped(values)) continue; // thưởng đã chạm trần: không bốc thêm
 
             float w = m.Weight * Mathf.Pow(stackWeightDecay, stacks);
             candidates.Add(m);

@@ -73,13 +73,30 @@ public class Basic_Scene_Rule_Modifier : Scene_Rule_Modifier
 
         int tier = Mathf.RoundToInt(tierOffset * magnitude);
         if (tier != 0)
-            reward.Add($"{(tier > 0 ? "+" : "")}{tier} Tier đồ rơi" +
-                (values != null && values.IsTierCapped ? $" <color=#9A9A9A>(trần +{values.Base.MaxTierOffset})</color>" : ""));
-        if (expBonus != 0f) reward.Add(Bonus(expBonus * magnitude, "EXP") + CapNote(values, values != null ? values.expBonus : 0f));
-        if (coinBonus != 0f) reward.Add(Bonus(coinBonus * magnitude, "Coin") + CapNote(values, values != null ? values.coinBonus : 0f));
-        if (dropChanceBonus != 0f) reward.Add(Bonus(dropChanceBonus * magnitude, "tỉ lệ rơi") + CapNote(values, values != null ? values.dropChanceBonus : 0f));
-        if (dropCountBonus != 0f) reward.Add(Bonus(dropCountBonus * magnitude, "số lượng rơi") + CapNote(values, values != null ? values.dropCountBonus : 0f));
+        {
+            bool tierCapped = values != null && values.IsTierCapped;
+            int shown = tierCapped ? Mathf.Min(tier, values.Base.MaxTierOffset) : tier;
+            reward.Add($"{(shown > 0 ? "+" : "")}{shown} Tier đồ rơi" + (tierCapped ? " <b>MAX</b>" : ""));
+        }
+        if (expBonus != 0f) reward.Add(CappedBonus(expBonus * magnitude, values != null ? values.expBonus : 0f, "EXP", values));
+        if (coinBonus != 0f) reward.Add(CappedBonus(coinBonus * magnitude, values != null ? values.coinBonus : 0f, "Coin", values));
+        if (dropChanceBonus != 0f) reward.Add(CappedBonus(dropChanceBonus * magnitude, values != null ? values.dropChanceBonus : 0f, "tỉ lệ rơi", values));
+        if (dropCountBonus != 0f) reward.Add(CappedBonus(dropCountBonus * magnitude, values != null ? values.dropCountBonus : 0f, "số lượng rơi", values));
         foreach (Scene_Family_Entry f in extraFamilies)
             if (f.family != null) reward.Add($"Thêm nguyên liệu: {f.family.name}");
+    }
+
+    /// <summary>Mọi dòng thưởng (bonus, tier) đều đã chạm trần; họ nguyên liệu tính là đủ khi đã có trong Scene. Không có dòng thưởng = false.</summary>
+    public override bool IsRewardCapped(Scene_Rule_Values values)
+    {
+        if (values == null || !HasReward) return false;
+        if (tierOffset > 0 && !values.IsTierCapped) return false;
+        if (expBonus > 0f && !values.IsRewardCapped(values.expBonus)) return false;
+        if (coinBonus > 0f && !values.IsRewardCapped(values.coinBonus)) return false;
+        if (dropChanceBonus > 0f && !values.IsRewardCapped(values.dropChanceBonus)) return false;
+        if (dropCountBonus > 0f && !values.IsRewardCapped(values.dropCountBonus)) return false;
+        foreach (Scene_Family_Entry f in extraFamilies)
+            if (f.family != null && !values.extraFamilies.Exists(x => x.family == f.family)) return false;
+        return true;
     }
 }
