@@ -59,27 +59,27 @@ public class Basic_Scene_Rule_Modifier : Scene_Rule_Modifier
     public override bool HasReward =>
         tierOffset > 0 || extraFamilies.Count > 0 || expBonus > 0f || coinBonus > 0f || dropChanceBonus > 0f || dropCountBonus > 0f;
 
-    public override void GetEffectLines(List<string> lines, float magnitude)
+    public override void GetEffectLines(List<string> hard, List<string> reward, float magnitude, Scene_Rule_Values values = null)
     {
-        const string hard = "<color=#FF7A6B>", reward = "<color=#F2C94C>", end = "</color>";
-
         int level = Mathf.RoundToInt(levelOffset * magnitude);
-        if (level != 0) lines.Add($"{hard}{(level > 0 ? "+" : "")}{level} Level quái{end}");
+        if (level != 0) hard.Add($"{(level > 0 ? "+" : "")}{level} Level quái");
         foreach (Stat_Modifier_Entry e in enemyStatModifiers)
-            lines.Add($"{hard}Quái: {FormatStat(new Stat_Modifier_Entry { stat = e.stat, modifierType = e.modifierType, value = e.value * magnitude })}{end}");
-        if (maxAliveBonus != 0f) lines.Add($"{hard}{Bonus(maxAliveBonus * magnitude, "số quái cùng lúc")}{end}");
-        if (killQuotaBonus != 0f) lines.Add($"{hard}{Bonus(killQuotaBonus * magnitude, "kill cần để gọi boss")}{end}");
-        if (spawnRateBonus != 0f) lines.Add($"{hard}{Bonus(spawnRateBonus * magnitude, "tốc độ spawn")}{end}");
-        foreach (var f in addEnemyFamilies) if (f.family != null) lines.Add($"{hard}Thêm quái: {f.family.DisplayName}{end}");
-        if (extraMixedFamilies > 0) lines.Add($"{hard}+{extraMixedFamilies} family trộn mỗi Rank{end}");
+            hard.Add($"Quái: {FormatStat(new Stat_Modifier_Entry { stat = e.stat, modifierType = e.modifierType, value = e.value * magnitude })}");
+        if (maxAliveBonus != 0f) hard.Add(Bonus(maxAliveBonus * magnitude, "số quái cùng lúc"));
+        if (killQuotaBonus != 0f) hard.Add(Bonus(killQuotaBonus * magnitude, "kill cần để gọi boss"));
+        if (spawnRateBonus != 0f) hard.Add(Bonus(spawnRateBonus * magnitude, "tốc độ spawn"));
+        foreach (var f in addEnemyFamilies) if (f.family != null) hard.Add($"Thêm quái: {f.family.DisplayName}");
+        if (extraMixedFamilies > 0) hard.Add($"+{extraMixedFamilies} family trộn mỗi Rank");
 
         int tier = Mathf.RoundToInt(tierOffset * magnitude);
-        if (tier != 0) lines.Add($"{reward}{(tier > 0 ? "+" : "")}{tier} Tier đồ rơi{end}");
-        if (expBonus != 0f) lines.Add($"{reward}{Bonus(expBonus * magnitude, "EXP")}{end}");
-        if (coinBonus != 0f) lines.Add($"{reward}{Bonus(coinBonus * magnitude, "Coin")}{end}");
-        if (dropChanceBonus != 0f) lines.Add($"{reward}{Bonus(dropChanceBonus * magnitude, "tỉ lệ rơi")}{end}");
-        if (dropCountBonus != 0f) lines.Add($"{reward}{Bonus(dropCountBonus * magnitude, "số lượng rơi")}{end}");
+        if (tier != 0)
+            reward.Add($"{(tier > 0 ? "+" : "")}{tier} Tier đồ rơi" +
+                (values != null && values.IsTierCapped ? $" <color=#9A9A9A>(trần +{values.Base.MaxTierOffset})</color>" : ""));
+        if (expBonus != 0f) reward.Add(Bonus(expBonus * magnitude, "EXP") + CapNote(values, values != null ? values.expBonus : 0f));
+        if (coinBonus != 0f) reward.Add(Bonus(coinBonus * magnitude, "Coin") + CapNote(values, values != null ? values.coinBonus : 0f));
+        if (dropChanceBonus != 0f) reward.Add(Bonus(dropChanceBonus * magnitude, "tỉ lệ rơi") + CapNote(values, values != null ? values.dropChanceBonus : 0f));
+        if (dropCountBonus != 0f) reward.Add(Bonus(dropCountBonus * magnitude, "số lượng rơi") + CapNote(values, values != null ? values.dropCountBonus : 0f));
         foreach (Scene_Family_Entry f in extraFamilies)
-            if (f.family != null) lines.Add($"{reward}Thêm nguyên liệu: {f.family.name}{end}");
+            if (f.family != null) reward.Add($"Thêm nguyên liệu: {f.family.name}");
     }
 }

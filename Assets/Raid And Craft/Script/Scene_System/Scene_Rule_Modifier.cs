@@ -54,10 +54,19 @@ public abstract class Scene_Rule_Modifier : ScriptableObject
     /// <summary>Áp đúng 1 stack hệ số 1 (tooltip World Map, code cũ).</summary>
     public void Apply(Scene_Rule_Values values) => Apply(values, 1f);
 
-    /// <summary>Các dòng mô tả hiệu ứng (đã nhân magnitude) để hiện trên UI. Lớp con ghi đè.</summary>
-    public virtual void GetEffectLines(List<string> lines, float magnitude) { }
+    /// <summary>
+    /// Các dòng mô tả hiệu ứng (đã nhân magnitude), tách phần khó và phần thưởng để UI xếp thành cụm.
+    /// values (có thể null): quy chế hiện tại, để ghi chú dòng thưởng đã chạm trần của Scene.
+    /// </summary>
+    public virtual void GetEffectLines(List<string> hard, List<string> reward, float magnitude, Scene_Rule_Values values = null) { }
 
-    public void GetEffectLines(List<string> lines) => GetEffectLines(lines, 1f);
+    /// <summary>Ghi chú "(trần xN)" khi tổng bonus loại này đã chạm trần thưởng của Scene.</summary>
+    protected static string CapNote(Scene_Rule_Values values, float totalBonus)
+    {
+        return values != null && values.IsRewardCapped(totalBonus)
+            ? $" <color=#9A9A9A>(trần x{values.Base.MaxRewardMultiplier:0.##})</color>"
+            : "";
+    }
 
     /// <summary>"+10% EXP" từ một bonus dạng 0.1.</summary>
     protected static string Bonus(float bonus, string label)
