@@ -92,11 +92,8 @@ public class Farming_HUD : MonoBehaviour
 
             if (bound.Phase == Farming_Phase.Hunting)
                 sb.Append("\nKills ").Append(bound.Kills).Append(" / ").Append(bound.KillQuota);
-            else if (boss != null)
-                sb.Append("\n<color=#FF5A4A>BOSS</color> ").Append(CleanName(boss.name))
-                  .Append("\nHP ").Append(boss.CurrentHealth.ToString("0")).Append(" / ").Append(boss.MaxHealth.ToString("0"));
             else
-                sb.Append("\n<color=#FF5A4A>BOSS incoming...</color>");
+                sb.Append(boss != null ? "\n<color=#FF5A4A>BOSS</color>" : "\n<color=#FF5A4A>BOSS incoming...</color>");
 
             statusText.text = sb.ToString();
         }
