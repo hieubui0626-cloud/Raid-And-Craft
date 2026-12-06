@@ -1,11 +1,18 @@
-using UnityEngine;
 using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>Loại modifier: lên Rank bốc 1 Difficulty + 1 Reward. Mixed (vừa khó vừa thưởng) không bốc theo Rank: dùng cho Starting, relic, modifier đặc biệt.</summary>
+public enum Scene_Modifier_Kind
+{
+    Difficulty = 0,
+    Reward = 1,
+    Mixed = 2,
+}
 
 /// <summary>
-/// KHOẢNG TRỐNG cho map modifier. Mỗi modifier là một asset ScriptableObject chỉnh Scene_Rule_Values
-/// (level, tier, hệ số EXP/Coin/rơi đồ, thêm họ nguyên liệu...). Scene_Info giữ danh sách modifier đang bật
-/// (khai báo sẵn trong Inspector hoặc thêm lúc chạy: Scene_Info.Active.AddModifier(...)), ví dụ khi Player dùng "bản đồ" có modifier.
-/// Muốn kiểu modifier mới: kế thừa lớp này, ghi đè Apply. Modifier nên chỉ NHÂN hệ số / CỘNG offset để thứ tự áp không quan trọng.
+/// Map modifier: asset ScriptableObject chỉnh Scene_Rule_Values. Scene_Info giữ danh sách modifier đang bật kèm số stack.
+/// CỘNG DỒN: mọi hệ số đều CỘNG (+10% mỗi stack), không nhân. Magnitude = tổng hệ số các stack (mỗi stack chốt hệ số theo bậc Rank lúc bốc;
+/// stack không theo Rank = 1). Muốn kiểu modifier mới: kế thừa lớp này, ghi đè Apply(values, magnitude).
 /// </summary>
 public abstract class Scene_Rule_Modifier : ScriptableObject
 {
@@ -14,37 +21,63 @@ public abstract class Scene_Rule_Modifier : ScriptableObject
     [SerializeField] private string displayName = "Modifier";
     [TextArea, SerializeField] private string description;
 
+    [Tooltip("Difficulty / Reward: được bốc khi lên Rank (mỗi Rank 1 dòng mỗi loại). Mixed: không bốc theo Rank.")]
+    [SerializeField] private Scene_Modifier_Kind kind = Scene_Modifier_Kind.Mixed;
+
     [Header("Bốc ngẫu nhiên theo Rank (Farming)")]
     [SerializeField] private bool rollableByRank;
     [SerializeField, Min(0f)] private float weight = 1f;
     [SerializeField, Min(1)] private int minRank = 1;
-    [Tooltip("Hai modifier cùng nhóm không cùng xuất hiện. Để trống = không có nhóm.")]
+    [Tooltip("Hai modifier KHÁC nhau cùng nhóm không cùng xuất hiện (mỗi cái vẫn tự cộng dồn). Để trống = không có nhóm.")]
     [SerializeField] private string exclusionGroup;
-    [Tooltip("Số lần tối đa được cộng dồn trong một lượt.")]
-    [SerializeField, Min(1)] private int maxStacks = 1;
+    [Tooltip("Số stack tối đa trong một lượt. 0 = không giới hạn.")]
+    [SerializeField, Min(0)] private int maxStacks = 0;
 
     public string ModifierId => string.IsNullOrEmpty(modifierId) ? name : modifierId;
     public string DisplayName => displayName;
     public string Description => description;
-    public bool RollableByRank => rollableByRank;
+    public Scene_Modifier_Kind Kind => kind;
+    public bool RollableByRank => rollableByRank && kind != Scene_Modifier_Kind.Mixed;
     public float Weight => weight;
     public int MinRank => minRank;
     public string ExclusionGroup => exclusionGroup;
     public int MaxStacks => maxStacks;
 
-    /// <summary>Có làm Scene khó hơn không (dùng để kiểm tra modifier bốc ngẫu nhiên).</summary>
+    /// <summary>Có làm Scene khó hơn không.</summary>
     public virtual bool HasDifficulty => false;
     /// <summary>Có tăng thưởng không.</summary>
     public virtual bool HasReward => false;
 
-    public abstract void Apply(Scene_Rule_Values values);
+    /// <summary>Áp modifier với tổng hệ số các stack (1 stack thường = 1).</summary>
+    public abstract void Apply(Scene_Rule_Values values, float magnitude);
 
-    /// <summary>Các dòng mô tả hiệu ứng để hiện trên UI. Lớp con ghi đè.</summary>
-    public virtual void GetEffectLines(List<string> lines) { }
+    /// <summary>Áp đúng 1 stack hệ số 1 (tooltip World Map, code cũ).</summary>
+    public void Apply(Scene_Rule_Values values) => Apply(values, 1f);
 
-    protected static string Percent(float multiplier, string label)
+    /// <summary>
+    /// Các dòng mô tả hiệu ứng (đã nhân magnitude), tách phần khó và phần thưởng để UI xếp thành cụm.
+    /// values (có thể null): quy chế hiện tại, để ghi chú dòng thưởng đã chạm trần của Scene.
+    /// </summary>
+    public virtual void GetEffectLines(List<string> hard, List<string> reward, float magnitude, Scene_Rule_Values values = null) { }
+
+    /// <summary>
+    /// Mọi phần thưởng của modifier này đã chạm trần của Scene chưa. Modifier Reward đã chạm trần thì không được bốc thêm stack.
+    /// Mặc định false (lớp con ghi đè).
+    /// </summary>
+    public virtual bool IsRewardCapped(Scene_Rule_Values values) => false;
+
+    /// <summary>Bonus hiển thị: kẹp ở trần thưởng của Scene và gắn " MAX" khi chạm trần.</summary>
+    protected static string CappedBonus(float lineBonus, float totalBonus, string label, Scene_Rule_Values values)
     {
-        float p = (multiplier - 1f) * 100f;
+        if (values == null || !values.IsRewardCapped(totalBonus)) return Bonus(lineBonus, label);
+        float capBonus = values.Base.MaxRewardMultiplier - 1f;
+        return Bonus(Mathf.Min(lineBonus, capBonus), label) + " <b>MAX</b>";
+    }
+
+    /// <summary>"+10% EXP" từ một bonus dạng 0.1.</summary>
+    protected static string Bonus(float bonus, string label)
+    {
+        float p = bonus * 100f;
         return $"{(p >= 0 ? "+" : "")}{p:0.##}% {label}";
     }
 
@@ -62,8 +95,12 @@ public abstract class Scene_Rule_Modifier : ScriptableObject
 #if UNITY_EDITOR
     protected virtual void OnValidate()
     {
-        if (rollableByRank && !(HasDifficulty && HasReward))
-            Debug.LogWarning($"{name}: modifier bốc theo Rank phải có cả phần khó lẫn phần thưởng.", this);
+        if (rollableByRank && kind == Scene_Modifier_Kind.Mixed)
+            Debug.LogWarning($"{name}: modifier Mixed không bốc theo Rank. Đổi Kind sang Difficulty hoặc Reward, hoặc bỏ tích Rollable By Rank.", this);
+        if (kind == Scene_Modifier_Kind.Difficulty && HasReward)
+            Debug.LogWarning($"{name}: Kind = Difficulty nhưng có phần thưởng (phần thưởng sẽ vẫn được áp).", this);
+        if (kind == Scene_Modifier_Kind.Reward && HasDifficulty)
+            Debug.LogWarning($"{name}: Kind = Reward nhưng có phần khó (phần khó sẽ vẫn được áp).", this);
     }
 #endif
 }
