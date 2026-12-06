@@ -100,8 +100,9 @@ public class Farming_HUD : MonoBehaviour
 
         if (killFill != null)
         {
+            // Máu boss nằm ở Boss_Health_Bar_UI; thanh kill giữ đầy trong lúc đánh boss.
             killFill.fillAmount = bound.Phase == Farming_Phase.Boss
-                ? (boss != null && boss.MaxHealth > 0f ? boss.CurrentHealth / boss.MaxHealth : 1f)
+                ? 1f
                 : (bound.KillQuota > 0 ? Mathf.Clamp01((float)bound.Kills / bound.KillQuota) : 0f);
         }
 
