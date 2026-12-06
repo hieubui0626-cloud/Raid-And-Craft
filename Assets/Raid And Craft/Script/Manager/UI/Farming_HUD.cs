@@ -1,5 +1,6 @@
 using TMPro;
 using UnityEngine;
+using UnityEngine.Events;
 using UnityEngine.UI;
 
 /// <summary>
@@ -21,6 +22,12 @@ public class Farming_HUD : MonoBehaviour
     [SerializeField] private CanvasGroup announceGroup;
     [SerializeField, Min(0.1f)] private float announceDuration = 2.5f;
     [SerializeField, Min(0.01f)] private float announceFade = 0.5f;
+
+    [Header("Hook cho VFX / âm thanh (kéo thả trong Inspector, không cần code)")]
+    [Tooltip("Gọi khi lên Rank (tham số: Rank mới). Ví dụ: ParticleSystem.Play, Animator.SetTrigger, AudioSource.Play.")]
+    [SerializeField] private UnityEvent<int> onRankUp = new UnityEvent<int>();
+    [Tooltip("Gọi khi boss Farming xuất hiện.")]
+    [SerializeField] private UnityEvent onBossSpawned = new UnityEvent();
 
     private CanvasGroup group;
     private Scene_Spawn_Director bound;
@@ -123,6 +130,7 @@ public class Farming_HUD : MonoBehaviour
     private void HandleBossSpawned(Character_Stats boss, int rank)
     {
         Announce($"<color=#FF5A4A>BOSS</color>\n<size=60%>{CleanName(boss.name)}</size>");
+        onBossSpawned.Invoke();
     }
 
     private void HandleRankUp(int rank, Scene_Rule_Modifier difficulty, Scene_Rule_Modifier reward)
@@ -131,6 +139,7 @@ public class Farming_HUD : MonoBehaviour
         if (difficulty != null) mods += $"<color=#FF7A6B>{difficulty.DisplayName}</color>";
         if (reward != null) mods += (mods.Length > 0 ? "\n" : "") + $"<color=#F2C94C>{reward.DisplayName}</color>";
         Announce($"RANK {rank}" + (mods.Length > 0 ? $"\n<size=50%>{mods}</size>" : ""));
+        onRankUp.Invoke(rank);
     }
 
     private void Announce(string message)
