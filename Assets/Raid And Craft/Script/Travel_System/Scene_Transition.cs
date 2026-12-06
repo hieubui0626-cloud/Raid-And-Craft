@@ -82,6 +82,9 @@ public static class Scene_Transition
             return false;
         }
 
+        // Rời Scene Farming: chốt túi lượt trước khi lưu (chết thì túi đã bị xoá trước đó).
+        if (Run_Loot_Bag.IsActive) Run_Loot_Bag.CommitAndClose(null);
+
         if (Save_Manager.Instance != null) Save_Manager.Instance.SaveNow();
 
         // freshStart: Scene đích bắt đầu lượt MỚI (quái hồi sinh đầy đủ) dù chưa tới hạn reset. Làm sau khi lưu để save vẫn giữ trạng thái cũ nếu bị lỗi giữa chừng.
@@ -124,6 +127,7 @@ public static class Scene_Transition
         }
 
         Time.timeScale = 1f;
+        if (Run_Loot_Bag.IsActive) Run_Loot_Bag.CommitAndClose(null);
         manager.SaveNow();
 
         hasPending = false;

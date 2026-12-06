@@ -37,6 +37,12 @@ public class World_Item : MonoBehaviour, IWorld_Interactable
     /// <summary>Món trang bị cụ thể (null với vật phẩm xếp chồng).</summary>
     public Item_Instance Instance { get; private set; }
 
+    /// <summary>
+    /// Rank Farming lúc quái rơi món này (Enemy_Reward đặt). 0 = không thuộc lượt (thả từ Inventory, đặt sẵn trong Scene...).
+    /// Nhặt món của Rank đang dở thì vào Run_Loot_Bag; món của Rank đã hoàn thành (gồm loot boss) vào thẳng Inventory.
+    /// </summary>
+    public int RunRank { get; set; }
+
     public Vector3 Position => transform.position;
     public float InteractRange => pickupRange;
 
@@ -85,6 +91,15 @@ public class World_Item : MonoBehaviour, IWorld_Interactable
     {
         EnsureSetup();
         if (inventory == null || item == null) return false;
+
+        // Farming: đồ của Rank đang dở vào túi lượt (chưa chốt).
+        Scene_Spawn_Director director = Scene_Spawn_Director.Active;
+        if (RunRank > 0 && Run_Loot_Bag.IsActive && director != null && RunRank >= director.CurrentRank)
+        {
+            Run_Loot_Bag.AddItem(item, count, Instance);
+            Destroy(gameObject);
+            return true;
+        }
 
         if (Instance != null)
         {

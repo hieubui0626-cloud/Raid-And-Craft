@@ -105,8 +105,12 @@ public class Enemy_Reward : MonoBehaviour
             if (rules != null) coin = rules.ScaleCoin(coin, rank);
             if (coin > 0)
             {
-                var wallet = receiver.GetComponent<Player_Wallet>();
-                if (wallet != null) wallet.Add(coin);
+                if (Run_Loot_Bag.IsActive) Run_Loot_Bag.AddCoins(coin); // Farming: Coin vào túi lượt, chốt khi lên Rank / rời Scene
+                else
+                {
+                    var wallet = receiver.GetComponent<Player_Wallet>();
+                    if (wallet != null) wallet.Add(coin);
+                }
             }
         }
 
@@ -163,7 +167,8 @@ public class Enemy_Reward : MonoBehaviour
             if (NavMesh.SamplePosition(position, out NavMeshHit hit, 3f, NavMesh.AllAreas)) position = hit.position;
             else position = transform.position;
 
-            World_Item.Spawn(drop.item, drop.count, null, position);
+            World_Item spawned = World_Item.Spawn(drop.item, drop.count, null, position);
+            if (spawned != null && Scene_Spawn_Director.IsFarming) spawned.RunRank = Scene_Spawn_Director.Active.CurrentRank;
         }
 
         DropBuffer.Clear();
