@@ -3,9 +3,10 @@ using UnityEngine;
 using UnityEngine.UI;
 
 /// <summary>
-/// HUD vòng Farming: Rank, family đang chơi, kill / Kill Quota (hoặc tên boss khi đánh boss), và thông báo ngắn khi boss xuất hiện / lên Rank.
-/// Gắn lên Panel HUD (cần CanvasGroup). Scene không phải Farming thì tự ẩn.
-/// - Status Text: 2 dòng trạng thái. Kill Fill (tuỳ chọn): Image kiểu Filled để làm thanh kill.
+/// HUD mục tiêu của Scene, mỗi thông tin một dòng (dọc).
+/// Farming: Rank, family, kill / Kill Quota (hoặc boss + máu boss), thông báo khi boss xuất hiện / lên Rank.
+/// Boss Rush: "Boss 0 / N" (N = số điểm spawn boss). Scene không có mục tiêu thì tự ẩn. Gắn lên Panel HUD (cần CanvasGroup).
+/// - Status Text: các dòng trạng thái (căn lề tuỳ chỉnh trong TMP). Kill Fill (tuỳ chọn): Image kiểu Filled để làm thanh kill.
 /// - Announce Text + Announce Group (tuỳ chọn): chữ lớn giữa màn hình, tự mờ dần.
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
@@ -38,9 +39,8 @@ public class Farming_HUD : MonoBehaviour
     {
         if (bound != Scene_Spawn_Director.Active) Bind(Scene_Spawn_Director.Active);
 
-        bool farming = Scene_Spawn_Director.IsFarming && bound != null;
-        group.alpha = farming ? 1f : 0f;
-        if (farming) Refresh();
+        bool visible = Scene_Spawn_Director.IsFarming && bound != null ? RefreshFarming() : RefreshBossRush();
+        group.alpha = visible ? 1f : 0f;
 
         if (announceGroup != null)
         {
@@ -66,38 +66,52 @@ public class Farming_HUD : MonoBehaviour
         }
     }
 
-    private void Refresh()
+    /// <summary>Farming, mỗi thông tin một dòng: Rank / family / kill (hoặc boss + máu boss).</summary>
+    private bool RefreshFarming()
     {
+        Character_Stats boss = bound.Phase == Farming_Phase.Boss ? bound.Boss : null;
+
         if (statusText != null)
         {
-            string line2;
-            if (bound.Phase == Farming_Phase.Boss)
-            {
-                Character_Stats boss = bound.Boss;
-                line2 = boss != null
-                    ? $"<color=#FF5A4A>BOSS</color> {CleanName(boss.name)}  {boss.CurrentHealth:0}/{boss.MaxHealth:0}"
-                    : "<color=#FF5A4A>BOSS incoming...</color>";
-            }
-            else
-            {
-                line2 = $"Kills {bound.Kills} / {bound.KillQuota}";
-            }
+            var sb = new System.Text.StringBuilder();
+            sb.Append("<b>RANK ").Append(bound.CurrentRank).Append("</b>");
+            sb.Append("\n<color=#9A9A9A>").Append(bound.CurrentPool.DisplayName).Append("</color>");
 
-            statusText.text = $"<b>RANK {bound.CurrentRank}</b>  <color=#9A9A9A>{bound.CurrentPool.DisplayName}</color>\n{line2}";
+            if (bound.Phase == Farming_Phase.Hunting)
+                sb.Append("\nKills ").Append(bound.Kills).Append(" / ").Append(bound.KillQuota);
+            else if (boss != null)
+                sb.Append("\n<color=#FF5A4A>BOSS</color> ").Append(CleanName(boss.name))
+                  .Append("\nHP ").Append(boss.CurrentHealth.ToString("0")).Append(" / ").Append(boss.MaxHealth.ToString("0"));
+            else
+                sb.Append("\n<color=#FF5A4A>BOSS incoming...</color>");
+
+            statusText.text = sb.ToString();
         }
 
         if (killFill != null)
         {
-            if (bound.Phase == Farming_Phase.Boss)
-            {
-                Character_Stats boss = bound.Boss;
-                killFill.fillAmount = boss != null && boss.MaxHealth > 0f ? boss.CurrentHealth / boss.MaxHealth : 1f;
-            }
-            else
-            {
-                killFill.fillAmount = bound.KillQuota > 0 ? Mathf.Clamp01((float)bound.Kills / bound.KillQuota) : 0f;
-            }
+            killFill.fillAmount = bound.Phase == Farming_Phase.Boss
+                ? (boss != null && boss.MaxHealth > 0f ? boss.CurrentHealth / boss.MaxHealth : 1f)
+                : (bound.KillQuota > 0 ? Mathf.Clamp01((float)bound.Kills / bound.KillQuota) : 0f);
         }
+
+        return true;
+    }
+
+    /// <summary>Boss Rush: số boss đã hạ / tổng boss của Scene. Scene không có boss thì ẩn.</summary>
+    private bool RefreshBossRush()
+    {
+        Enemy_Spawn_Point.CountBosses(out int killed, out int total);
+        if (total == 0) return false;
+
+        if (statusText != null)
+        {
+            string color = killed >= total ? "#7CD67C" : "#FFFFFF";
+            statusText.text = $"<color={color}>Boss {killed} / {total}</color>";
+        }
+
+        if (killFill != null) killFill.fillAmount = Mathf.Clamp01((float)killed / total);
+        return true;
     }
 
     private void HandleBossSpawned(Character_Stats boss, int rank)

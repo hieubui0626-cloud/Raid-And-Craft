@@ -307,7 +307,7 @@ public class Scene_Spawn_Director : MonoBehaviour
     private void OnGUI()
     {
         if (!showDebugLabel) return;
-        GUI.Label(new Rect(10, 10, 600, 22), $"[{mode}] Rank {CurrentRank}  Phase {Phase}  Family: {CurrentPool.DisplayName}" +
+        GUI.Label(new Rect(10, 10, 600, 22), $"Rank {CurrentRank}  Phase {Phase}  Family: {CurrentPool.DisplayName}" +
             (IsFarming ? $"  Kills {Kills}/{KillQuota}  Alive {AliveCount}/{MaxAlive}" : ""));
     }
 #endif

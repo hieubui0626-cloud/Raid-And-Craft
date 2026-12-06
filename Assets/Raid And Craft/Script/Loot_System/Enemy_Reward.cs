@@ -29,6 +29,8 @@ public class Enemy_Reward : MonoBehaviour
     [Tooltip("Hạng quyết định hệ số thưởng riêng của Scene (Rank_Rule trong Scene_Rules): Normal = quái thường, Boss = trùm. Scene không khai báo hạng thì hệ số bằng 1.")]
     [SerializeField] private Enemy_Rank rank = Enemy_Rank.Normal;
 
+    public Enemy_Rank Rank => rank;
+
     [Header("Kinh nghiệm")]
     [Tooltip("EXP cho người hạ gục.")]
     [SerializeField, Min(0)] private int exp = 10;

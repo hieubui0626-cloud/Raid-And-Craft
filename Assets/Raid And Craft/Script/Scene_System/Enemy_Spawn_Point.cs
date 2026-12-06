@@ -38,6 +38,27 @@ public class Enemy_Spawn_Point : MonoBehaviour
         ? $"{name}@{Mathf.RoundToInt(transform.position.x)},{Mathf.RoundToInt(transform.position.y)},{Mathf.RoundToInt(transform.position.z)}"
         : spawnId;
 
+    /// <summary>Điểm này là boss: Role = Boss, hoặc Role = Fixed với prefab có Enemy_Reward.Rank = Boss.</summary>
+    public bool IsBossPoint =>
+        role == Spawn_Point_Role.Boss ||
+        (role == Spawn_Point_Role.Fixed && enemyPrefab != null &&
+         enemyPrefab.TryGetComponent(out Enemy_Reward reward) && reward.Rank == Enemy_Rank.Boss);
+
+    /// <summary>Boss Rush: số boss đã hạ / tổng số điểm boss trong Scene (Farming luôn 0/0).</summary>
+    public static void CountBosses(out int killed, out int total)
+    {
+        killed = 0;
+        total = 0;
+        if (Scene_Spawn_Director.IsFarming) return;
+
+        foreach (Enemy_Spawn_Point point in All)
+        {
+            if (point == null || !point.IsBossPoint) continue;
+            total++;
+            if (Scene_State_Store.IsDead(point.Id)) killed++;
+        }
+    }
+
     /// <summary>Mọi điểm spawn trong Scene đều đã bị hạ (và Scene có ít nhất một điểm).</summary>
     public static bool AllDead()
     {
