@@ -30,6 +30,12 @@ public class Farming_HUD : MonoBehaviour
     {
         group = GetComponent<CanvasGroup>();
         group.blocksRaycasts = false;
+        if (announceGroup == group)
+        {
+            Debug.LogWarning($"[{nameof(Farming_HUD)}] Announce Group đang trỏ vào Canvas Group của chính HUD nên HUD bị ẩn khi không có thông báo. " +
+                             "Hãy gắn Canvas Group riêng lên object chứa Announce Text. Tạm bỏ hiệu ứng mờ.", this);
+            announceGroup = null;
+        }
         if (announceGroup != null) announceGroup.alpha = 0f;
     }
 
