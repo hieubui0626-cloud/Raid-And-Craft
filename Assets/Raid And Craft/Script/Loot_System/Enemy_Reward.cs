@@ -29,6 +29,18 @@ public class Enemy_Reward : MonoBehaviour
     [Tooltip("Hạng quyết định hệ số thưởng riêng của Scene (Rank_Rule trong Scene_Rules): Normal = quái thường, Boss = trùm. Scene không khai báo hạng thì hệ số bằng 1.")]
     [SerializeField] private Enemy_Rank rank = Enemy_Rank.Normal;
 
+    public Enemy_Rank Rank => rank;
+    public Character_Stats Stats => stats != null ? stats : (stats = GetComponent<Character_Stats>());
+
+    private static readonly List<Enemy_Reward> activeBosses = new List<Enemy_Reward>();
+
+    /// <summary>Mọi boss (Rank = Boss) đang có trong Scene, gồm cả boss đã chết nhưng chưa bị huỷ.</summary>
+    public static IReadOnlyList<Enemy_Reward> ActiveBosses => activeBosses;
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetBossRegistry() => activeBosses.Clear();
+
+
     [Header("Kinh nghiệm")]
     [Tooltip("EXP cho người hạ gục.")]
     [SerializeField, Min(0)] private int exp = 10;
@@ -66,11 +78,13 @@ public class Enemy_Reward : MonoBehaviour
     {
         if (stats == null) stats = GetComponent<Character_Stats>();
         stats.OnDeath += HandleDeath;
+        if (rank == Enemy_Rank.Boss && !activeBosses.Contains(this)) activeBosses.Add(this);
     }
 
     private void OnDisable()
     {
         if (stats != null) stats.OnDeath -= HandleDeath;
+        activeBosses.Remove(this);
     }
 
     private void HandleDeath()

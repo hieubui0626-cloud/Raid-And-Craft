@@ -37,7 +37,7 @@ public class Player_Map_Progress : MonoBehaviour
     public IEnumerable<string> CompletedNodeIds => completed;
 
     /// <summary>
-    /// Cổng thoát (Map_Exit_Gate) của Scene hiện tại đã mở chưa: Instance phải Complete mới mở.
+    /// Cổng thoát (Map_Exit_Gate) của Scene hiện tại đã mở chưa: Instance phải Complete mới mở (Farming thì mở ngay).
     /// Scene không thuộc bản đồ hoặc không phải Instance thì không khoá.
     /// </summary>
     public bool IsExitOpen
@@ -45,7 +45,8 @@ public class Player_Map_Progress : MonoBehaviour
         get
         {
             Map_Node_Data node = CurrentNode;
-            return node == null || node.type != Map_Node_Type.Instance || completed.Contains(node.id);
+            // Farming: Gate mở ngay từ đầu (người chơi rời lượt bất cứ lúc nào).
+            return node == null || node.type != Map_Node_Type.Instance || completed.Contains(node.id) || Scene_Spawn_Director.IsFarming;
         }
     }
 

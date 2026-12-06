@@ -53,6 +53,16 @@ public class Scene_Info : MonoBehaviour
     public Scene_Rules Rules => rules;
     public Scene_Modifier_Database ModifierDatabase => modifierDatabase;
 
+    /// <summary>Level Scene cộng thêm theo Rank Farming (Director đặt khi lên Rank). Không lưu ở đây: S4 lưu Rank của lượt.</summary>
+    public int RankLevelOffset { get; private set; }
+
+    public void SetRankLevelOffset(int offset)
+    {
+        if (RankLevelOffset == offset) return;
+        RankLevelOffset = offset;
+        Changed();
+    }
+
     public Scene_Rule_Values Values
     {
         get
@@ -61,6 +71,7 @@ public class Scene_Info : MonoBehaviour
             if (values == null && rules != null)
             {
                 values = new Scene_Rule_Values(rules);
+                values.levelOffset += RankLevelOffset;
                 foreach (Active_Scene_Modifier e in entries) if (e.Modifier != null) e.Modifier.Apply(values, e.Magnitude);
             }
 

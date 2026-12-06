@@ -1,11 +1,20 @@
-﻿using System;
+using System;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.AI;
 
+/// <summary>Pha của vòng Farming.</summary>
+public enum Farming_Phase
+{
+    Hunting = 0, // spawn creep, đếm kill tới Kill Quota
+    Boss = 1,    // boss đã gọi (hoặc đang chờ xuất hiện); kill creep không tính
+}
+
 /// <summary>
 /// Điều phối quái của Scene (đặt MỘT cái). Giữ Enemy_Pool của Rank hiện tại, dùng cho cả Boss Rush (spawn point Role Creep/Boss) lẫn Farming.
-/// Farming: spawn creep dần tới giới hạn sống cùng lúc và đếm kill. Boss Rush: spawn point tự spawn như cũ.
+/// Boss Rush: spawn point tự spawn như cũ.
+/// Farming: Hunting (spawn creep dần, đếm kill) -> đủ Kill Quota thì gọi boss của family hiện tại -> hạ boss thì lên Rank
+/// (level Scene tăng, bốc 1 modifier khó + 1 thưởng, bốc family mới, kill về 0) -> Hunting. Hạ boss đầu tiên = node Complete.
 /// </summary>
 [DisallowMultipleComponent]
 public class Scene_Spawn_Director : MonoBehaviour
@@ -31,6 +40,9 @@ public class Scene_Spawn_Director : MonoBehaviour
     private Enemy_Pool pool;
     private Transform player;
     private float nextSpawnTime;
+    private Character_Stats boss;
+    private float bossSpawnTime = -1f;
+    private bool firstBossReported;
 
     public static Scene_Spawn_Director Active => active;
     public static bool IsFarming => active != null && active.mode == Scene_Spawn_Mode.Farming && active.profile != null;
@@ -38,7 +50,11 @@ public class Scene_Spawn_Director : MonoBehaviour
     public Scene_Spawn_Mode Mode => mode;
     public int CurrentRank { get; private set; } = 1;
     public int Kills { get; private set; }
+    /// <summary>Dừng spawn creep (tự bật khi đánh boss nếu Profile cho phép; S4 dùng khi Player chết).</summary>
     public bool Paused { get; set; }
+    public Farming_Phase Phase { get; private set; } = Farming_Phase.Hunting;
+    /// <summary>Boss đang sống (null nếu chưa gọi hoặc đã chết).</summary>
+    public Character_Stats Boss => boss != null && !boss.IsDead ? boss : null;
     public int AliveCount { get { alive.RemoveAll(s => s == null || s.IsDead); return alive.Count; } }
     public int MaxAlive => profile != null ? profile.MaxAlive(Values) : 0;
     public int KillQuota => profile != null ? profile.KillQuota(Values) : 0;
@@ -51,6 +67,10 @@ public class Scene_Spawn_Director : MonoBehaviour
     public event Action<int, int> OnKillCountChanged;
     public event Action OnKillQuotaReached;
     public event Action<Enemy_Pool> OnPoolChanged;
+    /// <summary>Boss xuất hiện (boss, Rank).</summary>
+    public event Action<Character_Stats, int> OnBossSpawned;
+    /// <summary>Lên Rank: (Rank mới, modifier khó, modifier thưởng). Modifier có thể null nếu không còn món hợp lệ.</summary>
+    public event Action<int, Scene_Rule_Modifier, Scene_Rule_Modifier> OnRankUp;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatics() => active = null;
@@ -125,7 +145,12 @@ public class Scene_Spawn_Director : MonoBehaviour
 
     private void Update()
     {
-        if (!IsFarming || Paused || anchors.Count == 0 || Time.time < nextSpawnTime) return;
+        if (!IsFarming || anchors.Count == 0) return;
+
+        if (bossSpawnTime >= 0f && Time.time >= bossSpawnTime) SpawnBoss();
+
+        if (Paused || Time.time < nextSpawnTime) return;
+        if (Phase == Farming_Phase.Boss && profile.PauseCreepsDuringBoss) return;
         if (AliveCount >= MaxAlive) return;
 
         nextSpawnTime = Time.time + profile.SpawnInterval(Values);
@@ -151,9 +176,88 @@ public class Scene_Spawn_Director : MonoBehaviour
     private void HandleCreepDeath(Character_Stats stats)
     {
         alive.Remove(stats);
+        if (Phase != Farming_Phase.Hunting) return; // kill trong lúc đánh boss không tính
+
         Kills++;
         OnKillCountChanged?.Invoke(Kills, KillQuota);
-        if (Kills == KillQuota) OnKillQuotaReached?.Invoke();
+        if (Kills >= KillQuota) BeginBossPhase();
+    }
+
+    // ------------------------------------------------------------------
+    // Boss và lên Rank
+    // ------------------------------------------------------------------
+
+    private void BeginBossPhase()
+    {
+        if (Phase == Farming_Phase.Boss) return;
+        Phase = Farming_Phase.Boss;
+        bossSpawnTime = Time.time + profile.BossSpawnDelay;
+        OnKillQuotaReached?.Invoke();
+    }
+
+    private void SpawnBoss()
+    {
+        GameObject prefab = CurrentPool.PickBoss(CurrentRank);
+        if (prefab == null)
+        {
+            Debug.LogError($"[{nameof(Scene_Spawn_Director)}] Family '{CurrentPool.DisplayName}' không có boss: bỏ qua boss, lên Rank luôn.", this);
+            bossSpawnTime = -1f;
+            RankUp();
+            return;
+        }
+
+        if (!TryPickPosition(out Vector3 pos)) return; // thử lại frame sau
+        bossSpawnTime = -1f;
+
+        GameObject enemy = Instantiate(prefab, pos, Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f));
+        if (enemy.TryGetComponent(out NavMeshAgent agent) && agent.isOnNavMesh) agent.Warp(pos);
+        if (enemy.TryGetComponent(out Enemy_AI ai)) ai.AlwaysHunt = true;
+
+        if (!enemy.TryGetComponent(out boss))
+        {
+            Debug.LogError($"[{nameof(Scene_Spawn_Director)}] Boss '{prefab.name}' không có Character_Stats: lên Rank luôn.", enemy);
+            RankUp();
+            return;
+        }
+
+        Character_Stats spawned = boss;
+        spawned.OnDeath += () => HandleBossDeath(spawned);
+        OnBossSpawned?.Invoke(spawned, CurrentRank);
+    }
+
+    private void HandleBossDeath(Character_Stats stats)
+    {
+        if (stats != boss) return;
+        boss = null;
+
+        // Hạ boss đầu tiên = node Complete (Map_Boss_Objective trên prefab cũng gọi được, hàm này bỏ qua nếu đã Complete).
+        if (!firstBossReported)
+        {
+            firstBossReported = true;
+            Player_Map_Progress progress = FindFirstObjectByType<Player_Map_Progress>();
+            if (progress != null) progress.ReportBossDefeated();
+        }
+
+        RankUp();
+    }
+
+    /// <summary>Lên Rank: level Scene tăng, bốc 1 modifier khó + 1 thưởng, bốc family mới, kill về 0, quay lại Hunting.</summary>
+    private void RankUp()
+    {
+        int newRank = CurrentRank + 1;
+
+        Scene_Info info = Scene_Info.Active;
+        Scene_Rule_Modifier difficulty = null, reward = null;
+        if (info != null)
+        {
+            info.SetRankLevelOffset((newRank - 1) * profile.LevelsPerRank);
+            (difficulty, reward) = info.RollRankUp(newRank);
+        }
+
+        RollPool(newRank); // modifier vừa bốc có thể thêm family đặc biệt
+        Phase = Farming_Phase.Hunting;
+        ResetKills();
+        OnRankUp?.Invoke(newRank, difficulty, reward);
     }
 
     public void ResetKills()
@@ -179,12 +283,31 @@ public class Scene_Spawn_Director : MonoBehaviour
     }
 
 #if UNITY_EDITOR
+    [Header("Test (chỉ Editor)")]
+    [SerializeField] private bool showDebugLabel;
+
     [ContextMenu("Test: bốc lại family (Rank hiện tại + 1)")]
-    private void DebugReroll() => Debug.Log($"Rank {RollPool(CurrentRank + 1) != null}: {pool.DisplayName}", this);
+    private void DebugReroll() { RollPool(CurrentRank + 1); Debug.Log($"Rank {CurrentRank}: {pool.DisplayName}", this); }
+
+    [ContextMenu("Test: đủ kill (gọi boss)")]
+    private void DebugQuota()
+    {
+        if (!IsFarming || Phase != Farming_Phase.Hunting) return;
+        Kills = KillQuota;
+        OnKillCountChanged?.Invoke(Kills, KillQuota);
+        BeginBossPhase();
+    }
+
+    [ContextMenu("Test: hạ boss ngay")]
+    private void DebugKillBoss()
+    {
+        if (Boss != null) Boss.ModifyHealth(-Boss.MaxHealth * 10f);
+    }
 
     private void OnGUI()
     {
-        GUI.Label(new Rect(10, 10, 500, 22), $"[{mode}] Rank {CurrentRank}  Family: {CurrentPool.DisplayName}" +
+        if (!showDebugLabel) return;
+        GUI.Label(new Rect(10, 10, 600, 22), $"Rank {CurrentRank}  Phase {Phase}  Family: {CurrentPool.DisplayName}" +
             (IsFarming ? $"  Kills {Kills}/{KillQuota}  Alive {AliveCount}/{MaxAlive}" : ""));
     }
 #endif
