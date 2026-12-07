@@ -95,6 +95,9 @@ public class Farming_HUD : MonoBehaviour
             else
                 sb.Append(boss != null ? "\n<color=#FF5A4A>BOSS</color>" : "\n<color=#FF5A4A>BOSS incoming...</color>");
 
+            if (!Run_Loot_Bag.IsEmpty)
+                sb.Append("\n<color=#F2C94C>Bag ").Append(Run_Loot_Bag.ItemCount).Append(" items · ").Append(Run_Loot_Bag.Coins).Append(" coin</color>");
+
             statusText.text = sb.ToString();
         }
 

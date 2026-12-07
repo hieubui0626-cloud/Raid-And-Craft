@@ -79,6 +79,7 @@ public class Scene_Spawn_Director : MonoBehaviour
     {
         if (active != null && active != this) Debug.LogWarning($"[{nameof(Scene_Spawn_Director)}] Scene có hơn 1 Director.", this);
         active = this;
+        if (IsFarming) Run_Loot_Bag.Begin();
     }
 
     private void OnDestroy() { if (active == this) active = null; }
@@ -253,6 +254,10 @@ public class Scene_Spawn_Director : MonoBehaviour
             info.SetRankLevelOffset((newRank - 1) * profile.LevelsPerRank);
             (difficulty, reward) = info.RollRankUp(newRank);
         }
+
+        // Chốt túi lượt của Rank vừa xong (gồm Coin của boss). Inventory đầy thì phần dư ở lại túi.
+        int left = Run_Loot_Bag.Commit(null);
+        if (left > 0) Scene_Transition.ReportMessage($"Inventory full: {left} item(s) stay in the run bag.");
 
         RollPool(newRank); // modifier vừa bốc có thể thêm family đặc biệt
         Phase = Farming_Phase.Hunting;

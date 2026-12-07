@@ -7,7 +7,7 @@ using UnityEngine.AI;
 /// Sau Respawn Delay giây: hồi sinh (Revive) với tỉ lệ máu đã chọn rồi
 /// - đang ở Scene base: đặt Player vào điểm xuất hiện mặc định của Scene (không nạp lại Scene);
 /// - đang ở Scene tạm: về Scene base gần nhất (Scene_Transition.ReturnToBase, có lưu game).
-/// Chưa có hình phạt chết (mất đồ/EXP); thêm ở HandleRespawn khi cần.
+/// Farming: chết thì mất túi lượt chưa chốt (Run_Loot_Bag.Discard). Ngoài ra chưa có hình phạt chết khác.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(Character_Stats))]
@@ -43,6 +43,9 @@ public class Player_Death_Respawn : MonoBehaviour
 
     private void HandleDeath()
     {
+        // Farming: mất Material/Coin chưa chốt của Rank đang dở (EXP và đồ cũ giữ nguyên).
+        if (Run_Loot_Bag.IsActive) Run_Loot_Bag.Discard();
+
         if (routine == null) routine = StartCoroutine(RespawnRoutine());
     }
 
