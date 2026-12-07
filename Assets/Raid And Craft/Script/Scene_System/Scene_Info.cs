@@ -261,6 +261,11 @@ public class Scene_Info : MonoBehaviour
     {
         Scene_State_Store.NotifySceneEntered();
         active = this;
+
+        // Relic (S6): vào lượt mới từ World Map với relic trong lưới -> thêm modifier nguồn Relic.
+        var relicMods = new List<Scene_Rule_Modifier>();
+        if (Relic_Run_Carrier.TryTake(gameObject.scene.name, relicMods))
+            foreach (Scene_Rule_Modifier m in relicMods) AddModifier(m, Scene_Modifier_Source.Relic);
     }
 
     private void OnDisable()

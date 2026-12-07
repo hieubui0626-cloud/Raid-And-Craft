@@ -106,7 +106,10 @@ public class Scene_Spawn_Director : MonoBehaviour
         GameObject p0 = GameObject.FindGameObjectWithTag("Player");
         if (p0 != null) player = p0.transform;
 
-        TryRestoreRun();
+        // Lượt mới có relic: ghi lượt ngay từ Rank 1 (vào save ở lần lưu kế tiếp: rời Scene, chết, thoát game, lên Rank)
+        // để chết / thoát vẫn Continue được với modifier relic.
+        if (!TryRestoreRun() && Scene_Info.Active != null && Scene_Info.Active.GetEntries(Scene_Modifier_Source.Relic).Count > 0)
+            SaveRunState();
     }
 
     // ------------------------------------------------------------------
@@ -114,10 +117,10 @@ public class Scene_Spawn_Director : MonoBehaviour
     // ------------------------------------------------------------------
 
     /// <summary>Có lượt đã lưu thì nối tiếp: Rank, level Scene, modifier, family. Kill và Phase luôn về đầu Rank (Hunting, kill 0).</summary>
-    private void TryRestoreRun()
+    private bool TryRestoreRun()
     {
         Scene_State_Entry run = Scene_State_Store.GetRun();
-        if (run == null) return;
+        if (run == null) return false;
 
         CurrentRank = Mathf.Max(1, run.runRank);
         firstBossReported = CurrentRank > 1; // node đã Complete từ lần hạ boss đầu
@@ -159,6 +162,7 @@ public class Scene_Spawn_Director : MonoBehaviour
         Phase = Farming_Phase.Hunting;
         ResetKills();
         Scene_Transition.ReportMessage($"Continue run: Rank {CurrentRank}");
+        return true;
     }
 
     private Enemy_Family FindFamily(string id)

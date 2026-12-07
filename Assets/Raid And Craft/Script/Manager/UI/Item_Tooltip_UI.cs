@@ -197,6 +197,10 @@ public class Item_Tooltip_UI : MonoBehaviour
         {
             AppendModifiers(rune.StatModifiers, AffixColor);
         }
+        else if (item is Relic_Item_Data relic)
+        {
+            AppendRelic(relic);
+        }
         else if (item is Spell_Stone_Data stone)
         {
             if (stone.Skill != null) sb.Append("Skill: <color=").Append(AffixColor).Append('>').Append(stone.Skill.displayName).Append("</color>\n");
@@ -276,6 +280,19 @@ public class Item_Tooltip_UI : MonoBehaviour
     {
         sb.Append("<size=130%><b><color=").Append(TierColor(tier)).Append('>').Append(item.DisplayName).Append("</color></b></size>\n");
         if (!string.IsNullOrEmpty(subtitle)) sb.Append("<color=").Append(MutedColor).Append('>').Append(subtitle).Append("</color>\n");
+    }
+
+    // Relic: dòng khó (đỏ) và dòng thưởng (vàng) của từng modifier, giống HUD giữ Tab.
+    private void AppendRelic(Relic_Item_Data relic)
+    {
+        var hard = new List<string>();
+        var reward = new List<string>();
+        foreach (Scene_Rule_Modifier m in relic.Modifiers)
+            if (m != null) m.GetEffectLines(hard, reward, 1f);
+
+        foreach (string line in hard) sb.Append("<color=#FF7A6B>").Append(line).Append("</color>\n");
+        foreach (string line in reward) sb.Append("<color=#F2C94C>").Append(line).Append("</color>\n");
+        sb.Append("<color=#8FA3BF><size=80%>Consumed when starting a new run.</size></color>\n");
     }
 
     private void AppendDescription(Item_Data item)
