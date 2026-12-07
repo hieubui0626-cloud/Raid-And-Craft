@@ -61,6 +61,9 @@ public class Scene_Spawn_Director : MonoBehaviour
     public int MaxAlive => profile != null ? profile.MaxAlive(Values) : 0;
     public int KillQuota => profile != null ? profile.KillQuota(Values) : 0;
 
+    /// <summary>Director có family nào để bốc không (Boss Rush có thể để trống).</summary>
+    public bool HasFamilies => families.Exists(e => e.family != null && e.weight > 0f);
+
     /// <summary>Pool của Rank hiện tại (tự bốc lần đầu).</summary>
     public Enemy_Pool CurrentPool => pool ?? RollPool(CurrentRank);
 
@@ -296,6 +299,7 @@ public class Scene_Spawn_Director : MonoBehaviour
         GameObject enemy = Instantiate(prefab, pos, Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f));
         if (enemy.TryGetComponent(out NavMeshAgent agent) && agent.isOnNavMesh) agent.Warp(pos);
         if (enemy.TryGetComponent(out Enemy_AI ai)) ai.AlwaysHunt = true;
+        if (enemy.TryGetComponent(out Boss_Signature signature)) signature.FamilyId = CurrentPool.FindBossFamily(prefab)?.FamilyId;
 
         if (!enemy.TryGetComponent(out boss))
         {

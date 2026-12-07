@@ -91,6 +91,9 @@ public class Player_Save_Data
     /// <summary>Id các Instance đã Complete trên World Map. Trạng thái Unlocked suy ra từ đây (xem Player_Map_Progress). Save cũ không có field này nên coi như chưa Complete nào.</summary>
     public List<string> completedMapNodes = new List<string>();
 
+    /// <summary>Boss đầu tiên đã hạ của mỗi family trong mỗi Scene ("Scene|FamilyId"). Xem Boss_First_Kill_Store.</summary>
+    public List<string> bossFirstKills = new List<string>();
+
     /// <summary>Trạng thái các Scene đã vào (quái đã hạ...) để Instance nhớ giữa các lần vào; reset theo quy chế Scene_Rules. Xem Scene_State_Store.</summary>
     public List<Scene_State_Entry> sceneStates = new List<Scene_State_Entry>();
 

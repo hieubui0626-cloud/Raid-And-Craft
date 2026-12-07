@@ -158,20 +158,29 @@ public class Enemy_Reward : MonoBehaviour
             }
         }
 
-        foreach (Loot_Drop drop in DropBuffer)
+        SpawnDrops(DropBuffer, transform.position, scatterRadius);
+        DropBuffer.Clear();
+    }
+
+    /// <summary>
+    /// Rải vật phẩm quanh center (đặt lên NavMesh). Farming: gắn RunRank để vào túi lượt (runRank &lt; 0 = Rank hiện tại của Director).
+    /// Boss_Signature dùng cho loot đặc trưng, truyền Rank của boss để đồ của Rank đã xong vào thẳng Inventory.
+    /// </summary>
+    public static void SpawnDrops(List<Loot_Drop> drops, Vector3 center, float radius, int runRank = -1)
+    {
+        foreach (Loot_Drop drop in drops)
         {
-            Vector2 offset = Random.insideUnitCircle * scatterRadius;
-            Vector3 position = transform.position + new Vector3(offset.x, 0f, offset.y);
+            if (drop.item == null || drop.count <= 0) continue;
+            Vector2 offset = Random.insideUnitCircle * radius;
+            Vector3 position = center + new Vector3(offset.x, 0f, offset.y);
 
             // Đặt lên mặt NavMesh để vật phẩm nằm đúng mặt đất và Player tới nhặt được.
             if (NavMesh.SamplePosition(position, out NavMeshHit hit, 3f, NavMesh.AllAreas)) position = hit.position;
-            else position = transform.position;
+            else position = center;
 
             World_Item spawned = World_Item.Spawn(drop.item, drop.count, null, position);
-            if (spawned != null && Scene_Spawn_Director.IsFarming) spawned.RunRank = Scene_Spawn_Director.Active.CurrentRank;
+            if (spawned != null && Scene_Spawn_Director.IsFarming) spawned.RunRank = runRank >= 0 ? runRank : Scene_Spawn_Director.Active.CurrentRank;
         }
-
-        DropBuffer.Clear();
     }
 
     private void OnValidate()

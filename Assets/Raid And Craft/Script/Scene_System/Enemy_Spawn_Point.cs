@@ -112,6 +112,10 @@ public class Enemy_Spawn_Point : MonoBehaviour
         NavMeshAgent agent = enemy.GetComponent<NavMeshAgent>();
         if (agent != null && agent.isOnNavMesh) agent.Warp(position);
 
+        // Boss lấy từ family: ghi family cho Boss_Signature (rơi chắc chắn lần hạ đầu theo Scene + family).
+        if (role == Spawn_Point_Role.Boss && Scene_Spawn_Director.Active != null && enemy.TryGetComponent(out Boss_Signature signature))
+            signature.FamilyId = Scene_Spawn_Director.Active.CurrentPool.FindBossFamily(prefab)?.FamilyId;
+
         spawned = enemy.GetComponent<Character_Stats>();
         if (spawned != null) spawned.OnDeath += HandleDeath;
         else Debug.LogWarning($"[{nameof(Enemy_Spawn_Point)}] Prefab '{enemyPrefab.name}' không có Character_Stats nên không ghi nhớ được việc hạ quái.", this);

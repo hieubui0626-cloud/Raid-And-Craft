@@ -1,4 +1,4 @@
-﻿using System.Collections.Generic;
+using System.Collections.Generic;
 using System.Linq;
 using UnityEngine;
 
@@ -26,6 +26,18 @@ public class Enemy_Pool
             if ((pick -= e.weight) < 0f) return e.family.PickCreep();
         }
         return entries.Count > 0 ? entries[entries.Count - 1].family.PickCreep() : null;
+    }
+
+    /// <summary>Family chứa prefab boss này (null nếu không thuộc family nào của pool).</summary>
+    public Enemy_Family FindBossFamily(GameObject bossPrefab)
+    {
+        if (bossPrefab == null) return null;
+        foreach (var e in entries)
+        {
+            if (e.family == null) continue;
+            foreach (var b in e.family.Bosses) if (b.prefab == bossPrefab) return e.family;
+        }
+        return null;
     }
 
     public GameObject PickBoss(int rank)
