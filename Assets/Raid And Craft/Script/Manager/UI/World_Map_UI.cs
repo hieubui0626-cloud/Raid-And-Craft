@@ -47,6 +47,16 @@ public class World_Map_UI : MonoBehaviour
     [Tooltip("Nút Đóng (không bắt buộc, tự nối).")]
     [SerializeField] private Button closeButton;
 
+    [Header("Continue / Reset lượt Farming (không bắt buộc)")]
+    [Tooltip("Panel hỏi khi chọn node còn lượt Farming dở (con của Panel Root, mặc định tắt). Trống = tự Continue.")]
+    [SerializeField] private RectTransform runChoicePanel;
+    [Tooltip("Chữ trong panel, ví dụ \"Unfinished run: Rank 3\".")]
+    [SerializeField] private TextMeshProUGUI runChoiceText;
+    [SerializeField] private Button continueButton;
+    [SerializeField] private Button resetButton;
+    [Tooltip("Nút Huỷ (không bắt buộc).")]
+    [SerializeField] private Button cancelChoiceButton;
+
     [Header("Pan / Zoom")]
     [SerializeField, Min(0.05f)] private float minZoom = 0.6f;
     [SerializeField, Min(0.05f)] private float maxZoom = 2.5f;
@@ -95,6 +105,10 @@ public class World_Map_UI : MonoBehaviour
         foreach (World_Map_Node_View view in views) view.Initialize(this);
 
         if (closeButton != null) closeButton.onClick.AddListener(Close);
+        if (continueButton != null) continueButton.onClick.AddListener(() => ConfirmRunChoice(false));
+        if (resetButton != null) resetButton.onClick.AddListener(() => ConfirmRunChoice(true));
+        if (cancelChoiceButton != null) cancelChoiceButton.onClick.AddListener(HideRunChoice);
+        HideRunChoice();
 
         panelRoot.gameObject.SetActive(false);
     }
@@ -169,6 +183,7 @@ public class World_Map_UI : MonoBehaviour
     public void Close()
     {
         Unsubscribe();
+        HideRunChoice();
         Map_Node_Tooltip_UI.HideIfExists();
         closedFrame = Time.frameCount;
         if (panelRoot != null) panelRoot.gameObject.SetActive(false);
@@ -321,7 +336,40 @@ public class World_Map_UI : MonoBehaviour
             return;
         }
 
-        if (progress.TryTravel(nodeId, out string reason)) Close();
+        if (!progress.CanTravel(nodeId, out string reason)) { SetMessage(reason); return; }
+
+        // Node còn lượt Farming dở: hỏi Continue / Reset (không có panel thì Continue).
+        progress.Layout.TryGetNode(nodeId, out Map_Node_Data node);
+        int runRank = node != null ? Scene_State_Store.GetRunRank(node.sceneName, node.rules) : 0;
+        if (runRank > 0 && runChoicePanel != null)
+        {
+            pendingNodeId = nodeId;
+            if (runChoiceText != null) runChoiceText.text = $"Unfinished run: Rank {runRank}";
+            runChoicePanel.gameObject.SetActive(true);
+            return;
+        }
+
+        Travel(nodeId, false);
+    }
+
+    private string pendingNodeId;
+
+    private void ConfirmRunChoice(bool reset)
+    {
+        string nodeId = pendingNodeId;
+        HideRunChoice();
+        if (progress != null && !string.IsNullOrEmpty(nodeId)) Travel(nodeId, reset);
+    }
+
+    private void HideRunChoice()
+    {
+        pendingNodeId = null;
+        if (runChoicePanel != null) runChoicePanel.gameObject.SetActive(false);
+    }
+
+    private void Travel(string nodeId, bool freshStart)
+    {
+        if (progress.TryTravel(nodeId, out string reason, freshStart)) Close();
         else SetMessage(reason);
     }
 

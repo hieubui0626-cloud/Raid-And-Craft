@@ -461,6 +461,8 @@ public class Save_Manager : MonoBehaviour
 
     private void OnApplicationQuit()
     {
+        // Thoát game giữa lượt Farming: chốt túi lượt vào Inventory trước khi lưu (giống rời Scene qua Gate).
+        if (Run_Loot_Bag.IsActive) Run_Loot_Bag.CommitAndClose(null);
         SaveLocalBlocking();
     }
 

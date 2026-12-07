@@ -112,6 +112,24 @@ public class Scene_State_Entry
     public bool cleared;
 
     public List<string> deadSpawnIds = new List<string>();
+
+    // LƯỢT FARMING ĐANG DỞ (runRank = 0: không có). Kill và túi lượt không lưu: vào lại thì kill về 0, túi đã chốt khi rời Scene.
+    /// <summary>Rank đã đạt của lượt Farming (0 = không có lượt).</summary>
+    public int runRank;
+    /// <summary>FamilyId của Rank hiện tại (tra qua Enemy_Family_Database).</summary>
+    public List<string> runFamilyIds = new List<string>();
+    /// <summary>Modifier của lượt (nguồn Rank / Relic / Other; Starting dựng lại từ Scene).</summary>
+    public List<Run_Modifier_Save> runModifiers = new List<Run_Modifier_Save>();
+}
+
+/// <summary>Một dòng modifier của lượt Farming: id (Scene_Modifier_Database), nguồn (Scene_Modifier_Source), số stack, tổng hệ số.</summary>
+[Serializable]
+public class Run_Modifier_Save
+{
+    public string modifierId;
+    public int source;
+    public int stacks;
+    public float magnitude;
 }
 
 /// <summary>Lưu type dạng số nguyên (giá trị enum không đổi theo quy tắc của Player_Stat_Type) để đổi tên enum không làm hỏng save.</summary>

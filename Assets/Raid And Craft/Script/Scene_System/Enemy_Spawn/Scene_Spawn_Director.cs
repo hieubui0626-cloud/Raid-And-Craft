@@ -27,6 +27,8 @@ public class Scene_Spawn_Director : MonoBehaviour
     [SerializeField, Min(1)] private int familiesPerRank = 1;
     [Tooltip("Không lặp lại family của Rank trước nếu còn family khác.")]
     [SerializeField] private bool avoidRepeat = true;
+    [Tooltip("Tra family theo Id khi Continue lượt Farming đã lưu (cần cho family do modifier thêm).")]
+    [SerializeField] private Enemy_Family_Database familyDatabase;
 
     [Header("Farming")]
     [SerializeField] private Encounter_Profile profile;
@@ -100,6 +102,87 @@ public class Scene_Spawn_Director : MonoBehaviour
 
         GameObject p0 = GameObject.FindGameObjectWithTag("Player");
         if (p0 != null) player = p0.transform;
+
+        TryRestoreRun();
+    }
+
+    // ------------------------------------------------------------------
+    // LƯU / CONTINUE LƯỢT FARMING
+    // ------------------------------------------------------------------
+
+    /// <summary>Có lượt đã lưu thì nối tiếp: Rank, level Scene, modifier, family. Kill và Phase luôn về đầu Rank (Hunting, kill 0).</summary>
+    private void TryRestoreRun()
+    {
+        Scene_State_Entry run = Scene_State_Store.GetRun();
+        if (run == null) return;
+
+        CurrentRank = Mathf.Max(1, run.runRank);
+        firstBossReported = CurrentRank > 1; // node đã Complete từ lần hạ boss đầu
+
+        Scene_Info info = Scene_Info.Active;
+        if (info != null)
+        {
+            info.SetRankLevelOffset((CurrentRank - 1) * profile.LevelsPerRank);
+            Scene_Modifier_Database db = info.ModifierDatabase;
+            if (db == null && run.runModifiers.Count > 0)
+                Debug.LogWarning($"[{nameof(Scene_Spawn_Director)}] Scene_Info chưa gán Modifier Database: không khôi phục được modifier của lượt.", info);
+
+            foreach (Run_Modifier_Save m in run.runModifiers)
+            {
+                Scene_Rule_Modifier mod = db != null ? db.Find(m.modifierId) : null;
+                if (mod == null) { Debug.LogWarning($"[{nameof(Scene_Spawn_Director)}] Không tìm thấy modifier '{m.modifierId}' trong database.", this); continue; }
+                info.RestoreEntry(mod, (Scene_Modifier_Source)m.source, m.stacks, m.magnitude);
+            }
+        }
+
+        var picked = new List<Enemy_Family_Entry>();
+        foreach (string id in run.runFamilyIds)
+        {
+            Enemy_Family family = FindFamily(id);
+            if (family == null) continue;
+            int index = families.FindIndex(e => e.family == family);
+            picked.Add(new Enemy_Family_Entry { family = family, weight = index >= 0 && families[index].weight > 0f ? families[index].weight : 1f });
+        }
+
+        if (picked.Count > 0)
+        {
+            previousFamilies.Clear();
+            foreach (var e in picked) previousFamilies.Add(e.family);
+            pool = new Enemy_Pool(picked);
+            OnPoolChanged?.Invoke(pool);
+        }
+        else RollPool(CurrentRank);
+
+        Phase = Farming_Phase.Hunting;
+        ResetKills();
+        Scene_Transition.ReportMessage($"Continue run: Rank {CurrentRank}");
+    }
+
+    private Enemy_Family FindFamily(string id)
+    {
+        if (string.IsNullOrEmpty(id)) return null;
+        foreach (var e in families) if (e.family != null && e.family.FamilyId == id) return e.family;
+        Enemy_Family found = familyDatabase != null ? familyDatabase.Find(id) : null;
+        if (found == null) Debug.LogWarning($"[{nameof(Scene_Spawn_Director)}] Không tìm thấy family '{id}' (gán Family Database?). Bốc family mới.", this);
+        return found;
+    }
+
+    /// <summary>Ghi lượt hiện tại vào Scene_State_Store (vào save ở lần lưu kế tiếp). Modifier Starting không lưu (Scene tự có).</summary>
+    private void SaveRunState()
+    {
+        var familyIds = new List<string>();
+        foreach (var e in CurrentPool.Entries) if (e.family != null) familyIds.Add(e.family.FamilyId);
+
+        var mods = new List<Run_Modifier_Save>();
+        Scene_Info info = Scene_Info.Active;
+        if (info != null)
+            foreach (Active_Scene_Modifier a in info.Entries)
+            {
+                if (a.Modifier == null || a.Source == Scene_Modifier_Source.Starting) continue;
+                mods.Add(new Run_Modifier_Save { modifierId = a.Modifier.ModifierId, source = (int)a.Source, stacks = a.Stacks, magnitude = a.Magnitude });
+            }
+
+        Scene_State_Store.SetRun(CurrentRank, familyIds, mods);
     }
 
     /// <summary>Bốc family cho một Rank (S3 gọi khi lên Rank). Gồm family của Scene + family do modifier thêm.</summary>
@@ -262,6 +345,8 @@ public class Scene_Spawn_Director : MonoBehaviour
         RollPool(newRank); // modifier vừa bốc có thể thêm family đặc biệt
         Phase = Farming_Phase.Hunting;
         ResetKills();
+        SaveRunState();
+        if (Save_Manager.Instance != null) Save_Manager.Instance.SaveNow();
         OnRankUp?.Invoke(newRank, difficulty, reward);
     }
 

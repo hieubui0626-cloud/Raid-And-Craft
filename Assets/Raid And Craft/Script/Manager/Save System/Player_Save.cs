@@ -482,10 +482,14 @@ public class Player_Save : MonoBehaviour
             Item_Instance instance = Save_Codec.FromSave(entry.item, itemDatabase, influDatabase);
             if (instance == null) continue;
 
-            if (equipment.EquipDirect(instance)) continue;
+            // Mặc lại đúng ô đã lưu (vũ khí một tay có thể nằm ở OffHand); ô cũ không hợp lệ thì thử ô mặc định của asset.
+            Equipment_Slot savedSlot = (Equipment_Slot)entry.slot;
+            if (equipment.EquipDirect(instance, savedSlot)) continue;
+            if (savedSlot != instance.Base.EquipSlot && equipment.EquipDirect(instance)) continue;
 
             // Không mặc lại được (ví dụ asset đổi sang không mặc được): trả về Inventory để không mất.
-            Debug.LogWarning($"[{nameof(Player_Save)}] Không mặc lại được '{instance.DisplayName}', chuyển vào Inventory.", this);
+            Equipment_Validator.CanEquip(instance.Base as Equippable_Item_Data, savedSlot, equipment.Equipped, out string why);
+            Debug.LogWarning($"[{nameof(Player_Save)}] Không mặc lại được '{instance.DisplayName}' vào {savedSlot} ({why}), chuyển vào Inventory.", this);
             if (inventory == null || !inventory.AddInstance(instance)) Debug.LogWarning($"[{nameof(Player_Save)}] Mất '{instance.DisplayName}' (Inventory hết chỗ).", this);
         }
     }

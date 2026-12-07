@@ -67,6 +67,54 @@ public static class Scene_State_Store
         if (!entry.deadSpawnIds.Contains(spawnId)) entry.deadSpawnIds.Add(spawnId);
     }
 
+    // ------------------------------------------------------------------
+    // LƯỢT FARMING
+    // ------------------------------------------------------------------
+
+    /// <summary>Lượt Farming đang dở của Scene hiện tại (đã xét reset khi vào Scene). Null nếu không có.</summary>
+    public static Scene_State_Entry GetRun()
+    {
+        Ensure();
+        return entries.TryGetValue(SceneManager.GetActiveScene().name, out Scene_State_Entry entry) && entry.runRank > 0 ? entry : null;
+    }
+
+    /// <summary>Ghi lượt Farming của Scene hiện tại (Director gọi mỗi khi lên Rank).</summary>
+    public static void SetRun(int rank, List<string> familyIds, List<Run_Modifier_Save> modifiers)
+    {
+        Ensure();
+        string scene = SceneManager.GetActiveScene().name;
+        if (!entries.TryGetValue(scene, out Scene_State_Entry entry))
+        {
+            entry = new Scene_State_Entry { sceneName = scene };
+            entries[scene] = entry;
+        }
+
+        entry.runRank = rank;
+        entry.runFamilyIds = familyIds ?? new List<string>();
+        entry.runModifiers = modifiers ?? new List<Run_Modifier_Save>();
+    }
+
+    /// <summary>
+    /// Scene sceneName có lượt Farming còn hiệu lực không (World Map hỏi Continue / Reset). rules = Scene_Rules của node, để xét
+    /// Persist State và Reset After Minutes giống lúc vào Scene (rules null = chỉ xét có lượt hay không). Trả về Rank của lượt (0 = không có / đã hết hạn).
+    /// </summary>
+    public static int GetRunRank(string sceneName, Scene_Rules rules)
+    {
+        if (string.IsNullOrEmpty(sceneName)) return 0;
+        Ensure();
+        if (!entries.TryGetValue(sceneName, out Scene_State_Entry entry) || entry.runRank <= 0) return 0;
+        if (rules != null && !rules.PersistState) return 0;
+
+        if (rules != null && entry.leftUtcTicks > 0 && rules.ResetAfterMinutes > 0f)
+        {
+            double awayMinutes = (DateTime.UtcNow.Ticks - entry.leftUtcTicks) / (double)TimeSpan.TicksPerMinute;
+            if (awayMinutes >= rules.ResetAfterMinutes) return 0;
+        }
+
+        if (rules != null && rules.ResetWhenCleared && entry.cleared) return 0;
+        return entry.runRank;
+    }
+
     /// <summary>Player_Save gọi khi lưu: ghi trạng thái mọi Scene; Scene đang ở được đóng dấu "vừa ở đây" và cờ đã dọn sạch.</summary>
     public static void Capture(List<Scene_State_Entry> target)
     {
@@ -81,7 +129,7 @@ public static class Scene_State_Store
 
         foreach (Scene_State_Entry entry in entries.Values)
         {
-            if (entry.deadSpawnIds.Count == 0) continue;
+            if (entry.deadSpawnIds.Count == 0 && entry.runRank <= 0) continue;
 
             target.Add(new Scene_State_Entry
             {
@@ -89,6 +137,9 @@ public static class Scene_State_Store
                 leftUtcTicks = entry.leftUtcTicks,
                 cleared = entry.cleared,
                 deadSpawnIds = new List<string>(entry.deadSpawnIds),
+                runRank = entry.runRank,
+                runFamilyIds = new List<string>(entry.runFamilyIds ?? new List<string>()),
+                runModifiers = new List<Run_Modifier_Save>(entry.runModifiers ?? new List<Run_Modifier_Save>()),
             });
         }
     }

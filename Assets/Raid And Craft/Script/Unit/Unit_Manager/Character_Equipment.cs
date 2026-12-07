@@ -508,11 +508,20 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
     /// <summary>Mặc thẳng một món vào ô của nó, món cũ ở ô bị bỏ (không về kho). False nếu không mặc được hoặc đang mặc món đó rồi.</summary>
     public bool EquipDirect(Item_Instance item)
     {
-        EnsureInitialized();
-        if (!CanEquip(item.Base)) return false;
-        if (GetEquipped(item.Base.EquipSlot) == item) return false;
+        return item != null && EquipDirect(item, item.Base.EquipSlot);
+    }
 
-        SetSlot(item.Base.EquipSlot, item);
+    /// <summary>
+    /// Mặc thẳng vào đúng ô chỉ định (load save: vũ khí một tay ở OffHand, Shield ở OffHand dù asset để MainHand...).
+    /// Món cũ ở ô bị bỏ (không về kho). False nếu ô không hợp lệ cho món này hoặc đang mặc món đó rồi.
+    /// </summary>
+    public bool EquipDirect(Item_Instance item, Equipment_Slot slot)
+    {
+        EnsureInitialized();
+        if (item == null || !CanEquip(item.Base, slot)) return false;
+        if (GetEquipped(slot) == item) return false;
+
+        SetSlot(slot, item);
         return true;
     }
 
