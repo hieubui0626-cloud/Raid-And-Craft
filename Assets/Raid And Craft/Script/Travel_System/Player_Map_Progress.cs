@@ -214,14 +214,15 @@ public class Player_Map_Progress : MonoBehaviour
     }
 
     /// <summary>Lưu rồi sang Scene của node (qua Scene_Transition). False kèm lý do nếu không đi được.</summary>
-    public bool TryTravel(string targetId, out string reason)
+    /// <param name="freshStart">true = xoá trạng thái Scene đích (quái, lượt Farming) trước khi vào: chọn Reset ở World Map.</param>
+    public bool TryTravel(string targetId, out string reason, bool freshStart = false)
     {
         if (!CanTravel(targetId, out reason)) return false;
 
         layout.TryGetNode(targetId, out Map_Node_Data target);
 
         if (target.type == Map_Node_Type.Base) pendingArrivalSave = true;
-        if (!Scene_Transition.Travel(target.sceneName, target.spawnId))
+        if (!Scene_Transition.Travel(target.sceneName, target.spawnId, freshStart))
         {
             pendingArrivalSave = false;
             reason = "Cannot travel (see Console).";
