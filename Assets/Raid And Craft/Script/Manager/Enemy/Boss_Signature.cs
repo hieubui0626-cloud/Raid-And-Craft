@@ -66,6 +66,8 @@ public class Boss_Signature : MonoBehaviour
 
     /// <summary>Vào phase (chỉ số phase, bắt đầu từ 0).</summary>
     public event Action<int> OnPhaseEntered;
+    /// <summary>Dòng Announce của phase. Có người nghe (Boss_Health_Bar_UI có Announce Text) thì không báo qua Scene_Transition nữa.</summary>
+    public event Action<string> OnAnnounce;
 
     public string DisplayName => string.IsNullOrEmpty(bossName) ? name.Replace("(Clone)", "").Trim() : bossName;
     public string Title => title;
@@ -123,7 +125,11 @@ public class Boss_Signature : MonoBehaviour
 
         for (int i = 0; i < phase.summonCount; i++) Summon(phase);
 
-        if (!string.IsNullOrEmpty(phase.announce)) Scene_Transition.ReportMessage(phase.announce);
+        if (!string.IsNullOrEmpty(phase.announce))
+        {
+            if (OnAnnounce != null) OnAnnounce.Invoke(phase.announce);
+            else Scene_Transition.ReportMessage(phase.announce);
+        }
         phase.onEnter?.Invoke();
         OnPhaseEntered?.Invoke(index);
     }

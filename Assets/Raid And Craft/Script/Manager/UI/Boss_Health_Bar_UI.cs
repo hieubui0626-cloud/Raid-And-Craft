@@ -15,6 +15,10 @@ public class Boss_Health_Bar_UI : MonoBehaviour
     [SerializeField] private TMP_Text titleText;
     [Tooltip("Vạch mốc phase: một object con của thanh (đang tắt), Pivot X 0.5. Mỗi phase của Boss_Signature nhân bản một vạch tại % máu. Trống = không vẽ.")]
     [SerializeField] private RectTransform phaseMarkerTemplate;
+    [Tooltip("Chữ Announce của phase (Boss_Signature). Trống = báo qua dòng thông báo chung.")]
+    [SerializeField] private TMP_Text announceText;
+    [Tooltip("Thời gian hiện Announce (giây), mờ dần ở 0.5 giây cuối.")]
+    [SerializeField, Min(0.5f)] private float announceDuration = 2.5f;
     [Tooltip("Vạch phase đã qua đổi sang màu này.")]
     [SerializeField] private Color passedMarkerColor = new Color(1f, 1f, 1f, 0.25f);
     [Tooltip("Image Type = Filled, Fill Method = Horizontal.")]
@@ -32,6 +36,7 @@ public class Boss_Health_Bar_UI : MonoBehaviour
     private float shown = 1f;
     private float velocity;
     private Boss_Signature signature;
+    private float announceUntil;
     private readonly System.Collections.Generic.List<RectTransform> markers = new System.Collections.Generic.List<RectTransform>();
 
     private void Awake()
@@ -39,6 +44,33 @@ public class Boss_Health_Bar_UI : MonoBehaviour
         group = GetComponent<CanvasGroup>();
         group.blocksRaycasts = false;
         group.alpha = 0f;
+        if (announceText != null) announceText.gameObject.SetActive(false);
+    }
+
+    private void OnDisable() => SetSignature(null);
+
+    private void SetSignature(Boss_Signature value)
+    {
+        if (signature == value) return;
+        if (signature != null && announceText != null) signature.OnAnnounce -= ShowAnnounce;
+        signature = value;
+        if (signature != null && announceText != null) signature.OnAnnounce += ShowAnnounce;
+    }
+
+    private void ShowAnnounce(string text)
+    {
+        announceText.text = text;
+        announceText.alpha = 1f;
+        announceText.gameObject.SetActive(true);
+        announceUntil = Time.time + announceDuration;
+    }
+
+    private void UpdateAnnounce()
+    {
+        if (announceText == null || !announceText.gameObject.activeSelf) return;
+        float left = announceUntil - Time.time;
+        if (left <= 0f) announceText.gameObject.SetActive(false);
+        else announceText.alpha = Mathf.Clamp01(left / 0.5f);
     }
 
     private void Update()
@@ -48,7 +80,7 @@ public class Boss_Health_Bar_UI : MonoBehaviour
         {
             current = boss;
             shown = boss != null && boss.MaxHealth > 0f ? boss.CurrentHealth / boss.MaxHealth : 1f;
-            signature = current != null ? current.GetComponent<Boss_Signature>() : null;
+            SetSignature(current != null ? current.GetComponent<Boss_Signature>() : null);
             if (current != null && nameText != null)
                 nameText.text = signature != null ? signature.DisplayName : current.name.Replace("(Clone)", "").Trim();
             if (titleText != null)
@@ -60,6 +92,7 @@ public class Boss_Health_Bar_UI : MonoBehaviour
             BuildMarkers();
         }
         UpdateMarkers();
+        UpdateAnnounce();
 
         group.alpha = current != null ? 1f : 0f;
         if (current == null) return;
