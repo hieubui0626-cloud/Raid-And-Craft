@@ -299,6 +299,7 @@ public class Scene_Spawn_Director : MonoBehaviour
         GameObject enemy = Instantiate(prefab, pos, Quaternion.Euler(0f, UnityEngine.Random.Range(0f, 360f), 0f));
         if (enemy.TryGetComponent(out NavMeshAgent agent) && agent.isOnNavMesh) agent.Warp(pos);
         if (enemy.TryGetComponent(out Enemy_AI ai)) ai.AlwaysHunt = true;
+        if (enemy.TryGetComponent(out Boss_Signature signature)) signature.FamilyId = CurrentPool.FindBossFamily(prefab)?.FamilyId;
 
         if (!enemy.TryGetComponent(out boss))
         {

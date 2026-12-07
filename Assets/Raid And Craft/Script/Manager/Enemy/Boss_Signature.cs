@@ -56,6 +56,15 @@ public class Boss_Signature : MonoBehaviour
         new Stat_Modifier_Entry { stat = Player_Stat_Type.MagicDamageMax, modifierType = Player_Stat_Modifier_Type.PercentAdd, value = 0.08f },
     };
 
+    [Header("Loot đặc trưng")]
+    [Tooltip("Bảng rơi riêng của boss (rơi THÊM, ngoài Enemy_Reward). Xác suất/số lượng nhân hệ số thưởng của Scene.")]
+    [SerializeField] private List<Loot_Table> signatureLoot = new List<Loot_Table>();
+    [Tooltip("Cộng thêm xác suất và số lượng MỖI Rank trên Rank 1 (0.1 = +10%/Rank).")]
+    [SerializeField, Min(0f)] private float lootBonusPerRank = 0.1f;
+    [Tooltip("Boss đầu tiên hạ được của family này trong Scene này chắc chắn rơi 1 món từ Signature Loot (một lần, có lưu save).")]
+    [SerializeField] private bool guaranteeFirstKill = true;
+    [SerializeField, Min(0f)] private float lootScatterRadius = 1.5f;
+
     [Header("Phase (sắp xếp tự động theo % máu giảm dần)")]
     [SerializeField] private List<Boss_Phase> phases = new List<Boss_Phase>();
 
@@ -75,6 +84,10 @@ public class Boss_Signature : MonoBehaviour
     /// <summary>Số phase đã vào.</summary>
     public int PhasesEntered => nextPhase;
     public IReadOnlyList<Boss_Phase> Phases => phases;
+    /// <summary>Family của boss (Director / spawn point Role Boss ghi lúc spawn). Trống = boss không thuộc family (khoá theo tên boss).</summary>
+    public string FamilyId { get; set; }
+
+    private static readonly List<Loot_Drop> LootBuffer = new List<Loot_Drop>();
 
     private void Awake()
     {
@@ -82,8 +95,70 @@ public class Boss_Signature : MonoBehaviour
         phases.Sort((a, b) => b.healthThreshold.CompareTo(a.healthThreshold));
     }
 
-    private void OnEnable() { if (stats != null) stats.OnVitalsChanged += CheckPhase; }
-    private void OnDisable() { if (stats != null) stats.OnVitalsChanged -= CheckPhase; }
+    private void OnEnable() { if (stats != null) { stats.OnVitalsChanged += CheckPhase; stats.OnDeath += DropSignatureLoot; } }
+    private void OnDisable() { if (stats != null) { stats.OnVitalsChanged -= CheckPhase; stats.OnDeath -= DropSignatureLoot; } }
+
+    // ------------------------------------------------------------------
+    // LOOT ĐẶC TRƯNG
+    // ------------------------------------------------------------------
+
+    private void DropSignatureLoot()
+    {
+        if (signatureLoot.Count == 0) return;
+
+        Scene_Rule_Values rules = Scene_Info.Active != null ? Scene_Info.Active.Values : null;
+        float rankFactor = 1f + lootBonusPerRank * (Rank - 1);
+        float chanceFactor = rankFactor * (rules != null ? rules.DropChanceFactor(Enemy_Rank.Boss) : 1f);
+        float countFactor = rankFactor * (rules != null ? rules.DropCountFactor(Enemy_Rank.Boss) : 1f);
+
+        LootBuffer.Clear();
+        foreach (Loot_Table table in signatureLoot)
+            if (table != null) table.Roll(LootBuffer, chanceFactor, countFactor);
+
+        if (guaranteeFirstKill)
+        {
+            string key = Boss_First_Kill_Store.MakeKey(UnityEngine.SceneManagement.SceneManager.GetActiveScene().name, FamilyId, DisplayName);
+            if (Boss_First_Kill_Store.TryMarkFirstKill(key) && TryPickGuaranteed(out Loot_Drop guaranteed))
+            {
+                LootBuffer.Add(guaranteed);
+                Scene_Transition.ReportMessage($"First kill: {guaranteed.item.DisplayName} dropped!");
+            }
+        }
+
+        Enemy_Reward.SpawnDrops(LootBuffer, transform.position, lootScatterRadius, Rank);
+        LootBuffer.Clear();
+    }
+
+    // Bốc 1 dòng trong mọi Signature Loot theo trọng số = xác suất của dòng (mọi dòng 0 thì bốc đều).
+    private bool TryPickGuaranteed(out Loot_Drop drop)
+    {
+        drop = default;
+        var pool = new List<Loot_Entry>();
+        float total = 0f;
+        foreach (Loot_Table table in signatureLoot)
+        {
+            if (table == null) continue;
+            foreach (Loot_Entry e in table.Entries)
+                if (e.item != null) { pool.Add(e); total += Mathf.Max(0f, e.chance); }
+        }
+        if (pool.Count == 0) return false;
+
+        Loot_Entry picked = pool[UnityEngine.Random.Range(0, pool.Count)];
+        if (total > 0f)
+        {
+            float r = UnityEngine.Random.value * total;
+            foreach (Loot_Entry e in pool) if ((r -= Mathf.Max(0f, e.chance)) < 0f) { picked = e; break; }
+        }
+
+        int count = 1;
+        if (picked.item.CanStack)
+        {
+            int min = Mathf.Max(1, picked.minCount);
+            count = UnityEngine.Random.Range(min, Mathf.Max(min, picked.maxCount) + 1);
+        }
+        drop = new Loot_Drop { item = picked.item, count = count };
+        return true;
+    }
 
     // Start: sau khi Director đặt Rank và cùng lúc Enemy_Scene_Level đặt level; mỗi bên chỉ gỡ modifier của chính mình rồi hồi đầy máu.
     private void Start()

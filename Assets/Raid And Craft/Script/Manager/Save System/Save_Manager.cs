@@ -134,7 +134,7 @@ public class Save_Manager : MonoBehaviour
     /// <summary>Chọn nhân vật ở ô index làm slot hiện tại (mọi lưu/tải sau đó dùng slot này). Gọi trước khi nạp Scene chơi.</summary>
     public void SelectSlot(int index)
     {
-        Scene_State_Store.Clear(); // trạng thái Scene thuộc về nhân vật: đổi slot thì nạp lại từ save của slot đó
+        Scene_State_Store.Clear(); Boss_First_Kill_Store.Clear(); // trạng thái Scene thuộc về nhân vật: đổi slot thì nạp lại từ save của slot đó
         slotId = SlotIdOf(index);
         revision = 0;
         saveBlocked = false;
@@ -167,7 +167,7 @@ public class Save_Manager : MonoBehaviour
     /// <summary>Xoá nhân vật ở ô index. Nếu là slot đang chọn thì bỏ chọn luôn.</summary>
     public void DeleteCharacter(int index)
     {
-        Scene_State_Store.Clear();
+        Scene_State_Store.Clear(); Boss_First_Kill_Store.Clear();
         string id = SlotIdOf(index);
         local.Delete(id);
         if (cloud != null) RunSafe(cloud.DeleteAsync(id), "xoá cloud");
@@ -437,7 +437,7 @@ public class Save_Manager : MonoBehaviour
     public void DeleteSave()
     {
         UnblockSaving(); // xoá save = bắt đầu lại, không còn gì để bảo vệ
-        Scene_State_Store.Clear();
+        Scene_State_Store.Clear(); Boss_First_Kill_Store.Clear();
         local.Delete(slotId);
         if (cloud != null) RunSafe(cloud.DeleteAsync(slotId), "xoá cloud");
     }

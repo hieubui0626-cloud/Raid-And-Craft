@@ -179,6 +179,9 @@ public class Player_Save : MonoBehaviour
         data.sceneStates.Clear();
         Scene_State_Store.Capture(data.sceneStates);
 
+        data.bossFirstKills.Clear();
+        Boss_First_Kill_Store.Capture(data.bossFirstKills);
+
         data.circuitUnlockedNodes.Clear();
         data.circuitSockets.Clear();
         if (circuitActive)
@@ -393,6 +396,7 @@ public class Player_Save : MonoBehaviour
         if (points != null) ok &= Section("điểm Circuit", () => points.SetSpent(data.circuitSpentPoints));
         if (experience != null) ok &= Section("kinh nghiệm", () => experience.SetExp(data.experience));
         if (mapProgress != null) ok &= Section("World Map", () => mapProgress.RestoreCompleted(data.completedMapNodes));
+        ok &= Section("boss hạ lần đầu", () => Boss_First_Kill_Store.Restore(data.bossFirstKills));
 
         if (orphans.Count > 0 && inventory != null)
         {
