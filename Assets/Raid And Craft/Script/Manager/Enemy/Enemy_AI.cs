@@ -92,6 +92,12 @@ public class Enemy_AI : MonoBehaviour
 
     public bool AlwaysHunt { get; set; }
 
+    /// <summary>Thêm skill lúc chạy (Boss_Signature gọi khi vào phase). Bỏ qua nếu null hoặc đã có.</summary>
+    public void AddSkill(Skill_Data skill)
+    {
+        if (skill != null && !skills.Contains(skill)) skills.Add(skill);
+    }
+
     private void Awake()
     {
         stats = GetComponent<Character_Stats>();

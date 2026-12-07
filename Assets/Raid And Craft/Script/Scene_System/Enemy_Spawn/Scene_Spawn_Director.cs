@@ -61,6 +61,9 @@ public class Scene_Spawn_Director : MonoBehaviour
     public int MaxAlive => profile != null ? profile.MaxAlive(Values) : 0;
     public int KillQuota => profile != null ? profile.KillQuota(Values) : 0;
 
+    /// <summary>Director có family nào để bốc không (Boss Rush có thể để trống).</summary>
+    public bool HasFamilies => families.Exists(e => e.family != null && e.weight > 0f);
+
     /// <summary>Pool của Rank hiện tại (tự bốc lần đầu).</summary>
     public Enemy_Pool CurrentPool => pool ?? RollPool(CurrentRank);
 
