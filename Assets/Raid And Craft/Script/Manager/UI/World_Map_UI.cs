@@ -1,3 +1,4 @@
+using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.InputSystem;
@@ -56,6 +57,10 @@ public class World_Map_UI : MonoBehaviour
     [SerializeField] private Button resetButton;
     [Tooltip("Nút Huỷ (không bắt buộc).")]
     [SerializeField] private Button cancelChoiceButton;
+
+    [Header("Relic Grid (S6, không bắt buộc)")]
+    [Tooltip("Panel Relic Grid (có Inventory_UI bật Use Relic Grid). Chỉ hiện khi mở map để chọn điểm đến (ở Gate). Trống = không có.")]
+    [SerializeField] private GameObject relicPanel;
 
     [Header("Pan / Zoom")]
     [SerializeField, Min(0.05f)] private float minZoom = 0.6f;
@@ -157,6 +162,7 @@ public class World_Map_UI : MonoBehaviour
 
         SetMessage(string.Empty);
         diagnosed = false;
+        if (relicPanel != null) relicPanel.SetActive(selectMode);
         panelRoot.gameObject.SetActive(true);
         Refresh();
         FocusOnPlayer();
@@ -184,6 +190,7 @@ public class World_Map_UI : MonoBehaviour
     {
         Unsubscribe();
         HideRunChoice();
+        if (relicPanel != null) relicPanel.SetActive(false);
         Map_Node_Tooltip_UI.HideIfExists();
         closedFrame = Time.frameCount;
         if (panelRoot != null) panelRoot.gameObject.SetActive(false);
@@ -369,8 +376,32 @@ public class World_Map_UI : MonoBehaviour
 
     private void Travel(string nodeId, bool freshStart)
     {
-        if (progress.TryTravel(nodeId, out string reason, freshStart)) Close();
-        else SetMessage(reason);
+        // Relic (S6): vào LƯỢT MỚI ở node Instance (không phải Continue) thì dùng hết relic trong lưới.
+        // Xoá lưới TRƯỚC khi chuyển Scene (Travel lưu save) để relic không bị nạp lại; chuyển thất bại thì trả lại.
+        Relic_Grid grid = Relic_Grid.Active;
+        List<Grid_Placement> snapshot = null;
+        if (grid != null && !grid.IsEmpty && progress.Layout.TryGetNode(nodeId, out Map_Node_Data node) && node.type == Map_Node_Type.Instance
+            && (freshStart || Scene_State_Store.GetRunRank(node.sceneName, node.rules) == 0))
+        {
+            Item_Drag_Controller.ReturnHeldIfAny();
+            snapshot = grid.Snapshot();
+            var mods = new List<Scene_Rule_Modifier>();
+            grid.TakeAll(mods);
+            Relic_Run_Carrier.Set(node.sceneName, mods);
+        }
+
+        if (progress.TryTravel(nodeId, out string reason, freshStart))
+        {
+            Close();
+            return;
+        }
+
+        if (snapshot != null)
+        {
+            Relic_Run_Carrier.Clear();
+            grid.RestoreSnapshot(snapshot);
+        }
+        SetMessage(reason);
     }
 
     private void SetMessage(string message)

@@ -74,6 +74,9 @@ public class Player_Save_Data
 
     public int coins;
     public Inventory_Save inventory = new Inventory_Save();
+
+    /// <summary>Relic Grid (S6): lưu như Inventory. Save cũ không có = lưới trống.</summary>
+    public Inventory_Save relicGrid = new Inventory_Save();
     public List<Equipment_Save_Entry> equipment = new List<Equipment_Save_Entry>();
 
     /// <summary>Skill Player có sẵn, KHÔNG gồm skill do Spell Stone trong Magic Circuit thêm (Magic Circuit tự thêm lại khi nạp).</summary>

@@ -120,6 +120,7 @@ public class Player_Save : MonoBehaviour
         data.coins = wallet != null ? wallet.Coins : 0;
 
         CaptureInventory(data.inventory, GetComponent<Inventory>());
+        CaptureContainer(data.relicGrid, GetComponent<Relic_Grid>());
 
         data.equipment.Clear();
         Character_Equipment equipment = GetComponent<Character_Equipment>();
@@ -203,21 +204,28 @@ public class Player_Save : MonoBehaviour
         }
     }
 
-    private void CaptureInventory(Inventory_Save save, Inventory inventory)
+    // Chụp vị trí từng chồng/món của một kho lưới (Inventory, Relic_Grid...).
+    private void CaptureContainer(Inventory_Save save, Grid_Item_Container container)
     {
         save.stacks.Clear();
         save.instances.Clear();
         save.columns = 0;
         save.rows = 0;
-        if (inventory == null) return;
+        if (container == null) return;
 
-        save.columns = inventory.Width;
-        save.rows = inventory.Height;
+        save.columns = container.Width;
+        save.rows = container.Height;
 
-        for (int i = 0; i < inventory.PlacementCount; i++)
+        for (int i = 0; i < container.PlacementCount; i++)
         {
-            AddPlacement(save, inventory.GetPlacement(i), true);
+            AddPlacement(save, container.GetPlacement(i), true);
         }
+    }
+
+    private void CaptureInventory(Inventory_Save save, Inventory inventory)
+    {
+        CaptureContainer(save, inventory);
+        if (inventory == null) return;
 
         // Vật phẩm đang CẦM trên con trỏ đã rời khỏi Inventory, nếu không lưu thì mất. Lưu không kèm vị trí (nạp sẽ tự tìm chỗ trống).
         AddPlacement(save, Item_Drag_Controller.PeekHeld, false);
@@ -329,6 +337,8 @@ public class Player_Save : MonoBehaviour
 
         if (wallet != null) ok &= Section("Coin", () => wallet.SetCoins(data.coins));
         if (inventory != null) ok &= Section("Inventory", () => RestoreInventory(inventory, data.inventory));
+        Relic_Grid relicGrid = GetComponent<Relic_Grid>();
+        if (relicGrid != null) ok &= Section("Relic Grid", () => RestoreInventory(relicGrid, data.relicGrid ?? new Inventory_Save()));
         if (equipment != null) ok &= Section("trang bị", () => RestoreEquipment(equipment, inventory, data.equipment));
 
         if (skillSlots != null)
@@ -427,7 +437,7 @@ public class Player_Save : MonoBehaviour
         }
     }
 
-    private void RestoreInventory(Inventory inventory, Inventory_Save save)
+    private void RestoreInventory(Grid_Item_Container inventory, Inventory_Save save)
     {
         inventory.ClearAll();
 

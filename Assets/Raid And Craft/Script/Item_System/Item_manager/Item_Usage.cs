@@ -22,4 +22,6 @@ public enum Item_Usage
     QuickUse = 4,
     /// <summary>Đặt vào bàn Craft/Forge của NPC: nguyên liệu, Blueprint và món trang bị (Forge).</summary>
     Crafting = 8,
+    /// <summary>Đặt vào Relic Grid (S6): relic thêm modifier cho lượt mới.</summary>
+    Relic = 16,
 }

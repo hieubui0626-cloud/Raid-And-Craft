@@ -21,8 +21,11 @@ using UnityEngine.UI;
 public class Inventory_UI : MonoBehaviour
 {
     [Header("Nguồn dữ liệu")]
-    [Tooltip("Bỏ trống thì tự tìm Inventory trong Scene (Player).")]
-    [SerializeField] private Inventory inventory;
+    [Tooltip("Kho hiển thị (Inventory, Relic_Grid...). Bỏ trống thì tự tìm Inventory (hoặc Relic_Grid nếu bật Use Relic Grid) trong Scene (Player).")]
+    [SerializeField] private Grid_Item_Container inventory;
+
+    [Tooltip("Bật cho panel Relic Grid: tự tìm Relic_Grid của Player thay vì Inventory.")]
+    [SerializeField] private bool useRelicGrid;
 
     [Tooltip("Bỏ trống thì lấy Character_Equipment cùng object với Inventory (dùng cho Ctrl + chuột trái để mặc).")]
     [SerializeField] private Character_Equipment equipment;
@@ -87,6 +90,7 @@ public class Inventory_UI : MonoBehaviour
 
     private void OnEnable()
     {
+        if (useRelicGrid && !relicViews.Contains(this)) relicViews.Add(this);
         pointerInside = false;
         Item_UI_Metrics.CellSize = cellSize;
 
@@ -100,6 +104,7 @@ public class Inventory_UI : MonoBehaviour
 
     private void OnDisable()
     {
+        relicViews.Remove(this);
         Unsubscribe();
         pointerInside = false;
         HideHover();
@@ -122,7 +127,7 @@ public class Inventory_UI : MonoBehaviour
 
     private bool TryResolve()
     {
-        if (inventory == null) inventory = FindFirstObjectByType<Inventory>();
+        if (inventory == null) inventory = useRelicGrid ? (Grid_Item_Container)Relic_Grid.Active : FindFirstObjectByType<Inventory>();
         if (inventory == null) return false;
 
         if (equipment == null) equipment = inventory.GetComponent<Character_Equipment>();
@@ -262,6 +267,13 @@ public class Inventory_UI : MonoBehaviour
 
         if (Craft_UI.CtrlHeld)
         {
+            // Ctrl + chuột trái: chuyển nhanh relic giữa Inventory và Relic Grid (panel Relic đang mở).
+            if (TryQuickMoveRelic(cell, placement))
+            {
+                Item_Tooltip_UI.HideIfExists();
+                return;
+            }
+
             // Ctrl + chuột trái: nếu bảng Craft/Forge đang mở và món phù hợp thì đưa vào bàn, không thì mặc trang bị.
             if (Craft_UI.IsShowing && Craft_UI.Instance.TryQuickAdd(placement))
             {
@@ -283,6 +295,37 @@ public class Inventory_UI : MonoBehaviour
         {
             Item_Tooltip_UI.HideIfExists();
             drag.SetHeld(removed);
+        }
+    }
+
+    // Đang ở Relic Grid -> về Inventory; đang ở Inventory và panel Relic Grid đang mở -> vào lưới.
+    private bool TryQuickMoveRelic(Vector2Int cell, Grid_Placement placement)
+    {
+        if (!(placement.Item is Relic_Item_Data)) return false;
+
+        Grid_Item_Container target;
+        if (inventory is Relic_Grid) target = inventory.GetComponent<Inventory>();
+        else
+        {
+            Relic_Grid grid = Relic_Grid.Active;
+            target = grid != null && Relic_Grid_Panel_Open ? grid : null;
+        }
+        if (target == null || !target.CanAdd(placement.Item, placement.Count)) return false;
+        if (!inventory.TryRemoveAt(cell, out Grid_Placement removed)) return false;
+
+        int left = removed.Instance != null ? (target.AddInstance(removed.Instance) ? 0 : 1) : target.Add(removed.Item, removed.Count);
+        if (left > 0) inventory.TryPlace(new Grid_Placement(removed.Item, removed.Instance, left, removed.Origin), removed.Origin);
+        return true;
+    }
+
+    // Có panel Inventory_UI nào của Relic Grid đang bật không.
+    private static readonly System.Collections.Generic.List<Inventory_UI> relicViews = new System.Collections.Generic.List<Inventory_UI>();
+    private static bool Relic_Grid_Panel_Open
+    {
+        get
+        {
+            foreach (Inventory_UI v in relicViews) if (v != null && v.isActiveAndEnabled) return true;
+            return false;
         }
     }
 

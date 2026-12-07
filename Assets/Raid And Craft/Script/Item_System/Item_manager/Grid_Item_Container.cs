@@ -50,6 +50,16 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
         EnsureInitialized();
     }
 
+    /// <summary>Kho có nhận loại vật phẩm này không (Relic_Grid chỉ nhận relic). Mặc định nhận mọi thứ.</summary>
+    public virtual bool Accepts(Item_Data item) => item != null;
+
+    /// <summary>Đặt kích thước mặc định (gọi từ Reset của lớp con, chỉ Editor khi thêm component).</summary>
+    protected void SetDefaultSize(int defaultColumns, int defaultRows)
+    {
+        columns = Mathf.Max(1, defaultColumns);
+        rows = Mathf.Max(1, defaultRows);
+    }
+
     // Khởi tạo lười: script khác gọi sớm hơn Awake của kho vẫn an toàn.
     private void EnsureInitialized()
     {
@@ -107,7 +117,7 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool CanFit(Item_Data item, Vector2Int origin)
     {
         EnsureInitialized();
-        return grid.CanFit(item, origin);
+        return Accepts(item) && grid.CanFit(item, origin);
     }
 
     // ------------------------------------------------------------------
@@ -129,18 +139,19 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool CanAdd(Item_Data item, int count = 1)
     {
         EnsureInitialized();
-        return grid.CanAdd(item, count);
+        return Accepts(item) && grid.CanAdd(item, count);
     }
 
     public bool CanAddAll(IReadOnlyList<Item_Data> toAdd)
     {
         EnsureInitialized();
+        foreach (Item_Data item in toAdd) if (item != null && !Accepts(item)) return false;
         return grid.CanAddAll(toAdd);
     }
 
     public int Add(Item_Data item, int count = 1)
     {
-        if (item == null || count <= 0) return count;
+        if (item == null || count <= 0 || !Accepts(item)) return count;
         EnsureInitialized();
 
         int leftover = grid.Add(item, count);
@@ -166,13 +177,13 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool CanAddInstance(Item_Instance instance)
     {
         EnsureInitialized();
-        return grid.CanAddInstance(instance);
+        return instance != null && Accepts(instance.Base) && grid.CanAddInstance(instance);
     }
 
     public bool AddInstance(Item_Instance instance)
     {
         EnsureInitialized();
-        if (!grid.AddInstance(instance)) return false;
+        if (instance == null || !Accepts(instance.Base) || !grid.AddInstance(instance)) return false;
 
         NotifyChanged();
         return true;
@@ -196,6 +207,7 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool TryReplaceInstance(Item_Instance take, Item_Instance give)
     {
         EnsureInitialized();
+        if (give != null && !Accepts(give.Base)) return false;
         if (!grid.TryReplaceInstance(take, give)) return false;
 
         NotifyChanged();
@@ -210,7 +222,7 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool TryPlaceAt(Item_Data item, int count, Vector2Int origin)
     {
         EnsureInitialized();
-        if (!grid.TryPlaceAt(item, count, origin)) return false;
+        if (!Accepts(item) || !grid.TryPlaceAt(item, count, origin)) return false;
 
         NotifyChanged();
         return true;
@@ -220,7 +232,7 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool TryPlace(Grid_Placement placement, Vector2Int origin)
     {
         EnsureInitialized();
-        if (!grid.TryPlace(placement, origin)) return false;
+        if (!Accepts(placement.Item) || !grid.TryPlace(placement, origin)) return false;
 
         NotifyChanged();
         return true;
@@ -240,7 +252,7 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool CanDrop(Grid_Placement held, Vector2Int origin)
     {
         EnsureInitialized();
-        return grid.CanDrop(held, origin);
+        return Accepts(held.Item) && grid.CanDrop(held, origin);
     }
 
     /// <summary>
@@ -252,7 +264,8 @@ public abstract class Grid_Item_Container : MonoBehaviour, IItem_Container
     public bool TryDrop(Grid_Placement held, Vector2Int origin, out Grid_Placement leftover)
     {
         EnsureInitialized();
-        if (!grid.TryDrop(held, origin, out leftover)) return false;
+        leftover = held;
+        if (!Accepts(held.Item) || !grid.TryDrop(held, origin, out leftover)) return false;
 
         NotifyChanged();
         return true;
