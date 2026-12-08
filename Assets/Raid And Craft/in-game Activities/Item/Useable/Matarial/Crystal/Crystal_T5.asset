@@ -1,0 +1,46 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d342cfcc07f7eb40aaf78098fd973c8, type: 3}
+  m_Name: Crystal_T5
+  m_EditorClassIdentifier: 
+  itemId: crystal_T5
+  displayName: Crystal T5
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Add Magic Damage
+
+    -
+    Increase Magic Damage
+
+    - Add Maximum Mana
+
+    - Increase Maximum Mana
+
+    -
+    Add Intelligence Attribute'
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 0
+  maxStack: 99
+  gridSize: {x: 1, y: 1}
+  allowedUsage: -1
+  rarityTier: 5
+  craftRole: 3
+  affixPool:
+  - {fileID: 11400000, guid: 63383ba5b3649274798e3cf6de90a1bc, type: 2}
+  - {fileID: 11400000, guid: 051dd15fecb044f4183dba1d273f99ea, type: 2}
+  - {fileID: 11400000, guid: 5adbfe8007162f5488a4f4693d45dcf1, type: 2}
+  - {fileID: 11400000, guid: adafe5513e408054fbc8133045850295, type: 2}
+  - {fileID: 11400000, guid: b385091fdbabc934a8d919d51ee28aef, type: 2}
+  influOptions: []

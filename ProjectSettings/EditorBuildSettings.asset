@@ -12,6 +12,9 @@ EditorBuildSettings:
     path: Assets/Scenes/Boots_Scene/Character_Scene.unity
     guid: 67bc4324185db154691077d7f969817b
   - enabled: 1
+    path: Assets/Scenes/Source/Test_Source.unity
+    guid: 735a5a81a1c364d43a08d67f85e4677f
+  - enabled: 1
     path: Assets/Scenes/W_0/W_0_1/W_0-1.unity
     guid: 1f0a0b6e0064f684d84d9e73ca8760b4
   - enabled: 1

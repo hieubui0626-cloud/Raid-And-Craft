@@ -564,7 +564,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5840006190946009864, guid: ee4988a3d4b5f624e9f664a1ef305a09, type: 3}
       propertyPath: defaultStats.Array.data[7].baseValue
-      value: 3
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5840006190946009864, guid: ee4988a3d4b5f624e9f664a1ef305a09, type: 3}
       propertyPath: defaultStats.Array.data[9].baseValue

@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c792fe1cb19f4e5ca6b2c5c0a7c3d009, type: 3}
+  m_Name: body_evade
+  m_EditorClassIdentifier: 
+  itemId: body_evade
+  displayName: Leather Armor
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 3}
+  allowedUsage: -1
+  equipSlot: 4
+  requirements: []
+  statModifiers:
+  - stat: 9
+    modifierType: 0
+    value: 15
+  baseRolls:
+  - stat: 9
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 12.75
+      max: 17.25
+    - tier: 2
+      min: 20.4
+      max: 27.6
+    - tier: 3
+      min: 30.6
+      max: 41.4
+    - tier: 4
+      min: 43.35
+      max: 58.65
+    - tier: 5
+      min: 58.65
+      max: 79.35
+  baseType: 1

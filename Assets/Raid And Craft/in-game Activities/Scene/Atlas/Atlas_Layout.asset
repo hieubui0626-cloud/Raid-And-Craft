@@ -1,0 +1,151 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1a87ccca7b6e4a76927bc22c56ed5117, type: 3}
+  m_Name: Atlas_Layout
+  m_EditorClassIdentifier: 
+  regions: []
+  nodes:
+  - id: Atlas_Node_1_1
+    displayName: Node 001
+    description: 
+    neighborIds:
+    - Atlas_Node_2_1
+    - Atlas_Node_2_2
+    - Atlas_Node_2_3
+    - Atlas_Node_2_4
+    - Atlas_Node_2_5
+    - Atlas_Node_2_6
+    unlockCost: 1
+    isStart: 1
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_2_1
+    displayName: Node 002
+    description: 
+    neighborIds:
+    - Atlas_Node_3_6
+    - Atlas_Node_3_1
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_2_2
+    displayName: Node 003
+    description: 
+    neighborIds:
+    - Atlas_Node_3_1
+    - Atlas_Node_3_2
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_2_3
+    displayName: Node 004
+    description: 
+    neighborIds:
+    - Atlas_Node_3_2
+    - Atlas_Node_3_3
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_2_4
+    displayName: Node 005
+    description: 
+    neighborIds:
+    - Atlas_Node_3_3
+    - Atlas_Node_3_4
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_2_5
+    displayName: Node 006
+    description: 
+    neighborIds:
+    - Atlas_Node_3_4
+    - Atlas_Node_3_5
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_2_6
+    displayName: Node 007
+    description: 
+    neighborIds:
+    - Atlas_Node_3_5
+    - Atlas_Node_3_6
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_3_1
+    displayName: Node 008
+    description: 
+    neighborIds: []
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_3_2
+    displayName: Node 009
+    description: 
+    neighborIds: []
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_3_3
+    displayName: Node 010
+    description: 
+    neighborIds: []
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_3_4
+    displayName: Node 011
+    description: 
+    neighborIds: []
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_3_5
+    displayName: Node 012
+    description: 
+    neighborIds: []
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 
+  - id: Atlas_Node_3_6
+    displayName: Node 013
+    description: 
+    neighborIds: []
+    unlockCost: 1
+    isStart: 0
+    modifiers:
+    - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
+    regionId: 

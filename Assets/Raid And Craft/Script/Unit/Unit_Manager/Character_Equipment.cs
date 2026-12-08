@@ -369,18 +369,9 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
         if (!equippable.CanBeUsedFor(Item_Usage.Equip))
             return false;
 
-        // Weapon: kiểm tra slot bằng Weapon Data.
-        if (equippable is Weapon_Data weaponData)
-        {
-            if (!weaponData.CanEquipInSlot(targetSlot))
-                return false;
-        }
-        else
-        {
-            // Các trang bị không phải Weapon vẫn sử dụng EquipSlot cũ.
-            if (equippable.EquipSlot != targetSlot)
-                return false;
-        }
+        // Mỗi loại trang bị tự quyết ô hợp lệ (Weapon: 2 tay/OffHand, Jewelry: nhẫn ở cả Ring_R và Ring_L).
+        if (!equippable.CanEquipInSlot(targetSlot))
+            return false;
 
         return Equipment_Validator.CanEquip(
             equippable,
@@ -398,7 +389,7 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
         EnsureInitialized();
         if (!CanEquip(item.Base) || inventory == null || !inventory.HasInstance(item)) return false;
 
-        Equipment_Slot slot = item.Base.EquipSlot;
+        Equipment_Slot slot = PickEquipSlot(item.Base);
         equipped.TryGetValue(slot, out Item_Instance oldItem);
         if (oldItem == item) return false;
         if (!MeetsRequirements(item, slot)) return false;
@@ -411,6 +402,18 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
 
         SetSlot(slot, item);
         return true;
+    }
+
+    // Nhẫn: ô mặc định đã có món mà ô nhẫn còn lại trống thì mặc vào ô trống.
+    private Equipment_Slot PickEquipSlot(Item_Data item)
+    {
+        Equipment_Slot slot = item.EquipSlot;
+        if (slot != Equipment_Slot.Ring_R && slot != Equipment_Slot.Ring_L) return slot;
+        if (!(item is Equippable_Item_Data equippable)) return slot;
+
+        Equipment_Slot other = slot == Equipment_Slot.Ring_R ? Equipment_Slot.Ring_L : Equipment_Slot.Ring_R;
+        if (GetEquipped(slot) != null && GetEquipped(other) == null && equippable.CanEquipInSlot(other)) return other;
+        return slot;
     }
 
     /// <summary>Tháo món ở ô về kho. False nếu ô trống, không có kho, hoặc kho hết chỗ.</summary>

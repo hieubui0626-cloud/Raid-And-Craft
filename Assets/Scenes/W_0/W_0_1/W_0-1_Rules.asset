@@ -19,7 +19,9 @@ MonoBehaviour:
   resetAfterMinutes: 30
   resetWhenCleared: 1
   dropChanceMultiplier: 0.1
-  dropCountMultiplier: 1
+  dropCountMultiplier: 1.3
+  maxRewardMultiplier: 3
+  maxTierOffset: 2
   rankRules:
   - rank: 0
     dropChanceMultiplier: 1
@@ -31,7 +33,9 @@ MonoBehaviour:
     dropCountMultiplier: 2
     expMultiplier: 5
     coinMultiplier: 5
-  materialFamilies: []
+  materialFamilies:
+  - family: {fileID: 11400000, guid: 510e5de0e940b9944beb90662600fcbd, type: 2}
+    weight: 1
   levelsPerTier: 10
   higherTierChance: 0.1
   lowerTierChance: 0.15

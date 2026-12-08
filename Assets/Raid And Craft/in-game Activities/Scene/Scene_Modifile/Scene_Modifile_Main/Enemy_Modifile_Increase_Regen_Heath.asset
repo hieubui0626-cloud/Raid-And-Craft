@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierId: Enemy_Modifile_Increase_Life_Regen
   displayName: Enemy modifile Increase Life Regen
-  description: Quái mới tăng hồi máu
+  description: Increase enemy life regen
   kind: 0
   rollableByRank: 1
   weight: 1

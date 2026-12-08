@@ -52,9 +52,14 @@ MonoBehaviour:
     fireOnAnimationEvent: 0
     recoveryTime: 0
     scaleWithActionSpeed: 1
-    windupLock: 7
-    channelLock: 7
+    windupLock: -1
+    channelLock: -1
     recoveryLock: 5
+    allowMovement: 1
+    movementSpeedPenalty: 30
+    followCursorWhileChanneling: 1
+    followDeadZone: 2.5
+    followRampDistance: 1.5
     interruptible: 1
   animationConfig:
     animationType: 1

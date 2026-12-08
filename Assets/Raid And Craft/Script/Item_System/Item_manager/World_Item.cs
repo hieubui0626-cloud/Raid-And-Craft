@@ -23,9 +23,9 @@ public class World_Item : MonoBehaviour, IWorld_Interactable
     [Header("Thẻ tên")]
     [SerializeField] private bool showLabel = true;
     [Tooltip("Độ cao thẻ tên so với chân vật phẩm (mét).")]
-    [SerializeField, Min(0f)] private float labelHeight = 1.1f;
+    [SerializeField, Min(0f)] private float labelHeight = 0.7f;
     [Tooltip("Cỡ chữ thẻ tên (camera nhìn từ xa nên cần khá lớn).")]
-    [SerializeField, Min(1f)] private float labelSize = 5f;
+    [SerializeField, Min(1f)] private float labelSize = 3f;
 
     private TextMeshPro label;
     private Camera cam;

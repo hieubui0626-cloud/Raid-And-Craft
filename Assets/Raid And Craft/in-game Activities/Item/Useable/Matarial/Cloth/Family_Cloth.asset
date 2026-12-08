@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7d6f03a126bc3b40b43fbe62fe22589, type: 3}
+  m_Name: Family_Cloth
+  m_EditorClassIdentifier: 
+  items:
+  - {fileID: 11400000, guid: 45ed27f662ea7ab40b00b469735b1b01, type: 2}
+  - {fileID: 11400000, guid: 8e174002db522704cb0a66c81fd47dad, type: 2}
+  - {fileID: 11400000, guid: 941b522a66047ba42b3775f4317c195d, type: 2}
+  - {fileID: 11400000, guid: 62718d48b34085541b473ea10f671809, type: 2}
+  - {fileID: 11400000, guid: d8e1ec3dccf25bc4ea6b4b747673042d, type: 2}

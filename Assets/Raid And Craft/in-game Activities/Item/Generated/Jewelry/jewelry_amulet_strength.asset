@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f61d45b28dc1430a8700bc4464c0bfd2, type: 3}
+  m_Name: jewelry_amulet_strength
+  m_EditorClassIdentifier: 
+  itemId: jewelry_amulet_strength
+  displayName: Strength Amulet
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 1, y: 1}
+  allowedUsage: -1
+  equipSlot: 8
+  requirements: []
+  statModifiers:
+  - stat: 0
+    modifierType: 0
+    value: 5
+  baseRolls:
+  - stat: 0
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 1
+    ranges:
+    - tier: 1
+      min: 4
+      max: 6
+    - tier: 2
+      min: 7
+      max: 9
+    - tier: 3
+      min: 10
+      max: 14
+    - tier: 4
+      min: 14
+      max: 20
+    - tier: 5
+      min: 20
+      max: 26
+  kind: 2

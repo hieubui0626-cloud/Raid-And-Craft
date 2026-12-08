@@ -1,0 +1,536 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 3c56f8000afb4a01bbd750cd8c7d2760, type: 3}
+  m_Name: Craft_Catalog
+  m_EditorClassIdentifier: 
+  outputFolder: Assets/Raid And Craft/in-game Activities/Item/Generated
+  tierMultipliers:
+  - 1
+  - 1.6
+  - 2.4
+  - 3.4
+  - 4.6
+  signatureMultipliers:
+  - 1
+  - 1.25
+  - 1.5
+  - 1.75
+  - 2
+  rollSpread: 0.15
+  recipeMaxTier: 5
+  families:
+  - key: Metal
+    displayName: Metal
+    family: {fileID: 11400000, guid: 510e5de0e940b9944beb90662600fcbd, type: 2}
+    affixPool:
+    - {fileID: 11400000, guid: 1cced2f670457694a86118320f5dda43, type: 2}
+    - {fileID: 11400000, guid: 0f2ab5d876fd3f24da10afc391a3fdb5, type: 2}
+    - {fileID: 11400000, guid: e84fc1509ba561c498a4f2dd302b1226, type: 2}
+    - {fileID: 11400000, guid: 9771e8a5cc4996346a9e41faa4ec8972, type: 2}
+    - {fileID: 11400000, guid: 53d059ce3aa007f49b2a7373b59e9cf2, type: 2}
+    - {fileID: 11400000, guid: 8de6f9b8a0ee4c04b97d009c4b466bee, type: 2}
+  - key: Wood
+    displayName: Wood
+    family: {fileID: 11400000, guid: 71fa8851161527c46bc9661f0b6a35bc, type: 2}
+    affixPool:
+    - {fileID: 11400000, guid: 47e0f1de7b230f045852c568f3ed3e2f, type: 2}
+    - {fileID: 11400000, guid: d3bcf959e220d37459e2d353075e344d, type: 2}
+  - key: Crystal
+    displayName: Crystal
+    family: {fileID: 11400000, guid: 41123107c9cdbf9489abe03d0c3a9e95, type: 2}
+    affixPool:
+    - {fileID: 11400000, guid: 63383ba5b3649274798e3cf6de90a1bc, type: 2}
+    - {fileID: 11400000, guid: 051dd15fecb044f4183dba1d273f99ea, type: 2}
+    - {fileID: 11400000, guid: 5adbfe8007162f5488a4f4693d45dcf1, type: 2}
+    - {fileID: 11400000, guid: adafe5513e408054fbc8133045850295, type: 2}
+    - {fileID: 11400000, guid: b385091fdbabc934a8d919d51ee28aef, type: 2}
+  - key: Cloth
+    displayName: Cloth
+    family: {fileID: 11400000, guid: b212899623e89cf4c90e8c7eda1f5e96, type: 2}
+    affixPool:
+    - {fileID: 11400000, guid: dbb1eedf2a941914598e040352efa5d9, type: 2}
+    - {fileID: 11400000, guid: 0a03d93f8b2f4b84db7f9e93ca08eca6, type: 2}
+    - {fileID: 11400000, guid: bbceaa0a4d7c6d94380cc00afe321aea, type: 2}
+    - {fileID: 11400000, guid: 31362c5997398cf44b63c40d9e1da20b, type: 2}
+  - key: Leather
+    displayName: Leather
+    family: {fileID: 11400000, guid: d74853d9f0393f048a492486ac3ef8a8, type: 2}
+    affixPool:
+    - {fileID: 11400000, guid: a15aebe5071dcd94389bb4e7f6c9fb4b, type: 2}
+    - {fileID: 11400000, guid: f49d02304b8110d479df6b136312e9f8, type: 2}
+    - {fileID: 11400000, guid: 8f471e7fc8e6bf84b83e759e22fdf871, type: 2}
+    - {fileID: 11400000, guid: 9f27cb1639b3c264d95dbf5e69b6e44f, type: 2}
+  - key: Gem
+    displayName: Gem
+    family: {fileID: 11400000, guid: 435947d346fb061408fea091547528c9, type: 2}
+    affixPool:
+    - {fileID: 11400000, guid: d10c6d7d84e220942897ff96d239418b, type: 2}
+    - {fileID: 11400000, guid: 53b3d17ad90990f4a97bf04275f7f3e6, type: 2}
+    - {fileID: 11400000, guid: faf7552c9c2ce804a81972ea00fd9406, type: 2}
+  elementalDust: {fileID: 11400000, guid: 42bf37154f83be248b8cc9e292867074, type: 2}
+  dustAffixPool:
+  - {fileID: 11400000, guid: ba13863a5bbb58040b6ac2d9fb6e4e36, type: 2}
+  - {fileID: 11400000, guid: 3d96fbe4d1d8496458e3de62a0e79783, type: 2}
+  - {fileID: 11400000, guid: 6d0a109f76cf34241a3632b9a0418cb3, type: 2}
+  - {fileID: 11400000, guid: 25aba87eba0a8034885ae1099096daa7, type: 2}
+  - {fileID: 11400000, guid: cf594a880c5524a419f7c813fcc6f7cd, type: 2}
+  - {fileID: 11400000, guid: 8f9c27e91c6961b48a66ccf4d4f1b7c5, type: 2}
+  - {fileID: 11400000, guid: 736d011f529cc0f4dab86b108ca9e750, type: 2}
+  - {fileID: 11400000, guid: 168c723bbb41b354cb8b3db7d66d4a85, type: 2}
+  - {fileID: 11400000, guid: c950102bdf10446419f52873d051b5df, type: 2}
+  - {fileID: 11400000, guid: 8fb05220d5f12c24bb13e945cd99919b, type: 2}
+  - {fileID: 11400000, guid: ebd28b66de3ee8646b79bec984eaf4b4, type: 2}
+  - {fileID: 11400000, guid: 52bd64c2ae7c68c46ad758326a4e3f5c, type: 2}
+  removeFamilies: []
+  armorT1: 20
+  evadeT1: 15
+  healthT1: 25
+  magicResistT1: 6
+  hybridShare: 0.5
+  armorSlots:
+  - slot: 4
+    nameSuffix: Armor
+    valuePercent: 1
+    pureCount: 10
+    hybridMajor: 5
+    hybridMinor: 5
+    coin: 100
+    gridSize: {x: 2, y: 3}
+  - slot: 3
+    nameSuffix: Helm
+    valuePercent: 0.5
+    pureCount: 6
+    hybridMajor: 3
+    hybridMinor: 3
+    coin: 60
+    gridSize: {x: 2, y: 2}
+  - slot: 5
+    nameSuffix: Gloves
+    valuePercent: 0.4
+    pureCount: 5
+    hybridMajor: 3
+    hybridMinor: 2
+    coin: 50
+    gridSize: {x: 2, y: 2}
+  - slot: 6
+    nameSuffix: Boots
+    valuePercent: 0.4
+    pureCount: 5
+    hybridMajor: 3
+    hybridMinor: 2
+    coin: 50
+    gridSize: {x: 2, y: 2}
+  shieldValuePercent: 0.6
+  shieldBlockT1: 8
+  shieldGridSize: {x: 2, y: 2}
+  shields:
+  - key: metal
+    displayName: Metal Shield
+    familyKey: Metal
+    mainStat: 8
+    woodCount: 6
+    otherCount: 6
+    coin: 90
+  - key: leather
+    displayName: Leather Shield
+    familyKey: Leather
+    mainStat: 9
+    woodCount: 6
+    otherCount: 6
+    coin: 90
+  - key: cloth
+    displayName: Cloth Shield
+    familyKey: Cloth
+    mainStat: 3
+    woodCount: 6
+    otherCount: 6
+    coin: 90
+  weapons:
+  - key: dagger
+    displayName: Dagger
+    kind: 3
+    hand: 1
+    family: 1
+    magic: 0
+    damageMinT1: 3
+    damageMaxT1: 7
+    attackSpeed: 1.25
+    signatureStats:
+    - stat: 12
+      modifierType: 0
+      t1Value: 3
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Metal
+      count: 5
+    - familyKey: Leather
+      count: 3
+    coin: 70
+    template: {fileID: 0}
+    gridSize: {x: 1, y: 3}
+  - key: sword
+    displayName: Sword
+    kind: 1
+    hand: 1
+    family: 1
+    magic: 0
+    damageMinT1: 5
+    damageMaxT1: 10
+    attackSpeed: 1
+    signatureStats:
+    - stat: 11
+      modifierType: 0
+      t1Value: 10
+      signature: 1
+      wholeNumber: 1
+    materials:
+    - familyKey: Metal
+      count: 7
+    - familyKey: Wood
+      count: 1
+    - familyKey: Leather
+      count: 2
+    coin: 80
+    template: {fileID: 0}
+    gridSize: {x: 1, y: 3}
+  - key: saber
+    displayName: Saber
+    kind: 8
+    hand: 1
+    family: 1
+    magic: 0
+    damageMinT1: 6
+    damageMaxT1: 11
+    attackSpeed: 0.95
+    signatureStats:
+    - stat: 13
+      modifierType: 0
+      t1Value: 10
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Metal
+      count: 8
+    - familyKey: Wood
+      count: 2
+    coin: 80
+    template: {fileID: 0}
+    gridSize: {x: 1, y: 3}
+  - key: mace
+    displayName: Mace
+    kind: 9
+    hand: 1
+    family: 1
+    magic: 0
+    damageMinT1: 7
+    damageMaxT1: 13
+    attackSpeed: 0.85
+    signatureStats:
+    - stat: 31
+      modifierType: 0
+      t1Value: 8
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Metal
+      count: 8
+    - familyKey: Wood
+      count: 3
+    coin: 90
+    template: {fileID: 0}
+    gridSize: {x: 1, y: 3}
+  - key: axe
+    displayName: Axe
+    kind: 2
+    hand: 2
+    family: 2
+    magic: 0
+    damageMinT1: 10
+    damageMaxT1: 18
+    attackSpeed: 0.8
+    signatureStats:
+    - stat: 13
+      modifierType: 0
+      t1Value: 15
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Metal
+      count: 8
+    - familyKey: Wood
+      count: 4
+    - familyKey: Leather
+      count: 3
+    coin: 120
+    template: {fileID: 0}
+    gridSize: {x: 2, y: 4}
+  - key: spear
+    displayName: Spear
+    kind: 10
+    hand: 2
+    family: 2
+    magic: 0
+    damageMinT1: 8
+    damageMaxT1: 15
+    attackSpeed: 0.9
+    signatureStats:
+    - stat: 11
+      modifierType: 0
+      t1Value: 8
+      signature: 1
+      wholeNumber: 1
+    - stat: 12
+      modifierType: 0
+      t1Value: 2
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Wood
+      count: 7
+    - familyKey: Metal
+      count: 4
+    - familyKey: Leather
+      count: 2
+    coin: 110
+    template: {fileID: 0}
+    gridSize: {x: 2, y: 4}
+  - key: bow
+    displayName: Bow
+    kind: 4
+    hand: 2
+    family: 4
+    magic: 0
+    damageMinT1: 6
+    damageMaxT1: 12
+    attackSpeed: 1
+    signatureStats:
+    - stat: 11
+      modifierType: 0
+      t1Value: 12
+      signature: 1
+      wholeNumber: 1
+    materials:
+    - familyKey: Wood
+      count: 7
+    - familyKey: Leather
+      count: 4
+    - familyKey: Cloth
+      count: 2
+    coin: 110
+    template: {fileID: 0}
+    gridSize: {x: 2, y: 4}
+  - key: wand
+    displayName: Wand
+    kind: 11
+    hand: 1
+    family: 5
+    magic: 1
+    damageMinT1: 5
+    damageMaxT1: 10
+    attackSpeed: 1.1
+    signatureStats:
+    - stat: 12
+      modifierType: 0
+      t1Value: 3
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Crystal
+      count: 6
+    - familyKey: Wood
+      count: 3
+    coin: 80
+    template: {fileID: 0}
+    gridSize: {x: 1, y: 3}
+  - key: staff
+    displayName: Staff
+    kind: 5
+    hand: 2
+    family: 6
+    magic: 1
+    damageMinT1: 9
+    damageMaxT1: 17
+    attackSpeed: 0.85
+    signatureStats:
+    - stat: 4
+      modifierType: 0
+      t1Value: 15
+      signature: 1
+      wholeNumber: 1
+    - stat: 31
+      modifierType: 0
+      t1Value: 8
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Crystal
+      count: 7
+    - familyKey: Wood
+      count: 6
+    - familyKey: Cloth
+      count: 2
+    coin: 120
+    template: {fileID: 0}
+    gridSize: {x: 2, y: 4}
+  jewelry:
+  - key: ring_fire
+    displayName: Fire Ring
+    kind: 0
+    slot: 9
+    stats:
+    - stat: 17
+      modifierType: 0
+      t1Value: 8
+      signature: 0
+      wholeNumber: 0
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 70
+    gridSize: {x: 1, y: 1}
+  - key: ring_cold
+    displayName: Cold Ring
+    kind: 0
+    slot: 9
+    stats:
+    - stat: 18
+      modifierType: 0
+      t1Value: 8
+      signature: 0
+      wholeNumber: 0
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 70
+    gridSize: {x: 1, y: 1}
+  - key: ring_lightning
+    displayName: Lightning Ring
+    kind: 0
+    slot: 9
+    stats:
+    - stat: 19
+      modifierType: 0
+      t1Value: 8
+      signature: 0
+      wholeNumber: 0
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 70
+    gridSize: {x: 1, y: 1}
+  - key: ring_chaos
+    displayName: Chaos Ring
+    kind: 0
+    slot: 9
+    stats:
+    - stat: 20
+      modifierType: 0
+      t1Value: 8
+      signature: 0
+      wholeNumber: 0
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 70
+    gridSize: {x: 1, y: 1}
+  - key: belt
+    displayName: Belt
+    kind: 1
+    slot: 7
+    stats:
+    - stat: 17
+      modifierType: 0
+      t1Value: 2.4
+      signature: 0
+      wholeNumber: 0
+    - stat: 18
+      modifierType: 0
+      t1Value: 2.4
+      signature: 0
+      wholeNumber: 0
+    - stat: 19
+      modifierType: 0
+      t1Value: 2.4
+      signature: 0
+      wholeNumber: 0
+    - stat: 20
+      modifierType: 0
+      t1Value: 2.4
+      signature: 0
+      wholeNumber: 0
+    materials:
+    - familyKey: Leather
+      count: 4
+    - familyKey: Gem
+      count: 3
+    coin: 80
+    gridSize: {x: 2, y: 1}
+  - key: amulet_strength
+    displayName: Strength Amulet
+    kind: 2
+    slot: 8
+    stats:
+    - stat: 0
+      modifierType: 0
+      t1Value: 5
+      signature: 0
+      wholeNumber: 1
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 90
+    gridSize: {x: 1, y: 1}
+  - key: amulet_agility
+    displayName: Agility Amulet
+    kind: 2
+    slot: 8
+    stats:
+    - stat: 1
+      modifierType: 0
+      t1Value: 5
+      signature: 0
+      wholeNumber: 1
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 90
+    gridSize: {x: 1, y: 1}
+  - key: amulet_intelligence
+    displayName: Intelligence Amulet
+    kind: 2
+    slot: 8
+    stats:
+    - stat: 2
+      modifierType: 0
+      t1Value: 5
+      signature: 0
+      wholeNumber: 1
+    materials:
+    - familyKey: Gem
+      count: 4
+    - familyKey: Metal
+      count: 2
+    coin: 90
+    gridSize: {x: 1, y: 1}

@@ -1,0 +1,20 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b7d6f03a126bc3b40b43fbe62fe22589, type: 3}
+  m_Name: Family_Wood
+  m_EditorClassIdentifier: 
+  items:
+  - {fileID: 11400000, guid: 95382e78529bc9e43bfd742da9ed64bd, type: 2}
+  - {fileID: 11400000, guid: c075d4cb13360ee46b6cdbce8d7a0327, type: 2}
+  - {fileID: 11400000, guid: bb9987b9004f69043af693b5bc99915a, type: 2}
+  - {fileID: 11400000, guid: 73de482650b2f0c4fbc27926b8a8271b, type: 2}
+  - {fileID: 11400000, guid: f2f3e908d0f42494693cdb227853aaa8, type: 2}

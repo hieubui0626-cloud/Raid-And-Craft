@@ -2,6 +2,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 using UnityEngine.InputSystem;
+using TMPro;
 
 /// <summary>
 /// Một ô trang bị trong khung Equipment (Character Overview). Gắn lên MỖI object ô trang bị đã có sẵn trong UI,
@@ -31,6 +32,7 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
     [SerializeField] private Color hoverColor = new Color(1f, 1f, 1f, 0.15f);
 
     private Image iconImage;
+    private TextMeshProUGUI nameLabel; // Món chưa có icon: hiện tên để ô không trông như trống
     private Image highlightImage;
     private bool built;
     private bool subscribed;
@@ -124,6 +126,14 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
         iconImage.sprite = sprite;
         iconImage.enabled = sprite != null;
         iconImage.color = equipment != null && equipment.IsSuppressed(slot) ? new Color(1f, 0.35f, 0.35f, 1f) : Color.white;
+
+        bool showName = item != null && sprite == null;
+        nameLabel.gameObject.SetActive(showName);
+        if (showName)
+        {
+            nameLabel.text = item.Base.DisplayName;
+            nameLabel.color = iconImage.color;
+        }
     }
 
     // Sáng xanh khi con trỏ đang cầm một trang bị hợp ô này, sáng nhẹ khi rê chuột.
@@ -239,6 +249,21 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
         iconRect.offsetMin = new Vector2(iconInset, iconInset);
         iconRect.offsetMax = new Vector2(-iconInset, -iconInset);
         iconImage.enabled = false;
+
+        var labelGo = new GameObject("Slot_Name", typeof(RectTransform));
+        labelGo.transform.SetParent(transform, false);
+        var labelRect = (RectTransform)labelGo.transform;
+        labelRect.anchorMin = Vector2.zero;
+        labelRect.anchorMax = Vector2.one;
+        labelRect.offsetMin = new Vector2(iconInset, iconInset);
+        labelRect.offsetMax = new Vector2(-iconInset, -iconInset);
+        nameLabel = labelGo.AddComponent<TextMeshProUGUI>();
+        nameLabel.alignment = TextAlignmentOptions.Center;
+        nameLabel.enableAutoSizing = true;
+        nameLabel.fontSizeMin = 6f;
+        nameLabel.fontSizeMax = 14f;
+        nameLabel.raycastTarget = false;
+        labelGo.SetActive(false);
 
         // Cần một Graphic bật Raycast Target để nhận click/rê chuột; nếu ô chưa có thì thêm vùng gần như trong suốt.
         Graphic existing = GetComponent<Graphic>();

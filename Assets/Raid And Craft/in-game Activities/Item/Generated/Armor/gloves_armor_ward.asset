@@ -1,0 +1,74 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c792fe1cb19f4e5ca6b2c5c0a7c3d009, type: 3}
+  m_Name: gloves_armor_ward
+  m_EditorClassIdentifier: 
+  itemId: gloves_armor_ward
+  displayName: Metal-Cloth Gloves
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 2}
+  allowedUsage: -1
+  equipSlot: 5
+  requirements: []
+  statModifiers:
+  - stat: 8
+    modifierType: 0
+    value: 4
+  - stat: 3
+    modifierType: 0
+    value: 5
+  baseRolls:
+  - stat: 8
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 3.4
+      max: 4.6
+    - tier: 2
+      min: 5.44
+      max: 7.36
+    - tier: 3
+      min: 8.16
+      max: 11.04
+    - tier: 4
+      min: 11.56
+      max: 15.64
+    - tier: 5
+      min: 15.64
+      max: 21.16
+  - stat: 3
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 4.25
+      max: 5.75
+    - tier: 2
+      min: 6.8
+      max: 9.2
+    - tier: 3
+      min: 10.2
+      max: 13.8
+    - tier: 4
+      min: 14.45
+      max: 19.55
+    - tier: 5
+      min: 19.55
+      max: 26.45
+  baseType: 5

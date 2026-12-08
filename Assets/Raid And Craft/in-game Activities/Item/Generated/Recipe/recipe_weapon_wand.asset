@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e1dba41727df994fbb85c4933122f77, type: 3}
+  m_Name: recipe_weapon_wand
+  m_EditorClassIdentifier: 
+  recipeId: recipe_weapon_wand
+  blueprint: {fileID: 11400000, guid: 7321a05cf4a2b404885e2b9f3c127a7f, type: 2}
+  requirements:
+  - family: {fileID: 11400000, guid: 41123107c9cdbf9489abe03d0c3a9e95, type: 2}
+    count: 6
+  - family: {fileID: 11400000, guid: 71fa8851161527c46bc9661f0b6a35bc, type: 2}
+    count: 3
+  result: {fileID: 11400000, guid: af604cd53c29def4c8c06974911cf418, type: 2}
+  maxTier: 5
+  coinCost: 80

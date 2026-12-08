@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e1dba41727df994fbb85c4933122f77, type: 3}
+  m_Name: recipe_body_ward_arcane
+  m_EditorClassIdentifier: 
+  recipeId: recipe_body_ward_arcane
+  blueprint: {fileID: 11400000, guid: db6c0e85fc91c984cb84dcbe0ecdac60, type: 2}
+  requirements:
+  - family: {fileID: 11400000, guid: b212899623e89cf4c90e8c7eda1f5e96, type: 2}
+    count: 5
+  - family: {fileID: 11400000, guid: 41123107c9cdbf9489abe03d0c3a9e95, type: 2}
+    count: 5
+  result: {fileID: 11400000, guid: 1c7fe7b5d68c9c749900f39b2b946a1d, type: 2}
+  maxTier: 5
+  coinCost: 100

@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d342cfcc07f7eb40aaf78098fd973c8, type: 3}
+  m_Name: Wood_T4
+  m_EditorClassIdentifier: 
+  itemId: wood_T4
+  displayName: Wood T4
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Increase Cricital
+    Damage Accuracy
+
+    - Increase Action Speed'
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 0
+  maxStack: 99
+  gridSize: {x: 1, y: 1}
+  allowedUsage: -1
+  rarityTier: 4
+  craftRole: 3
+  affixPool:
+  - {fileID: 11400000, guid: 47e0f1de7b230f045852c568f3ed3e2f, type: 2}
+  - {fileID: 11400000, guid: d3bcf959e220d37459e2d353075e344d, type: 2}
+  influOptions: []
