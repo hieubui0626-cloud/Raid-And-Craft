@@ -25,6 +25,9 @@ public class Circuit_Node
     [Tooltip("Khoá duy nhất của node, dùng để save/load và để node khác nối tới.")]
     public string id;
 
+    [Tooltip("Tên hiện trên tooltip. Để trống = dùng id.")]
+    public string displayName;
+
     [Tooltip("Vị trí vẽ trên bản đồ (UI sau này).")]
     public Vector2 position;
 

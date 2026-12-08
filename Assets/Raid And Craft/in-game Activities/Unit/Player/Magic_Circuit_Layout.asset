@@ -13,15 +13,110 @@ MonoBehaviour:
   m_Name: Magic_Circuit_Layout
   m_EditorClassIdentifier: 
   zones:
-  - id: I_E_R_10%
-    displayName: 
-    color: {r: 0, g: 0, b: 0, a: 0}
-    runeEffectBonus: 0
+  - id: Warrior
+    displayName: Warrior Zone
+    color: {r: 0.9, g: 0.35, b: 0.3, a: 1}
+    runeEffectBonus: 0.25
+  - id: Mage
+    displayName: Mage Zone
+    color: {r: 0.35, g: 0.55, b: 1, a: 1}
+    runeEffectBonus: 0.25
   nodes:
-  - id: 
+  - id: Start
+    displayName: Start
     position: {x: 0, y: 0}
     neighborIds: []
-    socketCount: 0
+    socketCount: 1
     unlockCost: 0
+    zoneId: 
+    isStart: 1
+  - id: N1
+    displayName: 
+    position: {x: 0, y: 150}
+    neighborIds: 
+    - Start
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N2
+    displayName: 
+    position: {x: 0, y: 300}
+    neighborIds: 
+    - N1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Warrior
+    isStart: 0
+  - id: N3
+    displayName: 
+    position: {x: -150, y: 420}
+    neighborIds: 
+    - N2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Warrior
+    isStart: 0
+  - id: N4
+    displayName: 
+    position: {x: 150, y: 420}
+    neighborIds: 
+    - N2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Warrior
+    isStart: 0
+  - id: E1
+    displayName: 
+    position: {x: 180, y: -90}
+    neighborIds: 
+    - Start
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E2
+    displayName: 
+    position: {x: 330, y: -180}
+    neighborIds: 
+    - E1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Mage
+    isStart: 0
+  - id: E3
+    displayName: 
+    position: {x: 480, y: -90}
+    neighborIds: 
+    - E2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Mage
+    isStart: 0
+  - id: W1
+    displayName: 
+    position: {x: -180, y: -90}
+    neighborIds: 
+    - Start
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W2
+    displayName: 
+    position: {x: -330, y: -180}
+    neighborIds: 
+    - W1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W3
+    displayName: 
+    position: {x: -480, y: -90}
+    neighborIds: 
+    - W2
+    socketCount: 2
+    unlockCost: 2
     zoneId: 
     isStart: 0
