@@ -27,6 +27,41 @@ public class Player_Combat : MonoBehaviour
         agent = GetComponent<NavMeshAgent>();
     }
 
+    private void Update()
+    {
+        FollowCursorWhileChanneling();
+    }
+
+    /// <summary>
+    /// Skill bật Timing > Follow Cursor While Channeling: đang kênh thì Player tự đi về phía con trỏ khi con trỏ ra ngoài
+    /// Dead Zone. Dùng agent.Move (không tìm đường) để phản hồi ngay theo chuột; tốc độ = agent.speed (đã trừ penalty).
+    /// </summary>
+    private void FollowCursorWhileChanneling()
+    {
+        if (stats.IsDead || !caster.IsFollowingCursor) return;
+
+        Skill_Timing timing = caster.CurrentSkill.timing;
+        if (!agent.enabled || !agent.isOnNavMesh) return;
+
+        Input_Manager input = Input_Manager.Instance;
+        if (input == null || !TryGetAimPoint(input.MousePosition, out Vector3 aimPoint)) return;
+
+        // Lệnh click di chuyển cũ (nếu có) không được kéo Player đi hướng khác.
+        if (agent.hasPath) agent.ResetPath();
+
+        Vector3 toCursor = aimPoint - transform.position;
+        toCursor.y = 0f;
+        float distance = toCursor.magnitude;
+        if (distance <= timing.followDeadZone || distance < 0.0001f) return;
+
+        float ramp = timing.followRampDistance > 0f
+            ? Mathf.Clamp01((distance - timing.followDeadZone) / timing.followRampDistance)
+            : 1f;
+
+        Vector3 step = toCursor / distance * (agent.speed * ramp * Time.deltaTime);
+        agent.Move(step);
+    }
+
     /// <summary>
     /// Thi triển skill về phía con trỏ chuột: dừng di chuyển, quay mặt về con trỏ, rồi ra đòn khi đã hết hồi chiêu.
     /// Trả về true nếu đòn đã được tung ra.

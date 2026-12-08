@@ -114,14 +114,26 @@ public class Player_Controller : MonoBehaviour
         Input_Manager input = Input_Manager.Instance;
         if (input == null) return;
 
+        // Đang kênh skill tự đi theo chuột (Player_Combat lo di chuyển): bỏ qua click để không có hai lệnh đi cùng lúc.
+        if (caster != null && caster.IsFollowingCursor) return;
+
         // Chuột trái và chuột phải đều là di chuyển (chuột phải không còn đánh thường).
         bool pressed = input.LeftClickPressed || input.RightClickPressed;
         bool held = input.LeftClickHeld || input.RightClickHeld;
+
+        // Đang Channeling skill cho phép di chuyển: chỉ CLICK mới đặt điểm đến cố định, GIỮ chuột không kéo điểm theo con trỏ.
+        // Nhờ vậy chuột rảnh để ngắm: Player đi tới điểm đã click (lùi, đi ngang, kite) trong khi thân vẫn quay theo con trỏ.
+        if (IsChannelingWithMovement()) held = false;
 
         if (pressed || held)
         {
             HandleMovementClick(input.MousePosition, pressed);
         }
+    }
+
+    private bool IsChannelingWithMovement()
+    {
+        return caster != null && caster.State == Skill_State.Channeling && caster.CanMoveWhileActing;
     }
 
     // Camera chạy sau khi Player đã di chuyển trong frame để tránh giật.
