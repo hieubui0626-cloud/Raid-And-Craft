@@ -12,7 +12,8 @@ using Object = UnityEngine.Object;
 /// Inspector của Craft_Catalog: 2 nút.
 /// - "Sinh / cập nhật asset": tạo hoặc cập nhật Material, Material_Family, Item (Armor/Weapon/Jewelry), Blueprint, Recipe theo bảng,
 ///   rồi thêm vào mọi Item_Database / Recipe_Database. Chạy lại an toàn: tìm theo đường dẫn {Output Folder}/.../{id}.asset.
-/// - "Dọn họ cũ": chuyển Affix Pool của nguyên liệu Base sang Elemental Dust, gỡ họ Copper/Aluminum/Steel khỏi Recipe,
+/// - "Điền Affix theo họ": chia Affix hiện có vào từng họ và Elemental Dust (ghi vào nguyên liệu khi Sinh asset).
+/// - "Dọn họ cũ": gỡ họ Copper/Aluminum/Steel khỏi Recipe,
 ///   Scene_Rules, Item_Database rồi xoá asset của chúng.
 /// </summary>
 [CustomEditor(typeof(Craft_Catalog))]
@@ -25,11 +26,13 @@ public class Craft_Catalog_Editor : Editor
         EditorGUILayout.HelpBox(
             "1. Kéo họ đã có vào Families (ví dụ Iron_Material_Family vào dòng Metal), kéo Elemental Dust vào Elemental Dust.\n" +
             "2. Bấm 'Sinh / cập nhật asset'.\n" +
-            "3. Bấm 'Dọn họ cũ' (một lần) để xoá Copper, Aluminum, Steel và chuyển Affix sang Elemental Dust.",
+            "3. Bấm 'Dọn họ cũ' (một lần) để xoá Copper, Aluminum, Steel.\n" +
+            "Affix: 'Điền Affix theo họ' chia Affix hiện có vào từng họ (sửa tay được), rồi bấm lại 'Sinh / cập nhật asset' để ghi vào nguyên liệu.",
             MessageType.Info);
 
         if (GUILayout.Button("Sinh / cập nhật asset", GUILayout.Height(28))) Craft_Catalog_Generator.Generate(catalog);
         if (GUILayout.Button("Dọn họ cũ (Copper, Aluminum, Steel)")) Craft_Catalog_Generator.CleanupOldFamilies(catalog);
+        if (GUILayout.Button("Điền Affix theo họ (đề xuất)")) Craft_Catalog_Generator.FillDefaultAffixPools(catalog);
 
         EditorGUILayout.Space();
         DrawDefaultInspector();
@@ -63,6 +66,12 @@ public static class Craft_Catalog_Generator
                 BuildFamily(catalog, root, row, created);
             }
         }
+
+        // Affix Pool theo họ (Elemental Dust: chỉ Affix).
+        foreach (Craft_Catalog.Family_Row row in catalog.families)
+            if (row != null) ApplyAffixPool(row.family, row.affixPool, true);
+        if (catalog.dustAffixPool != null && catalog.dustAffixPool.Count > 0)
+            ApplyAffixPool(catalog.elementalDust, catalog.dustAffixPool, false);
 
         // Họ mới phải được lưu xong (có đường dẫn) trước khi recipe tham chiếu tới.
         EditorUtility.SetDirty(catalog);
@@ -437,7 +446,7 @@ public static class Craft_Catalog_Generator
         foreach (Material_Family f in remove) names.Append(f.name).Append(", ");
 
         if (!EditorUtility.DisplayDialog("Dọn họ cũ",
-                $"Sẽ chuyển Affix Pool của nguyên liệu Base sang Elemental Dust, rồi XOÁ các họ: {names}\n" +
+                $"Sẽ XOÁ các họ: {names}\n" +
                 "và gỡ chúng khỏi Recipe, Scene_Rules, Item_Database.\n\nCó thể khôi phục bằng git nếu cần. Tiếp tục?",
                 "Dọn", "Huỷ"))
         {
@@ -445,9 +454,6 @@ public static class Craft_Catalog_Generator
         }
 
         var log = new StringBuilder();
-
-        // 1) Affix Pool -> Elemental Dust
-        MoveAffixPoolsToDust(catalog, log);
 
         // 2) Gỡ tham chiếu
         var removedFamilies = new HashSet<Material_Family>(remove);
@@ -526,60 +532,145 @@ public static class Craft_Catalog_Generator
         return result;
     }
 
-    /// <summary>Gộp Affix Pool của mọi nguyên liệu có vai trò Base vào từng món Elemental Dust; nguyên liệu Base chỉ còn vai trò Base.</summary>
-    private static void MoveAffixPoolsToDust(Craft_Catalog catalog, StringBuilder log)
+    // Đề xuất chia Affix theo họ (theo tên asset Affix): sắt = giáp/vật lý/chặn/Str, da = né/chính xác/chí mạng/Agi,
+    // gỗ = sát thương chí mạng/tốc độ, vải = máu/hồi phục, tinh thể = phép/mana/Int, đá quý = thuộc tính đôi/tất cả,
+    // Elemental Dust = sát thương nguyên tố.
+    private static readonly string[][] DefaultAffixMap =
     {
-        if (catalog.elementalDust == null)
+        new[] { "Metal", "Add_Armor_Affix", "Add_Physical Damage_Affix", "Increase_Physical Damage_Affix", "Add_Block_Chance_Affix", "Add_Str_Attribute_Affix", "Add_StrAgi_Attribute_Affix" },
+        new[] { "Leather", "Add_Evade_Affix", "Add_Accuracy_Affix", "Incrase_Critical_Chance_Affix", "Add_Agi_Attribute_Affix" },
+        new[] { "Wood", "Incrased_Critical_Damage_Affix", "Increase_Action_Speed_Affix" },
+        new[] { "Cloth", "Add_Maximum_Heath_Affix", "Increase_Maximum_Heath_Affix", "Add_Regen_Heath_Affix", "Add_Regen_Mana_Affix" },
+        new[] { "Crystal", "Add_Magic_Damage_Affix", "Increase_Magic_Damage_Affix", "Add Maximum Mana Affix", "Increase_Maximum_Mana_Affix", "Add_Int_Attribute_Affix" },
+        new[] { "Gem", "Add_All_Attribute_Affix", "Add_AgiInt_Attribute_Affix", "Add_StrInt_Attribute_Affix" },
+        new[] { "Dust", "Add_Fire_Damage_Affix", "Add_Cold_Damage_Affix", "Add_Lighting_Damage_Affix", "Increase_Fire_Damage_Affix",
+                "Increase_Cold_Damage_Affix", "Increase_Lighting_Damage_Affix", "Increase_All_Elemental_Damage_Affix",
+                "Add_Fire_Resistance_Affix", "Add_Cold_Resistance_Affix", "Add_Lightning_Resistance_Affix", "Add_Chaos_Resistance_Affix",
+                "Add_All_Elemental_Resistance_Affix" },
+    };
+
+    // Ô roll được kháng: Khiên + đồ phòng thủ + trang sức (không vũ khí).
+    private static readonly Equipment_Slot[] ResistSlots =
+    {
+        Equipment_Slot.OffHand, Equipment_Slot.Head, Equipment_Slot.Body, Equipment_Slot.Gloves, Equipment_Slot.Boots,
+        Equipment_Slot.Belt, Equipment_Slot.Amulet, Equipment_Slot.Ring_R, Equipment_Slot.Ring_L,
+    };
+
+    // Khoảng roll kháng (%) theo Tier: một nguyên tố / tất cả nguyên tố.
+    private static readonly float[,] SingleResist = { { 3, 6 }, { 6, 10 }, { 10, 14 }, { 14, 18 }, { 18, 24 } };
+    private static readonly float[,] AllResist = { { 2, 3 }, { 3, 5 }, { 5, 7 }, { 7, 9 }, { 9, 12 } };
+
+    /// <summary>Tạo (nếu chưa có) các Affix kháng nguyên tố cho Elemental Dust, thêm vào Affix_Database.</summary>
+    private static void EnsureResistanceAffixes(Craft_Catalog catalog)
+    {
+        string folder = catalog.outputFolder.TrimEnd('/') + "/Affix";
+        var created = new List<Affix_Data>
         {
-            log.AppendLine("- Chưa gán Elemental Dust: bỏ qua bước chuyển Affix Pool.");
-            return;
+            EnsureAffix(folder, "Add_Fire_Resistance_Affix", "Add Fire Resistance", "Add {0} to Fire Resistance", "Fire Resistance", SingleResist, false, Player_Stat_Type.FireResistance),
+            EnsureAffix(folder, "Add_Cold_Resistance_Affix", "Add Cold Resistance", "Add {0} to Cold Resistance", "Cold Resistance", SingleResist, false, Player_Stat_Type.ColdResistance),
+            EnsureAffix(folder, "Add_Lightning_Resistance_Affix", "Add Lightning Resistance", "Add {0} to Lightning Resistance", "Lightning Resistance", SingleResist, false, Player_Stat_Type.LightningResistance),
+            EnsureAffix(folder, "Add_Chaos_Resistance_Affix", "Add Chaos Resistance", "Add {0} to Chaos Resistance", "Chaos Resistance", SingleResist, false, Player_Stat_Type.ChaosResistance),
+            EnsureAffix(folder, "Add_All_Elemental_Resistance_Affix", "Add All Elemental Resistances", "Add {0} to all Elemental Resistances", "All Elemental Resistance", AllResist, true,
+                Player_Stat_Type.FireResistance, Player_Stat_Type.ColdResistance, Player_Stat_Type.LightningResistance),
+        };
+
+        foreach (Affix_Database db in LoadAll<Affix_Database>())
+        {
+            var list = GetField(db, "affixes") as List<Affix_Data>;
+            if (list == null) continue;
+            foreach (Affix_Data a in created) if (a != null && !list.Contains(a)) list.Add(a);
+            EditorUtility.SetDirty(db);
         }
 
-        var dust = new HashSet<Material_Item_Data>();
-        foreach (Material_Item_Data m in catalog.elementalDust.Items) if (m != null) dust.Add(m);
+        AssetDatabase.SaveAssets();
+    }
 
-        var union = new List<Affix_Data>();
-        var changedBase = new List<Material_Item_Data>();
+    private static Affix_Data EnsureAffix(string folder, string fileName, string displayName, string format, string group,
+        float[,] ranges, bool shared, params Player_Stat_Type[] stats)
+    {
+        Affix_Data affix = LoadOrCreate<Affix_Data>($"{folder}/{fileName}.asset", null);
 
-        foreach (Material_Item_Data m in LoadAll<Material_Item_Data>())
+        var components = new List<Affix_Data.Affix_Component>();
+        foreach (Player_Stat_Type stat in stats)
         {
-            if (dust.Contains(m) || !m.HasRole(Material_Item_Data.Craft_Role.Base)) continue;
+            var c = new Affix_Data.Affix_Component { stat = stat, modifierType = Player_Stat_Modifier_Type.Flat, wholeNumber = true, ranges = new List<Affix_Data.Tier_Range>() };
+            for (int t = 0; t < ranges.GetLength(0); t++)
+                c.ranges.Add(new Affix_Data.Tier_Range { tier = t + 1, min = ranges[t, 0], max = ranges[t, 1] });
+            components.Add(c);
+        }
 
-            var pool = GetField(m, "affixPool") as List<Affix_Data>;
-            if (pool != null)
+        SetField(affix, "affixId", fileName);
+        SetField(affix, "displayName", displayName);
+        SetField(affix, "components", components);
+        SetField(affix, "sharedRoll", shared);
+        SetField(affix, "format", format);
+        SetField(affix, "exclusionGroup", group);
+        SetField(affix, "allowedSlots", new List<Equipment_Slot>(ResistSlots));
+        EditorUtility.SetDirty(affix);
+        return affix;
+    }
+
+    /// <summary>Điền Affix Pool của từng họ và Elemental Dust theo bảng đề xuất. Affix không có trong bảng được báo ở Console.</summary>
+    public static void FillDefaultAffixPools(Craft_Catalog catalog)
+    {
+        if (catalog == null) return;
+
+        EnsureResistanceAffixes(catalog);
+
+        var byName = new Dictionary<string, Affix_Data>(StringComparer.OrdinalIgnoreCase);
+        foreach (Affix_Data a in LoadAll<Affix_Data>()) byName[a.name] = a;
+
+        var used = new HashSet<Affix_Data>();
+        var log = new StringBuilder();
+
+        foreach (string[] row in DefaultAffixMap)
+        {
+            var pool = new List<Affix_Data>();
+            for (int i = 1; i < row.Length; i++)
             {
-                foreach (Affix_Data a in pool) if (a != null && !union.Contains(a)) union.Add(a);
-                pool.Clear();
+                if (byName.TryGetValue(row[i], out Affix_Data a)) { pool.Add(a); used.Add(a); }
+                else log.AppendLine($"- Không thấy Affix '{row[i]}' (đổi tên?).");
             }
 
-            if (m.Role != Material_Item_Data.Craft_Role.Base)
+            if (row[0] == "Dust")
             {
-                // Giữ vai trò Influ nếu có, bỏ Affix.
-                SetField(m, "craftRole", m.Role & ~Material_Item_Data.Craft_Role.Affix);
+                catalog.dustAffixPool = pool;
+                continue;
             }
 
+            Craft_Catalog.Family_Row family = catalog.FindFamily(row[0]);
+            if (family != null) family.affixPool = pool;
+        }
+
+        foreach (Affix_Data a in byName.Values)
+            if (!used.Contains(a)) log.AppendLine($"- Affix '{a.name}' chưa thuộc họ nào: kéo tay vào Affix Pool của họ phù hợp.");
+
+        EditorUtility.SetDirty(catalog);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Craft_Catalog] Đã điền Affix theo họ ({used.Count} Affix). Bấm 'Sinh / cập nhật asset' để ghi vào nguyên liệu.\n{log}", catalog);
+    }
+
+    // Ghi Affix Pool vào mọi nguyên liệu của họ. Có Affix = vai trò Base + Affix, không có = chỉ Base (giữ Influ nếu có).
+    private static void ApplyAffixPool(Material_Family family, List<Affix_Data> pool, bool keepBase)
+    {
+        if (family == null) return;
+
+        foreach (Material_Item_Data m in family.Items)
+        {
+            if (m == null) continue;
+
+            var list = GetField(m, "affixPool") as List<Affix_Data>;
+            if (list == null) continue;
+
+            list.Clear();
+            if (pool != null) foreach (Affix_Data a in pool) if (a != null && !list.Contains(a)) list.Add(a);
+
+            Material_Item_Data.Craft_Role role = m.Role & Material_Item_Data.Craft_Role.Influ;
+            if (keepBase) role |= Material_Item_Data.Craft_Role.Base;
+            if (list.Count > 0) role |= Material_Item_Data.Craft_Role.Affix;
+            SetField(m, "craftRole", role);
             EditorUtility.SetDirty(m);
-            changedBase.Add(m);
         }
-
-        int added = 0;
-        foreach (Material_Item_Data d in dust)
-        {
-            var pool = GetField(d, "affixPool") as List<Affix_Data>;
-            if (pool == null) continue;
-
-            foreach (Affix_Data a in union)
-            {
-                if (pool.Contains(a)) continue;
-                pool.Add(a);
-                added++;
-            }
-
-            if (!d.HasRole(Material_Item_Data.Craft_Role.Affix)) SetField(d, "craftRole", d.Role | Material_Item_Data.Craft_Role.Affix);
-            EditorUtility.SetDirty(d);
-        }
-
-        log.AppendLine($"- Affix Pool: gom {union.Count} Affix từ {changedBase.Count} nguyên liệu Base, thêm {added} dòng vào Elemental Dust.");
     }
 
     // ------------------------------------------------------------------
