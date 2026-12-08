@@ -1017,7 +1017,6 @@ GameObject:
   - component: {fileID: 7291966850376757591}
   - component: {fileID: 7922744022809488450}
   - component: {fileID: 2487183492469925627}
-  - component: {fileID: 1983897466391629235}
   m_Layer: 5
   m_Name: World_Map_Overview_Panel
   m_TagString: Untagged
@@ -1135,21 +1134,6 @@ CanvasGroup:
   m_Interactable: 1
   m_BlocksRaycasts: 1
   m_IgnoreParentGroups: 0
---- !u!114 &1983897466391629235
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1360928690836742994}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 401e6ff1a8fca9442b1c65ca2fbaed94, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  text: {fileID: 5101258762179715088}
-  holdKey: 3
-  showTotals: 1
 --- !u!1 &1456458576764103155
 GameObject:
   m_ObjectHideFlags: 0
@@ -1180,18 +1164,18 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 4027793680280143789}
-  - {fileID: 3123120139576537403}
-  - {fileID: 8387335505308500109}
-  - {fileID: 2472535773314053977}
-  - {fileID: 1068251049976864466}
   - {fileID: 7768763316350073126}
+  - {fileID: 3123120139576537403}
+  - {fileID: 1068251049976864466}
+  - {fileID: 2472535773314053977}
+  - {fileID: 8387335505308500109}
   - {fileID: 8045131364421067247}
-  - {fileID: 7299245168201939223}
   - {fileID: 2448330001341710610}
   - {fileID: 3352510111763224625}
   - {fileID: 9201811681982461468}
   - {fileID: 7383001651155592519}
   - {fileID: 2648542885466484154}
+  - {fileID: 7299245168201939223}
   m_Father: {fileID: 6634678299557460023}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
@@ -1480,7 +1464,7 @@ GameObject:
   - component: {fileID: 5191576788792236478}
   - component: {fileID: 5293479576043224351}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (12)
+  m_Name: Player_Atlas_Node_3 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1599,7 +1583,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_012
+  nodeId: Atlas_Node_3_4
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -1878,7 +1862,7 @@ GameObject:
   - component: {fileID: 3008847571607886843}
   - component: {fileID: 8491904820939122805}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (2)
+  m_Name: Player_Atlas_Node_2 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -1997,7 +1981,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_002
+  nodeId: Atlas_Node_2_2
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -2017,7 +2001,6 @@ GameObject:
   - component: {fileID: 521753411766543447}
   - component: {fileID: 8188984461409086863}
   - component: {fileID: 8012850164620009128}
-  - component: {fileID: 975199768647145518}
   m_Layer: 5
   m_Name: Scene_Control_Button_Overview
   m_TagString: Untagged
@@ -2138,20 +2121,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
---- !u!114 &975199768647145518
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2473704246405119018}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: babd04e9871ffca4db80834dd07cee90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hotkey: 0
-  panel: {fileID: 0}
 --- !u!1 &2565691260239409755
 GameObject:
   m_ObjectHideFlags: 0
@@ -2984,7 +2953,7 @@ GameObject:
   - component: {fileID: 4540415037458654017}
   - component: {fileID: 707922277711360386}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (4)
+  m_Name: Player_Atlas_Node_2 (4)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3103,7 +3072,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_004
+  nodeId: Atlas_Node_2_4
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -3200,7 +3169,6 @@ GameObject:
   - component: {fileID: 7157835009425421170}
   - component: {fileID: 5522908916741892937}
   - component: {fileID: 2580516920441983711}
-  - component: {fileID: 7859939927515518448}
   m_Layer: 5
   m_Name: Scene_Control_Button_Atlas
   m_TagString: Untagged
@@ -3321,20 +3289,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
---- !u!114 &7859939927515518448
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 3653285950443236857}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: babd04e9871ffca4db80834dd07cee90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hotkey: 0
-  panel: {fileID: 0}
 --- !u!1 &3692737109810187451
 GameObject:
   m_ObjectHideFlags: 0
@@ -3486,7 +3440,7 @@ GameObject:
   - component: {fileID: 7694933000030722445}
   - component: {fileID: 2220380346647470239}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (8)
+  m_Name: Player_Atlas_Node_3 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3605,7 +3559,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_008
+  nodeId: Atlas_Node_3_6
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -3627,7 +3581,7 @@ GameObject:
   - component: {fileID: 5966119296011884415}
   - component: {fileID: 5526524842897928199}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (5)
+  m_Name: Player_Atlas_Node_2 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -3746,7 +3700,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_005
+  nodeId: Atlas_Node_2_3
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -3938,7 +3892,7 @@ GameObject:
   - component: {fileID: 6396475728199228143}
   - component: {fileID: 4425955281167532904}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (11)
+  m_Name: Player_Atlas_Node_3 (3)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4057,7 +4011,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_011
+  nodeId: Atlas_Node_3_3
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -4627,7 +4581,7 @@ GameObject:
   - component: {fileID: 5143301664266227337}
   - component: {fileID: 4661164335782266566}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (7)
+  m_Name: Player_Atlas_Node_2 (6)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -4746,7 +4700,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_007
+  nodeId: Atlas_Node_2_6
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -4886,7 +4840,7 @@ GameObject:
   - component: {fileID: 6739193260075718725}
   - component: {fileID: 8292124396284448881}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (1)
+  m_Name: Player_Atlas_Node_1 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5005,7 +4959,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_001
+  nodeId: Atlas_Node_1_1
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -5238,7 +5192,6 @@ GameObject:
   - component: {fileID: 1907506434243367445}
   - component: {fileID: 8070701513423804667}
   - component: {fileID: 5180993751081581838}
-  - component: {fileID: 2587741405582067487}
   m_Layer: 5
   m_Name: Scene_Control_Button_Relic
   m_TagString: Untagged
@@ -5359,20 +5312,6 @@ MonoBehaviour:
           m_StringArgument: 
           m_BoolArgument: 1
         m_CallState: 2
---- !u!114 &2587741405582067487
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6142661608359893767}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: babd04e9871ffca4db80834dd07cee90, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  hotkey: 0
-  panel: {fileID: 0}
 --- !u!1 &6540370136924648564
 GameObject:
   m_ObjectHideFlags: 0
@@ -5387,7 +5326,7 @@ GameObject:
   - component: {fileID: 4201097759153585833}
   - component: {fileID: 5129551045574627723}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (6)
+  m_Name: Player_Atlas_Node_2 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5506,7 +5445,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_006
+  nodeId: Atlas_Node_2_1
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -5664,7 +5603,7 @@ GameObject:
   - component: {fileID: 1400042496174367422}
   - component: {fileID: 8811596018114109209}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (9)
+  m_Name: Player_Atlas_Node_3 (1)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -5783,7 +5722,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_009
+  nodeId: Atlas_Node_3_1
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -6394,7 +6333,7 @@ GameObject:
   - component: {fileID: 6299292191903351027}
   - component: {fileID: 4529568875385382225}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (3)
+  m_Name: Player_Atlas_Node_2 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6513,7 +6452,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_003
+  nodeId: Atlas_Node_2_5
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -6671,7 +6610,7 @@ GameObject:
   - component: {fileID: 4490030604271578185}
   - component: {fileID: 3622458742423530093}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (13)
+  m_Name: Player_Atlas_Node_3 (5)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -6790,7 +6729,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_013
+  nodeId: Atlas_Node_3_5
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -7754,7 +7693,7 @@ GameObject:
   - component: {fileID: 3230979489790660351}
   - component: {fileID: 6728240276134785833}
   m_Layer: 0
-  m_Name: Player_Atlas_Node (10)
+  m_Name: Player_Atlas_Node_3 (2)
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
@@ -7873,7 +7812,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 949d045fd5f341d4b1c6d472b4506813, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  nodeId: Atlas_Node_010
+  nodeId: Atlas_Node_3_2
   lockedVisual: {fileID: 0}
   availableVisual: {fileID: 0}
   allocatedVisual: {fileID: 0}
@@ -8074,7 +8013,7 @@ MonoBehaviour:
   atlasButton: {fileID: 2580516920441983711}
   atlasUI: {fileID: 1724427645687358359}
   previewText: {fileID: 5101258762179715088}
-  previewPanel: {fileID: 0}
+  previewPanel: {fileID: 1360928690836742994}
   previewButton: {fileID: 0}
 --- !u!224 &6232013856969598893 stripped
 RectTransform:
