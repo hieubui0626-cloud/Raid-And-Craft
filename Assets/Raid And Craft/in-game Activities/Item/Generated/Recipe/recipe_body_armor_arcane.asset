@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e1dba41727df994fbb85c4933122f77, type: 3}
+  m_Name: recipe_body_armor_arcane
+  m_EditorClassIdentifier: 
+  recipeId: recipe_body_armor_arcane
+  blueprint: {fileID: 11400000, guid: 26a4729d3c9210f4489a50f101a64df8, type: 2}
+  requirements:
+  - family: {fileID: 11400000, guid: 510e5de0e940b9944beb90662600fcbd, type: 2}
+    count: 5
+  - family: {fileID: 11400000, guid: 41123107c9cdbf9489abe03d0c3a9e95, type: 2}
+    count: 5
+  result: {fileID: 11400000, guid: d89ac2f931ff6a74d9c173d1bde5e4c9, type: 2}
+  maxTier: 5
+  coinCost: 100

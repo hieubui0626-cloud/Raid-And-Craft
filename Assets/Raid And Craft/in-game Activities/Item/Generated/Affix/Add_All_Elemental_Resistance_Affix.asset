@@ -1,0 +1,82 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: ebee1d249e6c2374380fe80283dead7d, type: 3}
+  m_Name: Add_All_Elemental_Resistance_Affix
+  m_EditorClassIdentifier: 
+  affixId: Add_All_Elemental_Resistance_Affix
+  displayName: Add All Elemental Resistances
+  components:
+  - stat: 17
+    modifierType: 0
+    wholeNumber: 1
+    ranges:
+    - tier: 1
+      min: 2
+      max: 3
+    - tier: 2
+      min: 3
+      max: 5
+    - tier: 3
+      min: 5
+      max: 7
+    - tier: 4
+      min: 7
+      max: 9
+    - tier: 5
+      min: 9
+      max: 12
+  - stat: 18
+    modifierType: 0
+    wholeNumber: 1
+    ranges:
+    - tier: 1
+      min: 2
+      max: 3
+    - tier: 2
+      min: 3
+      max: 5
+    - tier: 3
+      min: 5
+      max: 7
+    - tier: 4
+      min: 7
+      max: 9
+    - tier: 5
+      min: 9
+      max: 12
+  - stat: 19
+    modifierType: 0
+    wholeNumber: 1
+    ranges:
+    - tier: 1
+      min: 2
+      max: 3
+    - tier: 2
+      min: 3
+      max: 5
+    - tier: 3
+      min: 5
+      max: 7
+    - tier: 4
+      min: 7
+      max: 9
+    - tier: 5
+      min: 9
+      max: 12
+  sharedRoll: 1
+  format: Add {0} to all Elemental Resistances
+  weight: 100
+  exclusionGroup: All Elemental Resistance
+  allowedSlots: 02000000030000000400000005000000060000000700000008000000090000000a000000
+  stat: 0
+  modifierType: 1
+  ranges: []

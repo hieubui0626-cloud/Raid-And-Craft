@@ -365,6 +365,9 @@ public static class Craft_Catalog_Generator
 
         item.statModifiers = modifiers;
         SetField(item, "baseRolls", rolls);
+
+        // Món craft phải Forge được: mẫu vũ khí cũ chỉ bật Equip, bản sao kế thừa nên luôn bật thêm Crafting.
+        SetField(item, "allowedUsage", item.AllowedUsage | Item_Usage.Equip | Item_Usage.Crafting);
         EditorUtility.SetDirty(item);
     }
 

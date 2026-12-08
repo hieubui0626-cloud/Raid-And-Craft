@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d342cfcc07f7eb40aaf78098fd973c8, type: 3}
+  m_Name: Leather_T2
+  m_EditorClassIdentifier: 
+  itemId: leather_T2
+  displayName: Leather T2
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 0
+  maxStack: 99
+  gridSize: {x: 1, y: 1}
+  allowedUsage: -1
+  rarityTier: 2
+  craftRole: 3
+  affixPool:
+  - {fileID: 11400000, guid: a15aebe5071dcd94389bb4e7f6c9fb4b, type: 2}
+  - {fileID: 11400000, guid: f49d02304b8110d479df6b136312e9f8, type: 2}
+  - {fileID: 11400000, guid: 8f471e7fc8e6bf84b83e759e22fdf871, type: 2}
+  - {fileID: 11400000, guid: 9f27cb1639b3c264d95dbf5e69b6e44f, type: 2}
+  influOptions: []

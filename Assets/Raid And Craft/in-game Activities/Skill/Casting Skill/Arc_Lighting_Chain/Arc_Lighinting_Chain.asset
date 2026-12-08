@@ -46,6 +46,9 @@ MonoBehaviour:
     recoveryLock: 5
     allowMovement: 1
     movementSpeedPenalty: 30
+    followCursorWhileChanneling: 0
+    followDeadZone: 1
+    followRampDistance: 0.75
     interruptible: 1
   animationConfig:
     animationType: 6

@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97dc401df84ed1f4da2124b4f990e159, type: 3}
+  m_Name: weapon_spear
+  m_EditorClassIdentifier: 
+  itemId: weapon_spear
+  displayName: Spear
+  description: 
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 4}
+  allowedUsage: 9
+  equipSlot: 1
+  requirements: []
+  statModifiers:
+  - stat: 5
+    modifierType: 0
+    value: 8
+  - stat: 28
+    modifierType: 0
+    value: 15
+  - stat: 11
+    modifierType: 0
+    value: 8
+  - stat: 12
+    modifierType: 0
+    value: 2
+  - stat: 7
+    modifierType: 2
+    value: -0.1
+  baseRolls:
+  - stat: 5
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 6.8
+      max: 9.2
+    - tier: 2
+      min: 10.88
+      max: 14.72
+    - tier: 3
+      min: 16.32
+      max: 22.08
+    - tier: 4
+      min: 23.12
+      max: 31.28
+    - tier: 5
+      min: 31.28
+      max: 42.32
+  - stat: 28
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 12.75
+      max: 17.25
+    - tier: 2
+      min: 20.4
+      max: 27.6
+    - tier: 3
+      min: 30.6
+      max: 41.4
+    - tier: 4
+      min: 43.35
+      max: 58.65
+    - tier: 5
+      min: 58.65
+      max: 79.35
+  - stat: 11
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 1
+    ranges:
+    - tier: 1
+      min: 7
+      max: 9
+    - tier: 2
+      min: 8
+      max: 12
+    - tier: 3
+      min: 10
+      max: 14
+    - tier: 4
+      min: 12
+      max: 16
+    - tier: 5
+      min: 14
+      max: 18
+  - stat: 12
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 1.7
+      max: 2.3
+    - tier: 2
+      min: 2.12
+      max: 2.88
+    - tier: 3
+      min: 2.55
+      max: 3.45
+    - tier: 4
+      min: 2.97
+      max: 4.03
+    - tier: 5
+      min: 3.4
+      max: 4.6
+  weaponFamily: 2
+  weaponKind: 10
+  handType: 2
+  attackArchetype: 1
+  attackSources: 
+  damageTypes: 00000000
+  damageMultiplier: 2
+  attackDelivery:
+    type: 0
+    range: 2
+    arcAngle: 90
+    maxTargets: 3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 1.5
+    pierce: 0
+  attackAnimation: 1

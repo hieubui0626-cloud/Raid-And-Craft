@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Saint_Force_Increase
   m_EditorClassIdentifier: 
   influId: Saint_Force_Increase_Stat
-  displayName: 'Saint Force '
+  displayName: Saint Force
   description: 'Support by Mountain Saint {rule0} '
   minRoll: 0
   maxRoll: 1

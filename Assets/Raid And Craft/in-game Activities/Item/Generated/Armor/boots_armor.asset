@@ -1,0 +1,51 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: c792fe1cb19f4e5ca6b2c5c0a7c3d009, type: 3}
+  m_Name: boots_armor
+  m_EditorClassIdentifier: 
+  itemId: boots_armor
+  displayName: Metal Boots
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 2}
+  allowedUsage: -1
+  equipSlot: 6
+  requirements: []
+  statModifiers:
+  - stat: 8
+    modifierType: 0
+    value: 8
+  baseRolls:
+  - stat: 8
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 6.8
+      max: 9.2
+    - tier: 2
+      min: 10.88
+      max: 14.72
+    - tier: 3
+      min: 16.32
+      max: 22.08
+    - tier: 4
+      min: 23.12
+      max: 31.28
+    - tier: 5
+      min: 31.28
+      max: 42.32
+  baseType: 0

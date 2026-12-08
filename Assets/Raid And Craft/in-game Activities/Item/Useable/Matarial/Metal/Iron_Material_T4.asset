@@ -1,0 +1,33 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1d342cfcc07f7eb40aaf78098fd973c8, type: 3}
+  m_Name: Iron_Material_T4
+  m_EditorClassIdentifier: 
+  itemId: iron_T4
+  displayName: Metal T4
+  description: 'Material for crafting '
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  worldModel: {fileID: 0}
+  stackType: 0
+  maxStack: 50
+  gridSize: {x: 1, y: 1}
+  allowedUsage: 8
+  rarityTier: 4
+  craftRole: 3
+  affixPool:
+  - {fileID: 11400000, guid: 1cced2f670457694a86118320f5dda43, type: 2}
+  - {fileID: 11400000, guid: 0f2ab5d876fd3f24da10afc391a3fdb5, type: 2}
+  - {fileID: 11400000, guid: e84fc1509ba561c498a4f2dd302b1226, type: 2}
+  - {fileID: 11400000, guid: 9771e8a5cc4996346a9e41faa4ec8972, type: 2}
+  - {fileID: 11400000, guid: 53d059ce3aa007f49b2a7373b59e9cf2, type: 2}
+  - {fileID: 11400000, guid: 8de6f9b8a0ee4c04b97d009c4b466bee, type: 2}
+  influOptions: []

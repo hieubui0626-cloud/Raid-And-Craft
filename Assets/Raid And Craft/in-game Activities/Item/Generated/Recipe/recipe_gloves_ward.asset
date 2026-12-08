@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2e1dba41727df994fbb85c4933122f77, type: 3}
+  m_Name: recipe_gloves_ward
+  m_EditorClassIdentifier: 
+  recipeId: recipe_gloves_ward
+  blueprint: {fileID: 11400000, guid: 0e5cc1815342c4f4bab85e02e95d6a9a, type: 2}
+  requirements:
+  - family: {fileID: 11400000, guid: b212899623e89cf4c90e8c7eda1f5e96, type: 2}
+    count: 5
+  result: {fileID: 11400000, guid: 81611a05b21c0724e82e663608c962d2, type: 2}
+  maxTier: 5
+  coinCost: 50
