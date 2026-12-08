@@ -16,6 +16,9 @@ public static class Boss_First_Kill_Store
 
     public static bool Has(string key) => keys.Contains(key);
 
+    /// <summary>Số lần hạ đầu đã ghi (mỗi điểm Atlas, S7).</summary>
+    public static int Count => keys.Count;
+
     /// <summary>Ghi nhận lần hạ. True nếu đây là lần ĐẦU (chưa có khoá).</summary>
     public static bool TryMarkFirstKill(string key) => !string.IsNullOrEmpty(key) && keys.Add(key);
 
