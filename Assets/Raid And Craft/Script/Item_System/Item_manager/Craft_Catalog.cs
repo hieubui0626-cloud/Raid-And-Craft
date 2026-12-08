@@ -29,6 +29,8 @@ public class Craft_Catalog : ScriptableObject
         [Tooltip("Họ đã có (ví dụ Iron_Material_Family cho Metal): giữ asset và itemId, chỉ đổi tên hiển thị và vai trò. " +
                  "Trống = tool tạo họ mới và tự gán vào đây.")]
         public Material_Family family;
+        [Tooltip("Affix mà nguyên liệu họ này mở khi Forge Roll Affix (họ có Affix thì vai trò = Base + Affix). Trống = chỉ Base.")]
+        public List<Affix_Data> affixPool = new List<Affix_Data>();
     }
 
     [Serializable]
@@ -154,8 +156,9 @@ public class Craft_Catalog : ScriptableObject
     public List<Family_Row> families = new List<Family_Row>();
 
     [Header("Họ Affix / Influ (đã có sẵn)")]
-    [Tooltip("Elemental Dust: nhận Affix Pool chuyển từ các họ Base (nút dọn dẹp).")]
     public Material_Family elementalDust;
+    [Tooltip("Affix của Elemental Dust (sát thương nguyên tố). Nút 'Sinh / cập nhật asset' ghi pool này vào Dust T1-T5.")]
+    public List<Affix_Data> dustAffixPool = new List<Affix_Data>();
 
     [Tooltip("Họ cũ cần xoá (Copper, Aluminum, Steel). Trống = tool tự tìm theo tên.")]
     public List<Material_Family> removeFamilies = new List<Material_Family>();
@@ -273,11 +276,13 @@ public class Craft_Catalog : ScriptableObject
             if (f != null && !string.IsNullOrEmpty(f.key) && f.family != null) keep[f.key] = f.family;
         }
 
+        List<Family_Row> oldRows = families;
         families = new List<Family_Row>();
         foreach (string key in new[] { "Metal", "Wood", "Crystal", "Cloth", "Leather", "Gem" })
         {
             keep.TryGetValue(key, out Material_Family existing);
-            families.Add(new Family_Row { key = key, displayName = key, family = existing });
+            Family_Row old = oldRows.Find(f => f != null && string.Equals(f.key, key, StringComparison.OrdinalIgnoreCase));
+            families.Add(new Family_Row { key = key, displayName = key, family = existing, affixPool = old != null ? old.affixPool : new List<Affix_Data>() });
         }
 
         armorSlots = new List<Armor_Slot_Row>
