@@ -32,6 +32,12 @@ public sealed class Skill_Context
     /// <summary>Lần thi triển đã bị ngắt (chết, bị choáng, đổi skill...).</summary>
     public bool IsCancelled { get; private set; }
 
+    /// <summary>
+    /// Lần cuối người chơi còn giữ phím của skill này (Time.time). Skill_Caster cập nhật khi TryCast được gọi lại trong lúc
+    /// Channeling. Effect "giữ để kênh" (Arc Lightning...) dừng khi Time.time - LastHoldTime vượt một khoảng ân hạn.
+    /// </summary>
+    public float LastHoldTime { get; private set; }
+
     private bool finished;
 
     /// <summary>
@@ -47,6 +53,13 @@ public sealed class Skill_Context
         AimPoint = aimPoint;
         IsTriggered = isTriggered;
         Direction = caster.GetHorizontalDirection(aimPoint);
+        LastHoldTime = Time.time;
+    }
+
+    /// <summary>Báo "người chơi vẫn đang giữ phím". Skill_Caster gọi.</summary>
+    public void RefreshHold()
+    {
+        LastHoldTime = Time.time;
     }
 
     public void AddHit(Character_Stats target)

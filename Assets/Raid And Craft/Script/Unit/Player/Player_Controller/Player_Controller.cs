@@ -26,6 +26,7 @@ public class Player_Controller : MonoBehaviour
     [SerializeField] private Character_Stats stats;
 
     private NavMeshAgent agent;
+    private Skill_Caster caster;
     private Camera mainCamera;
     private World_Item_Picker picker;
 
@@ -61,6 +62,10 @@ public class Player_Controller : MonoBehaviour
         // Đặt camera vào đúng vị trí ngay từ đầu để không bị trượt từ xa vào.
         mainCamera.transform.position = player.transform.position + cameraOffset;
 
+        // Skill cho phép vừa đi vừa thi triển thì giảm tốc độ: áp lại tốc độ mỗi khi skill đổi giai đoạn.
+        caster = player.GetComponent<Skill_Caster>();
+        if (caster != null) caster.OnStateChanged += HandleSkillStateChanged;
+
         if (stats == null) stats = player.GetComponent<Character_Stats>();
         if (stats != null)
         {
@@ -72,6 +77,7 @@ public class Player_Controller : MonoBehaviour
 
     private void OnDestroy()
     {
+        if (caster != null) caster.OnStateChanged -= HandleSkillStateChanged;
         if (stats == null) return;
 
         stats.OnStatChanged -= HandleStatChanged;
@@ -83,9 +89,15 @@ public class Player_Controller : MonoBehaviour
         if (stat.Type == Player_Stat_Type.MovementSpeed) ApplyMovementSpeed();
     }
 
+    private void HandleSkillStateChanged(Skill_State state, Skill_Data skill)
+    {
+        if (stats != null && agent != null) ApplyMovementSpeed();
+    }
+
     private void ApplyMovementSpeed()
     {
-        agent.speed = stats.GetValue(Player_Stat_Type.MovementSpeed);
+        float multiplier = caster != null ? caster.MovementSpeedMultiplier : 1f;
+        agent.speed = stats.GetValue(Player_Stat_Type.MovementSpeed) * multiplier;
     }
 
     // Chết thì dừng ngay, không đi tiếp tới điểm đã click.
@@ -102,12 +114,13 @@ public class Player_Controller : MonoBehaviour
         Input_Manager input = Input_Manager.Instance;
         if (input == null) return;
 
-        // Đang giữ chuột phải (đánh) thì không di chuyển, tránh hai lệnh giành nhau.
-        if (input.RightClickHeld) return;
+        // Chuột trái và chuột phải đều là di chuyển (chuột phải không còn đánh thường).
+        bool pressed = input.LeftClickPressed || input.RightClickPressed;
+        bool held = input.LeftClickHeld || input.RightClickHeld;
 
-        if (input.LeftClickPressed || input.LeftClickHeld)
+        if (pressed || held)
         {
-            HandleMovementClick(input.MousePosition, input.LeftClickPressed);
+            HandleMovementClick(input.MousePosition, pressed);
         }
     }
 
