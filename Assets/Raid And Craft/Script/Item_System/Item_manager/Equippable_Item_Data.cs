@@ -61,6 +61,12 @@ public abstract class Equippable_Item_Data : Item_Data
     public override bool IsEquippable => equipSlot != Equipment_Slot.None;
     public override Equipment_Slot EquipSlot => equipSlot;
 
+    /// <summary>Mặc được vào ô này không. Mặc định chỉ đúng Equip Slot; Weapon_Data (2 tay/OffHand) và Jewelry_Data (2 ô nhẫn) ghi đè.</summary>
+    public virtual bool CanEquipInSlot(Equipment_Slot targetSlot)
+    {
+        return targetSlot != Equipment_Slot.None && targetSlot == EquipSlot;
+    }
+
 #if UNITY_EDITOR
     protected override void OnValidate()
     {

@@ -21,17 +21,11 @@ public static class Equipment_Validator
             return false;
         }
 
-        if (incoming is Weapon_Data weaponData)
+        if (!incoming.CanEquipInSlot(targetSlot))
         {
-            if (!weaponData.CanEquipInSlot(targetSlot))
-            {
-                reason = "Vũ khí không tương thích với ô trang bị.";
-                return false;
-            }
-        }
-        else if (incoming.EquipSlot != targetSlot)
-        {
-            reason = "Trang bị không thuộc ô đang chọn.";
+            reason = incoming is Weapon_Data
+                ? "Vũ khí không tương thích với ô trang bị."
+                : "Trang bị không thuộc ô đang chọn.";
             return false;
         }
 
