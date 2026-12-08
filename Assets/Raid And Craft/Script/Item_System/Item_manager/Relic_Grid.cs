@@ -19,10 +19,30 @@ public class Relic_Grid : Grid_Item_Container
 
     private void Reset() => SetDefaultSize(4, 3);
 
+    private Vector2Int baseSize = new Vector2Int(-1, -1);
+
     protected override void Awake()
     {
         base.Awake();
         active = this;
+        CaptureBaseSize();
+    }
+
+    private void CaptureBaseSize()
+    {
+        if (baseSize.x < 0) baseSize = new Vector2Int(Width, Height);
+    }
+
+    /// <summary>
+    /// Đặt phần cộng thêm của Atlas (S7): kích thước = Inspector + bonus. Thu nhỏ mà còn relic nằm ngoài thì từ chối (false, giữ cỡ cũ).
+    /// </summary>
+    public bool SetBonusSize(Vector2Int bonus)
+    {
+        CaptureBaseSize();
+        int w = baseSize.x + Mathf.Max(0, bonus.x);
+        int h = baseSize.y + Mathf.Max(0, bonus.y);
+        if (w == Width && h == Height) return true;
+        return TryResize(w, h);
     }
 
     private void OnDestroy() { if (active == this) active = null; }

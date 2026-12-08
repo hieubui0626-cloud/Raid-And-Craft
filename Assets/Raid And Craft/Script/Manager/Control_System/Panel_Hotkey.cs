@@ -7,6 +7,6 @@ public enum Panel_Hotkey
     CharacterOverview = 0, // C
     MagicCircuit = 1,      // V
     Inventory = 2,         // B
-    Undecided = 3,         // N (chưa quyết)
+    Atlas = 3,             // N (tạm, đổi phím sau)
     WorldMap = 4,          // M
 }

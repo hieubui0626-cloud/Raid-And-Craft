@@ -97,6 +97,9 @@ public class Player_Save_Data
     /// <summary>Boss đầu tiên đã hạ của mỗi family trong mỗi Scene ("Scene|FamilyId"). Xem Boss_First_Kill_Store.</summary>
     public List<string> bossFirstKills = new List<string>();
 
+    /// <summary>Id node Atlas đã mở (S7). Điểm Atlas tự tính lại, không lưu.</summary>
+    public List<string> atlasUnlocked = new List<string>();
+
     /// <summary>Trạng thái các Scene đã vào (quái đã hạ...) để Instance nhớ giữa các lần vào; reset theo quy chế Scene_Rules. Xem Scene_State_Store.</summary>
     public List<Scene_State_Entry> sceneStates = new List<Scene_State_Entry>();
 

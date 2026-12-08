@@ -183,6 +183,10 @@ public class Player_Save : MonoBehaviour
         data.bossFirstKills.Clear();
         Boss_First_Kill_Store.Capture(data.bossFirstKills);
 
+        data.atlasUnlocked.Clear();
+        Player_Atlas atlas = GetComponent<Player_Atlas>();
+        if (atlas != null) data.atlasUnlocked.AddRange(atlas.UnlockedIds);
+
         data.circuitUnlockedNodes.Clear();
         data.circuitSockets.Clear();
         if (circuitActive)
@@ -337,6 +341,10 @@ public class Player_Save : MonoBehaviour
 
         if (wallet != null) ok &= Section("Coin", () => wallet.SetCoins(data.coins));
         if (inventory != null) ok &= Section("Inventory", () => RestoreInventory(inventory, data.inventory));
+        // Atlas trước Relic Grid: kích thước lưới gồm phần cộng của Atlas.
+        Boss_First_Kill_Store.Restore(data.bossFirstKills);
+        Player_Atlas atlas = GetComponent<Player_Atlas>();
+        if (atlas != null) ok &= Section("Atlas", () => atlas.RestoreUnlocked(data.atlasUnlocked));
         Relic_Grid relicGrid = GetComponent<Relic_Grid>();
         if (relicGrid != null) ok &= Section("Relic Grid", () => RestoreInventory(relicGrid, data.relicGrid ?? new Inventory_Save()));
         if (equipment != null) ok &= Section("trang bị", () => RestoreEquipment(equipment, inventory, data.equipment));

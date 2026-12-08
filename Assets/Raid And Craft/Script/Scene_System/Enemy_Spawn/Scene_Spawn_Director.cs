@@ -185,7 +185,7 @@ public class Scene_Spawn_Director : MonoBehaviour
         if (info != null)
             foreach (Active_Scene_Modifier a in info.Entries)
             {
-                if (a.Modifier == null || a.Source == Scene_Modifier_Source.Starting) continue;
+                if (a.Modifier == null || a.Source == Scene_Modifier_Source.Starting || a.Source == Scene_Modifier_Source.Atlas) continue;
                 mods.Add(new Run_Modifier_Save { modifierId = a.Modifier.ModifierId, source = (int)a.Source, stacks = a.Stacks, magnitude = a.Magnitude });
             }
 
