@@ -76,17 +76,32 @@ public class Skill_Caster : MonoBehaviour
             if (CurrentSkill == null) return Skill_Lock.None;
 
             Skill_Timing timing = CurrentSkill.timing;
+            Skill_Lock locks;
             switch (State)
             {
-                case Skill_State.Windup: return timing.windupLock;
-                case Skill_State.Channeling: return timing.channelLock;
-                case Skill_State.Recovery: return timing.recoveryLock;
+                case Skill_State.Windup: locks = timing.windupLock; break;
+                case Skill_State.Channeling: locks = timing.channelLock; break;
+                case Skill_State.Recovery: locks = timing.recoveryLock; break;
                 // Casting chỉ kéo dài một frame: giữ khoá của Windup để không nhả rồi khoá lại giữa hai giai đoạn.
-                case Skill_State.Casting: return timing.windupTime > 0f ? timing.windupLock : Skill_Lock.None;
-                default: return Skill_Lock.None;
+                case Skill_State.Casting: locks = timing.windupTime > 0f ? timing.windupLock : Skill_Lock.None; break;
+                default: locks = Skill_Lock.None; break;
             }
+
+            // Skill cho phép vừa đi vừa thi triển: bỏ khoá Movement ở mọi giai đoạn.
+            if (timing.allowMovement) locks &= ~Skill_Lock.Movement;
+            return locks;
         }
     }
+
+    /// <summary>true = skill hiện tại cho phép vừa di chuyển vừa thi triển.</summary>
+    public bool CanMoveWhileActing => IsBusy && CurrentSkill != null && CurrentSkill.timing.allowMovement;
+
+    /// <summary>
+    /// Hệ số tốc độ di chuyển do skill đang thi triển (1 = bình thường). Player_Controller/Enemy_AI nhân vào MovementSpeed.
+    /// Chỉ &lt; 1 khi skill bật Allow Movement (vừa đi vừa thi triển); hết skill tự về 1 (nghe OnStateChanged).
+    /// </summary>
+    public float MovementSpeedMultiplier =>
+        CanMoveWhileActing ? Mathf.Clamp01(1f - CurrentSkill.timing.movementSpeedPenalty / 100f) : 1f;
 
     public bool IsMovementLocked => (CurrentLock & Skill_Lock.Movement) != 0;
 
@@ -197,6 +212,14 @@ public class Skill_Caster : MonoBehaviour
 
     public bool TryCast(Skill_Data skill, Vector3 aimPoint)
     {
+        // Đang kéo dài (Channeling) đúng skill này mà vẫn được gọi lại (giữ phím): báo "còn giữ", KHÔNG cast lại.
+        // Effect kiểu Arc Lightning dựa vào context.LastHoldTime để dừng khi thả phím.
+        if (session != null && session.Skill == skill && State == Skill_State.Channeling)
+        {
+            session.RefreshHold();
+            return false;
+        }
+
         if (!CanCast(skill)) return false;
         if (skill.manaCost > 0f && !stats.TrySpendMana(skill.manaCost)) return false;
 
@@ -275,6 +298,7 @@ public class Skill_Caster : MonoBehaviour
         // 3. CHANNELING: có effect kéo dài thì chờ tới khi tất cả báo xong (hoặc bị ngắt).
         if (context.ChannelCount > 0)
         {
+            context.RefreshHold(); // Windup dài không làm effect tưởng đã thả phím.
             SetState(Skill_State.Channeling, skill);
 
             float limit = Time.time + ChannelSafetyTimeout;

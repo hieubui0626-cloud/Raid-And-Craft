@@ -142,6 +142,7 @@ public class Enemy_AI : MonoBehaviour
         ApplyMovementSpeed();
         stats.OnStatChanged += HandleStatChanged;
         stats.OnDeath += HandleDeath;
+        caster.OnStateChanged += HandleSkillStateChanged;
     }
 
     private void OnDestroy()
@@ -150,6 +151,7 @@ public class Enemy_AI : MonoBehaviour
 
         stats.OnStatChanged -= HandleStatChanged;
         stats.OnDeath -= HandleDeath;
+        if (caster != null) caster.OnStateChanged -= HandleSkillStateChanged;
     }
 
     private void HandleStatChanged(Player_Stat stat)
@@ -157,9 +159,13 @@ public class Enemy_AI : MonoBehaviour
         if (stat.Type == Player_Stat_Type.MovementSpeed) ApplyMovementSpeed();
     }
 
+    private void HandleSkillStateChanged(Skill_State state, Skill_Data skill) => ApplyMovementSpeed();
+
+    // Skill bật Allow Movement thì tốc độ giảm theo Movement Speed Penalty trong lúc thi triển.
     private void ApplyMovementSpeed()
     {
-        agent.speed = stats.GetValue(Player_Stat_Type.MovementSpeed);
+        if (agent == null || !agent.enabled) return;
+        agent.speed = stats.GetValue(Player_Stat_Type.MovementSpeed) * caster.MovementSpeedMultiplier;
     }
 
     // Chết: dừng AI + tắt agent và collider (không chặn đường, không bị trúng đòn nữa) rồi xoá sau một lúc.

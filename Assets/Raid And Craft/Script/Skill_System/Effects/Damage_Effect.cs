@@ -96,6 +96,29 @@ public class Damage_Effect : Skill_Effect
         }
     }
 
+    /// <summary>
+    /// Dựng MỘT Damage_Info (chưa có hình dạng ra đòn) cho effect khác tự quyết định trúng ai (Arc Lightning Chain...).
+    /// Luôn tính như skill không dùng vũ khí: Skill Damage Configuration nếu Skill_Data bật, không thì Damage Multiplier +
+    /// Damage Types / Balance Profile của asset này. Phần 'Cách ra đòn' (Delivery) bị bỏ qua.
+    /// </summary>
+    public Damage_Info BuildSpellDamage(
+        Skill_Context context,
+        Combat_Formulas.Damage_Roll roll = Combat_Formulas.Damage_Roll.Random)
+    {
+        Damage_Info info = BuildIndependent(context.Stats, context.Skill, roll);
+        if (context.IsTriggered) info.isTriggered = true;
+        return info;
+    }
+
+    /// <summary>Như BuildSpellDamage nhưng cho tooltip (không cần context).</summary>
+    public Damage_Info BuildSpellDamage(
+        Character_Stats stats,
+        Skill_Data skill,
+        Combat_Formulas.Damage_Roll roll)
+    {
+        return BuildIndependent(stats, skill, roll);
+    }
+
     // ------------------------------------------------------------------
     // DỰNG ĐÒN: dùng chung cho combat và tooltip
     // ------------------------------------------------------------------

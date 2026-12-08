@@ -28,6 +28,14 @@ public class Skill_Timing
     public Skill_Lock channelLock = Skill_Lock.Movement | Skill_Lock.Rotation | Skill_Lock.Casting;
     public Skill_Lock recoveryLock = Skill_Lock.Movement | Skill_Lock.Casting;
 
+    [Header("Di chuyển khi thi triển")]
+    [Tooltip("Bật: Player/Enemy vẫn di chuyển được trong MỌI giai đoạn của skill này (bỏ qua khoá 'Movement' ở trên). " +
+             "Khoá Rotation/Casting vẫn giữ nguyên.")]
+    public bool allowMovement;
+
+    [Tooltip("% giảm tốc độ di chuyển khi vừa di chuyển vừa thi triển skill này (30 = chậm 30%). Chỉ dùng khi Allow Movement bật.")]
+    [Range(0f, 100f)] public float movementSpeedPenalty = 30f;
+
     [Header("Ngắt")]
     [Tooltip("Cho phép bị ngắt bởi hiệu ứng bên ngoài (choáng, đẩy lùi...) qua Skill_Caster.TryInterrupt(). " +
              "Chết và đổi skill luôn ngắt được, bất kể ô này.")]
