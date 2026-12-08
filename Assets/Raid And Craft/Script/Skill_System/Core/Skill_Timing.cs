@@ -36,6 +36,16 @@ public class Skill_Timing
     [Tooltip("% giảm tốc độ di chuyển khi vừa di chuyển vừa thi triển skill này (30 = chậm 30%). Chỉ dùng khi Allow Movement bật.")]
     [Range(0f, 100f)] public float movementSpeedPenalty = 30f;
 
+    [Tooltip("Chỉ Player, chỉ khi Allow Movement bật: trong lúc Channeling, Player TỰ ĐI theo con trỏ chuột khi con trỏ ra ngoài " +
+             "vùng Follow Dead Zone (không cần click). Con trỏ trong vùng = đứng yên kênh.")]
+    public bool followCursorWhileChanneling;
+
+    [Tooltip("Bán kính (m) quanh Player mà con trỏ nằm trong đó thì Player đứng yên.")]
+    [Min(0f)] public float followDeadZone = 2.5f;
+
+    [Tooltip("Quãng (m) ngoài Dead Zone để tốc độ tăng dần từ 0 lên tối đa (mượt hơn khi con trỏ vừa ra khỏi vùng). 0 = chạy hết tốc ngay.")]
+    [Min(0f)] public float followRampDistance = 1.5f;
+
     [Header("Ngắt")]
     [Tooltip("Cho phép bị ngắt bởi hiệu ứng bên ngoài (choáng, đẩy lùi...) qua Skill_Caster.TryInterrupt(). " +
              "Chết và đổi skill luôn ngắt được, bất kể ô này.")]
