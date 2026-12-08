@@ -14,7 +14,16 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: gem_T4
   displayName: Gem T4
-  description: 
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Add All Attribute
+
+    -
+    Add Agility and Intelligence Attribute
+
+    - Add Strength and Intelligence Attribute'
   icon: {fileID: 0}
   worldModel: {fileID: 0}
   stackType: 0

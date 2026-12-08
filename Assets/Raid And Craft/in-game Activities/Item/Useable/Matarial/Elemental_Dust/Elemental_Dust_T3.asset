@@ -14,7 +14,37 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: Elemental_Dust_T3
   displayName: Standard Elemental Dust Refined
-  description: 'Material for crafting '
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Add Fire Damage
+
+    -
+    Add Cold Damage
+
+    - Add Lighting Damage
+
+    - Increase Fire Damage
+
+    -
+    Increase Cold Damage
+
+    - Increase Lighting Damage
+
+    - Increase All Elemental
+    Damage
+
+    - Add Fire Resistance
+
+    - Add Cold Resistance
+
+    - Add Lightning
+    Resistance
+
+    - Add Chaos Resistance
+
+    - Add All Elemental Resistances'
   icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   worldModel: {fileID: 0}
   stackType: 0

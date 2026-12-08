@@ -14,7 +14,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: wood_T4
   displayName: Wood T4
-  description: 
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Increase Cricital
+    Damage Accuracy
+
+    - Increase Action Speed'
   icon: {fileID: 0}
   worldModel: {fileID: 0}
   stackType: 0

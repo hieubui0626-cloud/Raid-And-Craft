@@ -14,7 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: leather_T1
   displayName: Leather T1
-  description: 
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Add Evade
+
+    -
+    Add Accuracy
+
+    - Increase Cricital Chance
+
+    - Add Agility Attribute'
   icon: {fileID: 0}
   worldModel: {fileID: 0}
   stackType: 0

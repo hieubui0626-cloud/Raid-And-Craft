@@ -33,6 +33,7 @@ public class Craft_Catalog_Editor : Editor
         if (GUILayout.Button("Sinh / cập nhật asset", GUILayout.Height(28))) Craft_Catalog_Generator.Generate(catalog);
         if (GUILayout.Button("Dọn họ cũ (Copper, Aluminum, Steel)")) Craft_Catalog_Generator.CleanupOldFamilies(catalog);
         if (GUILayout.Button("Điền Affix theo họ (đề xuất)")) Craft_Catalog_Generator.FillDefaultAffixPools(catalog);
+        if (GUILayout.Button("Cập nhật mô tả nguyên liệu")) Craft_Catalog_Generator.UpdateAllMaterialDescriptions();
 
         EditorGUILayout.Space();
         DrawDefaultInspector();
@@ -672,8 +673,76 @@ public static class Craft_Catalog_Generator
             if (keepBase) role |= Material_Item_Data.Craft_Role.Base;
             if (list.Count > 0) role |= Material_Item_Data.Craft_Role.Affix;
             SetField(m, "craftRole", role);
+            UpdateMaterialDescription(m);
             EditorUtility.SetDirty(m);
         }
+    }
+
+    // ------------------------------------------------------------------
+    // MÔ TẢ NGUYÊN LIỆU
+    // ------------------------------------------------------------------
+
+    private const string MaterialDescriptionHeader = "Material for crafting";
+
+    /// <summary>Ghi lại mô tả của mọi nguyên liệu theo mẫu (gọi lại sau khi sửa tay Affix Pool / Influ của nguyên liệu).</summary>
+    [MenuItem("Raid And Craft/Craft/Cập nhật mô tả nguyên liệu")]
+    public static void UpdateAllMaterialDescriptions()
+    {
+        int changed = 0, total = 0;
+        foreach (Material_Item_Data m in LoadAll<Material_Item_Data>())
+        {
+            total++;
+            if (UpdateMaterialDescription(m)) changed++;
+        }
+
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Craft_Catalog] Đã cập nhật mô tả {changed}/{total} nguyên liệu.");
+    }
+
+    /// <summary>
+    /// Mô tả theo mẫu: "Material for crafting", rồi danh sách Affix craft ra được (Affix Pool, trọng số > 0)
+    /// và Influ roll được (nếu có). True nếu mô tả thay đổi.
+    /// </summary>
+    public static bool UpdateMaterialDescription(Material_Item_Data m)
+    {
+        if (m == null) return false;
+
+        var sb = new StringBuilder(MaterialDescriptionHeader);
+
+        if (m.HasRole(Material_Item_Data.Craft_Role.Affix))
+        {
+            var seen = new HashSet<Affix_Data>();
+            bool header = false;
+            foreach (Affix_Data a in m.AffixPool)
+            {
+                if (a == null || a.Weight <= 0 || !seen.Add(a)) continue;
+                if (!header) { sb.Append("\nCraftable Affixes:"); header = true; }
+                sb.Append("\n- ").Append(AffixLabel(a));
+            }
+        }
+
+        var influs = new List<Material_Item_Data.Influ_Option>();
+        m.GetInfluOptions(influs);
+        if (influs.Count > 0)
+        {
+            sb.Append("\nCraftable Influ:");
+            foreach (Material_Item_Data.Influ_Option o in influs) sb.Append("\n- ").Append(o.influ.DisplayName.Trim());
+        }
+
+        string text = sb.ToString();
+        if (m.Description == text) return false;
+
+        SetField(m, "description", text);
+        EditorUtility.SetDirty(m);
+        return true;
+    }
+
+    // Tên Affix gọn cho mô tả: bỏ khoảng trắng thừa và hậu tố " Affix".
+    private static string AffixLabel(Affix_Data a)
+    {
+        string label = a.DisplayName.Trim();
+        if (label.EndsWith(" Affix", StringComparison.OrdinalIgnoreCase)) label = label.Substring(0, label.Length - " Affix".Length).TrimEnd();
+        return label;
     }
 
     // ------------------------------------------------------------------

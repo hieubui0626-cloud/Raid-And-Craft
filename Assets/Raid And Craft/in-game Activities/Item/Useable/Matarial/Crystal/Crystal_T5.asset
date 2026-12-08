@@ -14,7 +14,21 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: crystal_T5
   displayName: Crystal T5
-  description: 
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Add Magic Damage
+
+    -
+    Increase Magic Damage
+
+    - Add Maximum Mana
+
+    - Increase Maximum Mana
+
+    -
+    Add Intelligence Attribute'
   icon: {fileID: 0}
   worldModel: {fileID: 0}
   stackType: 0

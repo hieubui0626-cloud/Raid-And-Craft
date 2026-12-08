@@ -14,7 +14,18 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: cloth_T4
   displayName: Cloth T4
-  description: 
+  description: 'Material for crafting
+
+    Craftable Affixes:
+
+    - Add Maximum
+    Heath
+
+    - Increase Maximum Heath
+
+    - Add Heath Regen
+
+    - Add Mana Regen'
   icon: {fileID: 0}
   worldModel: {fileID: 0}
   stackType: 0

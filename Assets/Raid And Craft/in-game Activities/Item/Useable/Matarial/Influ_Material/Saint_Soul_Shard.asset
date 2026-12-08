@@ -14,7 +14,11 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   itemId: Saint_Soul_Shard
   displayName: Saint Soul Shard
-  description: Shard soul of moutain saint use by add Saint Force to Equipment Item
+  description: 'Material for crafting
+
+    Craftable Influ:
+
+    - Saint Force'
   icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
   worldModel: {fileID: 0}
   stackType: 0
