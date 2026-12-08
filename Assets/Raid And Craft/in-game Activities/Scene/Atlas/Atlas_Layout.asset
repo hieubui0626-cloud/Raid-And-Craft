@@ -23,8 +23,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_002
     displayName: Node 002
     description: 
@@ -34,8 +34,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_003
     displayName: Node 003
     description: 
@@ -45,8 +45,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_004
     displayName: Node 004
     description: 
@@ -56,8 +56,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_005
     displayName: Node 005
     description: 
@@ -67,8 +67,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_006
     displayName: Node 006
     description: 
@@ -78,8 +78,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_007
     displayName: Node 007
     description: 
@@ -89,8 +89,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_008
     displayName: Node 008
     description: 
@@ -100,8 +100,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_009
     displayName: Node 009
     description: 
@@ -111,8 +111,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_010
     displayName: Node 010
     description: 
@@ -122,8 +122,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_011
     displayName: Node 011
     description: 
@@ -133,8 +133,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_012
     displayName: Node 012
     description: 
@@ -144,8 +144,8 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
   - id: Atlas_Node_013
     displayName: Node 013
     description: 
@@ -155,5 +155,5 @@ MonoBehaviour:
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
     regionId: 
-    relicGridColumns: 1
-    relicGridRows: 1
+    relicGridColumns: 0
+    relicGridRows: 0
