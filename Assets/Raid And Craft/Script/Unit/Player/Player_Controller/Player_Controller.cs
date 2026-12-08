@@ -114,12 +114,13 @@ public class Player_Controller : MonoBehaviour
         Input_Manager input = Input_Manager.Instance;
         if (input == null) return;
 
-        // Đang giữ chuột phải (đánh) thì không di chuyển, tránh hai lệnh giành nhau.
-        if (input.RightClickHeld) return;
+        // Chuột trái và chuột phải đều là di chuyển (chuột phải không còn đánh thường).
+        bool pressed = input.LeftClickPressed || input.RightClickPressed;
+        bool held = input.LeftClickHeld || input.RightClickHeld;
 
-        if (input.LeftClickPressed || input.LeftClickHeld)
+        if (pressed || held)
         {
-            HandleMovementClick(input.MousePosition, input.LeftClickPressed);
+            HandleMovementClick(input.MousePosition, pressed);
         }
     }
 

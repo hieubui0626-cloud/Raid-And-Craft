@@ -425,7 +425,9 @@ public class Skill_Caster : MonoBehaviour
             }
         }
 
-        bool rotationLocked = IsRotationLocked;
+        // Đang Channeling: KHÔNG xoay theo hướng di chuyển (kể cả khi Channel Lock không có Rotation),
+        // để vừa đi vừa kênh vẫn nhìn về hướng nhắm (Player_Combat xoay theo chuột khi giữ phím).
+        bool rotationLocked = IsRotationLocked || State == Skill_State.Channeling;
         if (rotationLocked != rotationHeld)
         {
             rotationHeld = rotationLocked;
