@@ -37,7 +37,8 @@ public class Skill_Timing
     [Range(0f, 100f)] public float movementSpeedPenalty = 30f;
 
     [Tooltip("Chỉ Player, chỉ khi Allow Movement bật: trong lúc Channeling, Player TỰ ĐI theo con trỏ chuột khi con trỏ ra ngoài " +
-             "vùng Follow Dead Zone (không cần click). Con trỏ trong vùng = đứng yên kênh.")]
+             "vùng Follow Dead Zone (không cần click). Con trỏ trong vùng = đứng yên kênh.\n" +
+             "Tắt (mặc định): kiểu Click Point, click chuột trái/phải để đặt điểm đến cố định, chuột rảnh để ngắm (đi lùi, đi ngang được).")]
     public bool followCursorWhileChanneling;
 
     [Tooltip("Bán kính (m) quanh Player mà con trỏ nằm trong đó thì Player đứng yên.")]
