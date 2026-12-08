@@ -145,8 +145,6 @@ public class Atlas_UI : MonoBehaviour
         foreach (Scene_Rule_Modifier m in node.modifiers) if (m != null) m.GetEffectLines(hard, reward, 1f);
         foreach (string l in hard) sb.Append("<color=#FF7A6B>").Append(l).Append("</color>\n");
         foreach (string l in reward) sb.Append("<color=#F2C94C>").Append(l).Append("</color>\n");
-        if (node.relicGridColumns > 0) sb.Append("+").Append(node.relicGridColumns).Append(" Relic Grid column(s)\n");
-        if (node.relicGridRows > 0) sb.Append("+").Append(node.relicGridRows).Append(" Relic Grid row(s)\n");
 
         Atlas_Region region = atlas.Layout.GetRegion(node.regionId);
         sb.Append("<color=#8FA3BF><size=85%>").Append(region != null ? "Region: " + region.displayName : "Affects all areas").Append("</size></color>\n");

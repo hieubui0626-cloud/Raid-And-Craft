@@ -19,8 +19,8 @@ public class World_Map_Feature_Panel : MonoBehaviour
     [SerializeField] private Button atlasButton;
     [SerializeField] private Atlas_UI atlasUI;
 
-    [Header("Xem nhanh modifier")]
-    [Tooltip("Chữ liệt kê modifier sẽ nhận. Trống = không hiện.")]
+    [Header("Xem nhanh modifier (luôn hiện, cùng kiểu bảng Tab trong Scene)")]
+    [Tooltip("Chữ liệt kê modifier sẽ nhận (relic trong lưới + Atlas). Trống = không hiện.")]
     [SerializeField] private TMP_Text previewText;
     [Tooltip("Object khung (bật/tắt cùng nút Preview). Trống = luôn hiện theo previewText.")]
     [SerializeField] private GameObject previewPanel;
@@ -63,56 +63,48 @@ public class World_Map_Feature_Panel : MonoBehaviour
         previewText.text = BuildPreview();
     }
 
+    // Cùng cách hiển thị với bảng Tab trong Scene (Scene_Modifier_Text): gộp modifier trùng, cụm khó (đỏ) rồi thưởng (vàng).
     private string BuildPreview()
     {
         sb.Clear();
+        sb.Append("<b>MODIFIER (NEXT RUN)</b>");
 
-        // Relic: modifier của mọi relic trong lưới (stack N = N lần).
-        var relicMods = new Dictionary<Scene_Rule_Modifier, int>();
+        // Relic trong lưới + node Atlas toàn bản đồ: áp cho mọi Instance.
+        var common = new List<Scene_Modifier_Text.Line_Entry>();
         if (grid != null)
             for (int i = 0; i < grid.PlacementCount; i++)
-                if (grid.GetPlacement(i).Item is Relic_Item_Data relic)
-                    foreach (Scene_Rule_Modifier m in relic.Modifiers) Count(relicMods, m, grid.GetPlacement(i).Count);
-        AppendSection("Relic (next new run)", relicMods);
+            {
+                Grid_Placement p = grid.GetPlacement(i);
+                if (!(p.Item is Relic_Item_Data relic)) continue;
+                foreach (Scene_Rule_Modifier m in relic.Modifiers) Add(common, m, p.Count);
+            }
 
-        // Atlas: node đã mở, gom theo vùng.
+        var regions = new Dictionary<string, List<Scene_Modifier_Text.Line_Entry>>();
         if (atlas != null && atlas.Layout != null)
-        {
-            var byRegion = new Dictionary<string, Dictionary<Scene_Rule_Modifier, int>>();
             foreach (string id in atlas.UnlockedIds)
             {
                 if (!atlas.Layout.TryGetNode(id, out Atlas_Node node)) continue;
                 Atlas_Region region = atlas.Layout.GetRegion(node.regionId);
-                string key = region != null ? "Atlas - " + region.displayName : "Atlas - All areas";
-                if (!byRegion.TryGetValue(key, out var mods)) byRegion[key] = mods = new Dictionary<Scene_Rule_Modifier, int>();
-                foreach (Scene_Rule_Modifier m in node.modifiers) Count(mods, m, 1);
+                List<Scene_Modifier_Text.Line_Entry> target = common;
+                if (region != null && !regions.TryGetValue(region.displayName, out target))
+                    regions[region.displayName] = target = new List<Scene_Modifier_Text.Line_Entry>();
+                foreach (Scene_Rule_Modifier m in node.modifiers) Add(target, m, 1);
             }
-            foreach (var pair in byRegion) AppendSection(pair.Key, pair.Value);
 
-            Vector2Int bonus = atlas.RelicGridBonus;
-            if (bonus != Vector2Int.zero) sb.Append("Relic Grid +").Append(bonus.x).Append(" col / +").Append(bonus.y).Append(" row\n");
+        bool any = Scene_Modifier_Text.AppendClusters(sb, Scene_Modifier_Text.Merge(common), null);
+        foreach (var pair in regions)
+        {
+            sb.Append("\n\n<b>REGION: ").Append(pair.Key.ToUpperInvariant()).Append("</b>");
+            any |= Scene_Modifier_Text.AppendClusters(sb, Scene_Modifier_Text.Merge(pair.Value), null);
         }
 
-        return sb.Length > 0 ? sb.ToString().TrimEnd() : "No modifiers.";
+        if (!any) sb.Append("\n<color=#9A9A9A>No modifiers</color>");
+        return sb.ToString();
     }
 
-    private static void Count(Dictionary<Scene_Rule_Modifier, int> into, Scene_Rule_Modifier m, int n)
+    private static void Add(List<Scene_Modifier_Text.Line_Entry> list, Scene_Rule_Modifier m, int count)
     {
-        if (m == null || n <= 0) return;
-        into.TryGetValue(m, out int c);
-        into[m] = c + n;
-    }
-
-    private void AppendSection(string title, Dictionary<Scene_Rule_Modifier, int> mods)
-    {
-        if (mods.Count == 0) return;
-        sb.Append("<b>").Append(title).Append("</b>\n");
-
-        var hard = new List<string>();
-        var reward = new List<string>();
-        foreach (var pair in mods) pair.Key.GetEffectLines(hard, reward, pair.Value); // cộng dồn: N lần = hệ số N
-        foreach (string l in hard) sb.Append("<color=#FF7A6B>").Append(l).Append("</color>\n");
-        foreach (string l in reward) sb.Append("<color=#F2C94C>").Append(l).Append("</color>\n");
-        sb.Append('\n');
+        if (m == null || count <= 0) return;
+        list.Add(new Scene_Modifier_Text.Line_Entry { modifier = m, stacks = count, magnitude = count });
     }
 }
