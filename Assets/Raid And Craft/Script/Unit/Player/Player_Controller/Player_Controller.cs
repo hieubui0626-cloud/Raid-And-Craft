@@ -114,6 +114,9 @@ public class Player_Controller : MonoBehaviour
         Input_Manager input = Input_Manager.Instance;
         if (input == null) return;
 
+        // Đang kênh skill tự đi theo chuột (Player_Combat lo di chuyển): bỏ qua click để không có hai lệnh đi cùng lúc.
+        if (caster != null && caster.IsFollowingCursor) return;
+
         // Chuột trái và chuột phải đều là di chuyển (chuột phải không còn đánh thường).
         bool pressed = input.LeftClickPressed || input.RightClickPressed;
         bool held = input.LeftClickHeld || input.RightClickHeld;

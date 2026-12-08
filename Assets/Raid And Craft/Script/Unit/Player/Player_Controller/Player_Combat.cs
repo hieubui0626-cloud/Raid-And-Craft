@@ -38,10 +38,9 @@ public class Player_Combat : MonoBehaviour
     /// </summary>
     private void FollowCursorWhileChanneling()
     {
-        if (stats.IsDead || caster.State != Skill_State.Channeling || caster.CurrentSkill == null) return;
+        if (stats.IsDead || !caster.IsFollowingCursor) return;
 
         Skill_Timing timing = caster.CurrentSkill.timing;
-        if (!timing.allowMovement || !timing.followCursorWhileChanneling) return;
         if (!agent.enabled || !agent.isOnNavMesh) return;
 
         Input_Manager input = Input_Manager.Instance;
