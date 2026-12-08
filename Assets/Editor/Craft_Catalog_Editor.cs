@@ -30,6 +30,7 @@ public class Craft_Catalog_Editor : Editor
 
         if (GUILayout.Button("Sinh / cập nhật asset", GUILayout.Height(28))) Craft_Catalog_Generator.Generate(catalog);
         if (GUILayout.Button("Dọn họ cũ (Copper, Aluminum, Steel)")) Craft_Catalog_Generator.CleanupOldFamilies(catalog);
+        if (GUILayout.Button("Gom mọi Affix vào Elemental Dust")) Craft_Catalog_Generator.AddAllAffixesToDust(catalog);
 
         EditorGUILayout.Space();
         DrawDefaultInspector();
@@ -580,6 +581,43 @@ public static class Craft_Catalog_Generator
         }
 
         log.AppendLine($"- Affix Pool: gom {union.Count} Affix từ {changedBase.Count} nguyên liệu Base, thêm {added} dòng vào Elemental Dust.");
+    }
+
+    /// <summary>
+    /// Elemental Dust mở pool Affix cho MỌI loại trang bị: thêm mọi Affix_Data trong project vào từng món Dust.
+    /// Ô nào roll được dòng nào vẫn do Allowed Slots của từng Affix quyết định.
+    /// </summary>
+    public static void AddAllAffixesToDust(Craft_Catalog catalog)
+    {
+        if (catalog == null || catalog.elementalDust == null)
+        {
+            Debug.LogWarning("[Craft_Catalog] Chưa gán Elemental Dust.", catalog);
+            return;
+        }
+
+        var all = new List<Affix_Data>(LoadAll<Affix_Data>());
+        int added = 0;
+
+        foreach (Material_Item_Data d in catalog.elementalDust.Items)
+        {
+            if (d == null) continue;
+
+            var pool = GetField(d, "affixPool") as List<Affix_Data>;
+            if (pool == null) continue;
+
+            foreach (Affix_Data a in all)
+            {
+                if (a == null || pool.Contains(a)) continue;
+                pool.Add(a);
+                added++;
+            }
+
+            if (!d.HasRole(Material_Item_Data.Craft_Role.Affix)) SetField(d, "craftRole", d.Role | Material_Item_Data.Craft_Role.Affix);
+            EditorUtility.SetDirty(d);
+        }
+
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Craft_Catalog] Elemental Dust: thêm {added} dòng Affix ({all.Count} Affix trong project).", catalog);
     }
 
     // ------------------------------------------------------------------
