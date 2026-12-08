@@ -96,6 +96,11 @@ public class Skill_Caster : MonoBehaviour
     /// <summary>true = skill hiện tại cho phép vừa di chuyển vừa thi triển.</summary>
     public bool CanMoveWhileActing => IsBusy && CurrentSkill != null && CurrentSkill.timing.allowMovement;
 
+    /// <summary>true = đang Channeling skill bật Follow Cursor While Channeling (Player tự đi theo chuột, bỏ qua click di chuyển).</summary>
+    public bool IsFollowingCursor =>
+        State == Skill_State.Channeling && CurrentSkill != null &&
+        CurrentSkill.timing.allowMovement && CurrentSkill.timing.followCursorWhileChanneling;
+
     /// <summary>
     /// Hệ số tốc độ di chuyển do skill đang thi triển (1 = bình thường). Player_Controller/Enemy_AI nhân vào MovementSpeed.
     /// Chỉ &lt; 1 khi skill bật Allow Movement (vừa đi vừa thi triển); hết skill tự về 1 (nghe OnStateChanged).
