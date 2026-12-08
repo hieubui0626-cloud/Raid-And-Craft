@@ -580,7 +580,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5368301865138733213, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       propertyPath: defaultStats.Array.data[7].baseValue
-      value: 4.2
+      value: 4
       objectReference: {fileID: 0}
     - target: {fileID: 5368301865138733213, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       propertyPath: defaultStats.Array.data[9].baseValue
@@ -652,8 +652,67 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 137253834191237173, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 3912257905984248346}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 183225339859694739, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: -8663802971951759936}
   m_SourcePrefab: {fileID: 100100000, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
+--- !u!1 &8489805934019371005 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 183225339859694739, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
+  m_PrefabInstance: {fileID: 8600516282461563758}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &-8663802971951759936
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 8489805934019371005}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403d2c8395c24dc2a745171ff2cc92c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossName: Haha hihi
+  title: Inferno_Boss
+  perRankModifiers:
+  - stat: 3
+    modifierType: 1
+    value: 0.15
+  - stat: 5
+    modifierType: 1
+    value: 0.08
+  - stat: 28
+    modifierType: 1
+    value: 0.08
+  - stat: 6
+    modifierType: 1
+    value: 0.08
+  - stat: 29
+    modifierType: 1
+    value: 0.08
+  signatureLoot:
+  - {fileID: 11400000, guid: 55878f4e912ba8445af75fdce1c9565e, type: 2}
+  lootBonusPerRank: 0.1
+  guaranteeFirstKill: 1
+  lootScatterRadius: 1.5
+  phases:
+  - healthThreshold: 0.4
+    announce: Easy My!!!!
+    enrageModifiers:
+    - stat: 7
+      modifierType: 1
+      value: 0.25
+    summonCount: 16
+    summonRadius: 5
+    summonPrefabs:
+    - {fileID: 5117580067761351126, guid: 72c8b125cf737b149b474e2874af1212, type: 3}
+    - {fileID: 6283396464006948794, guid: a9a96e8d3b64e8c48967410f1a789ddf, type: 3}
+    addSkills: []
+    onEnter:
+      m_PersistentCalls:
+        m_Calls: []
 --- !u!4 &8555911713320524635 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 137253834191237173, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}

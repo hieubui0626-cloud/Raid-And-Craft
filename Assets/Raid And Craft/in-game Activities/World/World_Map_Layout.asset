@@ -24,6 +24,17 @@ MonoBehaviour:
     - Base_1-1
     rules: {fileID: 11400000, guid: 69974f2db5c3a5f4bbd2c61773bc67fe, type: 2}
     modifiers: []
+  - id: Test_Source
+    displayName: The Dark Paddy Filed
+    description: Test Scene
+    type: 1
+    sceneName: Test_Source
+    spawnId: 
+    isStart: 0
+    neighborIds:
+    - Base_1-1
+    rules: {fileID: 0}
+    modifiers: []
   - id: Base_1-1
     displayName: Saint Moutain party Camp
     description: ' camp of Saint Moutain Party'

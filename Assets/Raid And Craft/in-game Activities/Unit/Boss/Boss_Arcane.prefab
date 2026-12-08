@@ -739,10 +739,69 @@ PrefabInstance:
     - targetCorrespondingSourceObject: {fileID: 137253834191237173, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       insertIndex: -1
       addedObject: {fileID: 8198910615768718022}
-    m_AddedComponents: []
+    m_AddedComponents:
+    - targetCorrespondingSourceObject: {fileID: 183225339859694739, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
+      insertIndex: -1
+      addedObject: {fileID: 7640402044074870372}
   m_SourcePrefab: {fileID: 100100000, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
 --- !u!4 &5831810676008050057 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: 137253834191237173, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
   m_PrefabInstance: {fileID: 5839303171143183804}
   m_PrefabAsset: {fileID: 0}
+--- !u!1 &6017843957422283055 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 183225339859694739, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
+  m_PrefabInstance: {fileID: 5839303171143183804}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &7640402044074870372
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6017843957422283055}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 403d2c8395c24dc2a745171ff2cc92c1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  bossName: Hihi hehe
+  title: Arane_Boss
+  perRankModifiers:
+  - stat: 3
+    modifierType: 1
+    value: 0.15
+  - stat: 5
+    modifierType: 1
+    value: 0.08
+  - stat: 28
+    modifierType: 1
+    value: 0.08
+  - stat: 6
+    modifierType: 1
+    value: 0.08
+  - stat: 29
+    modifierType: 1
+    value: 0.08
+  signatureLoot:
+  - {fileID: 11400000, guid: 55878f4e912ba8445af75fdce1c9565e, type: 2}
+  lootBonusPerRank: 0.05
+  guaranteeFirstKill: 1
+  lootScatterRadius: 1.5
+  phases:
+  - healthThreshold: 0.4
+    announce: Cover My!!!!
+    enrageModifiers:
+    - stat: 7
+      modifierType: 1
+      value: 0.25
+    summonCount: 16
+    summonRadius: 5
+    summonPrefabs:
+    - {fileID: 1950532887808180446, guid: b1dd865f972dfe04f9381a51b03c7a18, type: 3}
+    - {fileID: 2136123812293462009, guid: 1419a7b38a1f2cc4aaaf51d37f65e928, type: 3}
+    addSkills: []
+    onEnter:
+      m_PersistentCalls:
+        m_Calls: []

@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierId: Reward_Modifile_Increase_Exp
   displayName: Reward Increase EXP
-  description: Tăng EXP nhận được
+  description: Increase EXP Earn
   kind: 1
   rollableByRank: 1
   weight: 1

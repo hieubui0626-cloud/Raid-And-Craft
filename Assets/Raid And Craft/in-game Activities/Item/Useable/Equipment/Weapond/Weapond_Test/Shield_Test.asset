@@ -20,8 +20,8 @@ MonoBehaviour:
   stackType: 0
   maxStack: 1
   gridSize: {x: 2, y: 3}
-  allowedUsage: -1
-  equipSlot: 1
+  allowedUsage: 9
+  equipSlot: 2
   requirements: []
   statModifiers:
   - stat: 10

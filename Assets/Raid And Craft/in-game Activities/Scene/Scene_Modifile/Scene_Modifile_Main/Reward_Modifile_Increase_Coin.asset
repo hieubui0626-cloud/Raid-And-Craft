@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   modifierId: Reward_Modifile_Increase_Coin
   displayName: Reward Increase Coin
-  description: Tăng Coin nhận được
+  description: Increase Coin Earn
   kind: 1
   rollableByRank: 1
   weight: 1

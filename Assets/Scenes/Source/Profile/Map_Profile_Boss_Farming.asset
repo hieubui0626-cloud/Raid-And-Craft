@@ -12,11 +12,11 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 67b61c688240ed24ba4cd273bc096e38, type: 3}
   m_Name: Map_Profile_Boss_Farming
   m_EditorClassIdentifier: 
-  mode: 0
-  creeps: []
-  maxAlive: 8
-  spawnInterval: 1.5
-  killQuota: 30
-  bossPrefab: {fileID: 0}
+  maxAlive: 100
+  spawnInterval: 1
+  killQuota: 5
   anchorRadius: 4
   minPlayerDistance: 8
+  pauseCreepsDuringBoss: 1
+  bossSpawnDelay: 1.5
+  levelsPerRank: 1

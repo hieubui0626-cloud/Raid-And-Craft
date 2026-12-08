@@ -61,7 +61,8 @@ public class Player_Combat : MonoBehaviour
         if (!TryGetAimPoint(input.MousePosition, out Vector3 aimPoint)) return false;
 
         // Đứng yên để đánh (đang chạy mà giữ chuột phải thì dừng lại).
-        if (agent.isOnNavMesh && agent.hasPath) agent.ResetPath();
+        // Skill bật Timing > Allow Movement: KHÔNG dừng, Player vừa đi vừa thi triển (tốc độ giảm theo Movement Speed Penalty).
+        if (!skill.timing.allowMovement && agent.isOnNavMesh && agent.hasPath) agent.ResetPath();
 
         FaceTowards(aimPoint);
         return caster.TryCast(skill, aimPoint);
