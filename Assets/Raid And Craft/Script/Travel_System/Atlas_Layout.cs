@@ -34,10 +34,6 @@ public class Atlas_Node
     public List<Scene_Rule_Modifier> modifiers = new List<Scene_Rule_Modifier>();
     [Tooltip("Vùng tác động (khớp Atlas_Region.id). Trống = toàn bản đồ.")]
     public string regionId;
-
-    [Tooltip("Cộng thêm cột / hàng cho Relic Grid.")]
-    [Min(0)] public int relicGridColumns;
-    [Min(0)] public int relicGridRows;
 }
 
 /// <summary>
