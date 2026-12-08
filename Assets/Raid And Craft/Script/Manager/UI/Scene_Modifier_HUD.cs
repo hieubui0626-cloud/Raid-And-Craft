@@ -19,8 +19,6 @@ public class Scene_Modifier_HUD : MonoBehaviour
     private CanvasGroup group;
     private Scene_Info bound;
     private bool dirty = true;
-    private readonly List<string> hardLines = new List<string>();
-    private readonly List<string> rewardLines = new List<string>();
     private readonly StringBuilder sb = new StringBuilder();
 
     private void Awake()
@@ -69,8 +67,8 @@ public class Scene_Modifier_HUD : MonoBehaviour
         else
         {
             Scene_Rule_Values current = bound.Values;
-            AppendCluster(bound, current, true, "#FF7A6B");
-            AppendCluster(bound, current, false, "#F2C94C");
+            // Cùng modifier từ nhiều nguồn (Relic, Atlas, Rank...) gộp thành một khối.
+            Scene_Modifier_Text.AppendClusters(sb, Scene_Modifier_Text.FromScene(bound), current);
 
             if (bound.Rules == null)
                 sb.Append("\n\n<color=#FF4D4D>Scene chưa gán Rules: modifier KHÔNG có tác dụng.</color>");
@@ -86,24 +84,6 @@ public class Scene_Modifier_HUD : MonoBehaviour
         }
 
         text.text = sb.ToString();
-    }
-
-    /// <summary>Một cụm (khó hoặc thưởng): mỗi modifier có dòng thuộc cụm này = tên + số stack + các dòng.</summary>
-    private void AppendCluster(Scene_Info info, Scene_Rule_Values current, bool hardCluster, string color)
-    {
-        foreach (Active_Scene_Modifier e in info.Entries)
-        {
-            if (e.Modifier == null) continue;
-            hardLines.Clear();
-            rewardLines.Clear();
-            e.Modifier.GetEffectLines(hardLines, rewardLines, e.Magnitude, current);
-            List<string> lines = hardCluster ? hardLines : rewardLines;
-            if (lines.Count == 0) continue;
-
-            sb.Append("\n\n<b>").Append(e.Modifier.DisplayName).Append("</b>");
-            if (e.Stacks > 1) sb.Append(" <color=#9A9A9A>x").Append(e.Stacks).Append("</color>");
-            foreach (string l in lines) sb.Append("\n  <color=").Append(color).Append('>').Append(l).Append("</color>");
-        }
     }
 
     private static string Cap(bool capped) => capped ? " <b>MAX</b>" : "";

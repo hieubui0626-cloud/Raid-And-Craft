@@ -6,13 +6,16 @@ using UnityEngine;
 /// Atlas của nhân vật (S7). Gắn lên PlayerPrefab cạnh Player_Map_Progress.
 /// - Điểm Atlas = số Instance đã Complete + số lần hạ boss đầu tiên của mỗi family ở mỗi Scene (Boss_First_Kill_Store). Điểm đã tiêu = tổng Unlock Cost.
 /// - Mở node kề node đã mở (TryUnlock). Gỡ node (TryRefund) hoàn điểm, chỉ khi các node còn lại vẫn nối với node xuất phát.
-/// - Hiệu ứng: modifier nguồn Atlas cho Scene Instance hiện tại (theo vùng), cộng cột / hàng cho Relic Grid.
+/// - Hiệu ứng: modifier nguồn Atlas cho Scene Instance hiện tại (theo vùng).
 /// Player_Save lưu id node đã mở (RestoreUnlocked).
 /// </summary>
 [DisallowMultipleComponent]
 public class Player_Atlas : MonoBehaviour
 {
     [SerializeField] private Atlas_Layout layout;
+
+    [Tooltip("Điểm cộng thêm để TEST (không lưu save). Chuột phải component -> Test: +1 / +5 điểm.")]
+    [SerializeField, Min(0)] private int debugBonusPoints;
 
     private readonly HashSet<string> unlocked = new HashSet<string>();
     private Player_Map_Progress mapProgress;
@@ -53,7 +56,7 @@ public class Player_Atlas : MonoBehaviour
         {
             int completed = 0;
             if (mapProgress != null) foreach (string _ in mapProgress.CompletedNodeIds) completed++;
-            return completed + Boss_First_Kill_Store.Count;
+            return completed + Boss_First_Kill_Store.Count + debugBonusPoints;
         }
     }
 
@@ -159,19 +162,6 @@ public class Player_Atlas : MonoBehaviour
     // HIỆU ỨNG
     // ------------------------------------------------------------------
 
-    /// <summary>Tổng cột / hàng cộng thêm cho Relic Grid.</summary>
-    public Vector2Int RelicGridBonus
-    {
-        get
-        {
-            var bonus = Vector2Int.zero;
-            if (layout == null) return bonus;
-            foreach (string id in unlocked)
-                if (layout.TryGetNode(id, out Atlas_Node n)) bonus += new Vector2Int(n.relicGridColumns, n.relicGridRows);
-            return bonus;
-        }
-    }
-
     /// <summary>Modifier Atlas cho node World Map mapNodeId (đã lọc theo vùng).</summary>
     public void CollectModifiers(string mapNodeId, List<Scene_Rule_Modifier> into)
     {
@@ -183,13 +173,9 @@ public class Player_Atlas : MonoBehaviour
         }
     }
 
-    /// <summary>Áp lại hiệu ứng: modifier Atlas cho Scene Instance hiện tại, kích thước Relic Grid.</summary>
+    /// <summary>Áp lại hiệu ứng: modifier Atlas cho Scene Instance hiện tại.</summary>
     public void ApplyEffects()
     {
-        Relic_Grid grid = GetComponent<Relic_Grid>();
-        if (grid != null && !grid.SetBonusSize(RelicGridBonus))
-            Scene_Transition.ReportMessage("Relic Grid cannot shrink: move relics out first.");
-
         Scene_Info info = Scene_Info.Active;
         if (info == null) return;
 
@@ -198,4 +184,19 @@ public class Player_Atlas : MonoBehaviour
         if (current != null && current.type == Map_Node_Type.Instance) CollectModifiers(current.id, mods);
         info.SetModifiers(mods, Scene_Modifier_Source.Atlas);
     }
+
+    /// <summary>Cộng điểm test (không lưu save). Có thể nối vào nút debug.</summary>
+    public void AddDebugPoints(int amount)
+    {
+        debugBonusPoints = Mathf.Max(0, debugBonusPoints + amount);
+        OnChanged?.Invoke();
+    }
+
+#if UNITY_EDITOR
+    [ContextMenu("Test: +1 điểm Atlas")] private void DebugAdd1() => AddDebugPoints(1);
+    [ContextMenu("Test: +5 điểm Atlas")] private void DebugAdd5() => AddDebugPoints(5);
+    [ContextMenu("Test: xoá điểm test")] private void DebugClear() => AddDebugPoints(-debugBonusPoints);
+
+    private void OnValidate() { if (Application.isPlaying) OnChanged?.Invoke(); }
+#endif
 }
