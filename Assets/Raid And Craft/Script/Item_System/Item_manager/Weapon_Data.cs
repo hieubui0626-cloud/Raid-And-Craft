@@ -15,7 +15,11 @@ public enum Weapon_Kind
     Bow = 4,
     Staff = 5,
     Shield = 6,
-    Other = 7
+    Other = 7,
+    Saber = 8,  // Đao
+    Mace = 9,   // Chuỳ
+    Spear = 10, // Giáo
+    Wand = 11
 }
 
 /// <summary>
@@ -114,7 +118,7 @@ public class Weapon_Data : Equippable_Item_Data
     /// EquipSlot là vị trí mặc định của Asset,
     /// không phải giới hạn duy nhất của vũ khí.
     /// </summary>
-    public bool CanEquipInSlot(Equipment_Slot targetSlot)
+    public override bool CanEquipInSlot(Equipment_Slot targetSlot)
     {
         // Chỉ xử lý MainHand và OffHand.
         if (targetSlot != Equipment_Slot.MainHand &&

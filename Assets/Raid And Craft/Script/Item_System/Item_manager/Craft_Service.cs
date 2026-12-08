@@ -66,7 +66,7 @@ public static class Craft_Service
         // Dựng thành phẩm trước (chưa ai thấy): Tier theo kế hoạch, Base roll theo Tier đó.
         Item_Instance item = Item_Instance.Create(plan.Recipe.Result);
         item.Tier = plan.Tier;
-        Roll_Rules.RollBase(item, plan.Tier, rng);
+        Roll_Rules.RollBase(item, plan.Tier, rng, allGroups: true); // Món mới: mọi dòng Base theo Tier craft
 
         bool sameContainer = ReferenceEquals(destination, table);
         if (!sameContainer && !destination.CanAddInstance(item)) return Craft_Result.Fail(Craft_Error.NoSpace);

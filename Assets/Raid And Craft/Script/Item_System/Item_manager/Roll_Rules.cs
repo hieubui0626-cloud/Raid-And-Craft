@@ -85,10 +85,12 @@ public static class Roll_Rules
     /// Các dòng có cùng rollGroup sẽ được roll cùng nhau.
     /// Dòng không có rollGroup chỉ được roll riêng lẻ.
     /// </summary>
+    /// <param name="allGroups">true (Craft): roll MỌI dòng/nhóm theo Tier, mỗi nhóm một t riêng. false (Forge): chỉ một nhóm ngẫu nhiên.</param>
     public static bool RollBase(
         Item_Instance item,
         int materialTier,
-        System.Random rng)
+        System.Random rng,
+        bool allGroups = false)
     {
         if (item == null || !(item.Base is Equippable_Item_Data asset))
         {
@@ -149,12 +151,26 @@ public static class Roll_Rules
             return false;
         }
 
-        int selectedGroupIndex = rng != null
-            ? rng.Next(0, rollGroups.Count)
-            : UnityEngine.Random.Range(0, rollGroups.Count);
+        if (allGroups)
+        {
+            foreach (List<int> group in rollGroups) RollGroup(asset, rolled, group, materialTier, rng);
+        }
+        else
+        {
+            int selectedGroupIndex = rng != null
+                ? rng.Next(0, rollGroups.Count)
+                : UnityEngine.Random.Range(0, rollGroups.Count);
 
-        List<int> selectedGroup = rollGroups[selectedGroupIndex];
+            RollGroup(asset, rolled, rollGroups[selectedGroupIndex], materialTier, rng);
+        }
 
+        item.SetBaseModifiers(rolled);
+        return true;
+    }
+
+    // Roll một nhóm dòng Base với một t dùng chung (các dòng cùng nhóm cùng tốt/xấu theo nhau).
+    private static void RollGroup(Equippable_Item_Data asset, List<Stat_Modifier_Entry> rolled, List<int> selectedGroup, int materialTier, System.Random rng)
+    {
         // Tạo một t dùng chung cho toàn bộ dòng trong cùng nhóm.
         float sharedT = rng != null
             ? (float)rng.NextDouble()
@@ -184,9 +200,6 @@ public static class Roll_Rules
 
             rolled[index] = modifier;
         }
-
-        item.SetBaseModifiers(rolled);
-        return true;
     }
 
     private static Equippable_Item_Data.Base_Roll_Line? FindBaseRoll(Equippable_Item_Data asset, Stat_Modifier_Entry m)
