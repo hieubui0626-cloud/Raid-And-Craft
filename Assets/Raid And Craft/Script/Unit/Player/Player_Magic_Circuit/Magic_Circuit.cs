@@ -111,13 +111,29 @@ public class Magic_Circuit : MonoBehaviour
         return socketIndex >= 0 && socketIndex < arr.Length ? arr[socketIndex] : null;
     }
 
-    /// <summary>Hệ số hiệu ứng của vùng chứa node (1 = không có vùng/không bonus).</summary>
+    /// <summary>Hệ số hiệu ứng của vùng chứa node, chưa xét lọc chỉ số (1 = không có vùng/không bonus).</summary>
     public float GetEffectMultiplier(string nodeId)
     {
-        if (!layout.TryGetNode(nodeId, out Circuit_Node node)) return 1f;
-
-        Circuit_Zone zone = layout.GetZone(node.zoneId);
+        Circuit_Zone zone = GetZoneOf(nodeId);
         return 1f + (zone != null ? zone.runeEffectBonus : 0f);
+    }
+
+    /// <summary>Hệ số cho MỘT chỉ số của Rune lắp ở node: chỉ tăng khi vùng có tăng chỉ số đó (Circuit_Zone.affectedStats).</summary>
+    public float GetStatMultiplier(string nodeId, Player_Stat_Type stat)
+    {
+        Circuit_Zone zone = GetZoneOf(nodeId);
+        return zone != null && zone.Affects(stat) ? 1f + zone.runeEffectBonus : 1f;
+    }
+
+    /// <summary>Như trên, theo khoá ô mà Rune nhận trong Apply.</summary>
+    public float GetStatMultiplier(object source, Player_Stat_Type stat)
+    {
+        return source is Socket_Source s ? GetStatMultiplier(s.NodeId, stat) : 1f;
+    }
+
+    public Circuit_Zone GetZoneOf(string nodeId)
+    {
+        return layout.TryGetNode(nodeId, out Circuit_Node node) ? layout.GetZone(node.zoneId) : null;
     }
 
     // ------------------------------------------------------------------
@@ -330,7 +346,6 @@ public class Magic_Circuit : MonoBehaviour
 
         foreach (KeyValuePair<string, Item_Data[]> pair in sockets)
         {
-            float mult = GetEffectMultiplier(pair.Key);
             foreach (Item_Data item in pair.Value)
             {
                 if (item is Rune_Data rune)
@@ -338,7 +353,7 @@ public class Magic_Circuit : MonoBehaviour
                     foreach (Stat_Modifier_Entry m in rune.StatModifiers)
                     {
                         var key = (m.stat, m.modifierType);
-                        float v = m.value * mult;
+                        float v = m.value * GetStatMultiplier(pair.Key, m.stat);
                         bool has = map.TryGetValue(key, out float cur);
                         if (m.modifierType == Player_Stat_Modifier_Type.PercentMult)
                             map[key] = has ? (1f + cur) * (1f + v) - 1f : v;

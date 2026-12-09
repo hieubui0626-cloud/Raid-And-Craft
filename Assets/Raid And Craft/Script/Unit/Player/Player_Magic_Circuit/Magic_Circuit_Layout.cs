@@ -16,6 +16,15 @@ public class Circuit_Zone
 
     [Tooltip("Rune lắp trong node thuộc vùng này mạnh thêm bao nhiêu. 0.25 = +25% giá trị chỉ số của rune.")]
     [Min(0f)] public float runeEffectBonus = 0f;
+
+    [Tooltip("Chỉ tăng các chỉ số này của Rune. Để trống = tăng mọi chỉ số. Skill Rune không chịu ảnh hưởng.")]
+    public List<Player_Stat_Type> affectedStats = new List<Player_Stat_Type>();
+
+    /// <summary>Vùng có tăng chỉ số này không.</summary>
+    public bool Affects(Player_Stat_Type stat)
+    {
+        return runeEffectBonus > 0f && (affectedStats == null || affectedStats.Count == 0 || affectedStats.Contains(stat));
+    }
 }
 
 /// <summary>Một node của Magic Circuit: người chơi mở bằng điểm, mỗi node có một số ô (socket) để lắp vật phẩm.</summary>

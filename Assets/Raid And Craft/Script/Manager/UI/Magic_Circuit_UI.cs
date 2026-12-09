@@ -287,7 +287,7 @@ public class Magic_Circuit_UI : MonoBehaviour
             for (int i = 0; i < total; i++) if (circuit.GetSocketItem(id, i) != null) filled++;
 
             bool canDrop = holdingSocketable && unlocked && circuit.FirstEmptySocket(id) >= 0;
-            pair.Value.Apply(state, last >= 0 ? circuit.GetSocketItem(id, last) : null, filled, total, canDrop);
+            pair.Value.Apply(state, last >= 0 ? circuit.GetSocketItem(id, last) : null, filled, total, canDrop, circuit.GetZoneOf(id));
         }
 
         foreach (Line l in lines)
@@ -433,7 +433,6 @@ public class Magic_Circuit_UI : MonoBehaviour
         if (circuit == null || !circuit.Layout.TryGetNode(nodeId, out Circuit_Node node)) return;
 
         bool unlocked = circuit.IsUnlocked(nodeId);
-        float mult = circuit.GetEffectMultiplier(nodeId);
 
         sb.Clear();
         sb.Append("<b>").Append(string.IsNullOrEmpty(node.displayName) ? node.id : node.displayName).Append("</b>\n");
@@ -442,8 +441,21 @@ public class Magic_Circuit_UI : MonoBehaviour
         if (zone != null)
         {
             sb.Append("<color=#C58BFF>").Append(zone.displayName);
-            if (zone.runeEffectBonus > 0f) sb.Append(": Rune effect +").Append((zone.runeEffectBonus * 100f).ToString("0.#")).Append('%');
             sb.Append("</color>\n");
+            if (zone.runeEffectBonus > 0f)
+            {
+                sb.Append("<color=#C58BFF><size=85%>+").Append((zone.runeEffectBonus * 100f).ToString("0.#")).Append("% effect of Rune ");
+                if (zone.affectedStats == null || zone.affectedStats.Count == 0) sb.Append("stats");
+                else
+                {
+                    for (int i = 0; i < zone.affectedStats.Count; i++)
+                    {
+                        if (i > 0) sb.Append(", ");
+                        sb.Append(Regex.Replace(zone.affectedStats[i].ToString(), "(?<=[a-z])(?=[A-Z])", " "));
+                    }
+                }
+                sb.Append("</size></color>\n");
+            }
         }
 
         if (unlocked)
@@ -458,7 +470,12 @@ public class Magic_Circuit_UI : MonoBehaviour
                 if (item is Rune_Data rune)
                 {
                     foreach (Stat_Modifier_Entry m in rune.StatModifiers)
-                        sb.Append("  <color=#7FB2FF>").Append(FormatModifier(m.stat, m.modifierType, m.value * mult)).Append("</color>\n");
+                    {
+                        float mult = circuit.GetStatMultiplier(nodeId, m.stat);
+                        sb.Append("  <color=#7FB2FF>").Append(FormatModifier(m.stat, m.modifierType, m.value * mult)).Append("</color>");
+                        if (mult > 1f) sb.Append(" <color=#C58BFF><size=85%>(zone)</size></color>");
+                        sb.Append('\n');
+                    }
                 }
                 else if (item is Skill_Rune_Data stone && stone.Skill != null)
                 {

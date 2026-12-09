@@ -30,6 +30,10 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     [SerializeField] private Color availableColor = new Color(0.55f, 0.8f, 1f, 1f);
     [SerializeField] private Color unlockedColor = new Color(1f, 0.85f, 0.35f, 1f);
 
+    [Header("Viền màu Zone (Outline trên Image của nút)")]
+    [SerializeField] private bool showZoneOutline = true;
+    [SerializeField] private Vector2 zoneOutlineDistance = new Vector2(3f, -3f);
+
     [Header("Hình vật phẩm")]
     [SerializeField, Min(0f)] private float iconInset = 6f;
     [SerializeField] private Color fitColor = new Color(0.2f, 0.9f, 0.3f, 0.35f);
@@ -39,6 +43,7 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     private TextMeshProUGUI nameLabel;
     private TextMeshProUGUI socketLabel;
     private Image highlightImage;
+    private Outline zoneOutline;
     private bool built;
 
     public string NodeId => nodeId;
@@ -55,8 +60,15 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     }
 
     /// <summary>shown: vật phẩm hiện trên nút (ô có đồ cuối cùng). filled/total: số ô đã lắp / tổng ô.</summary>
-    public void Apply(State state, Item_Data shown, int filled, int total, bool canDropHeld)
+    public void Apply(State state, Item_Data shown, int filled, int total, bool canDropHeld, Circuit_Zone zone = null)
     {
+        if (zoneOutline != null)
+        {
+            bool show = zone != null && zone.runeEffectBonus > 0f;
+            zoneOutline.enabled = show;
+            if (show) zoneOutline.effectColor = new Color(zone.color.r, zone.color.g, zone.color.b, state == State.Locked ? 0.45f : 1f);
+        }
+
         if (lockedVisual != null) lockedVisual.SetActive(state == State.Locked);
         if (availableVisual != null) availableVisual.SetActive(state == State.Available);
         if (unlockedVisual != null) unlockedVisual.SetActive(state == State.Unlocked);
@@ -97,6 +109,14 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     {
         if (built) return;
         built = true;
+
+        if (showZoneOutline && stateImage != null)
+        {
+            zoneOutline = stateImage.GetComponent<Outline>();
+            if (zoneOutline == null) zoneOutline = stateImage.gameObject.AddComponent<Outline>();
+            zoneOutline.effectDistance = zoneOutlineDistance;
+            zoneOutline.enabled = false;
+        }
 
         highlightImage = CreateImage("Node_Highlight", Color.clear, false, 0f);
         highlightImage.gameObject.SetActive(false);
