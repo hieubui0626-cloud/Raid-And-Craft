@@ -108,7 +108,8 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
         if (stateImage != null)
             stateImage.color = tinted ?? (state == State.Unlocked ? unlockedColor : state == State.Available ? availableColor : lockedColor);
 
-        Sprite sprite = shown != null ? shown.Icon : null;
+        // Icon riêng khi đã lắp (Circuit_Item_Data.SocketedIcon), không có thì dùng icon Inventory.
+        Sprite sprite = shown is Circuit_Item_Data circuitItem ? circuitItem.SocketedIcon : shown != null ? shown.Icon : null;
         iconImage.sprite = sprite;
         iconImage.enabled = sprite != null;
 
