@@ -15,12 +15,13 @@ MonoBehaviour:
   itemId: Rune_Warding
   displayName: Rune of Warding
   description: Stat Rune (Shield). Socket into Magic Circuit.
-  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
   worldModel: {fileID: 0}
   stackType: 0
   maxStack: 10
   gridSize: {x: 1, y: 1}
   allowedUsage: 2
+  socketedIcon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
   statModifiers:
   - stat: 16
     modifierType: 0

@@ -1093,8 +1093,8 @@ GameObject:
   m_PrefabAsset: {fileID: 0}
   serializedVersion: 6
   m_Component:
-  - component: {fileID: 5614158052083493074}
   - component: {fileID: 8813738781937196859}
+  - component: {fileID: 5614158052083493074}
   - component: {fileID: 6845032412552260704}
   - component: {fileID: 980082173663956162}
   - component: {fileID: 980887410157339624}
@@ -1141,6 +1141,63 @@ Transform:
   - {fileID: 8992296789307282921}
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &5614158052083493074
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 6986446369057350650}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 411a0b03e53b4493961acee914fe61ee, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+  enableHotkeys: 1
+  addPointsKey: 100
+  giveItemsKey: 101
+  pointsPerPress: 10
+  items:
+  - item: {fileID: 11400000, guid: eb599954faf00464d96ce639e6260db3, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 066513f8e5685424b8cb202542677577, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 9e9c153a98f04b34296e1d67c2abbf28, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: b3818bc67db847dd9249745e088bb6de, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 492c7faa3b8f4f3cb08e951cb9b865fd, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 0b6965d2d751416f8302c822fdd946d2, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: a960bbe203974a8e863134d71fe91a23, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 5b6783a54a574d5982b877226cec0313, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: ab8e2268e626438695716124dbc82165, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 2850c47b58d0492a88f964bb645abb3d, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 10aec9f5710c4bbd9c663f8189d7d7b9, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: fd9ca498df974506a80a813b86c064c7, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 7eac834065e74dbbb1c0df1857cd5297, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 80ec0e11be154418a68526c8b8d455b4, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 4ed7732bfdb24be7b0fe8d32b0679bab, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: b7adb922e3b7476aa118c8d4c5909554, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 17df3650242745b78811f3c16defca0f, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: abc3bba3c7b64417bb372f7ea0cf0ca9, type: 2}
+    count: 3
+  - item: {fileID: 11400000, guid: 47009575e11f4068bc242c0cd10c0d63, type: 2}
+    count: 1
+  - item: {fileID: 11400000, guid: 1d8b3bc9bebd46f98c459bb003e5de0f, type: 2}
+    count: 1
 --- !u!195 &6845032412552260704
 NavMeshAgent:
   m_ObjectHideFlags: 0
@@ -2938,60 +2995,3 @@ Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 9f36a81778a52264486341dee9ae7d84, type: 3}
   m_PrefabInstance: {fileID: 6428678876453728407}
   m_PrefabAsset: {fileID: 0}
---- !u!114 &5614158052083493074
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 6986446369057350650}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 411a0b03e53b4493961acee914fe61ee, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
-  enableHotkeys: 1
-  addPointsKey: 100
-  giveItemsKey: 101
-  pointsPerPress: 10
-  items:
-  - item: {fileID: 11400000, guid: eb599954faf00464d96ce639e6260db3, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 066513f8e5685424b8cb202542677577, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 9e9c153a98f04b34296e1d67c2abbf28, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: b3818bc67db847dd9249745e088bb6de, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 492c7faa3b8f4f3cb08e951cb9b865fd, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 0b6965d2d751416f8302c822fdd946d2, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: a960bbe203974a8e863134d71fe91a23, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 5b6783a54a574d5982b877226cec0313, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: ab8e2268e626438695716124dbc82165, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 2850c47b58d0492a88f964bb645abb3d, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 10aec9f5710c4bbd9c663f8189d7d7b9, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: fd9ca498df974506a80a813b86c064c7, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 7eac834065e74dbbb1c0df1857cd5297, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 80ec0e11be154418a68526c8b8d455b4, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 4ed7732bfdb24be7b0fe8d32b0679bab, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: b7adb922e3b7476aa118c8d4c5909554, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 17df3650242745b78811f3c16defca0f, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: abc3bba3c7b64417bb372f7ea0cf0ca9, type: 2}
-    count: 3
-  - item: {fileID: 11400000, guid: 47009575e11f4068bc242c0cd10c0d63, type: 2}
-    count: 1
-  - item: {fileID: 11400000, guid: 1d8b3bc9bebd46f98c459bb003e5de0f, type: 2}
-    count: 1
