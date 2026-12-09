@@ -37,8 +37,14 @@ public class Magic_Circuit_UI : MonoBehaviour
     [SerializeField] private TMP_Text statsText;
 
     [Header("Tự sinh nút node (không bắt buộc)")]
-    [Tooltip("Prefab có Magic_Circuit_Node_View. Chỉ dùng khi Content chưa có nút nào: sinh một nút cho mỗi node tại Circuit_Node.position.")]
+    [Tooltip("Prefab có Magic_Circuit_Node_View. Content chưa có nút nào thì sinh một nút cho mỗi node tại Circuit_Node.position. " +
+             "Để trống: script tự tạo nút vuông đơn giản (to theo số ô).")]
     [SerializeField] private Magic_Circuit_Node_View nodePrefab;
+    [Tooltip("Cạnh nút tự tạo cho node 1 ô; mỗi ô thêm cộng Size Per Socket.")]
+    [SerializeField, Min(8f)] private float defaultNodeSize = 44f;
+    [SerializeField, Min(0f)] private float sizePerSocket = 14f;
+    [Tooltip("Khi tự sinh nút: nới Content cho vừa toàn bộ Layout (cộng lề này mỗi cạnh).")]
+    [SerializeField, Min(0f)] private float contentPadding = 150f;
     [Tooltip("Nhân Circuit_Node.position khi sinh nút (đơn vị Canvas).")]
     [SerializeField, Min(0.01f)] private float positionScale = 1f;
 
@@ -77,7 +83,10 @@ public class Magic_Circuit_UI : MonoBehaviour
     private Item_Data lastHeldItem;
     private int lastHeldCount;
 
-    public bool IsOpen => panelRoot != null && panelRoot.gameObject.activeSelf;
+    public bool IsOpen => panelRoot != null && panelRoot.gameObject.activeInHierarchy;
+
+    // Script nằm trong chính Panel Root (bị tắt theo panel): mở/đóng qua OnEnable/OnDisable.
+    private bool insidePanel;
 
     // ------------------------------------------------------------------
     // VÒNG ĐỜI
@@ -99,7 +108,20 @@ public class Magic_Circuit_UI : MonoBehaviour
         panZoom.Configure(content, minZoom, maxZoom);
 
         if (closeButton != null) closeButton.onClick.AddListener(Close);
-        panelRoot.gameObject.SetActive(false);
+
+        insidePanel = transform.IsChildOf(panelRoot);
+        if (!insidePanel) panelRoot.gameObject.SetActive(false);
+    }
+
+    private void OnEnable()
+    {
+        // Panel được bật từ chỗ khác (nút UI, Panel_Hotkey_Toggle) hoặc script nằm trong panel.
+        if (panZoom != null && IsOpen && circuit == null) Attach();
+    }
+
+    private void OnDisable()
+    {
+        if (insidePanel) Detach();
     }
 
     private void OnDestroy()
@@ -112,6 +134,8 @@ public class Magic_Circuit_UI : MonoBehaviour
     {
         Input_Manager input = Input_Manager.Instance;
         bool hotkey = input != null && input.IsPanelHotkeyPressed(Panel_Hotkey.MagicCircuit);
+
+        if (IsOpen && circuit == null) Attach(); // Panel vừa được bật từ chỗ khác.
 
         if (IsOpen)
         {
@@ -128,33 +152,52 @@ public class Magic_Circuit_UI : MonoBehaviour
 
     public void Open()
     {
-        Unsubscribe();
-        circuit = FindFirstObjectByType<Magic_Circuit>();
-        if (circuit == null || circuit.Layout == null || !circuit.enabled)
-        {
-            Debug.LogWarning($"[{nameof(Magic_Circuit_UI)}] Không tìm thấy Magic_Circuit (hoặc thiếu Layout) trên Player.", this);
-            circuit = null;
-            return;
-        }
-
-        points = circuit.Points;
-        circuit.OnCircuitChanged += Refresh;
-        if (points != null) points.OnPointsChanged += Refresh;
-
-        SetMessage(string.Empty);
         panelRoot.gameObject.SetActive(true);
-
-        if (builtFor != circuit.Layout) BuildViews(circuit.Layout);
-        Refresh();
-        panZoom.ResetView(openZoom);
+        if (circuit == null) Attach();
     }
 
     public void Close()
     {
+        Detach();
+        if (panelRoot != null) panelRoot.gameObject.SetActive(false);
+    }
+
+    // Nối với Magic_Circuit của Player, dựng nút (lần đầu) và vẽ.
+    private bool attaching;
+    private bool warnedMissing;
+    private void Attach()
+    {
+        if (attaching) return;
+        attaching = true;
+        try
+        {
+            Unsubscribe();
+            circuit = FindFirstObjectByType<Magic_Circuit>();
+            if (circuit == null || circuit.Layout == null || !circuit.enabled)
+            {
+                if (!warnedMissing) Debug.LogWarning($"[{nameof(Magic_Circuit_UI)}] Không tìm thấy Magic_Circuit (hoặc thiếu Layout) trên Player.", this);
+                warnedMissing = true;
+                circuit = null;
+                return;
+            }
+
+            points = circuit.Points;
+            circuit.OnCircuitChanged += Refresh;
+            if (points != null) points.OnPointsChanged += Refresh;
+
+            SetMessage(string.Empty);
+            if (builtFor != circuit.Layout) BuildViews(circuit.Layout);
+            Refresh();
+            panZoom.ResetView(openZoom);
+        }
+        finally { attaching = false; }
+    }
+
+    private void Detach()
+    {
         Unsubscribe();
         Item_Tooltip_UI.HideIfExists();
         Item_Drag_Controller.ReturnHeldIfAny(); // Rune nhấc khỏi node còn trên con trỏ: trả về Inventory.
-        if (panelRoot != null) panelRoot.gameObject.SetActive(false);
     }
 
     private void Unsubscribe()
@@ -175,17 +218,24 @@ public class Magic_Circuit_UI : MonoBehaviour
         views.Clear();
 
         Magic_Circuit_Node_View[] existing = content.GetComponentsInChildren<Magic_Circuit_Node_View>(true);
-        if (existing.Length == 0 && nodePrefab != null)
+        if (existing.Length == 0)
         {
+            Vector2 extent = Vector2.zero;
             foreach (Circuit_Node node in layout.Nodes)
             {
                 if (node == null || string.IsNullOrEmpty(node.id)) continue;
-                Magic_Circuit_Node_View v = Instantiate(nodePrefab, content);
+                Magic_Circuit_Node_View v = nodePrefab != null ? Instantiate(nodePrefab, content) : CreateDefaultNode(node);
                 v.name = "Node_" + node.id;
                 v.SetNodeId(node.id);
-                v.Rect.anchoredPosition = node.position * positionScale;
+                Vector2 pos = node.position * positionScale;
+                v.Rect.anchoredPosition = pos;
+                extent = Vector2.Max(extent, new Vector2(Mathf.Abs(pos.x), Mathf.Abs(pos.y)));
             }
             existing = content.GetComponentsInChildren<Magic_Circuit_Node_View>(true);
+
+            // Content phải đủ to để kéo xem hết bản đồ (Map_Pan_Zoom kẹp theo kích thước Content).
+            Vector2 need = (extent + Vector2.one * contentPadding) * 2f;
+            content.sizeDelta = Vector2.Max(content.sizeDelta, need);
         }
 
         foreach (Magic_Circuit_Node_View v in existing)
@@ -207,6 +257,18 @@ public class Magic_Circuit_UI : MonoBehaviour
         }
 
         BuildLines(layout);
+    }
+
+    // Nút vuông đơn giản khi không có Node Prefab: neo giữa Content, to theo số ô.
+    private Magic_Circuit_Node_View CreateDefaultNode(Circuit_Node node)
+    {
+        var go = new GameObject("Node", typeof(RectTransform), typeof(Image));
+        go.transform.SetParent(content, false);
+        var rect = (RectTransform)go.transform;
+        rect.anchorMin = rect.anchorMax = rect.pivot = new Vector2(0.5f, 0.5f);
+        float size = defaultNodeSize + sizePerSocket * Mathf.Max(0, node.socketCount - 1);
+        rect.sizeDelta = new Vector2(size, size);
+        return go.AddComponent<Magic_Circuit_Node_View>();
     }
 
     private void BuildLines(Magic_Circuit_Layout layout)
