@@ -8,16 +8,18 @@ MonoBehaviour:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 0}
   m_Enabled: 1
+  m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 071e674562761c943b8ade131711e598, type: 3}
   m_Name: Skill_Rune_Default_Attack
   m_EditorClassIdentifier: 
   itemId: Skill_Rune_Default_Attack
   displayName: Skill Rune - Default Attack
   description: Socket into Magic Circuit to gain the Default Attack skill
-  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  icon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
   worldModel: {fileID: 0}
   stackType: 1
   maxStack: 1
   gridSize: {x: 1, y: 1}
   allowedUsage: 2
+  socketedIcon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
   skill: {fileID: 11400000, guid: c17f7f4733ee4874088d42e31c0025f9, type: 2}

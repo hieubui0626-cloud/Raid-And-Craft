@@ -18,10 +18,11 @@ MonoBehaviour:
     color: {r: 0, g: 0, b: 0, a: 0}
     runeEffectBonus: 0
   nodes:
-  - id: 
+  - id: Node_1_1
+    displayName: Node
     position: {x: 0, y: 0}
     neighborIds: []
     socketCount: 0
     unlockCost: 0
     zoneId: 
-    isStart: 0
+    isStart: 1

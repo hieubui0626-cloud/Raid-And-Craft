@@ -10,18 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 774c0bb6f5a31004c8747e8809c515f7, type: 3}
-  m_Name: Rune_Void_Ward
+  m_Name: Rune_Intellingent
   m_EditorClassIdentifier: 
-  itemId: Rune_Void_Ward
-  displayName: Rune of Void Ward
-  description: Stat Rune (Shield). Socket into Magic Circuit.
-  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  itemId: Rune_Intellingent
+  displayName: Rune Intellingent
+  description: Gain 10 Intellingent when equip in Magic Circuit
+  icon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
   worldModel: {fileID: 0}
-  stackType: 0
-  maxStack: 10
+  stackType: 1
+  maxStack: 1
   gridSize: {x: 1, y: 1}
   allowedUsage: 2
+  socketedIcon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
   statModifiers:
-  - stat: 20
+  - stat: 2
     modifierType: 0
-    value: 7
+    value: 10

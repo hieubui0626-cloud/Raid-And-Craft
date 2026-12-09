@@ -119,6 +119,17 @@ NavMeshSettings:
     debug:
       m_Flags: 0
   m_NavMeshData: {fileID: 0}
+--- !u!114 &41113845 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4540840082186194720, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+  m_PrefabInstance: {fileID: 1417279038}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: babd04e9871ffca4db80834dd07cee90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1001 &166352894
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -498,6 +509,14 @@ PrefabInstance:
     - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: greeting
       value: Hello my friend
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelSize
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelHeight
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: labelColor.b
@@ -1042,6 +1061,14 @@ PrefabInstance:
       value: Hello my friend
       objectReference: {fileID: 0}
     - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelSize
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelHeight
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: labelColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -1081,6 +1108,17 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: ce0574dca5690ae4d9aa1f1f5770c9e5, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
+--- !u!114 &767106219 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6515927810337897198, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+  m_PrefabInstance: {fileID: 1417279038}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: babd04e9871ffca4db80834dd07cee90, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
 --- !u!1 &826689564
@@ -2070,6 +2108,14 @@ PrefabInstance:
       value: Hello my friend
       objectReference: {fileID: 0}
     - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelSize
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelHeight
+      value: 1.5
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: labelColor.b
       value: 1
       objectReference: {fileID: 0}
@@ -2534,6 +2580,10 @@ PrefabInstance:
       propertyPath: 'availableSkills.Array.data[2]'
       value: 
       objectReference: {fileID: 11400000, guid: 3d0d1e3fd1c297c499ff18c81dead0af, type: 2}
+    - target: {fileID: 476386425982674476, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: maxZoom
+      value: 10
+      objectReference: {fileID: 0}
     - target: {fileID: 532043368651651370, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2806,6 +2856,10 @@ PrefabInstance:
       propertyPath: derivedRules.Array.data[10].multiplier
       value: 0.05
       objectReference: {fileID: 0}
+    - target: {fileID: 1419143055749613266, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_AnchoredPosition.x
+      value: 365
+      objectReference: {fileID: 0}
     - target: {fileID: 1679910007779890000, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -2829,6 +2883,34 @@ PrefabInstance:
     - target: {fileID: 1679910007779890000, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchoredPosition.y
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.size
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 1417279039}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_CallState
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Toggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Panel_Hotkey_Toggle, Assembly-CSharp
+      objectReference: {fileID: 0}
+    - target: {fileID: 1947075132468497505, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Arguments.m_ObjectArgumentAssemblyTypeName
+      value: UnityEngine.Object, UnityEngine
       objectReference: {fileID: 0}
     - target: {fileID: 2065231536027365635, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
@@ -3122,6 +3204,22 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 6585301575437868361, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 6585301575437868361, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 41113845}
+    - target: {fileID: 6585301575437868361, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Toggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 6585301575437868361, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Panel_Hotkey_Toggle, Assembly-CSharp
+      objectReference: {fileID: 0}
     - target: {fileID: 6738802570018887769, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3206,6 +3304,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 7270705194195154305, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_IsActive
+      value: 0
+      objectReference: {fileID: 0}
     - target: {fileID: 7283561373281890604, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
@@ -3226,6 +3328,10 @@ PrefabInstance:
       propertyPath: coins
       value: 10000
       objectReference: {fileID: 0}
+    - target: {fileID: 7956875908448555783, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: layout
+      value: 
+      objectReference: {fileID: 11400000, guid: ebb19dc97f9a5d64bbb96c51509bb263, type: 2}
     - target: {fileID: 8434671093672519525, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3288,7 +3394,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8652263826878527243, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: startingItems.Array.size
-      value: 4
+      value: 0
       objectReference: {fileID: 0}
     - target: {fileID: 8652263826878527243, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: startingItems.Array.data[0].item
@@ -3454,6 +3560,22 @@ PrefabInstance:
       propertyPath: m_IsActive
       value: 1
       objectReference: {fileID: 0}
+    - target: {fileID: 9217023629416648979, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 9217023629416648979, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_Target
+      value: 
+      objectReference: {fileID: 767106219}
+    - target: {fileID: 9217023629416648979, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_MethodName
+      value: Toggle
+      objectReference: {fileID: 0}
+    - target: {fileID: 9217023629416648979, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: m_OnClick.m_PersistentCalls.m_Calls.Array.data[0].m_TargetAssemblyTypeName
+      value: Panel_Hotkey_Toggle, Assembly-CSharp
+      objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
@@ -3462,6 +3584,17 @@ PrefabInstance:
       insertIndex: -1
       addedObject: {fileID: 619068738}
   m_SourcePrefab: {fileID: 100100000, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+--- !u!114 &1417279039 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 4385172595107139902, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+  m_PrefabInstance: {fileID: 1417279038}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: babd04e9871ffca4db80834dd07cee90, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &1506180806 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 1019553699866128358, guid: a03bd0070111e9546915b36237228ee7, type: 3}
@@ -4152,6 +4285,14 @@ PrefabInstance:
     - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: greeting
       value: Hello my friend
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelSize
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
+      propertyPath: labelHeight
+      value: 1.5
       objectReference: {fileID: 0}
     - target: {fileID: 3036102137093627591, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: labelColor.b

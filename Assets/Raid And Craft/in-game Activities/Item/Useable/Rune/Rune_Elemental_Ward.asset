@@ -1,0 +1,34 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 774c0bb6f5a31004c8747e8809c515f7, type: 3}
+  m_Name: Rune_Elemental_Ward
+  m_EditorClassIdentifier: 
+  itemId: Rune_Elemental_Ward
+  displayName: Rune of Elemental Ward
+  description: Stat Rune (Shield). Socket into Magic Circuit.
+  icon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
+  worldModel: {fileID: 0}
+  stackType: 0
+  maxStack: 10
+  gridSize: {x: 1, y: 1}
+  allowedUsage: 2
+  socketedIcon: {fileID: -2359408148142867233, guid: 5813a5a4469a7e34a8ccdacd03623e94, type: 3}
+  statModifiers:
+  - stat: 17
+    modifierType: 0
+    value: 5
+  - stat: 18
+    modifierType: 0
+    value: 5
+  - stat: 19
+    modifierType: 0
+    value: 5
