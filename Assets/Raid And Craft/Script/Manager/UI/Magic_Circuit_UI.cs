@@ -133,7 +133,8 @@ public class Magic_Circuit_UI : MonoBehaviour
     private void Update()
     {
         Input_Manager input = Input_Manager.Instance;
-        bool hotkey = input != null && input.IsPanelHotkeyPressed(Panel_Hotkey.MagicCircuit);
+        // Script nằm trong panel: phím V do Panel_Hotkey_Toggle (object luôn bật) lo, ở đây bỏ qua để không bật/tắt hai lần.
+        bool hotkey = !insidePanel && input != null && input.IsPanelHotkeyPressed(Panel_Hotkey.MagicCircuit);
 
         if (IsOpen && circuit == null) Attach(); // Panel vừa được bật từ chỗ khác.
 
