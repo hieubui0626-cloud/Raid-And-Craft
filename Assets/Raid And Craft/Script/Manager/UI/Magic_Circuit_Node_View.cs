@@ -34,6 +34,19 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     [SerializeField] private bool showZoneOutline = true;
     [SerializeField] private Vector2 zoneOutlineDistance = new Vector2(3f, -3f);
 
+    [Header("Tô màu theo Zone (tint mọi Image trong Locked/Available/Unlocked Visual)")]
+    [SerializeField] private bool tintVisualsByZone = true;
+    [Tooltip("Màu node không thuộc zone nào.")]
+    [SerializeField] private Color noZoneColor = new Color(0.75f, 0.75f, 0.8f, 1f);
+    [Tooltip("Độ sáng khi node chưa mở được (0..1).")]
+    [SerializeField, Range(0f, 1f)] private float lockedBrightness = 0.35f;
+    [Tooltip("Độ sáng khi node mở được ngay.")]
+    [SerializeField, Range(0f, 1f)] private float availableBrightness = 0.7f;
+
+    [Header("To theo số ô (1 ô = 1)")]
+    [SerializeField] private bool scaleBySockets = true;
+    [SerializeField, Min(0f)] private float scalePerExtraSocket = 0.3f;
+
     [Header("Hình vật phẩm")]
     [SerializeField, Min(0f)] private float iconInset = 6f;
     [SerializeField] private Color fitColor = new Color(0.2f, 0.9f, 0.3f, 0.35f);
@@ -44,6 +57,7 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     private TextMeshProUGUI socketLabel;
     private Image highlightImage;
     private Outline zoneOutline;
+    private Graphic[] visualGraphics = System.Array.Empty<Graphic>();
     private bool built;
 
     public string NodeId => nodeId;
@@ -60,8 +74,27 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     }
 
     /// <summary>shown: vật phẩm hiện trên nút (ô có đồ cuối cùng). filled/total: số ô đã lắp / tổng ô.</summary>
+    /// <summary>Phóng to theo số ô của node (Great node 3 ô to nhất). Gọi một lần khi dựng.</summary>
+    public void SetSocketCount(int socketCount)
+    {
+        if (!scaleBySockets) return;
+        float s = 1f + scalePerExtraSocket * Mathf.Max(0, socketCount - 1);
+        transform.localScale = new Vector3(s, s, 1f);
+    }
+
     public void Apply(State state, Item_Data shown, int filled, int total, bool canDropHeld, Circuit_Zone zone = null)
     {
+        Color? tinted = null; // Nút không có Visual riêng (nút tự tạo): tô thẳng Image của nút.
+        if (tintVisualsByZone)
+        {
+            Color baseColor = zone != null ? zone.color : noZoneColor;
+            baseColor.a = 1f;
+            float k = state == State.Unlocked ? 1f : state == State.Available ? availableBrightness : lockedBrightness;
+            Color tint = new Color(baseColor.r * k, baseColor.g * k, baseColor.b * k, 1f);
+            foreach (Graphic g in visualGraphics) if (g != null) g.color = tint;
+            tinted = visualGraphics.Length == 0 ? tint : (Color?)null;
+        }
+
         if (zoneOutline != null)
         {
             bool show = zone != null && zone.runeEffectBonus > 0f;
@@ -73,7 +106,7 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
         if (availableVisual != null) availableVisual.SetActive(state == State.Available);
         if (unlockedVisual != null) unlockedVisual.SetActive(state == State.Unlocked);
         if (stateImage != null)
-            stateImage.color = state == State.Unlocked ? unlockedColor : state == State.Available ? availableColor : lockedColor;
+            stateImage.color = tinted ?? (state == State.Unlocked ? unlockedColor : state == State.Available ? availableColor : lockedColor);
 
         Sprite sprite = shown != null ? shown.Icon : null;
         iconImage.sprite = sprite;
@@ -109,6 +142,11 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     {
         if (built) return;
         built = true;
+
+        var list = new System.Collections.Generic.List<Graphic>();
+        foreach (GameObject v in new[] { lockedVisual, availableVisual, unlockedVisual })
+            if (v != null) list.AddRange(v.GetComponentsInChildren<Graphic>(true));
+        visualGraphics = list.ToArray();
 
         if (showZoneOutline && stateImage != null)
         {

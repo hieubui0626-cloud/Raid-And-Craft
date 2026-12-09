@@ -227,6 +227,7 @@ public class Magic_Circuit_UI : MonoBehaviour
                 Magic_Circuit_Node_View v = nodePrefab != null ? Instantiate(nodePrefab, content) : CreateDefaultNode(node);
                 v.name = "Node_" + node.id;
                 v.SetNodeId(node.id);
+                v.SetSocketCount(node.socketCount);
                 Vector2 pos = node.position * positionScale;
                 v.Rect.anchoredPosition = pos;
                 extent = Vector2.Max(extent, new Vector2(Mathf.Abs(pos.x), Mathf.Abs(pos.y)));
@@ -512,9 +513,11 @@ public class Magic_Circuit_UI : MonoBehaviour
                 if (zone.affectedStats == null || zone.affectedStats.Count == 0) sb.Append("stats");
                 else
                 {
+                    sb.Append("stats:");
+                    // 3 chỉ số một dòng để tooltip không tràn ngang.
                     for (int i = 0; i < zone.affectedStats.Count; i++)
                     {
-                        if (i > 0) sb.Append(", ");
+                        sb.Append(i % 3 == 0 ? "\n  " : ", ");
                         sb.Append(Regex.Replace(zone.affectedStats[i].ToString(), "(?<=[a-z])(?=[A-Z])", " "));
                     }
                 }
