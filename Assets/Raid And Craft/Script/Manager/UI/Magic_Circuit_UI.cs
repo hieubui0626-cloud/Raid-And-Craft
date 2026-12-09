@@ -257,6 +257,8 @@ public class Magic_Circuit_UI : MonoBehaviour
         }
 
         BuildLines(layout);
+        Debug.Log($"[{nameof(Magic_Circuit_UI)}] Layout '{layout.name}': {layout.Nodes.Count} node, đã dựng {views.Count} nút, {lines.Count} đường nối. " +
+                  $"Content '{content.name}' size {content.sizeDelta}.", this);
     }
 
     // Nút vuông đơn giản khi không có Node Prefab: neo giữa Content, to theo số ô.
