@@ -47,8 +47,21 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
     [SerializeField] private bool scaleBySockets = true;
     [SerializeField, Min(0f)] private float scalePerExtraSocket = 0.3f;
 
-    [Header("Hình vật phẩm")]
-    [SerializeField, Min(0f)] private float iconInset = 6f;
+    [Header("Hình vật phẩm (icon Rune khi lắp)")]
+    [Tooltip("Cỡ icon so với nút (1 = kín nút). Giảm để icon nằm trọn trong ô socket của hình node.")]
+    [SerializeField, Range(0.1f, 1f)] private float iconScale = 0.55f;
+    [Tooltip("Lệch tâm icon (đơn vị Canvas), nếu ô socket trong hình node không nằm giữa.")]
+    [SerializeField] private Vector2 iconOffset = Vector2.zero;
+    [Tooltip("Lề thêm quanh icon (đơn vị Canvas).")]
+    [SerializeField, Min(0f)] private float iconInset = 0f;
+
+    [Header("Vùng bấm + viền sáng khi cầm Rune hợp lệ")]
+    [Tooltip("Cỡ vùng bấm (Node_Hit) so với nút.")]
+    [SerializeField, Range(0.1f, 1f)] private float hitScale = 0.7f;
+    [Tooltip("Cỡ viền sáng (Node_Highlight) so với nút.")]
+    [SerializeField, Range(0.1f, 1.5f)] private float highlightScale = 0.75f;
+    [Tooltip("Hình cho viền sáng (ví dụ hình lục giác). Trống = hình vuông.")]
+    [SerializeField] private Sprite highlightSprite;
     [SerializeField] private Color fitColor = new Color(0.2f, 0.9f, 0.3f, 0.35f);
 
     private Magic_Circuit_UI owner;
@@ -158,14 +171,17 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
         }
 
         highlightImage = CreateImage("Node_Highlight", Color.clear, false, 0f);
+        Fit(highlightImage.rectTransform, highlightScale, Vector2.zero, 0f);
+        if (highlightSprite != null) { highlightImage.sprite = highlightSprite; highlightImage.preserveAspect = true; }
         highlightImage.gameObject.SetActive(false);
 
-        iconImage = CreateImage("Node_Icon", Color.white, false, iconInset);
+        iconImage = CreateImage("Node_Icon", Color.white, false, 0f);
+        Fit(iconImage.rectTransform, iconScale, iconOffset, iconInset);
         iconImage.preserveAspect = true;
         iconImage.enabled = false;
 
         nameLabel = UI_Builder.CreateText("Node_Item_Name", transform, 12f, TextAlignmentOptions.Center);
-        UI_Builder.Stretch((RectTransform)nameLabel.transform, iconInset);
+        Fit((RectTransform)nameLabel.transform, iconScale, iconOffset, iconInset);
         nameLabel.enableAutoSizing = true;
         nameLabel.fontSizeMin = 6f;
         nameLabel.fontSizeMax = 12f;
@@ -182,8 +198,19 @@ public class Magic_Circuit_Node_View : MonoBehaviour, IPointerClickHandler, IPoi
         if (existing == null || !existing.raycastTarget)
         {
             Image hit = CreateImage("Node_Hit", new Color(1f, 1f, 1f, 0.004f), true, 0f);
+            Fit(hit.rectTransform, hitScale, Vector2.zero, 0f);
             hit.transform.SetAsLastSibling();
         }
+    }
+
+    // Đặt rect ở giữa nút, chiếm scale kích thước nút, lệch offset, thụt inset mỗi cạnh.
+    private static void Fit(RectTransform rect, float scale, Vector2 offset, float inset)
+    {
+        float m = (1f - scale) * 0.5f;
+        rect.anchorMin = new Vector2(m, m);
+        rect.anchorMax = new Vector2(1f - m, 1f - m);
+        rect.offsetMin = offset + new Vector2(inset, inset);
+        rect.offsetMax = offset - new Vector2(inset, inset);
     }
 
     private Image CreateImage(string objectName, Color color, bool raycast, float inset)
