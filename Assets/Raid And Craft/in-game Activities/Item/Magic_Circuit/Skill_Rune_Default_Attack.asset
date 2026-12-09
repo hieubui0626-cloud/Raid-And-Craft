@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_Script: {fileID: 11500000, guid: 071e674562761c943b8ade131711e598, type: 3}
+  m_Name: Skill_Rune_Default_Attack
+  m_EditorClassIdentifier: 
+  itemId: Skill_Rune_Default_Attack
+  displayName: Skill Rune - Default Attack
+  description: Socket into Magic Circuit to gain the Default Attack skill
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 1, y: 1}
+  allowedUsage: 2
+  skill: {fileID: 11400000, guid: c17f7f4733ee4874088d42e31c0025f9, type: 2}

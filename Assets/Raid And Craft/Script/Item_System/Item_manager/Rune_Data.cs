@@ -18,7 +18,9 @@ public class Rune_Data : Circuit_Item_Data
     {
         foreach (Stat_Modifier_Entry m in statModifiers)
         {
-            circuit.Stats.AddModifier(m.stat, new Player_Stat_Modifier(m.value * effectMultiplier, m.modifierType, source));
+            // Zone chỉ tăng những chỉ số nó nhắm tới (Circuit_Zone.affectedStats), nên tính theo từng chỉ số.
+            float mult = circuit.GetStatMultiplier(source, m.stat);
+            circuit.Stats.AddModifier(m.stat, new Player_Stat_Modifier(m.value * mult, m.modifierType, source));
         }
     }
 

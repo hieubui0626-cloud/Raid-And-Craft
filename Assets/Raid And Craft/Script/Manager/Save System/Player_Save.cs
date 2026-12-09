@@ -16,7 +16,7 @@ using UnityEngine.AI;
 /// Cần 3 asset tra cứu (Item_Database, Skill_Database, Influ_Database) gán vào ô bên dưới để nạp được tiến trình.
 ///
 /// THỨ TỰ NẠP (quan trọng, đừng đảo): chỉ số gốc -> Magic Circuit về trạng thái mới -> Coin -> Inventory -> trang bị
-/// -> kho skill gốc -> Magic Circuit (node, vật phẩm; Spell Stone tự thêm skill) -> ô skill -> ô quick-use -> điểm Circuit -> máu/mana -> vị trí.
+/// -> kho skill gốc -> Magic Circuit (node, vật phẩm; Skill Rune tự thêm skill) -> ô skill -> ô quick-use -> điểm Circuit -> máu/mana -> vị trí.
 /// Máu/mana đặt SAU CÙNG để Max đã tính đủ chỉ số từ trang bị/Rune.
 /// Modifier KHÔNG được lưu: trang bị, Rune, cấp độ tự cộng lại khi dựng lại các hệ trên (nếu lưu cả modifier sẽ bị cộng đôi).
 /// </summary>
@@ -136,7 +136,7 @@ public class Player_Save : MonoBehaviour
         Magic_Circuit circuit = GetComponent<Magic_Circuit>();
         bool circuitActive = circuit != null && circuit.enabled;
 
-        // Kho skill gốc: bỏ skill do Spell Stone thêm (Magic Circuit tự thêm lại khi nạp), nếu không gỡ Spell Stone sẽ không gỡ được skill.
+        // Kho skill gốc: bỏ skill do Skill Rune thêm (Magic Circuit tự thêm lại khi nạp), nếu không gỡ Skill Rune sẽ không gỡ được skill.
         data.baseSkillIds.Clear();
         data.skillSlotIds.Clear();
         Player_Skill_Slots skillSlots = GetComponent<Player_Skill_Slots>();
@@ -354,7 +354,8 @@ public class Player_Save : MonoBehaviour
             ok &= Section("kho skill", () =>
             {
                 var baseSkills = new List<Skill_Data>();
-                foreach (string id in data.baseSkillIds)
+                // Magic Circuit là nguồn skill duy nhất: bỏ kho skill gốc trong save (save cũ có thể còn skill gán sẵn).
+                if (!skillSlots.CircuitIsOnlySource) foreach (string id in data.baseSkillIds)
                 {
                     Skill_Data skill = skillDatabase.Find(id);
                     if (skill != null) baseSkills.Add(skill);
@@ -364,7 +365,7 @@ public class Player_Save : MonoBehaviour
             });
         }
 
-        // Circuit nạp SAU kho skill gốc để Spell Stone thêm skill của nó lên trên (và đánh dấu được skill nào do Circuit thêm).
+        // Circuit nạp SAU kho skill gốc để Skill Rune thêm skill của nó lên trên (và đánh dấu được skill nào do Circuit thêm).
         if (circuitActive)
         {
             ok &= Section("Magic Circuit", () => RestoreCircuit(circuit, data, orphans));

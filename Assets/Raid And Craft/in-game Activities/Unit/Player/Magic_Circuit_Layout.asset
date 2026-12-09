@@ -13,15 +13,2397 @@ MonoBehaviour:
   m_Name: Magic_Circuit_Layout
   m_EditorClassIdentifier: 
   zones:
-  - id: I_E_R_10%
-    displayName: 
-    color: {r: 0, g: 0, b: 0, a: 0}
-    runeEffectBonus: 0
+  - id: Power_Circuit
+    displayName: Power Circuit
+    color: {r: 0.95, g: 0.35, b: 0.30, a: 1}
+    runeEffectBonus: 0.15
+    affectedStats: 
+    - 0
+    - 3
+    - 5
+    - 8
+    - 10
+    - 14
+    - 28
+  - id: Power_Capacitor
+    displayName: Power Capacitor
+    color: {r: 0.95, g: 0.35, b: 0.30, a: 1}
+    runeEffectBonus: 0.4
+    affectedStats: 
+    - 0
+    - 3
+    - 5
+    - 8
+    - 10
+    - 14
+    - 28
+  - id: Power_Great
+    displayName: Power Great Node
+    color: {r: 0.95, g: 0.35, b: 0.30, a: 1}
+    runeEffectBonus: 0.6
+    affectedStats: 
+    - 0
+    - 3
+    - 5
+    - 8
+    - 10
+    - 14
+    - 28
+  - id: Arcane_Circuit
+    displayName: Arcane Circuit
+    color: {r: 0.40, g: 0.55, b: 1.00, a: 1}
+    runeEffectBonus: 0.15
+    affectedStats: 
+    - 2
+    - 4
+    - 6
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 29
+  - id: Arcane_Capacitor
+    displayName: Arcane Capacitor
+    color: {r: 0.40, g: 0.55, b: 1.00, a: 1}
+    runeEffectBonus: 0.4
+    affectedStats: 
+    - 2
+    - 4
+    - 6
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 29
+  - id: Arcane_Great
+    displayName: Arcane Great Node
+    color: {r: 0.40, g: 0.55, b: 1.00, a: 1}
+    runeEffectBonus: 0.6
+    affectedStats: 
+    - 2
+    - 4
+    - 6
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 29
+  - id: Flux_Circuit
+    displayName: Flux Circuit
+    color: {r: 0.35, g: 0.90, b: 0.45, a: 1}
+    runeEffectBonus: 0.15
+    affectedStats: 
+    - 1
+    - 7
+    - 11
+    - 12
+    - 13
+    - 25
+    - 30
+    - 31
+  - id: Flux_Capacitor
+    displayName: Flux Capacitor
+    color: {r: 0.35, g: 0.90, b: 0.45, a: 1}
+    runeEffectBonus: 0.4
+    affectedStats: 
+    - 1
+    - 7
+    - 11
+    - 12
+    - 13
+    - 25
+    - 30
+    - 31
+  - id: Flux_Great
+    displayName: Flux Great Node
+    color: {r: 0.35, g: 0.90, b: 0.45, a: 1}
+    runeEffectBonus: 0.6
+    affectedStats: 
+    - 1
+    - 7
+    - 11
+    - 12
+    - 13
+    - 25
+    - 30
+    - 31
+  - id: Shield_Circuit
+    displayName: Shield Circuit
+    color: {r: 0.95, g: 0.80, b: 0.30, a: 1}
+    runeEffectBonus: 0.15
+    affectedStats: 
+    - 3
+    - 8
+    - 9
+    - 10
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+  - id: Shield_Capacitor
+    displayName: Shield Capacitor
+    color: {r: 0.95, g: 0.80, b: 0.30, a: 1}
+    runeEffectBonus: 0.4
+    affectedStats: 
+    - 3
+    - 8
+    - 9
+    - 10
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+  - id: Shield_Great
+    displayName: Shield Great Node
+    color: {r: 0.95, g: 0.80, b: 0.30, a: 1}
+    runeEffectBonus: 0.6
+    affectedStats: 
+    - 3
+    - 8
+    - 9
+    - 10
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+  - id: Power_Arcane_Junction
+    displayName: Power-Arcane Junction
+    color: {r: 0.68, g: 0.45, b: 0.65, a: 1}
+    runeEffectBonus: 0.25
+    affectedStats: 
+    - 0
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 8
+    - 10
+    - 14
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 28
+    - 29
+  - id: Power_Arcane_Great
+    displayName: Great Power-Arcane Overcharge
+    color: {r: 0.68, g: 0.45, b: 0.65, a: 1}
+    runeEffectBonus: 0.5
+    affectedStats: 
+    - 0
+    - 2
+    - 3
+    - 4
+    - 5
+    - 6
+    - 8
+    - 10
+    - 14
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 28
+    - 29
+  - id: Arcane_Flux_Junction
+    displayName: Arcane-Flux Junction
+    color: {r: 0.38, g: 0.73, b: 0.72, a: 1}
+    runeEffectBonus: 0.25
+    affectedStats: 
+    - 1
+    - 2
+    - 4
+    - 6
+    - 7
+    - 11
+    - 12
+    - 13
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 29
+    - 30
+    - 31
+  - id: Arcane_Flux_Great
+    displayName: Great Arcane-Flux Overcharge
+    color: {r: 0.38, g: 0.73, b: 0.72, a: 1}
+    runeEffectBonus: 0.5
+    affectedStats: 
+    - 1
+    - 2
+    - 4
+    - 6
+    - 7
+    - 11
+    - 12
+    - 13
+    - 15
+    - 21
+    - 22
+    - 23
+    - 24
+    - 25
+    - 29
+    - 30
+    - 31
+  - id: Flux_Shield_Junction
+    displayName: Flux-Shield Junction
+    color: {r: 0.65, g: 0.85, b: 0.38, a: 1}
+    runeEffectBonus: 0.25
+    affectedStats: 
+    - 1
+    - 3
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 25
+    - 30
+    - 31
+  - id: Flux_Shield_Great
+    displayName: Great Flux-Shield Overcharge
+    color: {r: 0.65, g: 0.85, b: 0.38, a: 1}
+    runeEffectBonus: 0.5
+    affectedStats: 
+    - 1
+    - 3
+    - 7
+    - 8
+    - 9
+    - 10
+    - 11
+    - 12
+    - 13
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 25
+    - 30
+    - 31
+  - id: Shield_Power_Junction
+    displayName: Shield-Power Junction
+    color: {r: 0.95, g: 0.57, b: 0.30, a: 1}
+    runeEffectBonus: 0.25
+    affectedStats: 
+    - 0
+    - 3
+    - 5
+    - 8
+    - 9
+    - 10
+    - 14
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 28
+  - id: Shield_Power_Great
+    displayName: Great Shield-Power Overcharge
+    color: {r: 0.95, g: 0.57, b: 0.30, a: 1}
+    runeEffectBonus: 0.5
+    affectedStats: 
+    - 0
+    - 3
+    - 5
+    - 8
+    - 9
+    - 10
+    - 14
+    - 16
+    - 17
+    - 18
+    - 19
+    - 20
+    - 28
   nodes:
-  - id: 
+  - id: Core
+    displayName: Core
     position: {x: 0, y: 0}
     neighborIds: []
-    socketCount: 0
+    socketCount: 1
     unlockCost: 0
     zoneId: 
+    isStart: 1
+  - id: Core_N
+    displayName: Core Power Gate
+    position: {x: 0, y: 120}
+    neighborIds:
+    - Core
+    - Core_E
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: Core_E
+    displayName: Core Arcane Gate
+    position: {x: 120, y: 0}
+    neighborIds:
+    - Core
+    - Core_S
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: Core_S
+    displayName: Core Flux Gate
+    position: {x: 0, y: -120}
+    neighborIds:
+    - Core
+    - Core_W
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: Core_W
+    displayName: Core Shield Gate
+    position: {x: -120, y: 0}
+    neighborIds:
+    - Core
+    - Core_N
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_B1
+    displayName: 
+    position: {x: 0, y: 240}
+    neighborIds:
+    - Core_N
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_B2
+    displayName: 
+    position: {x: 0, y: 360}
+    neighborIds:
+    - N_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_B3
+    displayName: 
+    position: {x: 0, y: 480}
+    neighborIds:
+    - N_B2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_B4
+    displayName: 
+    position: {x: 0, y: 600}
+    neighborIds:
+    - N_B3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_Cap
+    displayName: Power Capacitor
+    position: {x: 0, y: 720}
+    neighborIds:
+    - N_B4
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Power_Capacitor
+    isStart: 0
+  - id: N_B6
+    displayName: 
+    position: {x: 0, y: 840}
+    neighborIds:
+    - N_Cap
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_ForkL
+    displayName: 
+    position: {x: -120, y: 960}
+    neighborIds:
+    - N_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_ForkR
+    displayName: 
+    position: {x: 120, y: 960}
+    neighborIds:
+    - N_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_B7
+    displayName: 
+    position: {x: 0, y: 960}
+    neighborIds:
+    - N_ForkL
+    - N_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_B8
+    displayName: 
+    position: {x: 0, y: 1080}
+    neighborIds:
+    - N_B7
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_Great
+    displayName: Great Power Core
+    position: {x: 0, y: 1200}
+    neighborIds:
+    - N_B8
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Power_Great
+    isStart: 0
+  - id: N_L1
+    displayName: 
+    position: {x: -120, y: 360}
+    neighborIds:
+    - N_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_L2
+    displayName: 
+    position: {x: -120, y: 480}
+    neighborIds:
+    - N_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_L3
+    displayName: 
+    position: {x: -120, y: 600}
+    neighborIds:
+    - N_L2
+    - N_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_L4
+    displayName: 
+    position: {x: -120, y: 720}
+    neighborIds:
+    - N_L3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LPad
+    displayName: 
+    position: {x: -60, y: 540}
+    neighborIds:
+    - N_L2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_LO1
+    displayName: 
+    position: {x: -240, y: 480}
+    neighborIds:
+    - N_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LO2
+    displayName: 
+    position: {x: -240, y: 600}
+    neighborIds:
+    - N_LO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LOPad
+    displayName: 
+    position: {x: -300, y: 540}
+    neighborIds:
+    - N_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_LO3
+    displayName: Power Capacitor
+    position: {x: -360, y: 720}
+    neighborIds:
+    - N_LO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Power_Capacitor
+    isStart: 0
+  - id: N_L5
+    displayName: 
+    position: {x: -120, y: 840}
+    neighborIds:
+    - N_L4
+    - N_ForkL
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LT1
+    displayName: 
+    position: {x: -240, y: 720}
+    neighborIds:
+    - N_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LT2
+    displayName: 
+    position: {x: -240, y: 840}
+    neighborIds:
+    - N_LT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LT3
+    displayName: 
+    position: {x: -240, y: 960}
+    neighborIds:
+    - N_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LTPad
+    displayName: 
+    position: {x: -180, y: 900}
+    neighborIds:
+    - N_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_LS1
+    displayName: 
+    position: {x: -360, y: 840}
+    neighborIds:
+    - N_LO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LS3
+    displayName: 
+    position: {x: -360, y: 960}
+    neighborIds:
+    - N_LS1
+    - N_LT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LS2
+    displayName: 
+    position: {x: -480, y: 960}
+    neighborIds:
+    - N_LS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_LGreat
+    displayName: Great Power Relay
+    position: {x: -480, y: 1080}
+    neighborIds:
+    - N_LS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Power_Great
+    isStart: 0
+  - id: N_R1
+    displayName: 
+    position: {x: 120, y: 360}
+    neighborIds:
+    - N_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_R2
+    displayName: 
+    position: {x: 120, y: 480}
+    neighborIds:
+    - N_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_R3
+    displayName: 
+    position: {x: 120, y: 600}
+    neighborIds:
+    - N_R2
+    - N_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_R4
+    displayName: 
+    position: {x: 120, y: 720}
+    neighborIds:
+    - N_R3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RPad
+    displayName: 
+    position: {x: 60, y: 540}
+    neighborIds:
+    - N_R2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_RO1
+    displayName: 
+    position: {x: 240, y: 480}
+    neighborIds:
+    - N_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RO2
+    displayName: 
+    position: {x: 240, y: 600}
+    neighborIds:
+    - N_RO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_ROPad
+    displayName: 
+    position: {x: 300, y: 540}
+    neighborIds:
+    - N_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_RO3
+    displayName: Power Capacitor
+    position: {x: 360, y: 720}
+    neighborIds:
+    - N_RO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Power_Capacitor
+    isStart: 0
+  - id: N_R5
+    displayName: 
+    position: {x: 120, y: 840}
+    neighborIds:
+    - N_R4
+    - N_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RT1
+    displayName: 
+    position: {x: 240, y: 720}
+    neighborIds:
+    - N_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RT2
+    displayName: 
+    position: {x: 240, y: 840}
+    neighborIds:
+    - N_RT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RT3
+    displayName: 
+    position: {x: 240, y: 960}
+    neighborIds:
+    - N_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RTPad
+    displayName: 
+    position: {x: 180, y: 900}
+    neighborIds:
+    - N_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: N_RS1
+    displayName: 
+    position: {x: 360, y: 840}
+    neighborIds:
+    - N_RO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RS3
+    displayName: 
+    position: {x: 360, y: 960}
+    neighborIds:
+    - N_RS1
+    - N_RT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RS2
+    displayName: 
+    position: {x: 480, y: 960}
+    neighborIds:
+    - N_RS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Circuit
+    isStart: 0
+  - id: N_RGreat
+    displayName: Great Power Relay
+    position: {x: 480, y: 1080}
+    neighborIds:
+    - N_RS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Power_Great
+    isStart: 0
+  - id: E_B1
+    displayName: 
+    position: {x: 240, y: 0}
+    neighborIds:
+    - Core_E
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_B2
+    displayName: 
+    position: {x: 360, y: 0}
+    neighborIds:
+    - E_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_B3
+    displayName: 
+    position: {x: 480, y: 0}
+    neighborIds:
+    - E_B2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_B4
+    displayName: 
+    position: {x: 600, y: 0}
+    neighborIds:
+    - E_B3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_Cap
+    displayName: Arcane Capacitor
+    position: {x: 720, y: 0}
+    neighborIds:
+    - E_B4
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Arcane_Capacitor
+    isStart: 0
+  - id: E_B6
+    displayName: 
+    position: {x: 840, y: 0}
+    neighborIds:
+    - E_Cap
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_ForkL
+    displayName: 
+    position: {x: 960, y: 120}
+    neighborIds:
+    - E_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_ForkR
+    displayName: 
+    position: {x: 960, y: -120}
+    neighborIds:
+    - E_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_B7
+    displayName: 
+    position: {x: 960, y: 0}
+    neighborIds:
+    - E_ForkL
+    - E_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_B8
+    displayName: 
+    position: {x: 1080, y: 0}
+    neighborIds:
+    - E_B7
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_Great
+    displayName: Great Arcane Core
+    position: {x: 1200, y: 0}
+    neighborIds:
+    - E_B8
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Arcane_Great
+    isStart: 0
+  - id: E_L1
+    displayName: 
+    position: {x: 360, y: 120}
+    neighborIds:
+    - E_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_L2
+    displayName: 
+    position: {x: 480, y: 120}
+    neighborIds:
+    - E_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_L3
+    displayName: 
+    position: {x: 600, y: 120}
+    neighborIds:
+    - E_L2
+    - E_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_L4
+    displayName: 
+    position: {x: 720, y: 120}
+    neighborIds:
+    - E_L3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LPad
+    displayName: 
+    position: {x: 540, y: 60}
+    neighborIds:
+    - E_L2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E_LO1
+    displayName: 
+    position: {x: 480, y: 240}
+    neighborIds:
+    - E_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LO2
+    displayName: 
+    position: {x: 600, y: 240}
+    neighborIds:
+    - E_LO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LOPad
+    displayName: 
+    position: {x: 540, y: 300}
+    neighborIds:
+    - E_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E_LO3
+    displayName: Arcane Capacitor
+    position: {x: 720, y: 360}
+    neighborIds:
+    - E_LO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Arcane_Capacitor
+    isStart: 0
+  - id: E_L5
+    displayName: 
+    position: {x: 840, y: 120}
+    neighborIds:
+    - E_L4
+    - E_ForkL
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LT1
+    displayName: 
+    position: {x: 720, y: 240}
+    neighborIds:
+    - E_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LT2
+    displayName: 
+    position: {x: 840, y: 240}
+    neighborIds:
+    - E_LT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LT3
+    displayName: 
+    position: {x: 960, y: 240}
+    neighborIds:
+    - E_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LTPad
+    displayName: 
+    position: {x: 900, y: 180}
+    neighborIds:
+    - E_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E_LS1
+    displayName: 
+    position: {x: 840, y: 360}
+    neighborIds:
+    - E_LO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LS3
+    displayName: 
+    position: {x: 960, y: 360}
+    neighborIds:
+    - E_LS1
+    - E_LT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LS2
+    displayName: 
+    position: {x: 960, y: 480}
+    neighborIds:
+    - E_LS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_LGreat
+    displayName: Great Arcane Relay
+    position: {x: 1080, y: 480}
+    neighborIds:
+    - E_LS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Arcane_Great
+    isStart: 0
+  - id: E_R1
+    displayName: 
+    position: {x: 360, y: -120}
+    neighborIds:
+    - E_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_R2
+    displayName: 
+    position: {x: 480, y: -120}
+    neighborIds:
+    - E_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_R3
+    displayName: 
+    position: {x: 600, y: -120}
+    neighborIds:
+    - E_R2
+    - E_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_R4
+    displayName: 
+    position: {x: 720, y: -120}
+    neighborIds:
+    - E_R3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RPad
+    displayName: 
+    position: {x: 540, y: -60}
+    neighborIds:
+    - E_R2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E_RO1
+    displayName: 
+    position: {x: 480, y: -240}
+    neighborIds:
+    - E_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RO2
+    displayName: 
+    position: {x: 600, y: -240}
+    neighborIds:
+    - E_RO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_ROPad
+    displayName: 
+    position: {x: 540, y: -300}
+    neighborIds:
+    - E_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E_RO3
+    displayName: Arcane Capacitor
+    position: {x: 720, y: -360}
+    neighborIds:
+    - E_RO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Arcane_Capacitor
+    isStart: 0
+  - id: E_R5
+    displayName: 
+    position: {x: 840, y: -120}
+    neighborIds:
+    - E_R4
+    - E_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RT1
+    displayName: 
+    position: {x: 720, y: -240}
+    neighborIds:
+    - E_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RT2
+    displayName: 
+    position: {x: 840, y: -240}
+    neighborIds:
+    - E_RT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RT3
+    displayName: 
+    position: {x: 960, y: -240}
+    neighborIds:
+    - E_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RTPad
+    displayName: 
+    position: {x: 900, y: -180}
+    neighborIds:
+    - E_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: E_RS1
+    displayName: 
+    position: {x: 840, y: -360}
+    neighborIds:
+    - E_RO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RS3
+    displayName: 
+    position: {x: 960, y: -360}
+    neighborIds:
+    - E_RS1
+    - E_RT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RS2
+    displayName: 
+    position: {x: 960, y: -480}
+    neighborIds:
+    - E_RS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Circuit
+    isStart: 0
+  - id: E_RGreat
+    displayName: Great Arcane Relay
+    position: {x: 1080, y: -480}
+    neighborIds:
+    - E_RS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Arcane_Great
+    isStart: 0
+  - id: S_B1
+    displayName: 
+    position: {x: 0, y: -240}
+    neighborIds:
+    - Core_S
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_B2
+    displayName: 
+    position: {x: 0, y: -360}
+    neighborIds:
+    - S_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_B3
+    displayName: 
+    position: {x: 0, y: -480}
+    neighborIds:
+    - S_B2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_B4
+    displayName: 
+    position: {x: 0, y: -600}
+    neighborIds:
+    - S_B3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_Cap
+    displayName: Flux Capacitor
+    position: {x: 0, y: -720}
+    neighborIds:
+    - S_B4
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Flux_Capacitor
+    isStart: 0
+  - id: S_B6
+    displayName: 
+    position: {x: 0, y: -840}
+    neighborIds:
+    - S_Cap
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_ForkL
+    displayName: 
+    position: {x: 120, y: -960}
+    neighborIds:
+    - S_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_ForkR
+    displayName: 
+    position: {x: -120, y: -960}
+    neighborIds:
+    - S_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_B7
+    displayName: 
+    position: {x: 0, y: -960}
+    neighborIds:
+    - S_ForkL
+    - S_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_B8
+    displayName: 
+    position: {x: 0, y: -1080}
+    neighborIds:
+    - S_B7
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_Great
+    displayName: Great Flux Core
+    position: {x: 0, y: -1200}
+    neighborIds:
+    - S_B8
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Flux_Great
+    isStart: 0
+  - id: S_L1
+    displayName: 
+    position: {x: 120, y: -360}
+    neighborIds:
+    - S_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_L2
+    displayName: 
+    position: {x: 120, y: -480}
+    neighborIds:
+    - S_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_L3
+    displayName: 
+    position: {x: 120, y: -600}
+    neighborIds:
+    - S_L2
+    - S_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_L4
+    displayName: 
+    position: {x: 120, y: -720}
+    neighborIds:
+    - S_L3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LPad
+    displayName: 
+    position: {x: 60, y: -540}
+    neighborIds:
+    - S_L2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: S_LO1
+    displayName: 
+    position: {x: 240, y: -480}
+    neighborIds:
+    - S_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LO2
+    displayName: 
+    position: {x: 240, y: -600}
+    neighborIds:
+    - S_LO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LOPad
+    displayName: 
+    position: {x: 300, y: -540}
+    neighborIds:
+    - S_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: S_LO3
+    displayName: Flux Capacitor
+    position: {x: 360, y: -720}
+    neighborIds:
+    - S_LO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Flux_Capacitor
+    isStart: 0
+  - id: S_L5
+    displayName: 
+    position: {x: 120, y: -840}
+    neighborIds:
+    - S_L4
+    - S_ForkL
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LT1
+    displayName: 
+    position: {x: 240, y: -720}
+    neighborIds:
+    - S_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LT2
+    displayName: 
+    position: {x: 240, y: -840}
+    neighborIds:
+    - S_LT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LT3
+    displayName: 
+    position: {x: 240, y: -960}
+    neighborIds:
+    - S_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LTPad
+    displayName: 
+    position: {x: 180, y: -900}
+    neighborIds:
+    - S_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: S_LS1
+    displayName: 
+    position: {x: 360, y: -840}
+    neighborIds:
+    - S_LO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LS3
+    displayName: 
+    position: {x: 360, y: -960}
+    neighborIds:
+    - S_LS1
+    - S_LT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LS2
+    displayName: 
+    position: {x: 480, y: -960}
+    neighborIds:
+    - S_LS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_LGreat
+    displayName: Great Flux Relay
+    position: {x: 480, y: -1080}
+    neighborIds:
+    - S_LS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Flux_Great
+    isStart: 0
+  - id: S_R1
+    displayName: 
+    position: {x: -120, y: -360}
+    neighborIds:
+    - S_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_R2
+    displayName: 
+    position: {x: -120, y: -480}
+    neighborIds:
+    - S_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_R3
+    displayName: 
+    position: {x: -120, y: -600}
+    neighborIds:
+    - S_R2
+    - S_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_R4
+    displayName: 
+    position: {x: -120, y: -720}
+    neighborIds:
+    - S_R3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RPad
+    displayName: 
+    position: {x: -60, y: -540}
+    neighborIds:
+    - S_R2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: S_RO1
+    displayName: 
+    position: {x: -240, y: -480}
+    neighborIds:
+    - S_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RO2
+    displayName: 
+    position: {x: -240, y: -600}
+    neighborIds:
+    - S_RO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_ROPad
+    displayName: 
+    position: {x: -300, y: -540}
+    neighborIds:
+    - S_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: S_RO3
+    displayName: Flux Capacitor
+    position: {x: -360, y: -720}
+    neighborIds:
+    - S_RO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Flux_Capacitor
+    isStart: 0
+  - id: S_R5
+    displayName: 
+    position: {x: -120, y: -840}
+    neighborIds:
+    - S_R4
+    - S_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RT1
+    displayName: 
+    position: {x: -240, y: -720}
+    neighborIds:
+    - S_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RT2
+    displayName: 
+    position: {x: -240, y: -840}
+    neighborIds:
+    - S_RT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RT3
+    displayName: 
+    position: {x: -240, y: -960}
+    neighborIds:
+    - S_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RTPad
+    displayName: 
+    position: {x: -180, y: -900}
+    neighborIds:
+    - S_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: S_RS1
+    displayName: 
+    position: {x: -360, y: -840}
+    neighborIds:
+    - S_RO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RS3
+    displayName: 
+    position: {x: -360, y: -960}
+    neighborIds:
+    - S_RS1
+    - S_RT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RS2
+    displayName: 
+    position: {x: -480, y: -960}
+    neighborIds:
+    - S_RS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Circuit
+    isStart: 0
+  - id: S_RGreat
+    displayName: Great Flux Relay
+    position: {x: -480, y: -1080}
+    neighborIds:
+    - S_RS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Flux_Great
+    isStart: 0
+  - id: W_B1
+    displayName: 
+    position: {x: -240, y: 0}
+    neighborIds:
+    - Core_W
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_B2
+    displayName: 
+    position: {x: -360, y: 0}
+    neighborIds:
+    - W_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_B3
+    displayName: 
+    position: {x: -480, y: 0}
+    neighborIds:
+    - W_B2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_B4
+    displayName: 
+    position: {x: -600, y: 0}
+    neighborIds:
+    - W_B3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_Cap
+    displayName: Shield Capacitor
+    position: {x: -720, y: 0}
+    neighborIds:
+    - W_B4
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Shield_Capacitor
+    isStart: 0
+  - id: W_B6
+    displayName: 
+    position: {x: -840, y: 0}
+    neighborIds:
+    - W_Cap
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_ForkL
+    displayName: 
+    position: {x: -960, y: -120}
+    neighborIds:
+    - W_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_ForkR
+    displayName: 
+    position: {x: -960, y: 120}
+    neighborIds:
+    - W_B6
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_B7
+    displayName: 
+    position: {x: -960, y: 0}
+    neighborIds:
+    - W_ForkL
+    - W_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_B8
+    displayName: 
+    position: {x: -1080, y: 0}
+    neighborIds:
+    - W_B7
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_Great
+    displayName: Great Shield Core
+    position: {x: -1200, y: 0}
+    neighborIds:
+    - W_B8
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Shield_Great
+    isStart: 0
+  - id: W_L1
+    displayName: 
+    position: {x: -360, y: -120}
+    neighborIds:
+    - W_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_L2
+    displayName: 
+    position: {x: -480, y: -120}
+    neighborIds:
+    - W_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_L3
+    displayName: 
+    position: {x: -600, y: -120}
+    neighborIds:
+    - W_L2
+    - W_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_L4
+    displayName: 
+    position: {x: -720, y: -120}
+    neighborIds:
+    - W_L3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LPad
+    displayName: 
+    position: {x: -540, y: -60}
+    neighborIds:
+    - W_L2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W_LO1
+    displayName: 
+    position: {x: -480, y: -240}
+    neighborIds:
+    - W_L1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LO2
+    displayName: 
+    position: {x: -600, y: -240}
+    neighborIds:
+    - W_LO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LOPad
+    displayName: 
+    position: {x: -540, y: -300}
+    neighborIds:
+    - W_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W_LO3
+    displayName: Shield Capacitor
+    position: {x: -720, y: -360}
+    neighborIds:
+    - W_LO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Shield_Capacitor
+    isStart: 0
+  - id: W_L5
+    displayName: 
+    position: {x: -840, y: -120}
+    neighborIds:
+    - W_L4
+    - W_ForkL
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LT1
+    displayName: 
+    position: {x: -720, y: -240}
+    neighborIds:
+    - W_LO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LT2
+    displayName: 
+    position: {x: -840, y: -240}
+    neighborIds:
+    - W_LT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LT3
+    displayName: 
+    position: {x: -960, y: -240}
+    neighborIds:
+    - W_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LTPad
+    displayName: 
+    position: {x: -900, y: -180}
+    neighborIds:
+    - W_LT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W_LS1
+    displayName: 
+    position: {x: -840, y: -360}
+    neighborIds:
+    - W_LO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LS3
+    displayName: 
+    position: {x: -960, y: -360}
+    neighborIds:
+    - W_LS1
+    - W_LT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LS2
+    displayName: 
+    position: {x: -960, y: -480}
+    neighborIds:
+    - W_LS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_LGreat
+    displayName: Great Shield Relay
+    position: {x: -1080, y: -480}
+    neighborIds:
+    - W_LS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Shield_Great
+    isStart: 0
+  - id: W_R1
+    displayName: 
+    position: {x: -360, y: 120}
+    neighborIds:
+    - W_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_R2
+    displayName: 
+    position: {x: -480, y: 120}
+    neighborIds:
+    - W_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_R3
+    displayName: 
+    position: {x: -600, y: 120}
+    neighborIds:
+    - W_R2
+    - W_B4
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_R4
+    displayName: 
+    position: {x: -720, y: 120}
+    neighborIds:
+    - W_R3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RPad
+    displayName: 
+    position: {x: -540, y: 60}
+    neighborIds:
+    - W_R2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W_RO1
+    displayName: 
+    position: {x: -480, y: 240}
+    neighborIds:
+    - W_R1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RO2
+    displayName: 
+    position: {x: -600, y: 240}
+    neighborIds:
+    - W_RO1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_ROPad
+    displayName: 
+    position: {x: -540, y: 300}
+    neighborIds:
+    - W_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W_RO3
+    displayName: Shield Capacitor
+    position: {x: -720, y: 360}
+    neighborIds:
+    - W_RO2
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Shield_Capacitor
+    isStart: 0
+  - id: W_R5
+    displayName: 
+    position: {x: -840, y: 120}
+    neighborIds:
+    - W_R4
+    - W_ForkR
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RT1
+    displayName: 
+    position: {x: -720, y: 240}
+    neighborIds:
+    - W_RO2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RT2
+    displayName: 
+    position: {x: -840, y: 240}
+    neighborIds:
+    - W_RT1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RT3
+    displayName: 
+    position: {x: -960, y: 240}
+    neighborIds:
+    - W_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RTPad
+    displayName: 
+    position: {x: -900, y: 180}
+    neighborIds:
+    - W_RT2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: W_RS1
+    displayName: 
+    position: {x: -840, y: 360}
+    neighborIds:
+    - W_RO3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RS3
+    displayName: 
+    position: {x: -960, y: 360}
+    neighborIds:
+    - W_RS1
+    - W_RT3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RS2
+    displayName: 
+    position: {x: -960, y: 480}
+    neighborIds:
+    - W_RS3
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Circuit
+    isStart: 0
+  - id: W_RGreat
+    displayName: Great Shield Relay
+    position: {x: -1080, y: 480}
+    neighborIds:
+    - W_RS2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Shield_Great
+    isStart: 0
+  - id: NE_D1
+    displayName: 
+    position: {x: 240, y: 240}
+    neighborIds:
+    - N_B1
+    - E_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: NE_D2
+    displayName: 
+    position: {x: 360, y: 360}
+    neighborIds:
+    - NE_D1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: NE_Hub
+    displayName: Power-Arcane Junction
+    position: {x: 540, y: 540}
+    neighborIds:
+    - NE_D2
+    - N_RO3
+    - E_LO3
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Power_Arcane_Junction
+    isStart: 0
+  - id: NE_DPad0
+    displayName: 
+    position: {x: 480, y: 360}
+    neighborIds:
+    - NE_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: NE_DPad1
+    displayName: 
+    position: {x: 360, y: 480}
+    neighborIds:
+    - NE_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: NE_J1
+    displayName: 
+    position: {x: 660, y: 660}
+    neighborIds:
+    - NE_Hub
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Arcane_Junction
+    isStart: 0
+  - id: NE_J2
+    displayName: 
+    position: {x: 780, y: 660}
+    neighborIds:
+    - NE_J1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Power_Arcane_Junction
+    isStart: 0
+  - id: NE_Great
+    displayName: Great Power-Arcane Overcharge
+    position: {x: 780, y: 780}
+    neighborIds:
+    - NE_J2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Power_Arcane_Great
+    isStart: 0
+  - id: ES_D1
+    displayName: 
+    position: {x: 240, y: -240}
+    neighborIds:
+    - E_B1
+    - S_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: ES_D2
+    displayName: 
+    position: {x: 360, y: -360}
+    neighborIds:
+    - ES_D1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: ES_Hub
+    displayName: Arcane-Flux Junction
+    position: {x: 540, y: -540}
+    neighborIds:
+    - ES_D2
+    - E_RO3
+    - S_LO3
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Arcane_Flux_Junction
+    isStart: 0
+  - id: ES_DPad0
+    displayName: 
+    position: {x: 360, y: -480}
+    neighborIds:
+    - ES_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: ES_DPad1
+    displayName: 
+    position: {x: 480, y: -360}
+    neighborIds:
+    - ES_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: ES_J1
+    displayName: 
+    position: {x: 660, y: -660}
+    neighborIds:
+    - ES_Hub
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Flux_Junction
+    isStart: 0
+  - id: ES_J2
+    displayName: 
+    position: {x: 660, y: -780}
+    neighborIds:
+    - ES_J1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Arcane_Flux_Junction
+    isStart: 0
+  - id: ES_Great
+    displayName: Great Arcane-Flux Overcharge
+    position: {x: 780, y: -780}
+    neighborIds:
+    - ES_J2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Arcane_Flux_Great
+    isStart: 0
+  - id: SW_D1
+    displayName: 
+    position: {x: -240, y: -240}
+    neighborIds:
+    - S_B1
+    - W_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: SW_D2
+    displayName: 
+    position: {x: -360, y: -360}
+    neighborIds:
+    - SW_D1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: SW_Hub
+    displayName: Flux-Shield Junction
+    position: {x: -540, y: -540}
+    neighborIds:
+    - SW_D2
+    - S_RO3
+    - W_LO3
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Flux_Shield_Junction
+    isStart: 0
+  - id: SW_DPad0
+    displayName: 
+    position: {x: -480, y: -360}
+    neighborIds:
+    - SW_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: SW_DPad1
+    displayName: 
+    position: {x: -360, y: -480}
+    neighborIds:
+    - SW_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: SW_J1
+    displayName: 
+    position: {x: -660, y: -660}
+    neighborIds:
+    - SW_Hub
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Shield_Junction
+    isStart: 0
+  - id: SW_J2
+    displayName: 
+    position: {x: -780, y: -660}
+    neighborIds:
+    - SW_J1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Flux_Shield_Junction
+    isStart: 0
+  - id: SW_Great
+    displayName: Great Flux-Shield Overcharge
+    position: {x: -780, y: -780}
+    neighborIds:
+    - SW_J2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Flux_Shield_Great
+    isStart: 0
+  - id: WN_D1
+    displayName: 
+    position: {x: -240, y: 240}
+    neighborIds:
+    - W_B1
+    - N_B1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: WN_D2
+    displayName: 
+    position: {x: -360, y: 360}
+    neighborIds:
+    - WN_D1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: WN_Hub
+    displayName: Shield-Power Junction
+    position: {x: -540, y: 540}
+    neighborIds:
+    - WN_D2
+    - W_RO3
+    - N_LO3
+    socketCount: 2
+    unlockCost: 2
+    zoneId: Shield_Power_Junction
+    isStart: 0
+  - id: WN_DPad0
+    displayName: 
+    position: {x: -360, y: 480}
+    neighborIds:
+    - WN_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: WN_DPad1
+    displayName: 
+    position: {x: -480, y: 360}
+    neighborIds:
+    - WN_D2
+    socketCount: 1
+    unlockCost: 1
+    zoneId: 
+    isStart: 0
+  - id: WN_J1
+    displayName: 
+    position: {x: -660, y: 660}
+    neighborIds:
+    - WN_Hub
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Power_Junction
+    isStart: 0
+  - id: WN_J2
+    displayName: 
+    position: {x: -660, y: 780}
+    neighborIds:
+    - WN_J1
+    socketCount: 1
+    unlockCost: 1
+    zoneId: Shield_Power_Junction
+    isStart: 0
+  - id: WN_Great
+    displayName: Great Shield-Power Overcharge
+    position: {x: -780, y: 780}
+    neighborIds:
+    - WN_J2
+    socketCount: 3
+    unlockCost: 3
+    zoneId: Shield_Power_Great
     isStart: 0

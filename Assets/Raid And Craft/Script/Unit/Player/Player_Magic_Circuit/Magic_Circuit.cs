@@ -5,11 +5,11 @@ using UnityEngine;
 /// <summary>
 /// Magic Circuit của Player (gần giống passive tree của PoE, nhưng node chứa Ô TRỐNG để lắp vật phẩm).
 /// - Mỗi cấp cho điểm (Player_Circuit_Points). Dùng điểm để mở node kề node đã mở; người chơi tự chọn hướng đi.
-/// - Mỗi node có socketCount ô; MỌI ô nhận mọi Circuit_Item_Data (Rune cộng chỉ số, Spell Stone thêm skill...), lấy từ Inventory.
+/// - Mỗi node có socketCount ô; MỌI ô nhận mọi Circuit_Item_Data (Rune cộng chỉ số, Skill Rune thêm skill...), lấy từ Inventory.
 /// - Node thuộc vùng (zone) có thể làm Rune mạnh hơn (runeEffectBonus).
 /// - Gỡ vật phẩm: trả về Inventory, có thể tốn phí (removalCostItem x removalCostCount, hiện để 0 = miễn phí).
 /// - Gỡ node (respec từng node): chỉ khi các node còn lại vẫn nối với node xuất phát; vật phẩm trong node trả về Inventory, hoàn điểm.
-/// Player_Save lưu node đã mở + vật phẩm theo ô (xem ResetState/RestoreUnlocked/RestoreSocket). Chưa có UI.
+/// Player_Save lưu node đã mở + vật phẩm theo ô (xem ResetState/RestoreUnlocked/RestoreSocket). UI: Magic_Circuit_UI (phím V).
 /// Gắn lên PlayerPrefab (cùng Character_Stats, Player_Skill_Slots, Player_Circuit_Points, Inventory).
 /// </summary>
 [DisallowMultipleComponent]
@@ -59,7 +59,7 @@ public class Magic_Circuit : MonoBehaviour
     private readonly Dictionary<string, Item_Data[]> sockets = new Dictionary<string, Item_Data[]>();
     private readonly Dictionary<string, Socket_Source[]> sources = new Dictionary<string, Socket_Source[]>();
 
-    // Đếm tham chiếu skill: hai Spell Stone cùng skill thì chỉ mất skill khi gỡ cái cuối.
+    // Đếm tham chiếu skill: hai Skill Rune cùng skill thì chỉ mất skill khi gỡ cái cuối.
     private readonly Dictionary<Skill_Data, int> skillRefs = new Dictionary<Skill_Data, int>();
     // Chỉ những skill do Magic Circuit thêm mới bị gỡ (skill có sẵn từ nguồn khác thì giữ).
     private readonly HashSet<Skill_Data> learnedByCircuit = new HashSet<Skill_Data>();
@@ -111,13 +111,29 @@ public class Magic_Circuit : MonoBehaviour
         return socketIndex >= 0 && socketIndex < arr.Length ? arr[socketIndex] : null;
     }
 
-    /// <summary>Hệ số hiệu ứng của vùng chứa node (1 = không có vùng/không bonus).</summary>
+    /// <summary>Hệ số hiệu ứng của vùng chứa node, chưa xét lọc chỉ số (1 = không có vùng/không bonus).</summary>
     public float GetEffectMultiplier(string nodeId)
     {
-        if (!layout.TryGetNode(nodeId, out Circuit_Node node)) return 1f;
-
-        Circuit_Zone zone = layout.GetZone(node.zoneId);
+        Circuit_Zone zone = GetZoneOf(nodeId);
         return 1f + (zone != null ? zone.runeEffectBonus : 0f);
+    }
+
+    /// <summary>Hệ số cho MỘT chỉ số của Rune lắp ở node: chỉ tăng khi vùng có tăng chỉ số đó (Circuit_Zone.affectedStats).</summary>
+    public float GetStatMultiplier(string nodeId, Player_Stat_Type stat)
+    {
+        Circuit_Zone zone = GetZoneOf(nodeId);
+        return zone != null && zone.Affects(stat) ? 1f + zone.runeEffectBonus : 1f;
+    }
+
+    /// <summary>Như trên, theo khoá ô mà Rune nhận trong Apply.</summary>
+    public float GetStatMultiplier(object source, Player_Stat_Type stat)
+    {
+        return source is Socket_Source s ? GetStatMultiplier(s.NodeId, stat) : 1f;
+    }
+
+    public Circuit_Zone GetZoneOf(string nodeId)
+    {
+        return layout.TryGetNode(nodeId, out Circuit_Node node) ? layout.GetZone(node.zoneId) : null;
     }
 
     // ------------------------------------------------------------------
@@ -191,9 +207,16 @@ public class Magic_Circuit : MonoBehaviour
     // LẮP / GỠ VẬT PHẨM
     // ------------------------------------------------------------------
 
+    /// <summary>Skill Rune có skill đã có trong Circuit (đã lắp Skill Rune cùng skill): không lắp thêm được.</summary>
+    public bool IsDuplicateSkill(Item_Data item)
+    {
+        return item is Skill_Rune_Data rune && rune.Skill != null && skillRefs.ContainsKey(rune.Skill);
+    }
+
     public bool CanSocket(string nodeId, int socketIndex, Item_Data item)
     {
         if (item == null || !(item is Circuit_Item_Data) || !item.CanBeUsedFor(Item_Usage.MagicCircuit)) return false;
+        if (IsDuplicateSkill(item)) return false;
         if (!sockets.TryGetValue(nodeId ?? string.Empty, out Item_Data[] arr)) return false;
         if (socketIndex < 0 || socketIndex >= arr.Length || arr[socketIndex] != null) return false;
         return inventory.Has(item);
@@ -233,7 +256,147 @@ public class Magic_Circuit : MonoBehaviour
     }
 
     // ------------------------------------------------------------------
-    // DÀNH CHO Circuit_Item_Data (Rune/Spell Stone gọi)
+    // LẮP / NHẤC BẰNG CON TRỎ (UI): vật phẩm đang cầm đã rời Inventory nên không lấy/trả Inventory
+    // ------------------------------------------------------------------
+
+    /// <summary>Ô trống đầu tiên của node đã mở, -1 nếu node chưa mở hoặc đã đầy.</summary>
+    public int FirstEmptySocket(string nodeId)
+    {
+        if (nodeId == null || !sockets.TryGetValue(nodeId, out Item_Data[] arr)) return -1;
+        for (int i = 0; i < arr.Length; i++) if (arr[i] == null) return i;
+        return -1;
+    }
+
+    /// <summary>Ô có đồ cuối cùng của node, -1 nếu node trống.</summary>
+    public int LastFilledSocket(string nodeId)
+    {
+        if (nodeId == null || !sockets.TryGetValue(nodeId, out Item_Data[] arr)) return -1;
+        for (int i = arr.Length - 1; i >= 0; i--) if (arr[i] != null) return i;
+        return -1;
+    }
+
+    /// <summary>Vật phẩm này lắp được vào Magic Circuit không (Rune, Skill Rune...).</summary>
+    public static bool IsSocketable(Item_Data item)
+    {
+        return item is Circuit_Item_Data && item.CanBeUsedFor(Item_Usage.MagicCircuit);
+    }
+
+    /// <summary>Lắp vật phẩm ĐANG CẦM trên con trỏ (không lấy từ Inventory). Nơi gọi tự bớt 1 khỏi con trỏ khi true.</summary>
+    public bool TrySocketFromHand(string nodeId, int socketIndex, Item_Data item)
+    {
+        if (!RestoreSocket(nodeId, socketIndex, item)) return false;
+
+        OnSocketChanged?.Invoke(nodeId, socketIndex);
+        OnCircuitChanged?.Invoke();
+        return true;
+    }
+
+    /// <summary>Gỡ vật phẩm khỏi ô để CẦM lên con trỏ (không trả Inventory, vẫn trừ phí gỡ nếu bật).</summary>
+    public bool TryTakeSocketed(string nodeId, int socketIndex, out Item_Data item)
+    {
+        item = GetSocketItem(nodeId, socketIndex);
+        if (item == null || !CanPayRemovalCost(1)) { item = null; return false; }
+
+        Socket_Source source = sources[nodeId][socketIndex];
+        PayRemovalCost(1);
+        ((Circuit_Item_Data)item).Remove(this, source);
+        sockets[nodeId][socketIndex] = null;
+        sources[nodeId][socketIndex] = null;
+
+        OnSocketChanged?.Invoke(nodeId, socketIndex);
+        OnCircuitChanged?.Invoke();
+        return true;
+    }
+
+    /// <summary>Lấy 1 vật phẩm từ Inventory lắp vào ô trống đầu tiên của node đã mở đầu tiên còn chỗ (Ctrl + click trong Inventory).</summary>
+    public bool TryQuickSocket(Item_Data item)
+    {
+        if (!IsSocketable(item) || !inventory.Has(item)) return false;
+
+        foreach (Circuit_Node node in layout.Nodes)
+        {
+            if (node == null || !unlocked.Contains(node.id)) continue;
+            int index = FirstEmptySocket(node.id);
+            if (index >= 0) return TrySocket(node.id, index, item);
+        }
+        return false;
+    }
+
+    // ------------------------------------------------------------------
+    // TỔNG CHỈ SỐ (bảng tổng của UI)
+    // ------------------------------------------------------------------
+
+    /// <summary>Một dòng tổng: chỉ số + kiểu modifier. PercentMult đã nhân dồn: Value = tích(1 + v) - 1.</summary>
+    public struct Stat_Total
+    {
+        public Player_Stat_Type Stat;
+        public Player_Stat_Modifier_Type Type;
+        public float Value;
+    }
+
+    /// <summary>
+    /// Tổng mọi chỉ số đến từ Rune đang lắp (đã nhân hệ số zone), gom theo chỉ số + kiểu, sắp theo thứ tự enum.
+    /// skills nhận các skill từ Skill Rune (không trùng). Dùng cho bảng tổng chỉ số của Magic_Circuit_UI.
+    /// </summary>
+    public List<Stat_Total> GetStatTotals(List<Skill_Data> skills = null, List<Item_Data> otherItems = null)
+    {
+        var map = new Dictionary<(Player_Stat_Type, Player_Stat_Modifier_Type), float>();
+        skills?.Clear();
+        otherItems?.Clear();
+
+        foreach (KeyValuePair<string, Item_Data[]> pair in sockets)
+        {
+            foreach (Item_Data item in pair.Value)
+            {
+                if (item is Rune_Data rune)
+                {
+                    foreach (Stat_Modifier_Entry m in rune.StatModifiers)
+                    {
+                        var key = (m.stat, m.modifierType);
+                        float v = m.value * GetStatMultiplier(pair.Key, m.stat);
+                        bool has = map.TryGetValue(key, out float cur);
+                        if (m.modifierType == Player_Stat_Modifier_Type.PercentMult)
+                            map[key] = has ? (1f + cur) * (1f + v) - 1f : v;
+                        else
+                            map[key] = cur + v;
+                    }
+                }
+                else if (item is Skill_Rune_Data stone)
+                {
+                    if (skills != null && stone.Skill != null && !skills.Contains(stone.Skill)) skills.Add(stone.Skill);
+                }
+                else if (item != null) otherItems?.Add(item);
+            }
+        }
+
+        var result = new List<Stat_Total>(map.Count);
+        foreach (var pair in map)
+        {
+            if (Mathf.Approximately(pair.Value, 0f)) continue;
+            result.Add(new Stat_Total { Stat = pair.Key.Item1, Type = pair.Key.Item2, Value = pair.Value });
+        }
+        result.Sort((a, b) => a.Stat != b.Stat ? a.Stat.CompareTo(b.Stat) : a.Type.CompareTo(b.Type));
+        return result;
+    }
+
+    /// <summary>Số ô đã có đồ / tổng số ô của các node đã mở.</summary>
+    public void CountSockets(out int filled, out int total)
+    {
+        filled = 0;
+        total = 0;
+        foreach (Item_Data[] arr in sockets.Values)
+        {
+            total += arr.Length;
+            foreach (Item_Data item in arr) if (item != null) filled++;
+        }
+    }
+
+    /// <summary>Điểm Magic Circuit còn lại (UI hiển thị).</summary>
+    public int AvailablePoints => points != null ? points.AvailablePoints : 0;
+    public Player_Circuit_Points Points => points;
+
+    // ------------------------------------------------------------------
+    // DÀNH CHO Circuit_Item_Data (Rune/Skill Rune gọi)
     // ------------------------------------------------------------------
 
     public void AcquireSkill(Skill_Data skill)
@@ -274,7 +437,7 @@ public class Magic_Circuit : MonoBehaviour
     }
 
     /// <summary>
-    /// Skill này do Spell Stone của Circuit thêm vào kho (nên KHÔNG lưu vào kho skill gốc: Circuit tự thêm lại khi nạp).
+    /// Skill này do Skill Rune của Circuit thêm vào kho (nên KHÔNG lưu vào kho skill gốc: Circuit tự thêm lại khi nạp).
     /// </summary>
     public bool IsLearnedByCircuit(Skill_Data skill)
     {
@@ -327,6 +490,7 @@ public class Magic_Circuit : MonoBehaviour
     public bool RestoreSocket(string nodeId, int socketIndex, Item_Data item)
     {
         if (item == null || !(item is Circuit_Item_Data circuitItem) || !item.CanBeUsedFor(Item_Usage.MagicCircuit)) return false;
+        if (IsDuplicateSkill(item)) return false; // Save cũ có 2 Rune cùng skill: Player_Save trả cái thừa về Inventory.
         if (nodeId == null || !sockets.TryGetValue(nodeId, out Item_Data[] arr)) return false;
         if (socketIndex < 0 || socketIndex >= arr.Length || arr[socketIndex] != null) return false;
 

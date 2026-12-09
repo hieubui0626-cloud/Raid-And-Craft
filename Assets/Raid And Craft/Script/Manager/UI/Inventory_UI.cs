@@ -12,6 +12,7 @@ using UnityEngine.UI;
 /// Cách chơi (click-nhấc / click-thả):
 ///   - Chuột trái vào vật phẩm: nhấc lên con trỏ. Chuột trái vào lưới khi đang cầm: thả xuống
 ///     (ô trống = đặt, đè đúng một chồng cùng loại = gộp tới Max Stack và phần dư ở lại con trỏ, đè đúng một chồng khác = đổi chỗ).
+///   - Ctrl + chuột trái vào Rune/Skill Rune khi Magic Circuit đang mở: lắp vào ô trống đầu tiên.
 ///   - Ctrl + chuột trái vào trang bị (không cầm gì): mặc luôn. Đang mở bảng Craft/Forge và món phù hợp thì đưa vào bàn.
 ///   - Rê chuột vào vật phẩm: tooltip. Đang cầm vật phẩm: vùng thả hiện xanh (được) hoặc đỏ (không được).
 ///   - Đóng panel thì vật phẩm đang cầm tự về lại Inventory.
@@ -272,6 +273,17 @@ public class Inventory_UI : MonoBehaviour
             {
                 Item_Tooltip_UI.HideIfExists();
                 return;
+            }
+
+            // Ctrl + chuột trái: Magic Circuit đang mở và món là Rune/Skill Rune -> lắp vào ô trống đầu tiên.
+            if (Magic_Circuit_UI.IsShowing && inventory is Inventory && placement.Instance == null && Magic_Circuit.IsSocketable(placement.Item))
+            {
+                Magic_Circuit circuit = inventory.GetComponent<Magic_Circuit>();
+                if (circuit != null && circuit.TryQuickSocket(placement.Item))
+                {
+                    Item_Tooltip_UI.HideIfExists();
+                    return;
+                }
             }
 
             // Ctrl + chuột trái: nếu bảng Craft/Forge đang mở và món phù hợp thì đưa vào bàn, không thì mặc trang bị.

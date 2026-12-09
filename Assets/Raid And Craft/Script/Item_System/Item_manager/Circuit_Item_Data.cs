@@ -1,10 +1,19 @@
+using UnityEngine;
+
 /// <summary>
-/// Vật phẩm lắp được vào ô của Magic Circuit (Rune, Spell Stone, và các loại sau này).
+/// Vật phẩm lắp được vào ô của Magic Circuit (Rune, Skill Rune, và các loại sau này).
 /// Muốn thêm loại mới: kế thừa lớp này, viết Apply (tác động khi lắp) và Remove (thu hồi khi gỡ).
 /// Magic_Circuit không cần biết loại cụ thể.
 /// </summary>
 public abstract class Circuit_Item_Data : Item_Data
 {
+    [Header("Hiển thị trong Magic Circuit")]
+    [Tooltip("Icon hiện trên node khi đã lắp vào Magic Circuit. Để trống = dùng Icon thường (icon trong Inventory).")]
+    [SerializeField] private Sprite socketedIcon;
+
+    /// <summary>Icon khi lắp trong Magic Circuit (rơi về Icon nếu chưa gán).</summary>
+    public Sprite SocketedIcon => socketedIcon != null ? socketedIcon : Icon;
+
     public override Item_Usage SupportedUsage => Item_Usage.MagicCircuit;
 
     /// <summary>
