@@ -18,9 +18,19 @@ public class Player_Circuit_Points : MonoBehaviour
 
     private Character_Level level;
     private int spent;
+    private int debugBonus; // Điểm DEBUG cộng thêm (Magic_Circuit_Debug), KHÔNG lưu save.
 
-    /// <summary>Tổng điểm có được ở cấp hiện tại.</summary>
-    public int TotalPoints => level.Config.GetTotalCircuitPoints(level.Level);
+    /// <summary>Tổng điểm có được ở cấp hiện tại (cộng điểm debug nếu có).</summary>
+    public int TotalPoints => level.Config.GetTotalCircuitPoints(level.Level) + debugBonus;
+
+    public int DebugBonusPoints => debugBonus;
+
+    /// <summary>DEBUG: cộng (hoặc trừ) điểm thưởng ngoài cấp độ. Không lưu save: tải lại game thì mất.</summary>
+    public void AddDebugPoints(int amount)
+    {
+        debugBonus = Mathf.Max(0, debugBonus + amount);
+        NotifyChanged();
+    }
 
     /// <summary>Tổng điểm sẽ có khi đạt cấp tối đa hiện tại.</summary>
     public int MaxTotalPoints => level.Config.GetTotalCircuitPoints(level.MaxLevel);
