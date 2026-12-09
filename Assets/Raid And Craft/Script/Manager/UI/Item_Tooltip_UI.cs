@@ -8,7 +8,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Tooltip vật phẩm: tên (màu theo Tier), loại, mô tả, chỉ số Base / Affix / Influ của từng món trang bị,
-/// hoặc thông tin vật phẩm xếp chồng (Rune, Spell Stone, thuốc, nguyên liệu).
+/// hoặc thông tin vật phẩm xếp chồng (Rune, Skill Rune, thuốc, nguyên liệu).
 /// Dùng qua Item_Tooltip_UI.Instance.Show(...) / Hide(): tự tạo khi cần, tự dựng giao diện bằng code,
 /// đi theo con trỏ và luôn nằm trong màn hình. Không nhận chuột (không chặn click).
 /// </summary>
@@ -183,7 +183,7 @@ public class Item_Tooltip_UI : MonoBehaviour
         }
     }
 
-    /// <summary>Tooltip của vật phẩm xếp chồng (không có instance): Rune, Spell Stone, thuốc, nguyên liệu.</summary>
+    /// <summary>Tooltip của vật phẩm xếp chồng (không có instance): Rune, Skill Rune, thuốc, nguyên liệu.</summary>
     public void Show(Item_Data item, int count, string footer = null)
     {
         if (item == null) return;
@@ -201,7 +201,7 @@ public class Item_Tooltip_UI : MonoBehaviour
         {
             AppendRelic(relic);
         }
-        else if (item is Spell_Stone_Data stone)
+        else if (item is Skill_Rune_Data stone)
         {
             if (stone.Skill != null) sb.Append("Skill: <color=").Append(AffixColor).Append('>').Append(stone.Skill.displayName).Append("</color>\n");
         }

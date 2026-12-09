@@ -591,6 +591,8 @@ MonoBehaviour:
   startingItems:
   - item: {fileID: 11400000, guid: dfa23279937c02043aab08a6009d5546, type: 2}
     count: 1
+  - item: {fileID: 11400000, guid: 85a4790bc6fb436c815d39e029c225e4, type: 2}
+    count: 1
   - item: {fileID: 11400000, guid: 56eedc17943ee744c864c29887ee5079, type: 2}
     count: 1
   - item: {fileID: 11400000, guid: edb4aa6cf9934f64a9d84f2fe8cee24d, type: 2}

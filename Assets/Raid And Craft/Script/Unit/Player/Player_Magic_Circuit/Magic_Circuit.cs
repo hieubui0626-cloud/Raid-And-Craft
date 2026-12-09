@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Magic Circuit của Player (gần giống passive tree của PoE, nhưng node chứa Ô TRỐNG để lắp vật phẩm).
 /// - Mỗi cấp cho điểm (Player_Circuit_Points). Dùng điểm để mở node kề node đã mở; người chơi tự chọn hướng đi.
-/// - Mỗi node có socketCount ô; MỌI ô nhận mọi Circuit_Item_Data (Rune cộng chỉ số, Spell Stone thêm skill...), lấy từ Inventory.
+/// - Mỗi node có socketCount ô; MỌI ô nhận mọi Circuit_Item_Data (Rune cộng chỉ số, Skill Rune thêm skill...), lấy từ Inventory.
 /// - Node thuộc vùng (zone) có thể làm Rune mạnh hơn (runeEffectBonus).
 /// - Gỡ vật phẩm: trả về Inventory, có thể tốn phí (removalCostItem x removalCostCount, hiện để 0 = miễn phí).
 /// - Gỡ node (respec từng node): chỉ khi các node còn lại vẫn nối với node xuất phát; vật phẩm trong node trả về Inventory, hoàn điểm.
@@ -59,7 +59,7 @@ public class Magic_Circuit : MonoBehaviour
     private readonly Dictionary<string, Item_Data[]> sockets = new Dictionary<string, Item_Data[]>();
     private readonly Dictionary<string, Socket_Source[]> sources = new Dictionary<string, Socket_Source[]>();
 
-    // Đếm tham chiếu skill: hai Spell Stone cùng skill thì chỉ mất skill khi gỡ cái cuối.
+    // Đếm tham chiếu skill: hai Skill Rune cùng skill thì chỉ mất skill khi gỡ cái cuối.
     private readonly Dictionary<Skill_Data, int> skillRefs = new Dictionary<Skill_Data, int>();
     // Chỉ những skill do Magic Circuit thêm mới bị gỡ (skill có sẵn từ nguồn khác thì giữ).
     private readonly HashSet<Skill_Data> learnedByCircuit = new HashSet<Skill_Data>();
@@ -191,9 +191,16 @@ public class Magic_Circuit : MonoBehaviour
     // LẮP / GỠ VẬT PHẨM
     // ------------------------------------------------------------------
 
+    /// <summary>Skill Rune có skill đã có trong Circuit (đã lắp Skill Rune cùng skill): không lắp thêm được.</summary>
+    public bool IsDuplicateSkill(Item_Data item)
+    {
+        return item is Skill_Rune_Data rune && rune.Skill != null && skillRefs.ContainsKey(rune.Skill);
+    }
+
     public bool CanSocket(string nodeId, int socketIndex, Item_Data item)
     {
         if (item == null || !(item is Circuit_Item_Data) || !item.CanBeUsedFor(Item_Usage.MagicCircuit)) return false;
+        if (IsDuplicateSkill(item)) return false;
         if (!sockets.TryGetValue(nodeId ?? string.Empty, out Item_Data[] arr)) return false;
         if (socketIndex < 0 || socketIndex >= arr.Length || arr[socketIndex] != null) return false;
         return inventory.Has(item);
@@ -252,7 +259,7 @@ public class Magic_Circuit : MonoBehaviour
         return -1;
     }
 
-    /// <summary>Vật phẩm này lắp được vào Magic Circuit không (Rune, Spell Stone...).</summary>
+    /// <summary>Vật phẩm này lắp được vào Magic Circuit không (Rune, Skill Rune...).</summary>
     public static bool IsSocketable(Item_Data item)
     {
         return item is Circuit_Item_Data && item.CanBeUsedFor(Item_Usage.MagicCircuit);
@@ -313,7 +320,7 @@ public class Magic_Circuit : MonoBehaviour
 
     /// <summary>
     /// Tổng mọi chỉ số đến từ Rune đang lắp (đã nhân hệ số zone), gom theo chỉ số + kiểu, sắp theo thứ tự enum.
-    /// skills nhận các skill từ Spell Stone (không trùng). Dùng cho bảng tổng chỉ số của Magic_Circuit_UI.
+    /// skills nhận các skill từ Skill Rune (không trùng). Dùng cho bảng tổng chỉ số của Magic_Circuit_UI.
     /// </summary>
     public List<Stat_Total> GetStatTotals(List<Skill_Data> skills = null, List<Item_Data> otherItems = null)
     {
@@ -339,7 +346,7 @@ public class Magic_Circuit : MonoBehaviour
                             map[key] = cur + v;
                     }
                 }
-                else if (item is Spell_Stone_Data stone)
+                else if (item is Skill_Rune_Data stone)
                 {
                     if (skills != null && stone.Skill != null && !skills.Contains(stone.Skill)) skills.Add(stone.Skill);
                 }
@@ -374,7 +381,7 @@ public class Magic_Circuit : MonoBehaviour
     public Player_Circuit_Points Points => points;
 
     // ------------------------------------------------------------------
-    // DÀNH CHO Circuit_Item_Data (Rune/Spell Stone gọi)
+    // DÀNH CHO Circuit_Item_Data (Rune/Skill Rune gọi)
     // ------------------------------------------------------------------
 
     public void AcquireSkill(Skill_Data skill)
@@ -415,7 +422,7 @@ public class Magic_Circuit : MonoBehaviour
     }
 
     /// <summary>
-    /// Skill này do Spell Stone của Circuit thêm vào kho (nên KHÔNG lưu vào kho skill gốc: Circuit tự thêm lại khi nạp).
+    /// Skill này do Skill Rune của Circuit thêm vào kho (nên KHÔNG lưu vào kho skill gốc: Circuit tự thêm lại khi nạp).
     /// </summary>
     public bool IsLearnedByCircuit(Skill_Data skill)
     {
@@ -468,6 +475,7 @@ public class Magic_Circuit : MonoBehaviour
     public bool RestoreSocket(string nodeId, int socketIndex, Item_Data item)
     {
         if (item == null || !(item is Circuit_Item_Data circuitItem) || !item.CanBeUsedFor(Item_Usage.MagicCircuit)) return false;
+        if (IsDuplicateSkill(item)) return false; // Save cũ có 2 Rune cùng skill: Player_Save trả cái thừa về Inventory.
         if (nodeId == null || !sockets.TryGetValue(nodeId, out Item_Data[] arr)) return false;
         if (socketIndex < 0 || socketIndex >= arr.Length || arr[socketIndex] != null) return false;
 

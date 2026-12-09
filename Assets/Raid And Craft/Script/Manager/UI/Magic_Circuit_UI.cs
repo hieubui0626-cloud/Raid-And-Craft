@@ -11,8 +11,8 @@ using UnityEngine.UI;
 /// Panel Root (bật/tắt) > Viewport (RectMask2D) > Content (nền + mọi nút node có Magic_Circuit_Node_View).
 /// - Nút node: tự vẽ (điền Node Id) HOẶC kéo Node Prefab vào: Content chưa có nút nào thì script sinh nút tại Circuit_Node.position.
 /// - Đường nối: tự vẽ giữa các nút theo Layout (tắt Auto Lines nếu bạn tự vẽ).
-/// - Node là ô chứa Rune / Spell Stone: cầm Rune từ Inventory (mở cùng lúc phím B) rồi click vào node. Xem Magic_Circuit_Node_View.
-/// - Bảng tổng chỉ số (Stats Text): cộng dồn mọi Rune đang lắp (đã nhân hệ số zone) + skill từ Spell Stone.
+/// - Node là ô chứa Rune / Skill Rune: cầm Rune từ Inventory (mở cùng lúc phím B) rồi click vào node. Xem Magic_Circuit_Node_View.
+/// - Bảng tổng chỉ số (Stats Text): cộng dồn mọi Rune đang lắp (đã nhân hệ số zone) + skill từ Skill Rune.
 /// Đặt lên object LUÔN BẬT.
 /// </summary>
 [DisallowMultipleComponent]
@@ -271,7 +271,7 @@ public class Magic_Circuit_UI : MonoBehaviour
         Grid_Placement held = Item_Drag_Controller.IsHoldingItem ? Item_Drag_Controller.Instance.Held : default;
         lastHeldItem = held.Item;
         lastHeldCount = held.Count;
-        bool holdingSocketable = !held.IsEmpty && held.Instance == null && Magic_Circuit.IsSocketable(held.Item);
+        bool holdingSocketable = !held.IsEmpty && held.Instance == null && Magic_Circuit.IsSocketable(held.Item) && !circuit.IsDuplicateSkill(held.Item);
 
         foreach (KeyValuePair<string, Magic_Circuit_Node_View> pair in views)
         {
@@ -360,7 +360,13 @@ public class Magic_Circuit_UI : MonoBehaviour
         {
             if (held.Instance != null || !Magic_Circuit.IsSocketable(held.Item))
             {
-                SetMessage("Only Runes and Spell Stones can be socketed.");
+                SetMessage("Only Runes and Skill Runes can be socketed.");
+                return;
+            }
+
+            if (circuit.IsDuplicateSkill(held.Item))
+            {
+                SetMessage("This skill is already in your Magic Circuit.");
                 return;
             }
 
@@ -454,7 +460,7 @@ public class Magic_Circuit_UI : MonoBehaviour
                     foreach (Stat_Modifier_Entry m in rune.StatModifiers)
                         sb.Append("  <color=#7FB2FF>").Append(FormatModifier(m.stat, m.modifierType, m.value * mult)).Append("</color>\n");
                 }
-                else if (item is Spell_Stone_Data stone && stone.Skill != null)
+                else if (item is Skill_Rune_Data stone && stone.Skill != null)
                 {
                     sb.Append("  <color=#F2C94C>Skill: ").Append(stone.Skill.displayName).Append("</color>\n");
                 }

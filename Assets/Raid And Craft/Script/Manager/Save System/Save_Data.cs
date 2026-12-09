@@ -79,7 +79,7 @@ public class Player_Save_Data
     public Inventory_Save relicGrid = new Inventory_Save();
     public List<Equipment_Save_Entry> equipment = new List<Equipment_Save_Entry>();
 
-    /// <summary>Skill Player có sẵn, KHÔNG gồm skill do Spell Stone trong Magic Circuit thêm (Magic Circuit tự thêm lại khi nạp).</summary>
+    /// <summary>Skill Player có sẵn, KHÔNG gồm skill do Skill Rune trong Magic Circuit thêm (Magic Circuit tự thêm lại khi nạp).</summary>
     public List<string> baseSkillIds = new List<string>();
 
     /// <summary>10 ô skill (1-5, Q-W-E-R-T): SkillId, chuỗi rỗng = ô trống hoặc ô đang chứa vật phẩm quick-use.</summary>

@@ -4,7 +4,9 @@ using UnityEngine;
 
 /// <summary>
 /// Kho kỹ năng của Player và 10 ô kỹ năng (phím 1-5 và Q-W-E-R-T).
-/// - Available Skills: các skill Player ĐÃ CÓ (danh sách để chọn gán vào ô). Magic Circuit sau này gọi Learn() khi mở khoá skill.
+/// - Available Skills: các skill Player ĐÃ CÓ (danh sách để chọn gán vào ô).
+///   Magic Circuit là NGUỒN SKILL DUY NHẤT: kho chỉ gồm skill của Skill Rune đang lắp (Magic_Circuit gọi Learn/Forget).
+///   Available Skills / Initial Slots trong Inspector chỉ dùng khi bật Debug Inspector Skills (thử skill không cần Rune).
 /// - Slots: skill đang gán vào từng ô. Giữ phím của ô nào thì Player thi triển skill của ô đó về phía con trỏ (Player_Combat.CastAtMouse).
 /// - Đòn đánh mặc định (chuột phải) không nằm trong ô, vẫn do Player_Combat lo.
 /// Chỉ lo DỮ LIỆU và nhận phím; hiển thị là việc của Skill_Bar_UI. Gắn lên PlayerPrefab.
@@ -25,7 +27,12 @@ public class Player_Skill_Slots : MonoBehaviour
     /// <summary>Bắn khi Player có thêm skill mới (Learn).</summary>
     public event Action OnAvailableSkillsChanged;
 
-    [Header("Kho kỹ năng")]
+    [Header("Debug")]
+    [Tooltip("Tắt (mặc định): Magic Circuit là nguồn skill duy nhất, bỏ qua Available Skills / Initial Slots bên dưới và kho skill trong save. " +
+             "Bật: dùng 2 danh sách bên dưới để thử skill không cần Skill Rune.")]
+    [SerializeField] private bool debugInspectorSkills = false;
+
+    [Header("Kho kỹ năng (chỉ dùng khi bật Debug Inspector Skills)")]
     [Tooltip("Các skill Player đang có. Danh sách này hiện ra khi bấm vào một ô để chọn skill gán vào.")]
     [SerializeField] private List<Skill_Data> availableSkills = new List<Skill_Data>();
 
@@ -38,9 +45,18 @@ public class Player_Skill_Slots : MonoBehaviour
 
     public IReadOnlyList<Skill_Data> AvailableSkills => availableSkills;
 
+    /// <summary>True: skill chỉ đến từ Magic Circuit (Player_Save không nạp kho skill gốc).</summary>
+    public bool CircuitIsOnlySource => !debugInspectorSkills;
+
     private void Awake()
     {
         combat = GetComponent<Player_Combat>();
+
+        if (!debugInspectorSkills)
+        {
+            availableSkills.Clear();
+            return;
+        }
 
         for (int i = 0; i < SlotCount && i < initialSlots.Length; i++)
         {
@@ -130,7 +146,7 @@ public class Player_Skill_Slots : MonoBehaviour
     }
 
     /// <summary>
-    /// Gỡ skill khỏi kho (Magic Circuit gọi khi gỡ Spell Stone). Skill đang nằm ở ô nào thì ô đó bị bỏ trống.
+    /// Gỡ skill khỏi kho (Magic Circuit gọi khi gỡ Skill Rune). Skill đang nằm ở ô nào thì ô đó bị bỏ trống.
     /// Trả về true nếu skill có trong kho và đã gỡ.
     /// </summary>
     public bool Forget(Skill_Data skill)

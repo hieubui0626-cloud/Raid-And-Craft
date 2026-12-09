@@ -14,12 +14,12 @@ public enum Item_Stack_Type
 /// Dữ liệu gốc của MỌI vật phẩm xếp được trong Inventory (ScriptableObject).
 /// Chỉ chứa thông tin dùng chung; từng loại vật phẩm kế thừa lớp này để thêm dữ liệu riêng:
 ///   Item_Data
-///   ├─ Circuit_Item_Data    (lắp vào ô Magic Circuit: Rune_Data, Spell_Stone_Data)
+///   ├─ Circuit_Item_Data    (lắp vào ô Magic Circuit: Rune_Data, Skill_Rune_Data)
 ///   ├─ Equippable_Item_Data (mặc lên người: Weapon_Data, sau này giáp, nhẫn...)
 ///   └─ Consumable_Item_Data (dùng một lần, đặt lên thanh quick use: Restore_Potion_Data...)
 /// Công dụng (Item_Usage): mỗi tính năng hỏi CanBeUsedFor(...) trước khi nhận vật phẩm, xem Item_Usage.
 /// Quy tắc: itemId là khoá duy nhất dùng để save/load, KHÔNG đổi sau khi đã có save.
-/// Mọi loại vật phẩm tạo asset chung một menu: Create -> Raid And Craft -> Items -> (Weapon / Rune / Spell Stone...).
+/// Mọi loại vật phẩm tạo asset chung một menu: Create -> Raid And Craft -> Items -> (Weapon / Rune / Skill Rune...).
 /// Thêm loại mới: kế thừa lớp này (hoặc Circuit_Item_Data / Equippable_Item_Data) và đặt menuName = "Raid And Craft/Items/&lt;Tên&gt;".
 ///
 /// Phân loại xếp chồng: Stack Type = Stackable (tới Max Stack) hoặc NonStackable (luôn 1 vật phẩm mỗi chỗ).

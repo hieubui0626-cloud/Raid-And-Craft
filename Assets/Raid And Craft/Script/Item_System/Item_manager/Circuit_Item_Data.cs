@@ -1,5 +1,5 @@
 /// <summary>
-/// Vật phẩm lắp được vào ô của Magic Circuit (Rune, Spell Stone, và các loại sau này).
+/// Vật phẩm lắp được vào ô của Magic Circuit (Rune, Skill Rune, và các loại sau này).
 /// Muốn thêm loại mới: kế thừa lớp này, viết Apply (tác động khi lắp) và Remove (thu hồi khi gỡ).
 /// Magic_Circuit không cần biết loại cụ thể.
 /// </summary>

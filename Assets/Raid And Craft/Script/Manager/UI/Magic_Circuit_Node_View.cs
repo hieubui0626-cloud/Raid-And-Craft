@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Gắn lên MỖI nút node trong canvas Magic Circuit (bạn tự vẽ, hoặc Magic_Circuit_UI tự sinh từ Node Prefab). Node Id trùng Magic_Circuit_Layout.
-/// Node chính là ô (slot) chứa Rune / Spell Stone lấy từ Inventory:
+/// Node chính là ô (slot) chứa Rune / Skill Rune lấy từ Inventory:
 /// - Chuột trái, node chưa mở: mở node (tốn điểm).
-/// - Chuột trái, đang cầm Rune/Spell Stone: lắp vào ô trống (node đầy thì đổi với món trong node, món cũ lên con trỏ).
+/// - Chuột trái, đang cầm Rune/Skill Rune: lắp vào ô trống (node đầy thì đổi với món trong node, món cũ lên con trỏ).
 /// - Chuột trái, tay trống: nhấc món trong node lên con trỏ.
 /// - Chuột phải: node có đồ = gỡ món về Inventory; node trống = gỡ node (hoàn điểm).
 /// Script tự tạo hình vật phẩm, nhãn số ô (node nhiều ô) và viền sáng bên trong nút.
