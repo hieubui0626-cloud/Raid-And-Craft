@@ -214,7 +214,9 @@ public class Combat_Info_UI : MonoBehaviour
                 break;
 
             case Damage_Outcome.Blocked:
-                SpawnText(position, "Block", blockColor, 1f);
+                // Đỡ đòn vẫn mất máu: hiện "Block <số>" (đỡ hết, ví dụ bị trần máu = 0, thì chỉ "Block").
+                int blockedAmount = Mathf.RoundToInt(result.damageDealt);
+                SpawnText(position, blockedAmount > 0 ? $"Block {blockedAmount}" : "Block", blockColor, 1f);
                 break;
         }
     }

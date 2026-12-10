@@ -428,6 +428,10 @@ public class Player_Stats_UI : MonoBehaviour
             case Player_Stat_Type.BlockChance:
                 return $"  Block Chance: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
 
+            case Player_Stat_Type.BlockDamageReduction:
+                // Hiện mức giảm thực tế khi đỡ (30% gốc + stat, kẹp trần 75%).
+                return $"  Block Damage Reduction: <color=#FFFFFF>{FormatValue(Combat_Formulas.BlockReduction(stat.Value) * 100f)}%</color>";
+
             // Misc
             case Player_Stat_Type.ChainProjectile:
                 return $"  Chain Projectile: <color=#FFFFFF>{FormatValue(stat.Value)}</color>";

@@ -123,6 +123,7 @@ public class Character_Stats : MonoBehaviour, IDamageable
         new Default_Stat(Player_Stat_Type.LightningResistance, 0f),
         new Default_Stat(Player_Stat_Type.ChaosResistance, 0f),
         new Default_Stat(Player_Stat_Type.BlockChance, 0f),
+        new Default_Stat(Player_Stat_Type.BlockDamageReduction, 0f), // phần cộng thêm vào 30% gốc
     };
 
     [Header("Chỉ số khởi tạo (chỉnh được trong Inspector)")]
@@ -531,7 +532,7 @@ public class Character_Stats : MonoBehaviour, IDamageable
     }
 
     /// <summary>
-    /// IDamageable: nhận một đòn đầy đủ. Né -> đỡ -> giảm theo Armor/kháng của CHÍNH nhân vật này -> trừ máu.
+    /// IDamageable: nhận một đòn đầy đủ. Né -> đỡ (giảm % sát thương) -> giảm theo Armor/kháng của CHÍNH nhân vật này -> trừ máu.
     /// Kết quả cho biết trúng/né/đỡ, có chí mạng không, máu bị trừ bao nhiêu và có bị hạ gục không.
     /// </summary>
     public Damage_Result TakeDamage(Damage_Info info)
@@ -543,12 +544,13 @@ public class Character_Stats : MonoBehaviour, IDamageable
             info, this, UnityEngine.Random.value, UnityEngine.Random.value,
             out float finalDamage, out Damage_Info mitigatedBreakdown);
 
-        if (outcome != Damage_Outcome.Hit)
+        // Hit và Blocked đều trừ máu (Blocked đã được giảm theo BlockDamageReduction). Né / bỏ qua thì không.
+        if (outcome != Damage_Outcome.Hit && outcome != Damage_Outcome.Blocked)
             return new Damage_Result(outcome, false, 0f, false);
 
         if (info.source != null) LastAttacker = info.source;
         float dealt = TakeDamage(finalDamage);
-        return new Damage_Result(Damage_Outcome.Hit, info.isCritical, dealt, IsDead, mitigatedBreakdown);
+        return new Damage_Result(outcome, info.isCritical, dealt, IsDead, mitigatedBreakdown);
     }
 
     /// <summary>Hồi máu (amount dương). Trả về lượng máu thực sự hồi. Đang chết thì không hồi được, hãy dùng Revive.</summary>

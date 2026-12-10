@@ -38,6 +38,7 @@ public enum Player_Stat_Type
     LightningResistance = 19,
     ChaosResistance = 20,
     BlockChance = 10,
+    BlockDamageReduction = 48, // % giảm sát thương CỘNG THÊM khi đỡ được đòn (gốc 30%, trần 75%: xem Combat_Formulas)
 
     // Layer: Misc (chỉ số gia tăng thêm, nguồn từ trang bị / Magic Circuit / modifier)
     ChainProjectile = 30, // Số lần đạn nảy sang mục tiêu khác
