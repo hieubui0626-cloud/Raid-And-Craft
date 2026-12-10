@@ -51,10 +51,20 @@ public class Player_Quick_Use : MonoBehaviour
 
         for (int i = 0; i < SlotCount; i++)
         {
-            if (slots[i] == null || !input.IsSkillSlotPressed(i)) continue;
+            if (slots[i] == null || !input.IsSkillSlotPressed(i) || PressedEarlier(i, input)) continue;
 
             if (slots[i] is Consumable_Item_Data consumable) consumable.TryConsume(stats, inventory);
         }
+    }
+
+    // Cùng loại vật phẩm ở nhiều ô bấm cùng frame: chỉ dùng một lần.
+    private bool PressedEarlier(int index, Input_Manager input)
+    {
+        for (int j = 0; j < index; j++)
+        {
+            if (slots[j] == slots[index] && input.IsSkillSlotPressed(j)) return true;
+        }
+        return false;
     }
 
     public Item_Data GetSlot(int index)
@@ -70,22 +80,13 @@ public class Player_Quick_Use : MonoBehaviour
 
     /// <summary>
     /// Gán vật phẩm vào ô (null = bỏ trống). Chỉ nhận vật phẩm tiêu hao có công dụng QuickUse.
-    /// Loại này đang ở ô khác thì hai ô đổi chỗ. Gán vào ô thì skill của ô đó bị bỏ.
+    /// Một loại được nằm ở NHIỀU ô cùng lúc (cùng trừ vào một chồng trong Inventory). Gán vào ô thì skill của ô đó bị bỏ.
     /// </summary>
     public bool Assign(int index, Item_Data item)
     {
         if (index < 0 || index >= SlotCount) return false;
         if (item != null && !(item is Consumable_Item_Data && item.CanBeUsedFor(Item_Usage.QuickUse))) return false;
         if (slots[index] == item) return true;
-
-        Item_Data previous = slots[index];
-
-        int other = FindSlot(item);
-        if (other >= 0)
-        {
-            slots[other] = previous;
-            OnSlotChanged?.Invoke(other, previous);
-        }
 
         slots[index] = item;
         OnSlotChanged?.Invoke(index, item);

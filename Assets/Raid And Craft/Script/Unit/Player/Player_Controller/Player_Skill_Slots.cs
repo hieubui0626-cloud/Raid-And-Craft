@@ -85,8 +85,19 @@ public class Player_Skill_Slots : MonoBehaviour
             if (!input.IsSkillSlotHeld(i)) continue;
 
             Skill_Data skill = slots[i];
-            if (skill != null) combat.CastAtMouse(skill);
+            if (skill == null || HeldEarlier(i, skill, input)) continue; // cùng skill ở nhiều ô đang giữ: chỉ cast một lần mỗi frame
+            combat.CastAtMouse(skill);
         }
+    }
+
+    // Skill này đã được thử cast ở một ô đứng trước (cũng đang giữ phím) trong frame này chưa.
+    private bool HeldEarlier(int index, Skill_Data skill, Input_Manager input)
+    {
+        for (int j = 0; j < index; j++)
+        {
+            if (slots[j] == skill && input.IsSkillSlotHeld(j)) return true;
+        }
+        return false;
     }
 
     public Skill_Data GetSlot(int index)
@@ -94,7 +105,7 @@ public class Player_Skill_Slots : MonoBehaviour
         return IsValidSlot(index) ? slots[index] : null;
     }
 
-    /// <summary>Số ô mà skill này đang nằm (-1 nếu chưa gán).</summary>
+    /// <summary>Ô ĐẦU TIÊN chứa skill này (-1 nếu chưa gán). Một skill có thể nằm ở nhiều ô: xem FindAllSlots.</summary>
     public int FindSlot(Skill_Data skill)
     {
         if (skill == null) return -1;
@@ -106,24 +117,23 @@ public class Player_Skill_Slots : MonoBehaviour
         return -1;
     }
 
+    /// <summary>Mọi ô đang chứa skill này (ghi vào list truyền vào, xoá list trước).</summary>
+    public void FindAllSlots(Skill_Data skill, System.Collections.Generic.List<int> into)
+    {
+        into.Clear();
+        if (skill == null) return;
+        for (int i = 0; i < SlotCount; i++) if (slots[i] == skill) into.Add(i);
+    }
+
     /// <summary>
-    /// Gán skill vào ô (null = bỏ trống ô). Skill phải nằm trong kho. Nếu skill đang ở ô khác thì hai ô ĐỔI CHỖ cho nhau
-    /// (ô kia nhận skill cũ của ô này, có thể là trống). Trả về false nếu ô không hợp lệ hoặc skill chưa có trong kho.
+    /// Gán skill vào ô (null = bỏ trống ô). Skill phải nằm trong kho. Một skill được nằm ở NHIỀU ô cùng lúc (ô khác giữ nguyên).
+    /// Hồi chiêu tính theo skill nên các ô cùng skill dùng chung hồi chiêu. Trả về false nếu ô không hợp lệ hoặc skill chưa có trong kho.
     /// </summary>
     public bool Assign(int index, Skill_Data skill)
     {
         if (!IsValidSlot(index)) return false;
         if (skill != null && !availableSkills.Contains(skill)) return false;
         if (slots[index] == skill) return true;
-
-        Skill_Data previous = slots[index];
-
-        int otherIndex = FindSlot(skill);
-        if (otherIndex >= 0)
-        {
-            slots[otherIndex] = previous;
-            OnSlotChanged?.Invoke(otherIndex, previous);
-        }
 
         slots[index] = skill;
         OnSlotChanged?.Invoke(index, skill);
