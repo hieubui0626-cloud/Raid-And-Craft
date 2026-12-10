@@ -88,7 +88,8 @@ public class World_Map_Feature_Panel : MonoBehaviour
                 List<Scene_Modifier_Text.Line_Entry> target = common;
                 if (region != null && !regions.TryGetValue(region.displayName, out target))
                     regions[region.displayName] = target = new List<Scene_Modifier_Text.Line_Entry>();
-                foreach (Scene_Rule_Modifier m in node.modifiers) Add(target, m, 1);
+                float magnitude = node.MagnitudeAt(atlas.GetLevel(id));
+                foreach (Scene_Rule_Modifier m in node.modifiers) Add(target, m, 1, magnitude);
             }
 
         bool any = Scene_Modifier_Text.AppendClusters(sb, Scene_Modifier_Text.Merge(common), null);
@@ -102,9 +103,9 @@ public class World_Map_Feature_Panel : MonoBehaviour
         return sb.ToString();
     }
 
-    private static void Add(List<Scene_Modifier_Text.Line_Entry> list, Scene_Rule_Modifier m, int count)
+    private static void Add(List<Scene_Modifier_Text.Line_Entry> list, Scene_Rule_Modifier m, int count, float magnitude = -1f)
     {
         if (m == null || count <= 0) return;
-        list.Add(new Scene_Modifier_Text.Line_Entry { modifier = m, stacks = count, magnitude = count });
+        list.Add(new Scene_Modifier_Text.Line_Entry { modifier = m, stacks = count, magnitude = magnitude >= 0f ? magnitude : count });
     }
 }

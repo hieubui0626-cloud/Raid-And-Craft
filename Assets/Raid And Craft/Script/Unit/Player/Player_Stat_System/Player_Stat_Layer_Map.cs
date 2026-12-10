@@ -114,10 +114,36 @@ public static class Player_Stat_Layer_Map
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.LightningResistance, Player_Stat_Layer.Defence),
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ChaosResistance, Player_Stat_Layer.Defence),
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BlockChance, Player_Stat_Layer.Defence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BlockDamageReduction, Player_Stat_Layer.Defence),
 
         // Layer: Misc
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ChainProjectile, Player_Stat_Layer.Misc),
         new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.AreaModifier, Player_Stat_Layer.Misc),
+
+        // Ailment (Q4)
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BleedChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BurnChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.PoisonChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ChillChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.FreezeChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ShockChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ArcaneChance, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BleedDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BurnDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.PoisonDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ChillDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.FreezeDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ShockDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ArcaneDuration, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BleedEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.BurnEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.PoisonEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ChillEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.FreezeEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ShockEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.ArcaneEffect, Player_Stat_Layer.Offence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.DamageTakenIncrease, Player_Stat_Layer.Defence),
+        new KeyValuePair<Player_Stat_Type, Player_Stat_Layer>(Player_Stat_Type.DamageDealtReduction, Player_Stat_Layer.Offence),
     };
 
     private static readonly Dictionary<Player_Stat_Type, Player_Stat_Layer> LayerByType = BuildLookup();

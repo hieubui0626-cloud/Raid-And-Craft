@@ -5,7 +5,7 @@ public enum Damage_Outcome
     Hit = 0,
     /// <summary>Bị né (Accuracy thua Evade).</summary>
     Evaded = 1,
-    /// <summary>Bị đỡ hoàn toàn (BlockChance).</summary>
+    /// <summary>Bị đỡ (BlockChance): vẫn trừ máu nhưng giảm 30% + BlockDamageReduction (trần 75%). Không gây Ailment.</summary>
     Blocked = 2,
     /// <summary>Bỏ qua: bên nhận đã chết hoặc đòn không có sát thương.</summary>
     Ignored = 3,
@@ -29,8 +29,14 @@ public readonly struct Damage_Result
     /// <summary>Breakdown damage theo từng Damage_Type sau mitigation, trước khi kẹp theo HP còn lại.</summary>
     public readonly Damage_Info mitigatedDamage;
 
-    /// <summary>True chỉ khi đòn thực sự trúng và làm giảm máu. Dùng để lọc HitTargets/Ailment.</summary>
-    public bool WasSuccessfulHit => outcome == Damage_Outcome.Hit && damageDealt > 0f;
+    /// <summary>Đòn bị đỡ (vẫn có thể gây sát thương).</summary>
+    public bool WasBlocked => outcome == Damage_Outcome.Blocked;
+
+    /// <summary>True khi đòn trúng (kể cả bị đỡ) và làm giảm máu. Dùng để lọc HitTargets / on-hit.</summary>
+    public bool WasSuccessfulHit => (outcome == Damage_Outcome.Hit || outcome == Damage_Outcome.Blocked) && damageDealt > 0f;
+
+    /// <summary>Đòn được phép gây Ailment: trúng, có sát thương, KHÔNG bị đỡ và không bị cấm Ailment.</summary>
+    public bool CanApplyAilment => outcome == Damage_Outcome.Hit && damageDealt > 0f && !mitigatedDamage.cannotApplyAilments;
 
     /// <summary>Constructor cũ được giữ để không phá các call-site hiện tại.</summary>
     public Damage_Result(Damage_Outcome outcome, bool isCritical, float damageDealt, bool wasKilled)

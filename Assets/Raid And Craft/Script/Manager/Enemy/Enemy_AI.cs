@@ -187,6 +187,7 @@ public class Enemy_AI : MonoBehaviour
     private void Update()
     {
         if (stats.IsDead || !agent.isOnNavMesh) return;
+        if (caster.IsControlled) return; // Freeze...: đứng yên, không quay, không cast
 
         switch (state)
         {

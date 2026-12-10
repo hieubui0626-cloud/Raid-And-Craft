@@ -48,6 +48,11 @@ public class Save_Manager : MonoBehaviour
     private Player_Save player;
 
     private long revision;
+
+    // Dữ liệu tài khoản (Stash chung). Chỉ ghi file khi đã nạp được (hoặc chưa từng có file), để lỗi nạp không xoá mất Stash.
+    public const string AccountSlotId = "account";
+    private bool accountLoaded;
+    private long accountRevision;
     private bool busy;
     private bool saveBlocked;
     private bool blockedWarned;
@@ -188,6 +193,7 @@ public class Save_Manager : MonoBehaviour
     {
         player = playerSave;
         autoSaveTimer = 0f;
+        LoadAccount();
 
         if (autoLoadOnStart) RunSafe(LoadGameAsync(), "tải");
     }
@@ -212,6 +218,7 @@ public class Save_Manager : MonoBehaviour
         {
             string json = BuildJson();
             local.Save(slotId, json);
+            SaveAccount();
 
             if (cloud != null)
             {
@@ -235,6 +242,7 @@ public class Save_Manager : MonoBehaviour
         try
         {
             local.Save(slotId, BuildJson());
+            SaveAccount();
             OnSaved?.Invoke();
             return true;
         }
@@ -278,6 +286,67 @@ public class Save_Manager : MonoBehaviour
 
         try { local.Save(slotId, BuildJson()); }
         catch (Exception e) { Debug.LogError($"[{nameof(Save_Manager)}] Lưu local thất bại: {e.Message}"); }
+        SaveAccount();
+    }
+
+    // ------------------------------------------------------------------
+    // Tài khoản (Stash chung)
+    // ------------------------------------------------------------------
+
+    // Nạp file tài khoản (bản chính, hỏng thì .bak) vào Player. Chưa có file = tài khoản mới, Stash trống.
+    private void LoadAccount()
+    {
+        accountLoaded = false;
+        if (player == null) return;
+
+        bool exists = local.Exists(AccountSlotId);
+        Account_Save_Data data = ParseAccountOrNull(local.Load(AccountSlotId)) ?? ParseAccountOrNull(local.Load(AccountSlotId, backup: true));
+
+        if (data == null && exists)
+        {
+            Debug.LogError($"[{nameof(Save_Manager)}] File tài khoản (Stash) hỏng và không có bản .bak dùng được: tạm KHÔNG ghi đè để khỏi mất Stash.");
+            return;
+        }
+
+        if (data == null) data = new Account_Save_Data();
+        accountRevision = data.revision;
+
+        try { accountLoaded = player.ApplyAccount(data); }
+        catch (Exception e) { Debug.LogError($"[{nameof(Save_Manager)}] Lỗi nạp Stash: {e}"); }
+    }
+
+    // Ghi file tài khoản. Bỏ qua nếu nạp lỗi hoặc Player không có Stash (không bao giờ ghi đè bằng Stash rỗng do thiếu component).
+    private void SaveAccount()
+    {
+        if (player == null || !accountLoaded) return;
+
+        try
+        {
+            var data = new Account_Save_Data
+            {
+                revision = ++accountRevision,
+                saveTimeUtc = DateTime.UtcNow.ToString("o"),
+            };
+            if (!player.CaptureAccount(data)) return;
+            local.Save(AccountSlotId, JsonUtility.ToJson(data, true));
+        }
+        catch (Exception e) { Debug.LogError($"[{nameof(Save_Manager)}] Lưu Stash thất bại: {e.Message}"); }
+    }
+
+    private static Account_Save_Data ParseAccountOrNull(string json)
+    {
+        if (string.IsNullOrEmpty(json)) return null;
+        try
+        {
+            Account_Save_Data data = JsonUtility.FromJson<Account_Save_Data>(json);
+            if (data == null || data.version > Account_Save_Data.CurrentVersion) return null;
+            return data;
+        }
+        catch (Exception e)
+        {
+            Debug.LogWarning($"[{nameof(Save_Manager)}] File tài khoản hỏng, bỏ qua: {e.Message}");
+            return null;
+        }
     }
 
     // Đang bị chặn lưu (lần nạp trước lỗi). Cảnh báo một lần, không spam mỗi lần tự lưu.

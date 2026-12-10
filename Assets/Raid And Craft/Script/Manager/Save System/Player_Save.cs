@@ -38,6 +38,14 @@ public class Player_Save : MonoBehaviour
         if (stats == null) stats = GetComponent<Character_Stats>();
         agent = GetComponent<NavMeshAgent>();
 
+        // Stash chung tài khoản (Q6a): PlayerPrefab chưa gắn thì tự thêm với kích thước mặc định.
+        if (GetComponent<Stash>() == null)
+        {
+            Stash stash = gameObject.AddComponent<Stash>();
+            stash.TryResize(Stash.DefaultColumns, Stash.DefaultRows);
+        }
+        if (GetComponent<Special_Stash>() == null) gameObject.AddComponent<Special_Stash>();
+
         if (stats == null) Debug.LogError($"[{nameof(Player_Save)}] Thiếu Character_Stats.", this);
     }
 
@@ -184,8 +192,14 @@ public class Player_Save : MonoBehaviour
         Boss_First_Kill_Store.Capture(data.bossFirstKills);
 
         data.atlasUnlocked.Clear();
+        data.atlasLevels.Clear();
         Player_Atlas atlas = GetComponent<Player_Atlas>();
-        if (atlas != null) data.atlasUnlocked.AddRange(atlas.UnlockedIds);
+        if (atlas != null)
+            foreach (string id in atlas.UnlockedIds)
+            {
+                data.atlasUnlocked.Add(id);
+                data.atlasLevels.Add(atlas.GetLevel(id));
+            }
 
         data.circuitUnlockedNodes.Clear();
         data.circuitSockets.Clear();
@@ -344,7 +358,7 @@ public class Player_Save : MonoBehaviour
         // Atlas trước Relic Grid: kích thước lưới gồm phần cộng của Atlas.
         Boss_First_Kill_Store.Restore(data.bossFirstKills);
         Player_Atlas atlas = GetComponent<Player_Atlas>();
-        if (atlas != null) ok &= Section("Atlas", () => atlas.RestoreUnlocked(data.atlasUnlocked));
+        if (atlas != null) ok &= Section("Atlas", () => atlas.RestoreUnlocked(data.atlasUnlocked, data.atlasLevels));
         Relic_Grid relicGrid = GetComponent<Relic_Grid>();
         if (relicGrid != null) ok &= Section("Relic Grid", () => RestoreInventory(relicGrid, data.relicGrid ?? new Inventory_Save()));
         if (equipment != null) ok &= Section("trang bị", () => RestoreEquipment(equipment, inventory, data.equipment));
@@ -428,6 +442,59 @@ public class Player_Save : MonoBehaviour
             });
         }
 
+        return ok;
+    }
+
+    // ------------------------------------------------------------------
+    // TÀI KHOẢN (Stash chung, file account.json)
+    // ------------------------------------------------------------------
+
+    /// <summary>Chụp Stash vào data. False nếu Player không có Stash (Save_Manager khi đó không ghi file để khỏi xoá Stash cũ).</summary>
+    public bool CaptureAccount(Account_Save_Data data)
+    {
+        Stash stash = GetComponent<Stash>();
+        if (stash == null || data == null) return false;
+
+        CaptureContainer(data.stash, stash);
+
+        data.special.Clear();
+        Special_Stash special = GetComponent<Special_Stash>();
+        if (special != null)
+            foreach (Special_Stash.Entry e in special.Entries)
+                if (e.item != null && e.count > 0) data.special.Add(new Special_Stash_Save { itemId = e.item.ItemId, count = e.count });
+        return true;
+    }
+
+    /// <summary>Nạp Stash từ data. False nếu thiếu Item_Database / Influ_Database hoặc lỗi (Save_Manager khi đó không ghi đè file).</summary>
+    public bool ApplyAccount(Account_Save_Data data)
+    {
+        Stash stash = GetComponent<Stash>();
+        if (stash == null || data == null) return false;
+
+        if (itemDatabase == null || influDatabase == null)
+        {
+            Debug.LogError($"[{nameof(Player_Save)}] Thiếu Item_Database / Influ_Database nên không nạp được Stash.", this);
+            return false;
+        }
+
+        bool ok = Section("Stash", () => RestoreInventory(stash, data.stash ?? new Inventory_Save()));
+
+        Special_Stash special = GetComponent<Special_Stash>();
+        if (special != null)
+        {
+            ok &= Section("Special Stash", () =>
+            {
+                var list = new List<Special_Stash.Entry>();
+                if (data.special != null)
+                    foreach (Special_Stash_Save s in data.special)
+                    {
+                        Item_Data item = itemDatabase.Find(s.itemId);
+                        if (item == null) { LogMissing("vật phẩm", s.itemId); continue; }
+                        list.Add(new Special_Stash.Entry { item = item, count = s.count });
+                    }
+                special.SetAll(list);
+            });
+        }
         return ok;
     }
 

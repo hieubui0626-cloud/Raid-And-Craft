@@ -12,6 +12,7 @@ using UnityEngine.UI;
 /// Cách chơi (click-nhấc / click-thả):
 ///   - Chuột trái vào vật phẩm: nhấc lên con trỏ. Chuột trái vào lưới khi đang cầm: thả xuống
 ///     (ô trống = đặt, đè đúng một chồng cùng loại = gộp tới Max Stack và phần dư ở lại con trỏ, đè đúng một chồng khác = đổi chỗ).
+///   - Ctrl + chuột trái khi panel Stash đang mở: chuyển nhanh món giữa Inventory và Stash.
 ///   - Ctrl + chuột trái vào Rune/Skill Rune khi Magic Circuit đang mở: lắp vào ô trống đầu tiên.
 ///   - Ctrl + chuột trái vào trang bị (không cầm gì): mặc luôn. Đang mở bảng Craft/Forge và món phù hợp thì đưa vào bàn.
 ///   - Rê chuột vào vật phẩm: tooltip. Đang cầm vật phẩm: vùng thả hiện xanh (được) hoặc đỏ (không được).
@@ -27,6 +28,9 @@ public class Inventory_UI : MonoBehaviour
 
     [Tooltip("Bật cho panel Relic Grid: tự tìm Relic_Grid của Player thay vì Inventory.")]
     [SerializeField] private bool useRelicGrid;
+
+    [Tooltip("Bật cho panel Stash: tự tìm Stash (kho chung tài khoản) của Player thay vì Inventory.")]
+    [SerializeField] private bool useStash;
 
     [Tooltip("Bỏ trống thì lấy Character_Equipment cùng object với Inventory (dùng cho Ctrl + chuột trái để mặc).")]
     [SerializeField] private Character_Equipment equipment;
@@ -128,7 +132,10 @@ public class Inventory_UI : MonoBehaviour
 
     private bool TryResolve()
     {
-        if (inventory == null) inventory = useRelicGrid ? (Grid_Item_Container)Relic_Grid.Active : FindFirstObjectByType<Inventory>();
+        if (inventory == null)
+            inventory = useStash ? (Grid_Item_Container)Stash.Active
+                : useRelicGrid ? (Grid_Item_Container)Relic_Grid.Active
+                : FindFirstObjectByType<Inventory>();
         if (inventory == null) return false;
 
         if (equipment == null) equipment = inventory.GetComponent<Character_Equipment>();
@@ -268,6 +275,13 @@ public class Inventory_UI : MonoBehaviour
 
         if (Craft_UI.CtrlHeld)
         {
+            // Ctrl + chuột trái: chuyển nhanh giữa Inventory và Stash (panel Stash đang mở). Ưu tiên trước mọi thao tác khác.
+            if (TryQuickMoveStash(cell, placement))
+            {
+                Item_Tooltip_UI.HideIfExists();
+                return;
+            }
+
             // Ctrl + chuột trái: chuyển nhanh relic giữa Inventory và Relic Grid (panel Relic đang mở).
             if (TryQuickMoveRelic(cell, placement))
             {
@@ -322,7 +336,31 @@ public class Inventory_UI : MonoBehaviour
             Relic_Grid grid = Relic_Grid.Active;
             target = grid != null && Relic_Grid_Panel_Open ? grid : null;
         }
-        if (target == null || !target.CanAdd(placement.Item, placement.Count)) return false;
+        return MoveTo(target, cell, placement);
+    }
+
+    // Đang ở Stash -> về Inventory; đang ở Inventory và panel Stash đang mở -> vào ô cố định (Stash đặc biệt) hoặc Stash thường.
+    private bool TryQuickMoveStash(Vector2Int cell, Grid_Placement placement)
+    {
+        Grid_Item_Container target = null;
+        bool stashOpen = Stash_Panel.IsShowing || (Special_Stash_UI.Instance != null && Special_Stash_UI.Instance.isActiveAndEnabled);
+        if (inventory is Stash) target = inventory.GetComponent<Inventory>();
+        else if (inventory is Inventory && stashOpen)
+        {
+            // Món có chỗ cố định trong Stash đặc biệt (Q6b) thì nhảy vào đúng ô đó.
+            if (Special_Stash_UI.TryDepositFromInventory(inventory, cell, placement)) return true;
+            target = Stash.Active;
+        }
+        if (target == null) return false;
+
+        MoveTo(target, cell, placement); // đích hết chỗ: vẫn coi là đã xử lý, không rơi xuống mặc trang bị
+        return true;
+    }
+
+    // Chuyển nguyên chồng/món ở ô cell sang kho target (phần không vừa thì trả về chỗ cũ).
+    private bool MoveTo(Grid_Item_Container target, Vector2Int cell, Grid_Placement placement)
+    {
+        if (target == null || !target.Accepts(placement.Item) || !target.CanAdd(placement.Item, placement.Count)) return false;
         if (!inventory.TryRemoveAt(cell, out Grid_Placement removed)) return false;
 
         int left = removed.Instance != null ? (target.AddInstance(removed.Instance) ? 0 : 1) : target.Add(removed.Item, removed.Count);

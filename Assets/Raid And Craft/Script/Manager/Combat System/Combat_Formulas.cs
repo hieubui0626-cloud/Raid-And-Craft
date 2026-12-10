@@ -12,7 +12,7 @@ using Random = UnityEngine.Random; // Fixes the ambiguity
 /// - Accuracy, Evade, Armor: điểm thường (không phải %).
 /// - Player_Stat kẹp giá trị cuối tối thiểu 0 nên hiện chưa có kháng âm (debuff giảm kháng).
 ///
-/// Thứ tự xử lý một đòn: (bên đánh) dựng đòn + roll chí mạng -> (bên nhận) né -> đỡ -> giảm sát thương từng loại -> trừ máu.
+/// Thứ tự xử lý một đòn: (bên đánh) dựng đòn + roll chí mạng -> (bên nhận) né -> roll đỡ -> giảm sát thương từng loại -> đỡ được thì giảm thêm % -> trừ máu.
 /// </summary>
 public static class Combat_Formulas
 {
@@ -29,6 +29,16 @@ public static class Combat_Formulas
 
     /// <summary>Trần tỉ lệ đỡ đòn.</summary>
     public const float MaxBlockChance = 0.75f;
+
+    /// <summary>Đỡ được đòn thì giảm sẵn phần trăm sát thương này (30%). Stat BlockDamageReduction cộng thêm vào.</summary>
+    public const float BaseBlockReduction = 0.30f;
+
+    /// <summary>Trần giảm sát thương khi đỡ đòn (gốc + stat).</summary>
+    public const float MaxBlockReduction = 0.75f;
+
+    /// <summary>Trần DamageTakenIncrease (Shock...) và DamageDealtReduction (Arcane...).</summary>
+    public const float MaxDamageTakenIncrease = 2f;
+    public const float MaxDamageDealtReduction = 0.9f;
 
     /// <summary>Trần kháng (Magic/Fire/Cold/Lightning/Chaos).</summary>
     public const float MaxResistance = 0.75f;
@@ -53,6 +63,26 @@ public static class Combat_Formulas
         if (total <= 0f) return MaxHitChance;
 
         return Mathf.Clamp(accuracy / total, MinHitChance, MaxHitChance);
+    }
+
+    /// <summary>Phần sát thương bị giảm khi đỡ đòn (0..MaxBlockReduction) = 30% gốc + BlockDamageReduction (%).</summary>
+    public static float BlockReduction(float bonusPercent)
+    {
+        return Mathf.Clamp(BaseBlockReduction + bonusPercent / 100f, 0f, MaxBlockReduction);
+    }
+
+    /// <summary>Hệ số sát thương bên nhận phải chịu thêm: 1 + DamageTakenIncrease (%), kẹp trần.</summary>
+    public static float TakenMultiplier(Character_Stats defender)
+    {
+        if (defender == null) return 1f;
+        return 1f + Mathf.Clamp(defender.GetValue(Player_Stat_Type.DamageTakenIncrease) / 100f, 0f, MaxDamageTakenIncrease);
+    }
+
+    /// <summary>Hệ số sát thương bên đánh gây ra: 1 - DamageDealtReduction (%), kẹp trần.</summary>
+    public static float DealtMultiplier(Character_Stats attacker)
+    {
+        if (attacker == null) return 1f;
+        return 1f - Mathf.Clamp(attacker.GetValue(Player_Stat_Type.DamageDealtReduction) / 100f, 0f, MaxDamageDealtReduction);
     }
 
     /// <summary>Tỉ lệ đỡ đòn (0..MaxBlockChance) từ chỉ số BlockChance (%).</summary>
@@ -452,21 +482,43 @@ public static class Combat_Formulas
         mitigatedBreakdown = default;
         if (defender == null || info.TotalRaw <= 0f) return Damage_Outcome.Ignored;
 
+        // Sát thương Ailment đã tính sẵn: không né/đỡ/giảm, chỉ nhân thêm sát thương nhận (Shock).
+        if (info.ignoreMitigation)
+        {
+            mitigatedBreakdown = info.Scaled(TakenMultiplier(defender));
+            finalDamage = mitigatedBreakdown.TotalRaw;
+            return Damage_Outcome.Hit;
+        }
+
         if (!info.cannotBeEvaded)
         {
             float hitChance = HitChance(info.accuracy, defender.GetValue(Player_Stat_Type.Evade));
             if (hitRoll >= hitChance) return Damage_Outcome.Evaded;
         }
 
+        bool blocked = false;
         if (!info.cannotBeBlocked)
         {
             float blockChance = BlockProbability(defender.GetValue(Player_Stat_Type.BlockChance));
-            if (blockRoll < blockChance) return Damage_Outcome.Blocked;
+            blocked = blockRoll < blockChance;
         }
 
         mitigatedBreakdown = MitigateByType(info, defender);
+
+        // Đỡ đòn: không chặn hết nữa mà giảm thêm một phần trăm trên MỌI loại sát thương (sau Armor/kháng).
+        if (blocked)
+        {
+            float keep = 1f - BlockReduction(defender.GetValue(Player_Stat_Type.BlockDamageReduction));
+            foreach (Damage_Type type in Damage_Info.AllTypes)
+                mitigatedBreakdown.Set(type, mitigatedBreakdown.Get(type) * keep);
+        }
+
+        // Shock của bên nhận (nhận thêm) và Arcane của bên đánh (gây ít đi).
+        float extra = TakenMultiplier(defender) * DealtMultiplier(info.source);
+        if (!Mathf.Approximately(extra, 1f)) mitigatedBreakdown = mitigatedBreakdown.Scaled(extra);
+
         finalDamage = mitigatedBreakdown.TotalRaw;
-        return Damage_Outcome.Hit;
+        return blocked ? Damage_Outcome.Blocked : Damage_Outcome.Hit;
     }
 
     /// <summary>

@@ -100,6 +100,9 @@ public class Player_Save_Data
     /// <summary>Id node Atlas đã mở (S7). Điểm Atlas tự tính lại, không lưu.</summary>
     public List<string> atlasUnlocked = new List<string>();
 
+    /// <summary>Cấp của từng node Atlas, cùng thứ tự với atlasUnlocked (Q5). Save cũ không có = mọi node cấp 1.</summary>
+    public List<int> atlasLevels = new List<int>();
+
     /// <summary>Trạng thái các Scene đã vào (quái đã hạ...) để Instance nhớ giữa các lần vào; reset theo quy chế Scene_Rules. Xem Scene_State_Store.</summary>
     public List<Scene_State_Entry> sceneStates = new List<Scene_State_Entry>();
 
@@ -268,4 +271,30 @@ public struct Circuit_Socket_Save
     public string nodeId;
     public int index;
     public string itemId;
+}
+
+/// <summary>
+/// Dữ liệu CHUNG cho cả tài khoản (file riêng "account.json", không thuộc slot nhân vật nào): hiện có Stash (Q6a).
+/// Xoá/tạo nhân vật không đụng tới file này.
+/// </summary>
+[Serializable]
+public class Account_Save_Data
+{
+    public const int CurrentVersion = 1;
+
+    public int version = CurrentVersion;
+    public long revision;
+    public string saveTimeUtc;
+
+    public Inventory_Save stash = new Inventory_Save();
+
+    /// <summary>Kho đặc biệt (Q6b): số lượng theo itemId, theo thứ tự gửi vào.</summary>
+    public List<Special_Stash_Save> special = new List<Special_Stash_Save>();
+}
+
+[Serializable]
+public class Special_Stash_Save
+{
+    public string itemId;
+    public int count;
 }

@@ -110,6 +110,7 @@ public class Player_Controller : MonoBehaviour
     {
         if (player == null) return; // Player đã bị huỷ (đổi Scene): không làm gì nữa
         if (stats != null && stats.IsDead) return;
+        if (caster != null && caster.IsControlled) return; // Freeze...: bỏ qua click di chuyển
 
         Input_Manager input = Input_Manager.Instance;
         if (input == null) return;

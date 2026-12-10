@@ -227,7 +227,7 @@ public class Skill_Bar_UI : MonoBehaviour
             result.Add(item);
         }
 
-        // Ô đã gán nhưng hết hàng vẫn cho chọn lại (đổi chỗ giữa các ô).
+        // Ô đã gán nhưng hết hàng vẫn cho chọn lại.
         for (int i = 0; i < Player_Quick_Use.SlotCount; i++)
         {
             Item_Data assigned = quickUse.GetSlot(i);

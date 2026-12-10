@@ -31,6 +31,12 @@ public class Combat_Info_UI : MonoBehaviour
     private static bool floatingTextEnabled = true;
     private static bool enemyHealthBarEnabled = true;
 
+    /// <summary>
+    /// Bật/tắt chữ tên Ailment (Bleed, Freeze...) nổi trên đầu nhân vật khi vừa bị gây.
+    /// Chỉnh bằng ô 'Show Ailment Names' trên component (đổi được cả khi đang Play), hoặc gọi từ code.
+    /// </summary>
+    public static bool AilmentTextEnabled = true;
+
     /// <summary>Bật/tắt số sát thương nổi và chữ Miss/Block.</summary>
     public static bool FloatingTextEnabled
     {
@@ -96,6 +102,10 @@ public class Combat_Info_UI : MonoBehaviour
     [SerializeField] private Color criticalColor = new Color(1f, 0.8f, 0.1f);
     [SerializeField] private Color missColor = new Color(0.75f, 0.75f, 0.75f);
     [SerializeField] private Color blockColor = new Color(0.45f, 0.75f, 1f);
+    [Tooltip("Số DoT / nổ Poison nhỏ hơn đòn thường. Màu lấy theo Ailment_Data.color của loại sát thương.")]
+    [SerializeField] private float ailmentDamageScale = 0.8f;
+    [Tooltip("Hiện tên Ailment (Bleed, Freeze...) khi vừa gây lên mục tiêu. Đồng bộ với Combat_Info_UI.AilmentTextEnabled.")]
+    [SerializeField] private bool showAilmentNames = true;
 
     [Header("Thanh máu Enemy")]
     [Tooltip("Kích thước thanh (pixel, theo độ phân giải 1080p).")]
@@ -139,12 +149,20 @@ public class Combat_Info_UI : MonoBehaviour
 
     private void Awake()
     {
+        AilmentTextEnabled = showAilmentNames;
         BuildCanvas();
+    }
+
+    // Tick/bỏ tick 'Show Ailment Names' trong Inspector khi đang Play thì áp ngay.
+    private void OnValidate()
+    {
+        if (Application.isPlaying) AilmentTextEnabled = showAilmentNames;
     }
 
     private void OnEnable()
     {
         Combat_Events.OnAnyAttackResolved += HandleAttackResolved;
+        Ailment_Controller.OnAnyAilmentApplied += HandleAilmentApplied;
         Character_Stats.OnAnySpawned += HandleCharacterSpawned;
         OnSettingsChanged += HandleSettingsChanged;
     }
@@ -152,6 +170,7 @@ public class Combat_Info_UI : MonoBehaviour
     private void OnDisable()
     {
         Combat_Events.OnAnyAttackResolved -= HandleAttackResolved;
+        Ailment_Controller.OnAnyAilmentApplied -= HandleAilmentApplied;
         Character_Stats.OnAnySpawned -= HandleCharacterSpawned;
         OnSettingsChanged -= HandleSettingsChanged;
     }
@@ -199,7 +218,11 @@ public class Combat_Info_UI : MonoBehaviour
         {
             case Damage_Outcome.Hit:
                 string amount = Mathf.RoundToInt(result.damageDealt).ToString();
-                if (result.isCritical)
+                if (result.mitigatedDamage.isDamageOverTime)
+                {
+                    if (result.damageDealt >= 0.5f) SpawnText(position, amount, AilmentColorOf(result.mitigatedDamage), ailmentDamageScale);
+                }
+                else if (result.isCritical)
                 {
                     SpawnText(position, amount + "!", criticalColor, criticalScale);
                 }
@@ -214,9 +237,33 @@ public class Combat_Info_UI : MonoBehaviour
                 break;
 
             case Damage_Outcome.Blocked:
-                SpawnText(position, "Block", blockColor, 1f);
+                // Đỡ đòn vẫn mất máu: hiện "Block <số>" (đỡ hết, ví dụ bị trần máu = 0, thì chỉ "Block").
+                int blockedAmount = Mathf.RoundToInt(result.damageDealt);
+                SpawnText(position, blockedAmount > 0 ? $"Block {blockedAmount}" : "Block", blockColor, 1f);
                 break;
         }
+    }
+
+    private void HandleAilmentApplied(Character_Stats target, Ailment_Data data)
+    {
+        if (!FloatingTextEnabled || !AilmentTextEnabled || target == null || data == null) return;
+        Vector3 position = target.transform.position + Vector3.up * (textSpawnHeight + 0.4f);
+        SpawnText(position, data.displayName, data.color, 0.85f);
+    }
+
+    // Màu số DoT: màu của Ailment có loại sát thương lớn nhất trong gói.
+    private static Color AilmentColorOf(Damage_Info info)
+    {
+        Damage_Type best = Damage_Type.Physic;
+        float max = -1f;
+        foreach (Damage_Type t in Damage_Info.AllTypes)
+        {
+            float v = info.Get(t);
+            if (v > max) { max = v; best = t; }
+        }
+        foreach (Ailment_Data d in Ailment_Database.All)
+            if (d.triggerDamage == best && d.kind != Ailment_Kind.StatDebuff && d.kind != Ailment_Kind.Control) return d.color;
+        return Color.white;
     }
 
     private void SpawnText(Vector3 worldPosition, string content, Color color, float scale)

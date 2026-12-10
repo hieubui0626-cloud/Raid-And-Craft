@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.InputSystem.UI;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
@@ -9,14 +10,13 @@ using UnityEngine.UI;
 /// <summary>
 /// Màn chọn / tạo nhân vật (Scene riêng, nằm giữa Main Menu và game). Mỗi nhân vật là một slot save (Save_Manager: slot_0, slot_1...).
 /// - Ô trống "+": tạo nhân vật mới (nhập tên) rồi vào New Character Scene (Scene base đầu tiên). Nhân vật mới bắt đầu từ Player prefab có sẵn trong Scene đó.
-/// - Ô có nhân vật: bấm để chọn, nút Play (Continue) nạp đúng Scene base đã lưu của nhân vật đó. X (bấm hai lần) xoá nhân vật.
+/// - Ô có nhân vật: bấm để chọn, nút Play (Continue) nạp đúng Scene base đã lưu của nhân vật đó. X mở bảng xác nhận xoá (Delete / Cancel, Esc = Cancel).
 /// - Nút Back về Main Menu (tên Scene lấy từ Save_Manager).
 /// Giao diện: không gán gì thì tự dựng. Có giao diện tự vẽ thì gắn Character_Slot_View lên từng ô, kéo vào Slot Views, và kéo Play/Back/Create Panel... vào các ô bên dưới.
 /// Scene này cần Save_Manager (nếu Scene bắt đầu của game là Main Menu thì Save_Manager đã sống từ đó; để chạy thử riêng Scene này, đặt thêm một Save_Manager).
 /// </summary>
 public class Character_Select_Menu : MonoBehaviour
 {
-    private const float ConfirmSeconds = 4f;
     private const int MaxNameLength = 16;
 
     [Header("Scene")]
@@ -48,13 +48,20 @@ public class Character_Select_Menu : MonoBehaviour
     [SerializeField] private Button createConfirmButton;
     [SerializeField] private Button createCancelButton;
 
+    [Header("Bảng xác nhận xoá (tuỳ chọn: để trống thì tự dựng)")]
+    [Tooltip("Bảng bật khi bấm X trên thẻ nhân vật. Nên phủ toàn màn hình (nền tối chặn click phía sau).")]
+    [SerializeField] private GameObject deletePanel;
+    [Tooltip("Dòng hỏi xác nhận, ví dụ: Delete character 'Abc' (Lv 12)?")]
+    [SerializeField] private TextMeshProUGUI deleteMessageText;
+    [SerializeField] private Button deleteConfirmButton;
+    [SerializeField] private Button deleteCancelButton;
+
     [Tooltip("Chỗ hiện thông báo (xác nhận xoá, tên trống...). Trống thì chỉ in Console.")]
     [SerializeField] private TextMeshProUGUI statusText;
 
     private int selected = -1;
     private int creatingIndex = -1;
-    private int deleteArmedIndex = -1;
-    private float deleteArmedUntil;
+    private int pendingDeleteIndex = -1;
     private bool loading;
     private Save_Manager.Character_Summary[] summaries;
 
@@ -72,6 +79,11 @@ public class Character_Select_Menu : MonoBehaviour
         if (createCancelButton != null) createCancelButton.onClick.AddListener(CloseCreatePanel);
         if (createPanel != null) createPanel.SetActive(false);
 
+        if (deletePanel == null) BuildDeletePanel();
+        if (deleteConfirmButton != null) deleteConfirmButton.onClick.AddListener(OnDeleteConfirm);
+        if (deleteCancelButton != null) deleteCancelButton.onClick.AddListener(CloseDeletePanel);
+        deletePanel.SetActive(false);
+
         for (int i = 0; i < slotViews.Count; i++) slotViews[i].Setup(i, OnSelect, OnCreate, OnDelete);
     }
 
@@ -88,11 +100,12 @@ public class Character_Select_Menu : MonoBehaviour
 
     private void Update()
     {
-        if (deleteArmedIndex >= 0 && Time.unscaledTime > deleteArmedUntil)
-        {
-            deleteArmedIndex = -1;
-            SetStatus(string.Empty);
-        }
+        Keyboard keyboard = Keyboard.current;
+        if (keyboard == null || !keyboard.escapeKey.wasPressedThisFrame) return;
+
+        // Esc đóng bảng đang mở (ưu tiên bảng xoá).
+        if (pendingDeleteIndex >= 0) CloseDeletePanel();
+        else if (createPanel != null && createPanel.activeSelf) CloseCreatePanel();
     }
 
     // ------------------------------------------------------------------
@@ -191,20 +204,35 @@ public class Character_Select_Menu : MonoBehaviour
     {
         if (loading || index < 0 || index >= summaries.Length || !summaries[index].exists) return;
 
-        // Bấm hai lần trong ConfirmSeconds mới xoá (tránh mất nhân vật vì bấm nhầm).
-        if (deleteArmedIndex != index || Time.unscaledTime > deleteArmedUntil)
+        pendingDeleteIndex = index;
+        Save_Manager.Character_Summary c = summaries[index];
+        string cls = string.IsNullOrEmpty(c.className) ? string.Empty : $" {c.className}";
+        if (deleteMessageText != null)
         {
-            deleteArmedIndex = index;
-            deleteArmedUntil = Time.unscaledTime + ConfirmSeconds;
-            SetStatus($"Press X again to DELETE character '{summaries[index].name}'.");
-            return;
+            deleteMessageText.richText = true; // cần cho <b>/<color> (text tự dựng tắt rich text mặc định)
+            deleteMessageText.text = $"Delete character <b>'{c.name}'</b> (Lv {c.level}{cls})?\n<color=#FF7070>This cannot be undone.</color>";
         }
+        deletePanel.SetActive(true);
+        deletePanel.transform.SetAsLastSibling();
+        if (deleteCancelButton != null && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(deleteCancelButton.gameObject);
+    }
 
-        deleteArmedIndex = -1;
+    private void OnDeleteConfirm()
+    {
+        int index = pendingDeleteIndex;
+        CloseDeletePanel();
+        if (loading || index < 0 || index >= summaries.Length || !summaries[index].exists || Save_Manager.Instance == null) return;
+
         Save_Manager.Instance.DeleteCharacter(index);
         if (selected == index) selected = -1;
         SetStatus(string.Empty);
         Refresh();
+    }
+
+    private void CloseDeletePanel()
+    {
+        pendingDeleteIndex = -1;
+        if (deletePanel != null) deletePanel.SetActive(false);
     }
 
     private void OnPlay()
@@ -468,6 +496,57 @@ public class Character_Select_Menu : MonoBehaviour
         nameInput = BuildInputField(boxRect);
         createConfirmButton = AddButton(boxRect, "Create", 50f);
         createCancelButton = AddButton(boxRect, "Cancel", 44f);
+    }
+
+    // Bảng xác nhận xoá tự dựng: nền tối phủ màn hình (chặn click phía sau) + hộp ở giữa.
+    private void BuildDeletePanel()
+    {
+        Transform parent = FindRootCanvas();
+
+        deletePanel = new GameObject("Delete_Confirm_Panel", typeof(RectTransform), typeof(Image));
+        deletePanel.transform.SetParent(parent, false);
+        UI_Builder.Stretch((RectTransform)deletePanel.transform);
+        deletePanel.GetComponent<Image>().color = new Color(0f, 0f, 0f, 0.7f);
+
+        var box = new GameObject("Box", typeof(RectTransform), typeof(Image), typeof(VerticalLayoutGroup), typeof(ContentSizeFitter));
+        box.transform.SetParent(deletePanel.transform, false);
+        var boxRect = (RectTransform)box.transform;
+        boxRect.anchorMin = boxRect.anchorMax = boxRect.pivot = new Vector2(0.5f, 0.5f);
+        boxRect.sizeDelta = new Vector2(520f, 0f);
+        box.GetComponent<Image>().color = new Color(0.05f, 0.06f, 0.09f, 1f);
+        var layout = box.GetComponent<VerticalLayoutGroup>();
+        layout.padding = new RectOffset(24, 24, 20, 20);
+        layout.spacing = 12f;
+        layout.childControlWidth = true;
+        layout.childControlHeight = true;
+        layout.childForceExpandWidth = true;
+        layout.childForceExpandHeight = false;
+        box.GetComponent<ContentSizeFitter>().verticalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        TextMeshProUGUI title = UI_Builder.CreateText("Title", boxRect, 30f, TextAlignmentOptions.Center);
+        title.text = "Delete Character";
+        title.fontStyle = FontStyles.Bold;
+        title.gameObject.AddComponent<LayoutElement>().preferredHeight = 44f;
+
+        deleteMessageText = UI_Builder.CreateText("Message", boxRect, 22f, TextAlignmentOptions.Center);
+        deleteMessageText.textWrappingMode = TextWrappingModes.Normal;
+        deleteMessageText.gameObject.AddComponent<LayoutElement>().preferredHeight = 70f;
+
+        deleteConfirmButton = AddButton(boxRect, "Delete", 50f);
+        deleteConfirmButton.GetComponent<Image>().color = new Color(0.6f, 0.15f, 0.15f, 1f);
+        deleteCancelButton = AddButton(boxRect, "Cancel", 44f);
+    }
+
+    // Canvas để đặt bảng tự dựng: canvas gốc của giao diện có sẵn, không có thì tạo canvas riêng (vẽ trên cùng).
+    private Transform FindRootCanvas()
+    {
+        Component probe = slotPanel != null ? slotPanel
+            : slotViews.Count > 0 && slotViews[0] != null ? slotViews[0]
+            : playButton != null ? playButton : null;
+        Canvas canvas = probe != null ? probe.GetComponentInParent<Canvas>() : null;
+        if (canvas != null) return canvas.rootCanvas.transform;
+
+        return UI_Builder.CreateOverlayCanvas("Character_Delete_Canvas", transform, 20, true, true).transform;
     }
 
     private static TMP_InputField BuildInputField(RectTransform parent)

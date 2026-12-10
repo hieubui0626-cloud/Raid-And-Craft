@@ -68,8 +68,28 @@ public class Skill_Caster : MonoBehaviour
 
     public bool IsBusy => State != Skill_State.Idle;
 
-    /// <summary>Những gì đang bị khoá theo giai đoạn hiện tại của skill hiện tại.</summary>
-    public Skill_Lock CurrentLock
+    // Khoá do bên ngoài áp (Freeze của Ailment_Controller...), cộng thêm vào khoá của skill.
+    private Skill_Lock externalLock;
+
+    /// <summary>Đang bị khống chế (Freeze...): không đi, không xoay, không cast.</summary>
+    public bool IsControlled => externalLock != Skill_Lock.None;
+
+    /// <summary>
+    /// Đặt khoá từ bên ngoài (None = gỡ). Khoá có Casting thì skill đang chạy bị NGẮT BẮT BUỘC (kể cả Channeling).
+    /// </summary>
+    public void SetExternalLock(Skill_Lock locks)
+    {
+        if (externalLock == locks) return;
+        externalLock = locks;
+
+        if ((locks & Skill_Lock.Casting) != 0 && session != null) Interrupt(); // Interrupt tự gọi ApplyLocks qua SetState
+        else ApplyLocks();
+    }
+
+    /// <summary>Những gì đang bị khoá: theo giai đoạn của skill hiện tại + khoá bên ngoài (Freeze...).</summary>
+    public Skill_Lock CurrentLock => SkillLock | externalLock;
+
+    private Skill_Lock SkillLock
     {
         get
         {

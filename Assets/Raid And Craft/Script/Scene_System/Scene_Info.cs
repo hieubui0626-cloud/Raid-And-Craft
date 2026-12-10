@@ -134,6 +134,17 @@ public class Scene_Info : MonoBehaviour
         return removed;
     }
 
+    /// <summary>Như SetModifiers nhưng mỗi phần tử mang hệ số riêng (Atlas: giá trị theo cấp node).</summary>
+    public void SetModifiers(IEnumerable<KeyValuePair<Scene_Rule_Modifier, float>> list, Scene_Modifier_Source source)
+    {
+        EnsureModifiers();
+        entries.RemoveAll(e => e.Source == source);
+        if (list != null)
+            foreach (KeyValuePair<Scene_Rule_Modifier, float> p in list)
+                if (p.Key != null && p.Value > 0f) AddStackInternal(p.Key, source, p.Value);
+        Changed();
+    }
+
     /// <summary>Thay toàn bộ modifier của MỘT nguồn bằng danh sách mới (mỗi phần tử 1 stack hệ số 1; lặp lại = nhiều stack).</summary>
     public void SetModifiers(IEnumerable<Scene_Rule_Modifier> list, Scene_Modifier_Source source)
     {
