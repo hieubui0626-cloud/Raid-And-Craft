@@ -63,4 +63,29 @@ public enum Player_Stat_Type
     MagicConvertToChaos = 46,
     MagicExtraAsChaos = 47,
 
+    // Ailment (Q4): % cơ hội gây / % tăng thời gian / % tăng hiệu lực, mỗi loại một bộ. Xem Ailment_Stats.
+    BleedChance = 49,
+    BurnChance = 50,
+    PoisonChance = 51,
+    ChillChance = 52,
+    FreezeChance = 53,
+    ShockChance = 54,
+    ArcaneChance = 55,
+    BleedDuration = 56,
+    BurnDuration = 57,
+    PoisonDuration = 58,
+    ChillDuration = 59,
+    FreezeDuration = 60,
+    ShockDuration = 61,
+    ArcaneDuration = 62,
+    BleedEffect = 63,
+    BurnEffect = 64,
+    PoisonEffect = 65,
+    ChillEffect = 66,
+    FreezeEffect = 67,
+    ShockEffect = 68,
+    ArcaneEffect = 69,
+    DamageTakenIncrease = 70,   // % sát thương nhận thêm (Shock)
+    DamageDealtReduction = 71,  // % sát thương gây ra bị giảm (Arcane)
+
 }

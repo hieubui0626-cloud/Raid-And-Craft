@@ -46,6 +46,12 @@ public struct Damage_Info
     /// </summary>
     public bool isTriggered;
 
+    /// <summary>
+    /// Sát thương đã tính sẵn (DoT / nổ Poison của Ailment): bỏ qua né, đỡ, Armor và kháng.
+    /// Chỉ còn áp DamageTakenIncrease (Shock) của bên nhận.
+    /// </summary>
+    public bool ignoreMitigation;
+
     public float Get(Damage_Type type)
     {
         switch (type)

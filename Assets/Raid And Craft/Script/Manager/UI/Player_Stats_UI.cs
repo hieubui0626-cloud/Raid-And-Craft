@@ -376,6 +376,10 @@ public class Player_Stats_UI : MonoBehaviour
 
     private string BuildLine(Player_Stat stat)
     {
+        // Stat Ailment (Chance / Duration / Effect, Damage Taken/Dealt): dạng %.
+        if (Ailment_Stats.IsAilmentStat(stat.Type))
+            return $"  {SplitCamelCase(stat.Type.ToString())}: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+
         switch (stat.Type)
         {
 

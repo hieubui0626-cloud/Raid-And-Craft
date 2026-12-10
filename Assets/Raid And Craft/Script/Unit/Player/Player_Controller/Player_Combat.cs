@@ -104,6 +104,7 @@ public class Player_Combat : MonoBehaviour
     // Quay mặt ngay cả khi đang chờ hồi chiêu, để Player luôn nhìn theo con trỏ lúc giữ chuột phải.
     private void FaceTowards(Vector3 aimPoint)
     {
+        if (caster != null && caster.IsControlled) return; // Freeze...: không quay
         Vector3 direction = aimPoint - transform.position;
         direction.y = 0f;
         if (direction.sqrMagnitude < 0.0001f) return;
