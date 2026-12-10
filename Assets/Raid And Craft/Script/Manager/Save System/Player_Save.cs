@@ -38,6 +38,13 @@ public class Player_Save : MonoBehaviour
         if (stats == null) stats = GetComponent<Character_Stats>();
         agent = GetComponent<NavMeshAgent>();
 
+        // Stash chung tài khoản (Q6a): PlayerPrefab chưa gắn thì tự thêm với kích thước mặc định.
+        if (GetComponent<Stash>() == null)
+        {
+            Stash stash = gameObject.AddComponent<Stash>();
+            stash.TryResize(Stash.DefaultColumns, Stash.DefaultRows);
+        }
+
         if (stats == null) Debug.LogError($"[{nameof(Player_Save)}] Thiếu Character_Stats.", this);
     }
 
@@ -435,6 +442,35 @@ public class Player_Save : MonoBehaviour
         }
 
         return ok;
+    }
+
+    // ------------------------------------------------------------------
+    // TÀI KHOẢN (Stash chung, file account.json)
+    // ------------------------------------------------------------------
+
+    /// <summary>Chụp Stash vào data. False nếu Player không có Stash (Save_Manager khi đó không ghi file để khỏi xoá Stash cũ).</summary>
+    public bool CaptureAccount(Account_Save_Data data)
+    {
+        Stash stash = GetComponent<Stash>();
+        if (stash == null || data == null) return false;
+
+        CaptureContainer(data.stash, stash);
+        return true;
+    }
+
+    /// <summary>Nạp Stash từ data. False nếu thiếu Item_Database / Influ_Database hoặc lỗi (Save_Manager khi đó không ghi đè file).</summary>
+    public bool ApplyAccount(Account_Save_Data data)
+    {
+        Stash stash = GetComponent<Stash>();
+        if (stash == null || data == null) return false;
+
+        if (itemDatabase == null || influDatabase == null)
+        {
+            Debug.LogError($"[{nameof(Player_Save)}] Thiếu Item_Database / Influ_Database nên không nạp được Stash.", this);
+            return false;
+        }
+
+        return Section("Stash", () => RestoreInventory(stash, data.stash ?? new Inventory_Save()));
     }
 
     // Chạy một phần của việc nạp; lỗi một phần thì log rõ và các phần sau vẫn chạy. Trả về false nếu có ngoại lệ.

@@ -272,3 +272,19 @@ public struct Circuit_Socket_Save
     public int index;
     public string itemId;
 }
+
+/// <summary>
+/// Dữ liệu CHUNG cho cả tài khoản (file riêng "account.json", không thuộc slot nhân vật nào): hiện có Stash (Q6a).
+/// Xoá/tạo nhân vật không đụng tới file này.
+/// </summary>
+[Serializable]
+public class Account_Save_Data
+{
+    public const int CurrentVersion = 1;
+
+    public int version = CurrentVersion;
+    public long revision;
+    public string saveTimeUtc;
+
+    public Inventory_Save stash = new Inventory_Save();
+}
