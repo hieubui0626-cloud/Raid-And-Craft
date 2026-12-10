@@ -10,7 +10,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{A726D6D5-C288-D0AA-4BAE-C45FB076D3F4}</ProjectGuid>
+    <ProjectGuid>{85AA8DF3-F57E-C706-EC9B-2EAC6DCB5FB4}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <AssemblyName>Assembly-CSharp</AssemblyName>
@@ -59,63 +59,53 @@
     <Analyzer Include="D:\Unity\6000.1.17f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="D:\Unity\6000.1.17f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="D:\Unity\6000.1.17f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
-    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype\Library\PackageCache\com.unity.dt.app-ui@3bbd9e4c5c92\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
-    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype\Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\SourceGenerator\SourceGenerators.dll" />
+    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype_git\Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\SourceGenerator\SourceGenerators.dll" />
+    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype_git\Library\PackageCache\com.unity.dt.app-ui@3bbd9e4c5c92\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Travel_Gate.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Picker_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Local_Save_Provider.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Rule_Values.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Projectile.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Rune_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Heal_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Rules.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit_Debug.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Combat_Formulas.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Unit_Manager\Character_Stats.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Scene_Modifier_HUD.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Material_Item_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Circuit_Item_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equippable_Item_Data.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Status\Status_Effect_Controller.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier_Type.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Manager.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Spell_Stone_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_Feature_Panel.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Setting\Enemy_Family_Database.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Database.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_Tooltip_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Instance.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Pointer_Relay.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Targeting.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\IItem_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Node_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_Craft\Item_Craft_And_Forge.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Item_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Shop.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\IWorld_Interactable.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Coin_Display_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Armor_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Animation_Type.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Timing.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\World_Item.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Level_Config.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Combat_Events.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Usage.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Animation\Skill_Animation_Driver.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\ISave_Provider.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Delivery.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Preview.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Condition.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Quick_Use.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Table.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Exit_Gate.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Wallet.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Info.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Atlas_Node_View.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Service.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Inputs.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Animation_Config.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Recipe.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Inventory.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Type.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Context.cs" />
@@ -125,71 +115,208 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Stat_Modifier_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Button.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_UI_Metrics.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Result.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Caster.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Loot_System\Boss_First_Kill_Store.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Rank.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Debug_Tester.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Combat_Info_UI.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Action.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Experience.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Roll_Rules.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Panel_Hotkey_Toggle.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Forge_Operation.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Relic_Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Restore_Effect.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit_Layout.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Combat.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Loot_System\Loot_Table.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ChatController.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Effect_Consumable_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equipment_Slot.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Stat_Influ_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_Drag_Controller.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Character_Level.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Atlas_Layout.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
-    <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Jewelry_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Unit_Manager\Equipment_Validator.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\IDamageable.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Bar_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Codec.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Stat_Modifier_Entry.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer_Map.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Restore_Potion_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Character_Influ_Handler.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Lock.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Consumable_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Craft.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_Node_View.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Recover.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Unit_Manager\Character_Equipment.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Inventory_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Builder.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Player_Save.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Circuit_Points.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Grid_Item_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Manager.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Skill_Rune_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Buff_Slot_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Conditions\Influ_Condition_Health_Below.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Recipe_Database.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_State.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\ISkill_Weapon_Source.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Stat_Buff_Effect.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Basic_Scene_Rule_Modifier.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Control_System\Panel_Hotkey.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Shop_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Blade_Storm_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_State_Store.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Grid.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextConsoleSimulator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Database.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Skill_Slots.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Farming_HUD.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Effect_Influ_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Spawn_Point.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Control_System\Input_Manager.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Slot_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Scene_Spawn_Point.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Line.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equip_Requirement\Equip_Requirement_Checker.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Controller.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Weapon_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Enemy\Enemy_AI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Buff_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Picker_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Local_Save_Provider.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Rune_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Heal_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Run_Loot_Bag.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Leech.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Material_Family.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Rule.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equippable_Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Circuit_Item_Data.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Status\Status_Effect_Controller.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Arc_Lightning_Chain_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Balance_Config.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Heal_Over_Time_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Relic_Run_Carrier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Enemy\Boss_Signature.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Instance.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Info.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Spawn\Encounter_Profile.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Player_Death_Respawn.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Debug\Enemy_Debug_Spawner.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Relic_Grid.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Targeting.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Locked_Travel_Condition.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Player_Spawner.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\IItem_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Shop.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Main_Menu.cs" />
+    <Compile Include="Assets\Package\WaterWorks\Scripts\Water_Settings.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\World_Map_Layout.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Pan_Zoom.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Timing.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Level_Config.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Gate.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Cooldown_Tracker.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Setting\Enemy_Family.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Animation\Skill_Animation_Driver.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\ISave_Provider.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Delivery.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Plan.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Preview.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Setting\Enemy_Pool.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Catalog.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Scene_Modifier_Text.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Character_Select_Menu.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Player_Atlas.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Event_Context.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Draggable_Panel.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Cast_Skill.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Add_Stats.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Magic_Circuit_Node_View.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Result.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Caster.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Travel_Condition.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Tier_Rules.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Feature.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Panel_Hotkey_Toggle.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Type_Picker_Attribute.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Combat.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Buff_Bar_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Scene_Level.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Magic_Circuit_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Npc_Interaction_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Scene_Transition.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Player_Map_Progress.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Buff_Tracker.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
+    <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Bar_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer_Map.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Restore_Potion_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Spawn\Scene_Spawn_Director.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Craft_UI.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Loot_System\Enemy_Reward.cs" />
+    <Compile Include="Assets\Package\WaterWorks\Scripts\Water_Volume.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Modifier_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Builder.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Stat_Influ_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Rule_Modifier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Atlas_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Trigger_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equip_Requirement\Equip_Tier_Requirement_Table.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Circuit_Points.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Family_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Grid_Item_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Talk.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Active_Scene_Modifier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_State.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Travel_Point_Base.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\ISkill_Weapon_Source.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Blade_Storm_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Filter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Boss_Health_Bar_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Effect.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Category.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Slot_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Controller.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Weapon_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Attack_Source_Resolver.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equip_Requirement\Equip_Requirement.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Boss_Objective.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Character_Slot_View.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Pause_Menu.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Equipment_Slot_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Enemy\Enemy_AI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Player_Stats_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Hover_Target.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Blueprint_Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Modifier_Source.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -203,7 +330,9 @@
     <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Anton OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\Package\WaterWorks\Shaders\Volumetric_Water.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets\Package\WaterWorks\Shaders\WaterSSR.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
@@ -215,6 +344,8 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets\Package\WaterWorks\DOCUMENTATION.txt" />
+    <None Include="Assets\Package\WaterWorks\Shaders\Water_Volume.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
@@ -1217,293 +1348,389 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="Unity.InputSystem.ForUI.csproj">
-      <Project>{EF33767D-3AAF-0775-AFC5-563D00B58494}</Project>
-      <Name>Unity.InputSystem.ForUI</Name>
-    </ProjectReference>
-    <ProjectReference Include="UnityEditor.UI.csproj">
-      <Project>{87F0F149-FD8A-6179-356F-731A23B07F2E}</Project>
-      <Name>UnityEditor.UI</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Searcher.Editor.csproj">
-      <Project>{0EE1BCB7-BAE8-FD70-596E-9E31FD1924C4}</Project>
-      <Name>Unity.Searcher.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Rider.Editor.csproj">
-      <Project>{ABDA63BF-9A16-CD92-2A0C-AED01B8742F8}</Project>
-      <Name>Unity.Rider.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Navigation.Editor.csproj">
-      <Project>{B5633C3A-D3A7-8A88-4045-ACB5D27D6D89}</Project>
-      <Name>Unity.AppUI.Navigation.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.csproj">
-      <Project>{764FBB1E-28C1-7633-E646-B34484560D8E}</Project>
+      <Project>{FCBA106C-43B1-7A51-3CAF-13C6648A38F0}</Project>
       <Name>Unity.AI.Navigation</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AI.Assistant.Integrations.Profiler.Editor.csproj">
-      <Project>{450AA8B4-6AF8-FF2D-7B84-1D530E2668A6}</Project>
+      <Project>{21E88A3C-F854-EB63-8369-1411438762A5}</Project>
       <Name>Unity.AI.Assistant.Integrations.Profiler.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="HFDownloader.csproj">
-      <Project>{5B4144B1-FFCF-DFFD-8E68-2696AC03E452}</Project>
-      <Name>HFDownloader</Name>
+    <ProjectReference Include="Unity.AppUI.Navigation.Editor.csproj">
+      <Project>{F222E389-4533-FF52-9E50-C0BAC77AAE44}</Project>
+      <Name>Unity.AppUI.Navigation.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="PsdPlugin.csproj">
+      <Project>{7DDB1057-FBFB-DCBC-1625-F696AD49F661}</Project>
+      <Name>PsdPlugin</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.2D.Common.Path.Editor.csproj">
+      <Project>{D9006CE4-9B5B-2313-3527-8F90E7B68D8E}</Project>
+      <Name>Unity.2D.Common.Path.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.csproj">
-      <Project>{67948363-FB69-8AE2-F149-706FE055B01A}</Project>
+      <Project>{071ED63F-E5D1-96E6-1456-7F99EF3F5EB7}</Project>
       <Name>Unity.InferenceEngine</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj">
-      <Project>{30C58E07-4022-5361-FA8F-D68C1E075B14}</Project>
-      <Name>Unity.RenderPipeline.Universal.ShaderLibrary</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Universal.Shaders.csproj">
-      <Project>{A5DB25B9-543C-CFC5-0200-A2793B90ED10}</Project>
-      <Name>Unity.RenderPipelines.Universal.Shaders</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.InferenceEngine.iOSBLAS.csproj">
-      <Project>{A1346A6C-55E3-CC11-4130-DA159694EC2D}</Project>
-      <Name>Unity.InferenceEngine.iOSBLAS</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Timeline.Editor.csproj">
-      <Project>{407C09B4-61EE-4C83-0FBE-FF13558CD5D5}</Project>
-      <Name>Unity.Timeline.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Timeline.csproj">
-      <Project>{D840523A-00EC-1B01-C946-9D4DE46BFC4D}</Project>
-      <Name>Unity.Timeline</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.Shared.csproj">
-      <Project>{3DF56CEE-4F38-D669-833D-0B4CBAC59994}</Project>
-      <Name>Unity.RenderPipelines.Core.Editor.Shared</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.csproj">
-      <Project>{B5DCA64D-8275-3C64-E56F-1F6E091D62F4}</Project>
-      <Name>Unity.RenderPipelines.Core.Runtime.Shared</Name>
-    </ProjectReference>
-    <ProjectReference Include="UnityEngine.UI.csproj">
-      <Project>{E07E4702-4628-55CA-AC71-8B023DE59730}</Project>
-      <Name>UnityEngine.UI</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.ShaderGraph.Editor.csproj">
-      <Project>{CE26AA35-FF6C-B645-C951-8BC9E5A1E26C}</Project>
+      <Project>{20F69670-0A6F-E791-C726-CD1AB0E67155}</Project>
       <Name>Unity.ShaderGraph.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Timeline.csproj">
+      <Project>{E18447DB-5CC6-D246-A350-256808CD5F6F}</Project>
+      <Name>Unity.Timeline</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.csproj">
-      <Project>{0570B462-ED3F-D05D-6083-E00A00814CE9}</Project>
+      <Project>{6D8605F1-1E95-59A9-B571-AFCEB7289F77}</Project>
       <Name>Unity.RenderPipelines.Core.ShaderLibrary</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.PlasticSCM.Editor.csproj">
-      <Project>{75878097-AE70-27C8-02E8-0DF27031DE47}</Project>
+      <Project>{4EB969F9-519E-8EE0-D9D9-53ACA30FED66}</Project>
       <Name>Unity.PlasticSCM.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Multiplayer.Center.Editor.csproj">
-      <Project>{39F206B0-8575-C8FF-BD21-643710C24860}</Project>
+      <Project>{626495C8-4990-8E96-935B-58FE4B430521}</Project>
       <Name>Unity.Multiplayer.Center.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Mathematics.Editor.csproj">
-      <Project>{E006F271-606F-98C1-EC2E-8BD1F85B4700}</Project>
-      <Name>Unity.Mathematics.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.GPUDriven.Runtime.csproj">
-      <Project>{BB3F537F-43A4-BF78-B077-A6BC41D145EC}</Project>
+      <Project>{86CDC26B-F6AA-D37F-AC9A-101E1BC0E9A4}</Project>
       <Name>Unity.RenderPipelines.GPUDriven.Runtime</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InferenceEngine.Editor.csproj">
-      <Project>{E8397138-AC2E-D6F7-8266-B7E70BD48E2B}</Project>
-      <Name>Unity.InferenceEngine.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Redux.csproj">
-      <Project>{F5C1B079-8C7B-550B-5D96-EB83AB535A87}</Project>
-      <Name>Unity.AppUI.Redux</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.PlasticSCM.Editor.Assistant.csproj">
-      <Project>{B93D1816-8C3C-BED4-D24C-9A895A022552}</Project>
-      <Name>Unity.PlasticSCM.Editor.Assistant</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Tracing.csproj">
-      <Project>{4A740F71-E843-F11D-6B77-DDE91F60F4E5}</Project>
-      <Name>Unity.AI.Tracing</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Assistant.Runtime.csproj">
-      <Project>{8B9F3ED7-30A1-99C6-EC91-2B463C9BD0BF}</Project>
-      <Name>Unity.AI.Assistant.Runtime</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Collections.csproj">
-      <Project>{4D8BC3AF-B095-5893-D9EC-FE3960390EC0}</Project>
-      <Name>Unity.Collections</Name>
+    <ProjectReference Include="Unity.Bindings.OpenImageIO.Editor.csproj">
+      <Project>{84D43FDA-83C1-71FA-0682-9C3DDB602ECB}</Project>
+      <Name>Unity.Bindings.OpenImageIO.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="PPv2URPConverters.csproj">
-      <Project>{F7A7849F-6953-5DAA-47C4-BECEFCE12866}</Project>
+      <Project>{B40187CE-2AD9-5B18-9B24-5F2B17EDFB79}</Project>
       <Name>PPv2URPConverters</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.Base.csproj">
+      <Project>{4AE43597-8663-358A-5194-044800F6F7F1}</Project>
+      <Name>Unity.Recorder.Base</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.AI.Assistant.Annotations.Editor.csproj">
-      <Project>{018D5674-6A7E-E629-F0B4-07B295B0447C}</Project>
+      <Project>{D7D77790-B9FF-0F4B-459F-CAE48D922076}</Project>
       <Name>Unity.AI.Assistant.Annotations.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Rendering.LightTransport.Editor.csproj">
-      <Project>{D3E8CB77-A69B-2B12-EA10-D2124529D618}</Project>
-      <Name>Unity.Rendering.LightTransport.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.MCP.Editor.csproj">
-      <Project>{B1BF1D65-C101-72DC-7B1D-3769A813935A}</Project>
-      <Name>Unity.AI.MCP.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Assistant.Bridge.Editor.csproj">
-      <Project>{EEE1853E-D397-AABA-E6F3-4A71C35961AF}</Project>
-      <Name>Unity.AI.Assistant.Bridge.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Core.csproj">
-      <Project>{BC911683-624E-7326-792D-FDBE699284BD}</Project>
+      <Project>{90EF69A4-8E33-93BD-EA55-F4F15D92F593}</Project>
       <Name>Unity.VisualScripting.Core</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.InternalAPIEngineBridge.001.csproj">
+      <Project>{3BE1B4AA-CD63-FD52-93BC-62EAACD14D7F}</Project>
+      <Name>Unity.InternalAPIEngineBridge.001</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.2D.Tilemap.Editor.csproj">
+      <Project>{893B092C-57B5-1D2C-3D4C-F0BA64C10D65}</Project>
+      <Name>Unity.2D.Tilemap.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Config.Runtime.csproj">
-      <Project>{02091E39-468F-350A-FD24-FC19ACFFE75F}</Project>
+      <Project>{717F3626-25FA-C3C3-8266-2E7463360D4D}</Project>
       <Name>Unity.RenderPipelines.Universal.Config.Runtime</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Editor.csproj">
-      <Project>{408C6A62-D4C3-43C2-B28D-4FF17AEDB9C8}</Project>
+      <Project>{66B49BA4-4B2A-F2A7-FD88-9CC5B71D5F44}</Project>
       <Name>Unity.RenderPipelines.Universal.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.csproj">
-      <Project>{B99C94D7-F04D-8D23-D6A8-05BEF31FAC90}</Project>
-      <Name>Unity.AppUI</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Assistant.API.Editor.csproj">
-      <Project>{34433803-E954-5663-1668-E5CB92C01655}</Project>
-      <Name>Unity.AI.Assistant.API.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.AI.Assistant.Tools.Editor.csproj">
-      <Project>{183A50AE-59B8-3314-DBE7-B0DDEAFCCA06}</Project>
+      <Project>{569C717C-7DD1-A819-43CC-D5B957A1B579}</Project>
       <Name>Unity.AI.Assistant.Tools.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.Collections.Editor.csproj">
-      <Project>{D85F757C-B189-6595-7624-782CFB4EBB29}</Project>
+      <Project>{45B9A7C8-F2C6-DBBC-608B-6C8477B39ABF}</Project>
       <Name>Unity.Collections.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Profiling.Core.csproj">
+      <Project>{DD857FE2-881E-C1E5-5D11-6C0BFC4740D3}</Project>
+      <Name>Unity.Profiling.Core</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
+      <Project>{2F01BAFA-4669-DAE9-BA6E-8DFCE2CAF4EC}</Project>
+      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Shared.Editor.csproj">
-      <Project>{B0F15F33-2FA9-2B50-6CCB-DE2873648FD5}</Project>
+      <Project>{886A024D-9462-0E35-E56B-E6B8F982492B}</Project>
       <Name>Unity.VisualScripting.Shared.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Core.Editor.csproj">
-      <Project>{1EAB80A5-DEC8-31CD-9BC6-25818DD2D8EF}</Project>
+      <Project>{6C42314B-93FD-5001-0206-087B8B1DA7E8}</Project>
       <Name>Unity.VisualScripting.Core.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Multiplayer.Center.Common.csproj">
-      <Project>{745F7EC6-40B2-6D81-8DBE-D78E3832189B}</Project>
-      <Name>Unity.Multiplayer.Center.Common</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.Updater.csproj">
-      <Project>{1D7F1E0F-B683-9B13-7A30-6590BB45E832}</Project>
+      <Project>{80E19E06-7A52-33B3-5CEC-59D7A9A16573}</Project>
       <Name>Unity.AI.Navigation.Updater</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.csproj">
-      <Project>{0A44E605-2745-7176-D45B-5A645158731F}</Project>
-      <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.Tokenization.csproj">
-      <Project>{2AB43B6E-AE6F-D177-E981-5AFE504EEB00}</Project>
+      <Project>{D1D7FF36-5A5C-0C61-0507-4E7511254CF4}</Project>
       <Name>Unity.InferenceEngine.Tokenization</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj">
-      <Project>{1A26E734-4F2C-A173-26FF-749DCA5C1299}</Project>
-      <Name>Unity.VisualScripting.Flow.Editor</Name>
+    <ProjectReference Include="Unity.Animation.Rigging.csproj">
+      <Project>{E77BA790-FD5B-76D2-3B5F-67ED5632D83B}</Project>
+      <Name>Unity.Animation.Rigging</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AppUI.Editor.csproj">
-      <Project>{36510EA0-FF2D-C315-CAD1-244C1D5F28C6}</Project>
+      <Project>{9FDFFC1D-ADB3-CA14-CFD6-F0E1FE2D4295}</Project>
       <Name>Unity.AppUI.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AI.Assistant.Agent.Dynamic.Extension.Editor.csproj">
-      <Project>{2CA654B9-9037-1C05-3427-47AE71271ECC}</Project>
-      <Name>Unity.AI.Assistant.Agent.Dynamic.Extension.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.csproj">
-      <Project>{08C850E5-78BF-A9A0-6CC4-0369C0B1E1D2}</Project>
+      <Project>{B3B5A940-BD63-D40E-4420-91E22AB2C369}</Project>
       <Name>Unity.TextMeshPro</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InferenceEngine.MacBLAS.csproj">
-      <Project>{7E627908-C261-06D3-A132-EE912011CC19}</Project>
-      <Name>Unity.InferenceEngine.MacBLAS</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.SettingsProvider.Editor.csproj">
-      <Project>{EEE8BF17-E56F-6202-90EA-6FD17BA971CA}</Project>
+      <Project>{BCFEF295-47BB-C838-A927-7216D4660AAE}</Project>
       <Name>Unity.VisualScripting.SettingsProvider.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.VisualScripting.State.Editor.csproj">
-      <Project>{20F60567-EC19-99C6-3148-EE8E65324D31}</Project>
-      <Name>Unity.VisualScripting.State.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Navigation.Editor.csproj">
-      <Project>{1218FB7C-F1B5-50C5-D668-C93A3A2E3FB5}</Project>
-      <Name>Unity.AI.Navigation.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Mathematics.csproj">
-      <Project>{B88AAE17-2B60-9A33-541B-66DAFDE73D3D}</Project>
-      <Name>Unity.Mathematics</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.csproj">
-      <Project>{4E6FA566-F832-9628-6536-5154FAF095BE}</Project>
-      <Name>Unity.RenderPipelines.Core.Editor</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.csproj">
-      <Project>{DED343E8-0690-A0D5-4069-EB13303E10B3}</Project>
+      <Project>{E4B3BC36-6A3A-E00B-1082-C8FD2761DAEF}</Project>
       <Name>Unity.RenderPipelines.Universal.Runtime</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.State.csproj">
-      <Project>{C11BAB9F-EB57-9CA4-92AE-CE04BEC8BC08}</Project>
+      <Project>{77BA5F33-A7EC-47C4-DC24-BE3E4E63B0DF}</Project>
       <Name>Unity.VisualScripting.State</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AI.MCP.Runtime.csproj">
-      <Project>{270F81FF-F327-D952-A525-A734073C0859}</Project>
-      <Name>Unity.AI.MCP.Runtime</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.2D.Sprite.Editor.csproj">
-      <Project>{14C84F1C-5A81-29C3-C828-7AD96A96D0BF}</Project>
+      <Project>{60D1A746-C8EC-C360-9D86-6519BC339894}</Project>
       <Name>Unity.2D.Sprite.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.Editor.ConversionSystem.csproj">
-      <Project>{168257C8-AB59-621F-6992-5FC6E1025FBB}</Project>
+      <Project>{F9D08463-822D-DD51-DA8E-A54FA0F9C54C}</Project>
       <Name>Unity.AI.Navigation.Editor.ConversionSystem</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.TextMeshPro.Editor.csproj">
-      <Project>{74495391-5AF7-E2ED-2496-C7F9077D58A7}</Project>
-      <Name>Unity.TextMeshPro.Editor</Name>
+    <ProjectReference Include="Unity.2D.Psdimporter.Editor.csproj">
+      <Project>{F25B4BF4-4534-185E-B767-783ADED9E521}</Project>
+      <Name>Unity.2D.Psdimporter.Editor</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Burst.Editor.csproj">
-      <Project>{BE7116E2-58EE-4791-9540-444E1C3E9021}</Project>
-      <Name>Unity.Burst.Editor</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Burst.csproj">
-      <Project>{9FAF4B20-B5F7-970E-0C32-8C217614B0A6}</Project>
-      <Name>Unity.Burst</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.VisualStudio.Editor.csproj">
-      <Project>{7116950D-0507-7986-FBDE-70B2B5D550A2}</Project>
-      <Name>Unity.VisualStudio.Editor</Name>
+    <ProjectReference Include="Unity.Recorder.Editor.csproj">
+      <Project>{9FC3FDA5-48F5-3130-65DB-33085F010E35}</Project>
+      <Name>Unity.Recorder.Editor</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.csproj">
-      <Project>{4DA38F26-3588-4657-55F9-01D3696228D6}</Project>
+      <Project>{24DC744E-0789-1180-2F3B-8BEEF2F3DF25}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Flow.csproj">
-      <Project>{4D891CE1-6B73-C7E7-6E83-2B482989AC3A}</Project>
+      <Project>{4AA523C7-620F-6773-F5AE-F41B4CA06A1A}</Project>
       <Name>Unity.VisualScripting.Flow</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.ONNX.Editor.csproj">
-      <Project>{FBC04684-897C-85D1-DAA2-EE141FD53953}</Project>
+      <Project>{7A827BBF-F543-E71B-81F5-F3A2C7562199}</Project>
       <Name>Unity.InferenceEngine.ONNX.Editor</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Runtime.csproj">
+      <Project>{CB13834C-87DC-C438-4C0F-3D19F7449CA4}</Project>
+      <Name>Unity.RenderPipelines.Universal.2D.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InputSystem.ForUI.csproj">
+      <Project>{FEDE001C-0748-546F-9AF4-C914A3C54151}</Project>
+      <Name>Unity.InputSystem.ForUI</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Addressables.Editor.csproj">
+      <Project>{88652C19-A629-F075-6562-22C537D5C6EB}</Project>
+      <Name>Unity.Addressables.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEditor.UI.csproj">
+      <Project>{52200EA0-3C8E-00E6-1BD0-6D09C688FCD1}</Project>
+      <Name>UnityEditor.UI</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Searcher.Editor.csproj">
+      <Project>{4F9168A0-D414-A810-FED9-3EA9E8167E9D}</Project>
+      <Name>Unity.Searcher.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Animation.Rigging.Editor.csproj">
+      <Project>{9285B48E-6265-CF35-29D3-D315A0495EC9}</Project>
+      <Name>Unity.Animation.Rigging.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Rider.Editor.csproj">
+      <Project>{847A6A79-1484-3C6E-DCDA-940427211ACD}</Project>
+      <Name>Unity.Rider.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.2D.Common.Editor.csproj">
+      <Project>{8E7ED10A-72B7-771C-742A-C72EA1A602A4}</Project>
+      <Name>Unity.2D.Common.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="HFDownloader.csproj">
+      <Project>{B6E70D15-FA51-7039-115B-D0E4FFD2E6A3}</Project>
+      <Name>HFDownloader</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.csproj">
+      <Project>{630308E7-DBA4-04DB-B7C7-EFBAD358572A}</Project>
+      <Name>Unity.Recorder</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.csproj">
+      <Project>{404C9CDB-4561-71CD-EA38-18F63BBEFE72}</Project>
+      <Name>Unity.RenderPipeline.Universal.ShaderLibrary</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Shaders.csproj">
+      <Project>{4A43CC1F-4222-EF92-1BCC-BF372CDF0480}</Project>
+      <Name>Unity.RenderPipelines.Universal.Shaders</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ResourceManager.csproj">
+      <Project>{ED04650C-3C8F-E93C-3F38-034882389BDA}</Project>
+      <Name>Unity.ResourceManager</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InferenceEngine.iOSBLAS.csproj">
+      <Project>{FED924F5-A419-A67B-BA3C-9CF0019FCEF0}</Project>
+      <Name>Unity.InferenceEngine.iOSBLAS</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Timeline.Editor.csproj">
+      <Project>{A8E57276-5D38-7AC7-1EC5-01FA5290B646}</Project>
+      <Name>Unity.Timeline.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.Shared.csproj">
+      <Project>{96DB02FA-FD12-4995-03BF-F390D026E810}</Project>
+      <Name>Unity.RenderPipelines.Core.Editor.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.csproj">
+      <Project>{6D204695-3D3C-AC7D-8CAB-2A922374607D}</Project>
+      <Name>Unity.RenderPipelines.Core.Runtime.Shared</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.UI.csproj">
+      <Project>{786350D9-1514-07F9-E055-C3998E8317DF}</Project>
+      <Name>UnityEngine.UI</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ScriptableBuildPipeline.Editor.csproj">
+      <Project>{E7B181FF-52F6-3B4F-E2B0-6B5EE389EBB6}</Project>
+      <Name>Unity.ScriptableBuildPipeline.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Mathematics.Editor.csproj">
+      <Project>{C80F72E2-AFB6-673A-7822-5742A8992E3C}</Project>
+      <Name>Unity.Mathematics.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InferenceEngine.Editor.csproj">
+      <Project>{F0CF7572-A05C-661C-1054-DBC11314A8D3}</Project>
+      <Name>Unity.InferenceEngine.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InternalAPIEditorBridge.001.csproj">
+      <Project>{F00E1C5A-5832-476C-D647-CD67FF971509}</Project>
+      <Name>Unity.InternalAPIEditorBridge.001</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Redux.csproj">
+      <Project>{CDF50008-8290-9D88-88F6-F365ACB3B0CD}</Project>
+      <Name>Unity.AppUI.Redux</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.PlasticSCM.Editor.Assistant.csproj">
+      <Project>{7D6BCA63-5038-1DBD-D983-B023BE162A55}</Project>
+      <Name>Unity.PlasticSCM.Editor.Assistant</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Tracing.csproj">
+      <Project>{4ED685E8-5574-5CD7-9F84-7CFB9B9C8C77}</Project>
+      <Name>Unity.AI.Tracing</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Assistant.Runtime.csproj">
+      <Project>{D4B94EFE-56D3-7C01-5501-6C8476EB7AC9}</Project>
+      <Name>Unity.AI.Assistant.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Collections.csproj">
+      <Project>{8788D61F-D967-4EF7-CD38-4298078EE0A9}</Project>
+      <Name>Unity.Collections</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ScriptableBuildPipeline.csproj">
+      <Project>{2A78D236-0019-9447-EE30-BB445210BD2E}</Project>
+      <Name>Unity.ScriptableBuildPipeline</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Addressables.csproj">
+      <Project>{ADDA2834-751D-0D30-30DE-1267944D2A95}</Project>
+      <Name>Unity.Addressables</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Rendering.LightTransport.Editor.csproj">
+      <Project>{133052E6-2DDD-29A9-86EF-3E2B16E6A069}</Project>
+      <Name>Unity.Rendering.LightTransport.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.MCP.Editor.csproj">
+      <Project>{C5990D80-7175-7507-AB5E-0D2402BAEFA7}</Project>
+      <Name>Unity.AI.MCP.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Assistant.Bridge.Editor.csproj">
+      <Project>{D5277372-6B0C-2414-629D-E03144A8344D}</Project>
+      <Name>Unity.AI.Assistant.Bridge.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="MCPForUnity.Runtime.csproj">
+      <Project>{A8C53D1E-7E90-BA32-BD65-A13BFED2FB44}</Project>
+      <Name>MCPForUnity.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.csproj">
+      <Project>{4F90C702-80ED-0840-B627-AEDE5F13579F}</Project>
+      <Name>Unity.AppUI</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Assistant.API.Editor.csproj">
+      <Project>{1F4E19F3-9C03-247A-B224-BBB44CF01382}</Project>
+      <Name>Unity.AI.Assistant.API.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Multiplayer.Center.Common.csproj">
+      <Project>{62F8C1FD-E944-930C-3D10-1E33F35AA026}</Project>
+      <Name>Unity.Multiplayer.Center.Common</Name>
+    </ProjectReference>
+    <ProjectReference Include="MCPForUnity.Editor.csproj">
+      <Project>{C87EE622-6AAC-7060-8AF3-1984C9C069E6}</Project>
+      <Name>MCPForUnity.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.Flow.Editor.csproj">
+      <Project>{F258BDBB-878C-481B-CF3C-3C13F4BEA433}</Project>
+      <Name>Unity.VisualScripting.Flow.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Assistant.Agent.Dynamic.Extension.Editor.csproj">
+      <Project>{C48DEF76-B0F0-8E6B-9C34-CC6469B35CC5}</Project>
+      <Name>Unity.AI.Assistant.Agent.Dynamic.Extension.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InferenceEngine.MacBLAS.csproj">
+      <Project>{DCD3716B-6B77-076C-4058-425361364133}</Project>
+      <Name>Unity.InferenceEngine.MacBLAS</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.2D.Common.Runtime.csproj">
+      <Project>{47725F98-063F-FCBE-383F-EBC13709EB5D}</Project>
+      <Name>Unity.2D.Common.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualScripting.State.Editor.csproj">
+      <Project>{DEE2C8D8-5493-20B8-9B38-10FEFDCE8E81}</Project>
+      <Name>Unity.VisualScripting.State.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Navigation.Editor.csproj">
+      <Project>{1EA2EE15-0E3A-DDCB-DDE8-061D12A2BEE2}</Project>
+      <Name>Unity.AI.Navigation.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Mathematics.csproj">
+      <Project>{6382E2E0-4F8C-0917-9578-158D40B1F147}</Project>
+      <Name>Unity.Mathematics</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Editor.csproj">
+      <Project>{876747AE-DE51-9EB7-2857-CA77E35E21E2}</Project>
+      <Name>Unity.RenderPipelines.Core.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Localization.Editor.csproj">
+      <Project>{CF6E7AE9-6D94-87C6-908B-73F0013EFC2D}</Project>
+      <Name>Unity.Localization.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.MCP.Runtime.csproj">
+      <Project>{5DF40454-ABE4-DF30-7000-BC6AE65522D9}</Project>
+      <Name>Unity.AI.MCP.Runtime</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.TextMeshPro.Editor.csproj">
+      <Project>{F467F689-30C0-6934-FB4F-608B83117675}</Project>
+      <Name>Unity.TextMeshPro.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Burst.Editor.csproj">
+      <Project>{56535903-A9AA-8EE4-B8ED-4ACD4685105C}</Project>
+      <Name>Unity.Burst.Editor</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Burst.csproj">
+      <Project>{293A51B8-EB22-4546-3862-57E93C35CD8A}</Project>
+      <Name>Unity.Burst</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.VisualStudio.Editor.csproj">
+      <Project>{3EFCA52C-7622-07D9-56F3-435AE833CC71}</Project>
+      <Name>Unity.VisualStudio.Editor</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Rendering.LightTransport.Runtime.csproj">
-      <Project>{E9C15EB7-053F-8344-34E5-AF5E05D3FE78}</Project>
+      <Project>{98F58F2A-A052-7CDF-A35D-B98199EEF690}</Project>
       <Name>Unity.Rendering.LightTransport.Runtime</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InputSystem.csproj">
-      <Project>{05BF177E-BCB9-1FEF-78A4-BF5A81EA8975}</Project>
-      <Name>Unity.InputSystem</Name>
+    <ProjectReference Include="Unity.Localization.csproj">
+      <Project>{AC83E528-E2A7-CE4D-5BBB-54C5132EB33B}</Project>
+      <Name>Unity.Localization</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Runtime.csproj">
-      <Project>{F42272A3-D02D-8352-EE06-3B166374AEB1}</Project>
-      <Name>Unity.RenderPipelines.Universal.2D.Runtime</Name>
+    <ProjectReference Include="Unity.InputSystem.csproj">
+      <Project>{1007E497-B9F9-3A4D-9C20-1415EB9FEE0E}</Project>
+      <Name>Unity.InputSystem</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

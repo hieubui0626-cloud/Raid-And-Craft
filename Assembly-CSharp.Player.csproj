@@ -10,7 +10,7 @@
     <ProductVersion>10.0.20506</ProductVersion>
     <SchemaVersion>2.0</SchemaVersion>
     <RootNamespace></RootNamespace>
-    <ProjectGuid>{E87AFD02-B7D4-5EB3-D1DB-B6DB689EBF36}</ProjectGuid>
+    <ProjectGuid>{906C846A-AD3B-07AD-814B-5FCB607F38BC}</ProjectGuid>
     <OutputType>Library</OutputType>
     <AppDesignerFolder>Properties</AppDesignerFolder>
     <AssemblyName>Assembly-CSharp</AssemblyName>
@@ -59,63 +59,53 @@
     <Analyzer Include="D:\Unity\6000.1.17f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.SourceGenerators.dll" />
     <Analyzer Include="D:\Unity\6000.1.17f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.Properties.SourceGenerator.dll" />
     <Analyzer Include="D:\Unity\6000.1.17f1\Editor\Data\Tools\Unity.SourceGenerators\Unity.UIToolkit.SourceGenerator.dll" />
-    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype\Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\SourceGenerator\SourceGenerators.dll" />
-    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype\Library\PackageCache\com.unity.dt.app-ui@3bbd9e4c5c92\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
+    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype_git\Library\PackageCache\com.unity.ai.inference@9a123aee5df7\Runtime\Core\SourceGenerator\SourceGenerators.dll" />
+    <Analyzer Include="D:\Hieu\software\Unity\RPG_Prototype\RPG_Prototype_git\Library\PackageCache\com.unity.dt.app-ui@3bbd9e4c5c92\Runtime\SourceGenerators\netstandard2.0\EnumToLowerCase.dll" />
   </ItemGroup>
   <ItemGroup>
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Travel_Gate.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Picker_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Local_Save_Provider.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventHandler.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Rule_Values.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Projectile.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Rune_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Heal_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Rules.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit_Debug.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Combat_Formulas.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Unit_Manager\Character_Stats.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Scene_Modifier_HUD.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Material_Item_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Circuit_Item_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equippable_Item_Data.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Status\Status_Effect_Controller.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier_Type.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Manager.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Spell_Stone_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_Feature_Panel.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Setting\Enemy_Family_Database.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark02.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Database.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_Tooltip_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Instance.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Pointer_Relay.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Targeting.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\IItem_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Node_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_Craft\Item_Craft_And_Forge.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Item_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Shop.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\IWorld_Interactable.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Coin_Display_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Armor_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Animation_Type.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Timing.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\World_Item.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Level_Config.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Combat_Events.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Usage.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Animation\Skill_Animation_Driver.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeB.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\ISave_Provider.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Delivery.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Preview.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Condition.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Quick_Use.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Table.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Exit_Gate.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Wallet.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Info.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Atlas_Node_View.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexJitter.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Service.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Inputs.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Animation_Config.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexZoom.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Recipe.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Inventory.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Type.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Context.cs" />
@@ -125,71 +115,208 @@
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\WarpTextExample.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ShaderPropAnimator.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Stat_Modifier_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Button.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_UI_Metrics.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Result.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Caster.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Loot_System\Boss_First_Kill_Store.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Rank.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Debug_Tester.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Combat_Info_UI.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Action.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Experience.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Roll_Rules.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexShakeA.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Panel_Hotkey_Toggle.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Forge_Operation.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Relic_Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Restore_Effect.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit_Layout.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Combat.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01_UGUI.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\SimpleScript.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Loot_System\Loot_Table.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark04.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ChatController.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Effect_Consumable_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equipment_Slot.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Stat_Influ_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_Drag_Controller.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Character_Level.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Atlas_Layout.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_FrameRateCounter.cs" />
-    <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Jewelry_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Unit_Manager\Equipment_Validator.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\IDamageable.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Bar_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Codec.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Stat_Modifier_Entry.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer_Map.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Restore_Potion_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Character_Influ_Handler.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Lock.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Consumable_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Craft.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\World_Map_Node_View.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Recover.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Data.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Unit_Manager\Character_Equipment.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Inventory_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Builder.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Player_Save.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Circuit_Points.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Grid_Item_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Manager.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Skill_Rune_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Buff_Slot_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Conditions\Influ_Condition_Health_Below.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Recipe_Database.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Save_Data.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_State.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\ISkill_Weapon_Source.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Stat_Buff_Effect.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\ObjectSpin.cs" />
-    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Basic_Scene_Rule_Modifier.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Control_System\Panel_Hotkey.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Shop_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Blade_Storm_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_State_Store.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Grid.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextConsoleSimulator.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TeleType.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextEventCheck.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Database.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Skill_Slots.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Farming_HUD.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Effect_Influ_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Spawn_Point.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\Control_System\Input_Manager.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Slot_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Scene_Spawn_Point.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Line.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equip_Requirement\Equip_Requirement_Checker.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Controller.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Weapon_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Enemy\Enemy_AI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Buff_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Picker_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\Local_Save_Provider.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Rune_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Heal_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Run_Loot_Bag.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\EnvMapAnimator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Leech.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Material_Family.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Rule.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equippable_Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Circuit_Item_Data.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_A.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Status\Status_Effect_Controller.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Arc_Lightning_Chain_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Balance_Config.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Heal_Over_Time_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Relic_Run_Carrier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Enemy\Boss_Signature.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Item_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Item_Instance.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Info.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Spawn\Encounter_Profile.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Player_Death_Respawn.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Debug\Enemy_Debug_Spawner.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Relic_Grid.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Targeting.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Locked_Travel_Condition.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Player_Spawner.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\IItem_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Shop.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Main_Menu.cs" />
+    <Compile Include="Assets\Package\WaterWorks\Scripts\Water_Settings.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\World_Map_Layout.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Map_Pan_Zoom.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Timing.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Level_Config.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Gate.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Cooldown_Tracker.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Setting\Enemy_Family.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_ExampleScript_01.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMPro_InstructionOverlay.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Animation\Skill_Animation_Driver.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Save System\ISave_Provider.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Delivery.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Plan.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Preview.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Setting\Enemy_Pool.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Affix_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Catalog.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Scene_Modifier_Text.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_UiFrameRateCounter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Character_Select_Menu.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Player_Atlas.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextSelector_B.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Event_Context.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Draggable_Panel.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Cast_Skill.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Actions\Influ_Action_Add_Stats.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Magic_Circuit_Node_View.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\Combat System\Damage_Result.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Caster.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Travel_Condition.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_TextInfoDebugTool.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Tier_Rules.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Modifier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Feature.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Panel_Hotkey_Toggle.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Type_Picker_Attribute.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Combat.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Buff_Bar_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Scene_Level.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Magic_Circuit_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Npc_Interaction_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Scene_Transition.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Player_Map_Progress.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Effect\Buff_Tracker.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_DigitValidator.cs" />
+    <Compile Include="Assets\TutorialInfo\Scripts\Readme.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark01.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshSpawner.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Bar_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Stat_Layer_Map.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Restore_Potion_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Enemy_Spawn\Scene_Spawn_Director.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\CameraController.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Craft_UI.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\Benchmark03.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Loot_System\Enemy_Reward.cs" />
+    <Compile Include="Assets\Package\WaterWorks\Scripts\Water_Volume.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Modifier_Database.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\UI_Builder.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Stat_Influ_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Rule_Modifier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Atlas_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Influ_Data\Effect_Influ\Influ_Trigger_Type.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equip_Requirement\Equip_Tier_Requirement_Table.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Stat_System\Player_Circuit_Points.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\DropdownSample.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\VertexColorCycler.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Consumable_Family_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Grid_Item_Container.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Unit\Npc\Npc_Talk.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Active_Scene_Modifier.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_State.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Travel_Point_Base.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\ISkill_Weapon_Source.cs" />
+    <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TMP_PhoneNumberValidator.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Effects\Blade_Storm_Effect.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Tooltip_UI.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Craft_Filter.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Boss_Health_Bar_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Effect.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Category.cs" />
     <Compile Include="Assets\TextMesh Pro\Examples &amp; Extras\Scripts\TextMeshProFloatingText.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Skill_Slot_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Controller\Player_Controller.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Weapon_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Attack_Source_Resolver.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Equip_Requirement\Equip_Requirement.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Travel_System\Map_Boss_Objective.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Character_Slot_View.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Unit\Player\Player_Magic_Circuit\Magic_Circuit.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Pause_Menu.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Equipment_Slot_UI.cs" />
-    <Compile Include="Assets\Raid And Craft\Script\Manager\Enemy\Enemy_AI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Manager\UI\Player_Stats_UI.cs" />
     <Compile Include="Assets\Raid And Craft\Script\Skill_System\Core\Skill_Hover_Target.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Item_System\Item_manager\Blueprint_Item_Data.cs" />
+    <Compile Include="Assets\Raid And Craft\Script\Scene_System\Scene_Modifier_Source.cs" />
   </ItemGroup>
   <ItemGroup>
     <None Include="Assets\TextMesh Pro\Shaders\TMPro.cginc" />
@@ -203,7 +330,9 @@
     <None Include="Assets\TextMesh Pro\Examples &amp; Extras\Fonts\Anton OFL.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Mobile.cginc" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF SSD.shader" />
+    <None Include="Assets\Package\WaterWorks\Shaders\Volumetric_Water.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface-Mobile.shader" />
+    <None Include="Assets\Package\WaterWorks\Shaders\WaterSSR.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\SDFFunctions.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Surface.shader" />
     <None Include="Assets\TextMesh Pro\Sprites\EmojiOne Attribution.txt" />
@@ -215,6 +344,8 @@
     <None Include="Assets\TextMesh Pro\Shaders\TMPro_Surface.cginc" />
     <None Include="Assets\TextMesh Pro\Resources\LineBreaking Following Characters.txt" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF-Mobile Masking.shader" />
+    <None Include="Assets\Package\WaterWorks\DOCUMENTATION.txt" />
+    <None Include="Assets\Package\WaterWorks\Shaders\Water_Volume.hlsl" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_SDF Overlay.shader" />
     <None Include="Assets\TextMesh Pro\Shaders\TMP_Bitmap-Mobile.shader" />
     <None Include="Assets\TextMesh Pro\Fonts\LiberationSans - OFL.txt" />
@@ -1017,125 +1148,169 @@
     </Reference>
   </ItemGroup>
   <ItemGroup>
-    <ProjectReference Include="Unity.InputSystem.ForUI.Player.csproj">
-      <Project>{1A87C60D-202F-21EB-767A-967FB58A2E08}</Project>
-      <Name>Unity.InputSystem.ForUI.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.AI.Navigation.Player.csproj">
-      <Project>{3B091D94-08F8-D3C9-D353-031BF17DC9DA}</Project>
+      <Project>{9F107F5A-28A1-4A4E-FADA-63766161F900}</Project>
       <Name>Unity.AI.Navigation.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.Player.csproj">
-      <Project>{CB1B0BE6-AC29-D23F-F390-8C09B4EF5AD7}</Project>
+      <Project>{EACB8B15-1497-896C-A95D-30BB07A0DA78}</Project>
       <Name>Unity.InferenceEngine.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
-      <Project>{78686DD6-7F74-E4EB-2F7C-0912045B9281}</Project>
-      <Name>Unity.RenderPipeline.Universal.ShaderLibrary.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Universal.Shaders.Player.csproj">
-      <Project>{D0CCD329-7131-C2DA-9D83-65C8F30F5FD0}</Project>
-      <Name>Unity.RenderPipelines.Universal.Shaders.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.Timeline.Player.csproj">
-      <Project>{3B8795DB-F460-8C3A-10B4-DCB47DE0FC82}</Project>
+      <Project>{90FE6A94-82BA-AEF5-70ED-5108B6EB1EAE}</Project>
       <Name>Unity.Timeline.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.Player.csproj">
-      <Project>{2D694E59-61ED-F58C-9D1B-EE9328992424}</Project>
-      <Name>Unity.RenderPipelines.Core.Runtime.Shared.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="UnityEngine.UI.Player.csproj">
-      <Project>{0B627B5B-6BF7-386C-C214-8B80C4C1A7CB}</Project>
-      <Name>UnityEngine.UI.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.ShaderLibrary.Player.csproj">
-      <Project>{C548E306-BED5-728C-A93C-9656184DA7DA}</Project>
+      <Project>{4FCFF4B3-EF76-C893-3DEB-3D7A5E51F163}</Project>
       <Name>Unity.RenderPipelines.Core.ShaderLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.GPUDriven.Runtime.Player.csproj">
-      <Project>{17018C6C-A7D4-7327-030E-4B255A3DAC56}</Project>
+      <Project>{14F05121-9963-B9F4-42E4-1A416BA182AC}</Project>
       <Name>Unity.RenderPipelines.GPUDriven.Runtime.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Redux.Player.csproj">
-      <Project>{EB1A5845-479D-CA19-5926-E3A3285FD9CA}</Project>
-      <Name>Unity.AppUI.Redux.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.AI.Tracing.Player.csproj">
-      <Project>{50C53723-03E1-C77A-33E0-608E74922211}</Project>
-      <Name>Unity.AI.Tracing.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Collections.Player.csproj">
-      <Project>{0BC137B0-4E31-6888-490F-F9E4CD7F8802}</Project>
-      <Name>Unity.Collections.Player</Name>
+    <ProjectReference Include="Unity.Recorder.Base.Player.csproj">
+      <Project>{1BAD0397-CA76-48CE-F388-4DB83815CBBA}</Project>
+      <Name>Unity.Recorder.Base.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Core.Player.csproj">
-      <Project>{BEA903D3-CF99-06A7-397E-815EF8EB285E}</Project>
+      <Project>{D3489ADA-EB55-7282-5334-DE88D9094EE2}</Project>
       <Name>Unity.VisualScripting.Core.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.InternalAPIEngineBridge.001.Player.csproj">
+      <Project>{CF42252A-2155-267F-49C2-B43A7D515EB9}</Project>
+      <Name>Unity.InternalAPIEngineBridge.001.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Config.Runtime.Player.csproj">
-      <Project>{B9BD8590-9796-3A9B-CEF2-2BCDAC1AA095}</Project>
+      <Project>{EAAE06D6-D477-5CEF-1559-F72481FE57FC}</Project>
       <Name>Unity.RenderPipelines.Universal.Config.Runtime.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AppUI.Player.csproj">
-      <Project>{F95C6FF3-D523-13CB-5A69-5BE58A62DFC0}</Project>
-      <Name>Unity.AppUI.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Multiplayer.Center.Common.Player.csproj">
-      <Project>{85A5B412-7D45-D705-6019-EAF85C650818}</Project>
-      <Name>Unity.Multiplayer.Center.Common.Player</Name>
+    <ProjectReference Include="Unity.Profiling.Core.Player.csproj">
+      <Project>{53E97A0A-8F87-084F-E7B6-0BDACCCD8D0D}</Project>
+      <Name>Unity.Profiling.Core.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player.csproj">
-      <Project>{C8AC21C4-A827-7A41-CE31-4E4161EAB81B}</Project>
+      <Project>{4D31A9DB-FD8E-E9A5-9106-1298201D2BC4}</Project>
       <Name>Unity.RenderPipelines.ShaderGraph.ShaderGraphLibrary.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.InferenceEngine.Tokenization.Player.csproj">
-      <Project>{BA2B24FD-3FEE-ABB2-DFA9-9C9EB72426FE}</Project>
+      <Project>{5FE361DA-A207-E41A-5B1E-8DF1295733DF}</Project>
       <Name>Unity.InferenceEngine.Tokenization.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.Animation.Rigging.Player.csproj">
+      <Project>{6C4E26D7-C7BB-E897-086C-5DD4D03DD4A7}</Project>
+      <Name>Unity.Animation.Rigging.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.TextMeshPro.Player.csproj">
-      <Project>{51EA57FE-698C-76E8-D681-264ACB67B17D}</Project>
+      <Project>{6B8E9210-2C03-6672-5596-13C7289E5DD3}</Project>
       <Name>Unity.TextMeshPro.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.Mathematics.Player.csproj">
-      <Project>{AE76C007-6BD6-3894-5AD0-3623ECF063BB}</Project>
-      <Name>Unity.Mathematics.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Universal.Runtime.Player.csproj">
-      <Project>{FCF53052-14A1-0F78-D0C0-D7F69B3A2CB9}</Project>
+      <Project>{33D6E7A8-6810-6066-F4F7-E9B454E9754E}</Project>
       <Name>Unity.RenderPipelines.Universal.Runtime.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.State.Player.csproj">
-      <Project>{2AD17FC9-01DA-52D6-00DA-C7CA9B14F3B6}</Project>
+      <Project>{C5E1ACB2-993E-9741-20F9-6F67BBC287A7}</Project>
       <Name>Unity.VisualScripting.State.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.AI.MCP.Runtime.Player.csproj">
-      <Project>{9F53E2B0-0ED4-A62B-7490-502ECEFE1988}</Project>
-      <Name>Unity.AI.MCP.Runtime.Player</Name>
-    </ProjectReference>
-    <ProjectReference Include="Unity.Burst.Player.csproj">
-      <Project>{9D70CE3A-D266-483D-FBED-C37E187DC6D7}</Project>
-      <Name>Unity.Burst.Player</Name>
-    </ProjectReference>
     <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Player.csproj">
-      <Project>{2BEB666B-301F-1F05-45A7-EF610B0CEB22}</Project>
+      <Project>{8CDCB502-933D-60A8-9DDF-A358118DCE8A}</Project>
       <Name>Unity.RenderPipelines.Core.Runtime.Player</Name>
     </ProjectReference>
     <ProjectReference Include="Unity.VisualScripting.Flow.Player.csproj">
-      <Project>{D4C2A017-4F86-5E48-1978-CCB05717F950}</Project>
+      <Project>{F1616BF8-C2FB-42C0-8D60-518916E9FF07}</Project>
       <Name>Unity.VisualScripting.Flow.Player</Name>
     </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Runtime.Player.csproj">
+      <Project>{C11234E9-713C-7874-90B4-B127746F83BC}</Project>
+      <Name>Unity.RenderPipelines.Universal.2D.Runtime.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.InputSystem.ForUI.Player.csproj">
+      <Project>{F677A38C-0BD4-BF07-53B4-45E358E81CB4}</Project>
+      <Name>Unity.InputSystem.ForUI.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Recorder.Player.csproj">
+      <Project>{2019F042-BB4B-A69B-6E6B-8FEC45891C26}</Project>
+      <Name>Unity.Recorder.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipeline.Universal.ShaderLibrary.Player.csproj">
+      <Project>{7F30F3DB-41A6-F245-90F0-AEB79030DA87}</Project>
+      <Name>Unity.RenderPipeline.Universal.ShaderLibrary.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Universal.Shaders.Player.csproj">
+      <Project>{A055E450-A43C-3E0F-9CBB-29803CEC3E0E}</Project>
+      <Name>Unity.RenderPipelines.Universal.Shaders.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ResourceManager.Player.csproj">
+      <Project>{61B7B7E2-F26F-0966-CA5A-33CE73320380}</Project>
+      <Name>Unity.ResourceManager.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.RenderPipelines.Core.Runtime.Shared.Player.csproj">
+      <Project>{801E9342-063F-3AE0-A325-D61A77265C32}</Project>
+      <Name>Unity.RenderPipelines.Core.Runtime.Shared.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="UnityEngine.UI.Player.csproj">
+      <Project>{DD618958-9899-9D44-075A-BEA745068661}</Project>
+      <Name>UnityEngine.UI.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Redux.Player.csproj">
+      <Project>{9F2BD675-0357-5DB3-2E07-5D40BFBB3AEA}</Project>
+      <Name>Unity.AppUI.Redux.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.Tracing.Player.csproj">
+      <Project>{C158507B-EEA4-60CE-8045-2A51169CF52F}</Project>
+      <Name>Unity.AI.Tracing.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Collections.Player.csproj">
+      <Project>{0AA8F181-2C8B-DD6D-E18E-981656120267}</Project>
+      <Name>Unity.Collections.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.ScriptableBuildPipeline.Player.csproj">
+      <Project>{4A5A0BD4-E7E5-FA19-5E87-04932289587B}</Project>
+      <Name>Unity.ScriptableBuildPipeline.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Addressables.Player.csproj">
+      <Project>{6A009C29-B888-127E-B89F-755BC749A92F}</Project>
+      <Name>Unity.Addressables.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="MCPForUnity.Runtime.Player.csproj">
+      <Project>{F379FD55-D649-D821-FA40-5E976D2B75E8}</Project>
+      <Name>MCPForUnity.Runtime.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AppUI.Player.csproj">
+      <Project>{DE81D13B-AC73-4FD9-3FEC-EF0ECC0C6CC0}</Project>
+      <Name>Unity.AppUI.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Multiplayer.Center.Common.Player.csproj">
+      <Project>{C34E2B5A-3DC3-13FC-7362-F16F4BE5FE14}</Project>
+      <Name>Unity.Multiplayer.Center.Common.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.2D.Common.Runtime.Player.csproj">
+      <Project>{08B66E4F-9272-4A21-6FF8-CABE6BCFE06F}</Project>
+      <Name>Unity.2D.Common.Runtime.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Mathematics.Player.csproj">
+      <Project>{62C6D743-F040-5B98-44CC-D7DA6995C061}</Project>
+      <Name>Unity.Mathematics.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.AI.MCP.Runtime.Player.csproj">
+      <Project>{D08222AE-9483-147B-61E9-3D0508C9B43F}</Project>
+      <Name>Unity.AI.MCP.Runtime.Player</Name>
+    </ProjectReference>
+    <ProjectReference Include="Unity.Burst.Player.csproj">
+      <Project>{9083A2D6-CD0B-D841-67F6-0E27D82EB4F3}</Project>
+      <Name>Unity.Burst.Player</Name>
+    </ProjectReference>
     <ProjectReference Include="Unity.Rendering.LightTransport.Runtime.Player.csproj">
-      <Project>{0369DF7F-5A71-4700-6687-7016ED173FB4}</Project>
+      <Project>{729E59C4-58FD-BEE1-74BD-A45C099FA655}</Project>
       <Name>Unity.Rendering.LightTransport.Runtime.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.InputSystem.Player.csproj">
-      <Project>{7DF1E007-5AF8-1457-D776-927B998344B3}</Project>
-      <Name>Unity.InputSystem.Player</Name>
+    <ProjectReference Include="Unity.Localization.Player.csproj">
+      <Project>{56116C2F-146C-3B3F-1271-4105EE1BD8FE}</Project>
+      <Name>Unity.Localization.Player</Name>
     </ProjectReference>
-    <ProjectReference Include="Unity.RenderPipelines.Universal.2D.Runtime.Player.csproj">
-      <Project>{2F596189-C784-00B3-B705-BBB871E7FF51}</Project>
-      <Name>Unity.RenderPipelines.Universal.2D.Runtime.Player</Name>
+    <ProjectReference Include="Unity.InputSystem.Player.csproj">
+      <Project>{8812C61F-E16E-CA3B-F110-DDB2027F33D0}</Project>
+      <Name>Unity.InputSystem.Player</Name>
     </ProjectReference>
   </ItemGroup>
   <Import Project="$(MSBuildToolsPath)\Microsoft.CSharp.targets" />

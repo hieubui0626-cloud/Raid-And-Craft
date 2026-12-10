@@ -3556,3 +3556,33 @@
 [2026-11-03T15:22:55.532Z] [INFO] log Shutdown request received from client editor-52656-xr5wft
 [2026-11-03T15:22:55.533Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
 [2026-11-03T15:22:55.537Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
+[2026-12-10T13:34:48.390Z] [INFO] relay.startup port=9001 mcpClientPort=9002 editorPid=10340
+[2026-12-10T13:34:48.392Z] [INFO] log === RELAY SERVER STARTED === (unity-ai-relay v1.0.12-build.99)
+[2026-12-10T13:34:48.406Z] [INFO] log TLS trust: NODE_USE_SYSTEM_CA=on systemCAs=87 bundledCAs=145
+[2026-12-10T13:34:48.406Z] [INFO] log Starting relay server...
+[2026-12-10T13:34:48.407Z] [INFO] log Command line arguments: ["bun","B:/~BUN/root/relay_win.exe","--relay","--port","9001","--mcp-client-port","9002","--editor-pid","10340","--shutdown-delay","180","--log-dir","D:\\Hieu\\software\\Unity\\RPG_Prototype\\RPG_Prototype_git\\Logs"]
+[2026-12-10T13:34:48.407Z] [INFO] log Parsed config: {"port":9001,"mcpClientPort":9002,"editorPid":"10340","shutdownDelaySeconds":180}
+[2026-12-10T13:34:48.408Z] [INFO] log Initializing relay components...
+[2026-12-10T13:34:48.408Z] [INFO] log Creating RelayEditor...
+[2026-12-10T13:34:48.419Z] [INFO] log WebSocket server started
+[2026-12-10T13:34:48.421Z] [INFO] log Relay server initialization completed
+[2026-12-10T13:34:48.426Z] [INFO] log MCP Client initialized at port: 9002
+[2026-12-10T13:34:48.433Z] [WARN] log [shell-env] Shell environment did not contain a PATH variable
+[2026-12-10T13:34:48.466Z] [INFO] log Unity MCP Relay server started | Port: 9002 | Endpoints: /mcp/start-server, /mcp/stop-server, /mcp/server-status, /mcp/call-tool
+[2026-12-10T13:34:48.741Z] [INFO] log Unity client connected with ID: editor-10340-wfxe9r (relay 1.0.12-build.99)
+[2026-12-10T13:34:48.742Z] [INFO] connection.established clientId=editor-10340-wfxe9r port=9001
+[2026-12-10T13:36:26.143Z] [INFO] log Domain reload signal received from client editor-10340-wfxe9r
+[2026-12-10T13:36:26.144Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-10T13:36:26.144Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-10T13:36:26.688Z] [DEBUG] log Relay->Editor communication is blocked
+[2026-12-10T13:36:26.688Z] [DEBUG] acp.queue.pause depth=0
+[2026-12-10T13:36:26.689Z] [INFO] log Client disconnected - blocking and caching for recovery
+[2026-12-10T13:36:26.689Z] [WARN] connection.lost clientId=null
+[2026-12-10T13:36:26.689Z] [WARN] log Client disconnected - sessions will persist until auto-shutdown, reason: Client disconnected
+[2026-12-10T13:36:26.690Z] [INFO] log Auto-shutdown timer started due to client disconnection
+[2026-12-10T13:36:32.267Z] [DEBUG] log Relay->Editor communication is unblocked
+[2026-12-10T13:36:32.267Z] [INFO] log Unity client connected with ID: editor-10340-h3ig0w (relay 1.0.12-build.99)
+[2026-12-10T13:36:32.267Z] [INFO] connection.established clientId=editor-10340-h3ig0w port=9001
+[2026-12-10T13:38:53.666Z] [INFO] log Shutdown request received from client editor-10340-h3ig0w
+[2026-12-10T13:38:53.666Z] [INFO] log Unity client requested immediate shutdown - shutting down now, reason: Shutdown requested by client
+[2026-12-10T13:38:53.667Z] [INFO] log Shutdown: Initiating graceful shutdown: Shutdown requested by client
