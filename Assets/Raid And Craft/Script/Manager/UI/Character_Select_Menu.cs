@@ -208,7 +208,10 @@ public class Character_Select_Menu : MonoBehaviour
         Save_Manager.Character_Summary c = summaries[index];
         string cls = string.IsNullOrEmpty(c.className) ? string.Empty : $" {c.className}";
         if (deleteMessageText != null)
+        {
+            deleteMessageText.richText = true; // cần cho <b>/<color> (text tự dựng tắt rich text mặc định)
             deleteMessageText.text = $"Delete character <b>'{c.name}'</b> (Lv {c.level}{cls})?\n<color=#FF7070>This cannot be undone.</color>";
+        }
         deletePanel.SetActive(true);
         deletePanel.transform.SetAsLastSibling();
         if (deleteCancelButton != null && EventSystem.current != null) EventSystem.current.SetSelectedGameObject(deleteCancelButton.gameObject);
