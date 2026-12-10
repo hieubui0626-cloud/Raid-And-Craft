@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 /// Bật/tắt panel Stash. Gắn lên object LUÔN BẬT (ví dụ Canvas), không gắn lên chính panel.
 /// - Stash Panel: object panel chứa Inventory_UI có bật Use Stash.
 /// - Inventory Panel (tuỳ chọn): panel Inventory, mở cùng lúc để kéo/Ctrl + click qua lại.
-/// Đóng khi bấm Esc, đi xa rương, hoặc nút X gọi Close() (OnClick).
+/// Mở từ Stash_Object (rương) hoặc NPC có Npc_Stash. Đóng khi bấm Esc, đi xa rương, hoặc nút X gọi Close() (OnClick).
 /// </summary>
 [DisallowMultipleComponent]
 public class Stash_Panel : MonoBehaviour
@@ -31,7 +31,7 @@ public class Stash_Panel : MonoBehaviour
 
     public bool IsOpen => stashPanel != null && stashPanel.activeSelf;
 
-    private Stash_Object source;
+    private IWorld_Interactable source; // Stash_Object hoặc Npc_Manager (Npc_Stash)
     private Transform player;
     private bool openedInventory;
 
@@ -43,7 +43,7 @@ public class Stash_Panel : MonoBehaviour
 
     private void OnDestroy() { if (instance == this) instance = null; }
 
-    public void Open(Stash_Object stashObject, Transform playerTransform)
+    public void Open(IWorld_Interactable stashObject, Transform playerTransform)
     {
         if (stashPanel == null)
         {
@@ -74,7 +74,9 @@ public class Stash_Panel : MonoBehaviour
 
         bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
         bool gone = false;
-        if (source != null && player != null)
+        bool sourceAlive = source != null && !(source is Object o && o == null);
+        if (!sourceAlive && source != null) gone = true;
+        else if (source != null && player != null)
         {
             Vector3 delta = source.Position - player.position;
             delta.y = 0f;
