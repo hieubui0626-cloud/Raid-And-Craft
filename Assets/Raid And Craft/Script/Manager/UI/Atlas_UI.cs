@@ -9,6 +9,7 @@ using UnityEngine.UI;
 /// Canvas Atlas (S7). Bạn tự vẽ nền, nút node (Atlas_Node_View) và đường nối; script lo mở/đóng (phím Panel_Hotkey.Atlas = N, Esc),
 /// pan/zoom (Map_Pan_Zoom), đổi hình node, tooltip, mở/gỡ node.
 /// Đặt lên object LUÔN BẬT; Panel Root là object con bật/tắt. Cấu trúc: Panel Root > Viewport (RectMask2D) > Content (nền + mọi nút node).
+/// Đường nối: Auto Lines tự vẽ giữa các nút theo Neighbor Ids của Atlas_Layout (lần mở đầu tiên), màu theo trạng thái. Tắt nếu bạn tự vẽ.
 /// </summary>
 [DisallowMultipleComponent]
 public class Atlas_UI : MonoBehaviour
@@ -26,6 +27,24 @@ public class Atlas_UI : MonoBehaviour
     [SerializeField, Min(0.05f)] private float minZoom = 0.5f;
     [SerializeField, Min(0.05f)] private float maxZoom = 2f;
     [SerializeField, Min(0.05f)] private float openZoom = 1f;
+
+    [Header("Đường nối tự vẽ")]
+    [SerializeField] private bool autoLines = true;
+    [SerializeField, Min(1f)] private float lineWidth = 6f;
+    [SerializeField] private Color lineLocked = new Color(0.3f, 0.3f, 0.33f, 0.8f);
+    [SerializeField] private Color lineAvailable = new Color(0.55f, 0.8f, 1f, 0.8f);
+    [SerializeField] private Color lineAllocated = new Color(1f, 0.85f, 0.35f, 1f);
+
+    private struct Line
+    {
+        public string A;
+        public string B;
+        public Image Image;
+    }
+
+    private readonly List<Line> lines = new List<Line>();
+    private RectTransform lineRoot;
+    private bool linesBuilt;
 
     private Player_Atlas atlas;
     private Map_Pan_Zoom panZoom;
@@ -83,8 +102,9 @@ public class Atlas_UI : MonoBehaviour
         atlas.OnChanged += Refresh;
         SetMessage(string.Empty);
         panelRoot.gameObject.SetActive(true);
-        Refresh();
         panZoom.ResetView(openZoom);
+        if (!linesBuilt) BuildLines(); // cần panel đang bật để có vị trí nút
+        Refresh();
     }
 
     public void Close()
@@ -121,6 +141,13 @@ public class Atlas_UI : MonoBehaviour
                 : atlas.CanUnlock(v.NodeId, out _) ? Atlas_Node_View.State.Available
                 : Atlas_Node_View.State.Locked;
             v.Apply(state, level, node.maxLevel);
+        }
+
+        foreach (Line l in lines)
+        {
+            if (l.Image == null) continue;
+            bool a = atlas.IsUnlocked(l.A), b = atlas.IsUnlocked(l.B);
+            l.Image.color = a && b ? lineAllocated : a || b ? lineAvailable : lineLocked;
         }
 
         if (pointsText != null) pointsText.text = $"Atlas Points: {atlas.AvailablePoints} / {atlas.EarnedPoints}";
@@ -163,6 +190,66 @@ public class Atlas_UI : MonoBehaviour
         }
 
         Item_Tooltip_UI.Instance.ShowText(sb.ToString());
+    }
+
+    /// <summary>Vẽ lại đường nối (gọi khi đã đổi vị trí nút hoặc Atlas_Layout lúc đang chạy).</summary>
+    [ContextMenu("Vẽ lại đường nối")]
+    public void RebuildLines()
+    {
+        linesBuilt = false;
+        if (IsOpen) { BuildLines(); Refresh(); }
+    }
+
+    private void BuildLines()
+    {
+        foreach (Line l in lines) if (l.Image != null) Destroy(l.Image.gameObject);
+        lines.Clear();
+        linesBuilt = true;
+        if (!autoLines || atlas == null || atlas.Layout == null) return;
+
+        if (lineRoot == null) lineRoot = UI_Builder.CreateStretchedChild("Atlas_Lines", content);
+
+        // Ngay dưới nút node đầu tiên: trên nền (nếu nền là con của Content), dưới mọi nút.
+        int index = content.childCount - 1;
+        var byId = new Dictionary<string, Atlas_Node_View>();
+        foreach (Atlas_Node_View v in views)
+        {
+            if (v == null || string.IsNullOrEmpty(v.NodeId)) continue;
+            byId[v.NodeId] = v;
+            Transform t = v.transform;
+            while (t.parent != null && t.parent != content) t = t.parent;
+            if (t.parent == content && t != lineRoot) index = Mathf.Min(index, t.GetSiblingIndex());
+        }
+        lineRoot.SetSiblingIndex(Mathf.Max(0, index));
+
+        Canvas.ForceUpdateCanvases();
+        var done = new HashSet<string>();
+
+        foreach (KeyValuePair<string, Atlas_Node_View> pair in byId)
+        {
+            foreach (string other in atlas.Layout.GetNeighbors(pair.Key))
+            {
+                if (!byId.TryGetValue(other, out Atlas_Node_View otherView)) continue;
+                string key = string.CompareOrdinal(pair.Key, other) < 0 ? pair.Key + "|" + other : other + "|" + pair.Key;
+                if (!done.Add(key)) continue;
+
+                Vector2 a = lineRoot.InverseTransformPoint(pair.Value.transform.position);
+                Vector2 b = lineRoot.InverseTransformPoint(otherView.transform.position);
+
+                var go = new GameObject("Line_" + key, typeof(RectTransform), typeof(Image));
+                go.transform.SetParent(lineRoot, false);
+                var rect = (RectTransform)go.transform;
+                rect.anchorMin = rect.anchorMax = new Vector2(0.5f, 0.5f);
+                rect.pivot = new Vector2(0.5f, 0.5f);
+                rect.localPosition = (a + b) * 0.5f;
+                rect.sizeDelta = new Vector2(Vector2.Distance(a, b), lineWidth);
+                rect.localRotation = Quaternion.Euler(0f, 0f, Mathf.Atan2(b.y - a.y, b.x - a.x) * Mathf.Rad2Deg);
+
+                var image = go.GetComponent<Image>();
+                image.raycastTarget = false;
+                lines.Add(new Line { A = pair.Key, B = other, Image = image });
+            }
+        }
     }
 
     private readonly List<string> hardLines = new List<string>();
