@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Inferno_Fireball_Effect_Damage
   m_EditorClassIdentifier: 
   damageMultiplier: 1.6
-  damageTypes: 02000000
+  damageTypes: 0100000002000000030000000400000005000000
   useBalanceProfile: 0
   scalingProfile: 2
   balanceConfig: {fileID: 0}

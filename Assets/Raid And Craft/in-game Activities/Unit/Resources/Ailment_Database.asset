@@ -1,0 +1,22 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b22427fb0d254d4d8a975822523cf47, type: 3}
+  m_Name: Ailment_Database
+  m_EditorClassIdentifier: 
+  ailments:
+  - {fileID: 11400000, guid: 1e04b8c551f41c64b841f91403fe3c29, type: 2}
+  - {fileID: 11400000, guid: 067e0e32add2fdd4ebb2242f6758f89f, type: 2}
+  - {fileID: 11400000, guid: 6050204f5311f7b46939693ef25b082e, type: 2}
+  - {fileID: 11400000, guid: d1106ce2033a78b42a188dfcc8cf7513, type: 2}
+  - {fileID: 11400000, guid: a2365bb04292d9c4dbd7baf7a1317002, type: 2}
+  - {fileID: 11400000, guid: 0260cb8f1a983d441a1a9a1f7aa44ff3, type: 2}
+  - {fileID: 11400000, guid: 5e9af1cb8cb68c84881b5866086ae19a, type: 2}

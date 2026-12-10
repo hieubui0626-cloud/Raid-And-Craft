@@ -675,11 +675,15 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 5368301865138733213, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       propertyPath: defaultStats.Array.data[10].baseValue
-      value: 30
+      value: 5
       objectReference: {fileID: 0}
     - target: {fileID: 5368301865138733213, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       propertyPath: defaultStats.Array.data[12].baseValue
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 5368301865138733213, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
+      propertyPath: defaultStats.Array.data[14].baseValue
+      value: 50
       objectReference: {fileID: 0}
     - target: {fileID: 5368301865138733213, guid: 538aeb2ac63f7aa43a047824d567b07b, type: 3}
       propertyPath: defaultStats.Array.data[17].baseValue

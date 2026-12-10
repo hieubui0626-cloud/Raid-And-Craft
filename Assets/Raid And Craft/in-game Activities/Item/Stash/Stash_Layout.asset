@@ -1,0 +1,124 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 48b8ab48c6d39e841bf75f59045346be, type: 3}
+  m_Name: Stash_Layout
+  m_EditorClassIdentifier: 
+  columns: 5
+  tabs:
+  - name: Material
+    subTabs:
+    - name: Base
+      filter: 1
+      sections:
+      - label: Metal
+        items:
+        - {fileID: 11400000, guid: fb48c283a93cf384e966a42997a74b88, type: 2}
+        - {fileID: 11400000, guid: 957b1f36caa221240846a5168f642c38, type: 2}
+        - {fileID: 11400000, guid: 1e46499646f062042a6098edc27957fe, type: 2}
+        - {fileID: 11400000, guid: 3bad2e52b79030c46ad1ae1d83dc0f29, type: 2}
+        - {fileID: 11400000, guid: d2924aea77ddd624f83a2623022d69d9, type: 2}
+      - label: Wood
+        items:
+        - {fileID: 11400000, guid: 95382e78529bc9e43bfd742da9ed64bd, type: 2}
+        - {fileID: 11400000, guid: c075d4cb13360ee46b6cdbce8d7a0327, type: 2}
+        - {fileID: 11400000, guid: bb9987b9004f69043af693b5bc99915a, type: 2}
+        - {fileID: 11400000, guid: 73de482650b2f0c4fbc27926b8a8271b, type: 2}
+        - {fileID: 11400000, guid: f2f3e908d0f42494693cdb227853aaa8, type: 2}
+      - label: Crystal
+        items:
+        - {fileID: 11400000, guid: edad54116bdf8dc4db76e9ea3178a7a9, type: 2}
+        - {fileID: 11400000, guid: f8404bdd63843d843a98755cfc65e22c, type: 2}
+        - {fileID: 11400000, guid: c5083fff7eed58041b9fa7f1a5955158, type: 2}
+        - {fileID: 11400000, guid: 1c8ae33971119a0478a005ecc2a47af4, type: 2}
+        - {fileID: 11400000, guid: 84dde97012ece3d42a23f7b7f023d5b6, type: 2}
+      - label: Cloth
+        items:
+        - {fileID: 11400000, guid: 45ed27f662ea7ab40b00b469735b1b01, type: 2}
+        - {fileID: 11400000, guid: 8e174002db522704cb0a66c81fd47dad, type: 2}
+        - {fileID: 11400000, guid: 941b522a66047ba42b3775f4317c195d, type: 2}
+        - {fileID: 11400000, guid: 62718d48b34085541b473ea10f671809, type: 2}
+        - {fileID: 11400000, guid: d8e1ec3dccf25bc4ea6b4b747673042d, type: 2}
+      - label: Leather
+        items:
+        - {fileID: 11400000, guid: 19ac211323131a945a86f5e5517c46dd, type: 2}
+        - {fileID: 11400000, guid: 7c2995da4e8dc8f4386c42e7caeac041, type: 2}
+        - {fileID: 11400000, guid: a873cf02b7c8f8745af9b2e10a7be1f9, type: 2}
+        - {fileID: 11400000, guid: 1a3451db2cf920d41b645b600ef9895e, type: 2}
+        - {fileID: 11400000, guid: a61b104026ceed446abf1923e6c97460, type: 2}
+      - label: Gem
+        items:
+        - {fileID: 11400000, guid: 7bda133854a1ba5409e3c5b4a2870c2a, type: 2}
+        - {fileID: 11400000, guid: 0dfca2382b5b2f44b98442eca1487756, type: 2}
+        - {fileID: 11400000, guid: d74dc925eb411134bab54c38a1906289, type: 2}
+        - {fileID: 11400000, guid: a2fc8cdd62eac2a4fbdcc38e3fc0cd34, type: 2}
+        - {fileID: 11400000, guid: 59839bf9735889940bf749d954f733ad, type: 2}
+      - label: Elemental Dust
+        items:
+        - {fileID: 11400000, guid: 47294cdf8b137a2428000a14b16ead2e, type: 2}
+        - {fileID: 11400000, guid: a72fb811387945346ba7ae85fe349ea2, type: 2}
+        - {fileID: 11400000, guid: 8a47b9aed5d90fd43b5435550625e869, type: 2}
+        - {fileID: 11400000, guid: b24e7aa795c6a7548811e281138233c4, type: 2}
+        - {fileID: 11400000, guid: 74f6c5516ed34ae49b2ede29091ffb3f, type: 2}
+    - name: Influ
+      filter: 2
+      sections: []
+  - name: Rune
+    subTabs:
+    - name: Stats
+      filter: 3
+      sections:
+      - label: Attribute
+        items:
+        - {fileID: 11400000, guid: eb599954faf00464d96ce639e6260db3, type: 2}
+        - {fileID: 11400000, guid: 066513f8e5685424b8cb202542677577, type: 2}
+        - {fileID: 11400000, guid: 9e9c153a98f04b34296e1d67c2abbf28, type: 2}
+        - {fileID: 11400000, guid: a960bbe203974a8e863134d71fe91a23, type: 2}
+        - {fileID: 11400000, guid: b3818bc67db847dd9249745e088bb6de, type: 2}
+      - label: Offense
+        items:
+        - {fileID: 11400000, guid: 492c7faa3b8f4f3cb08e951cb9b865fd, type: 2}
+        - {fileID: 11400000, guid: 7eac834065e74dbbb1c0df1857cd5297, type: 2}
+        - {fileID: 11400000, guid: fd9ca498df974506a80a813b86c064c7, type: 2}
+        - {fileID: 11400000, guid: 10aec9f5710c4bbd9c663f8189d7d7b9, type: 2}
+        - {fileID: 11400000, guid: 80ec0e11be154418a68526c8b8d455b4, type: 2}
+      - label: Elemental
+        items:
+        - {fileID: 11400000, guid: ab8e2268e626438695716124dbc82165, type: 2}
+        - {fileID: 11400000, guid: 2850c47b58d0492a88f964bb645abb3d, type: 2}
+        - {fileID: 11400000, guid: 5b6783a54a574d5982b877226cec0313, type: 2}
+      - label: Defense
+        items:
+        - {fileID: 11400000, guid: 0b6965d2d751416f8302c822fdd946d2, type: 2}
+        - {fileID: 11400000, guid: 4ed7732bfdb24be7b0fe8d32b0679bab, type: 2}
+        - {fileID: 11400000, guid: b7adb922e3b7476aa118c8d4c5909554, type: 2}
+        - {fileID: 11400000, guid: 17df3650242745b78811f3c16defca0f, type: 2}
+        - {fileID: 11400000, guid: abc3bba3c7b64417bb372f7ea0cf0ca9, type: 2}
+    - name: Skill
+      filter: 4
+      sections: []
+  - name: Blueprint
+    subTabs:
+    - name: All
+      filter: 5
+      sections: []
+  - name: Relic
+    subTabs:
+    - name: All
+      filter: 6
+      sections: []
+  - name: Other
+    subTabs:
+    - name: Consumable
+      filter: 7
+      sections: []
+  catalog: {fileID: 11400000, guid: 4d65c0c432bc1a54e8d07b0dd07bf58e, type: 2}
+  database: {fileID: 11400000, guid: e18da77fcdee7f342a4c463b84823354, type: 2}

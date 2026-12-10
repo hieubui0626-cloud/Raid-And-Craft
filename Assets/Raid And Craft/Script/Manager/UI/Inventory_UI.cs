@@ -48,6 +48,12 @@ public class Inventory_UI : MonoBehaviour
     [Tooltip("Khe hở giữa các ô (đơn vị Canvas). Dùng sprite vẽ đúng w x Cell Size thì để 0.")]
     [SerializeField, Min(0f)] private float cellGap = 0f;
 
+    [Tooltip("Đặt kích thước Grid Container = lưới + Grid Offset hai bên. Bật khi Grid Container là Content của ScrollRect (cuộn ngang/dọc).")]
+    [SerializeField] private bool fitContainerToGrid;
+
+    [Tooltip("Tự chọn cỡ ô để lưới lấp đầy Grid Container (giữ ô vuông, căn giữa; Grid Offset = lề tối thiểu). Ghi đè Cell Size.")]
+    [SerializeField] private bool fitCellsToContainer;
+
     [Header("Sprite (tùy chọn)")]
     [Tooltip("Sprite nền mỗi ô. Bỏ trống = dùng màu Cell Color. Có sprite thì ô hiện đúng màu gốc của sprite (không nhuộm).")]
     [SerializeField] private Sprite cellSprite;
@@ -472,6 +478,7 @@ public class Inventory_UI : MonoBehaviour
     private void HandlePointerEnter()
     {
         pointerInside = true;
+        Item_UI_Metrics.CellSize = cellSize; // vật phẩm đang cầm vẽ theo cỡ ô của lưới dưới chuột
     }
 
     private void HandlePointerExit()
@@ -515,6 +522,26 @@ public class Inventory_UI : MonoBehaviour
         return UI_Builder.CreateStretchedChild(objectName, parent);
     }
 
+    // Fit Cells To Container: cỡ ô = lớn nhất mà cả lưới vẫn nằm trong Grid Container (chừa Grid Offset làm lề tối thiểu),
+    // rồi đặt lưới vào giữa để lề hai bên bằng nhau.
+    private void FitCellsToContainer()
+    {
+        if (!fitCellsToContainer || gridContainer == null || builtWidth <= 0 || builtHeight <= 0) return;
+
+        Rect area = gridContainer.rect;
+        float size = Mathf.Floor(Mathf.Min(
+            (area.width - gridOffset.x * 2f) / builtWidth,
+            (area.height - gridOffset.y * 2f) / builtHeight));
+        if (size < 8f) return;
+
+        cellSize = size;
+        Item_UI_Metrics.CellSize = size;
+        Vector2 grid = new Vector2(builtWidth, builtHeight) * size;
+        gridRect.anchoredPosition = new Vector2(
+            Mathf.Round((area.width - grid.x) * 0.5f),
+            -Mathf.Round((area.height - grid.y) * 0.5f));
+    }
+
     // Vẽ lại các ô nền khi kho đổi kích thước (mở rộng) và cập nhật cỡ lưới.
     private void RebuildCellsIfResized()
     {
@@ -524,7 +551,14 @@ public class Inventory_UI : MonoBehaviour
         builtWidth = inventory.Width;
         builtHeight = inventory.Height;
 
+        FitCellsToContainer();
         gridRect.sizeDelta = new Vector2(builtWidth * CellStep, builtHeight * CellStep);
+        if (fitContainerToGrid && gridContainer != null && gridContainer != transform)
+        {
+            Vector2 size = gridRect.sizeDelta + gridOffset * 2f;
+            gridContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Horizontal, size.x);
+            gridContainer.SetSizeWithCurrentAnchors(RectTransform.Axis.Vertical, size.y);
+        }
 
         foreach (Transform child in cellsRoot)
         {

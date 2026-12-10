@@ -36,7 +36,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 377.50003, y: 22.499998}
+  m_AnchoredPosition: {x: 38, y: 40}
   m_SizeDelta: {x: 60, y: 60}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &8429246913422882383
@@ -634,10 +634,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 2618426177117367140}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 91.07, y: -20.939999}
-  m_SizeDelta: {x: 158.14, y: 17.88}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &63106949690967963
 CanvasRenderer:
@@ -1042,7 +1042,7 @@ RectTransform:
   m_AnchorMin: {x: 1, y: 1}
   m_AnchorMax: {x: 1, y: 1}
   m_AnchoredPosition: {x: -10, y: -350}
-  m_SizeDelta: {x: 182.14, y: 41.879997}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 1, y: 1}
 --- !u!222 &2893178185262229726
 CanvasRenderer:
@@ -1591,6 +1591,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &2068898648328620360
 GameObject:
   m_ObjectHideFlags: 0
@@ -1989,6 +1992,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &2473704246405119018
 GameObject:
   m_ObjectHideFlags: 0
@@ -2022,10 +2028,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4135035022603262152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 530, y: -45}
-  m_SizeDelta: {x: 90, y: 90}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &521753411766543447
 CanvasRenderer:
@@ -2387,7 +2393,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 0, y: 0, z: 0, w: 0}
+  m_margin: {x: -317.5635, y: 0, z: -315.293, w: 0}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -3080,6 +3086,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &3576095998132429748
 GameObject:
   m_ObjectHideFlags: 0
@@ -3190,10 +3199,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4135035022603262152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 415, y: -45}
-  m_SizeDelta: {x: 90, y: 90}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &7157835009425421170
 CanvasRenderer:
@@ -3567,6 +3576,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &4243210022178119614
 GameObject:
   m_ObjectHideFlags: 0
@@ -3708,6 +3720,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &4329101935669037463
 GameObject:
   m_ObjectHideFlags: 0
@@ -4019,6 +4034,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &4751421493285943759
 GameObject:
   m_ObjectHideFlags: 0
@@ -4708,6 +4726,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &5390749247189537411
 GameObject:
   m_ObjectHideFlags: 0
@@ -4727,7 +4748,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 0
+  m_IsActive: 1
 --- !u!224 &7848097316802138208
 RectTransform:
   m_ObjectHideFlags: 0
@@ -4823,9 +4844,14 @@ MonoBehaviour:
   pointsText: {fileID: 5618701011326186793}
   messageText: {fileID: 3824419058490623389}
   closeButton: {fileID: 2712980366652471601}
-  minZoom: 0.5
+  minZoom: 1
   maxZoom: 2
   openZoom: 1
+  autoLines: 1
+  lineWidth: 3
+  lineLocked: {r: 0.3, g: 0.3, b: 0.33, a: 0.8}
+  lineAvailable: {r: 0.55, g: 0.8, b: 1, a: 0.8}
+  lineAllocated: {r: 1, g: 0.85, b: 0.35, a: 1}
 --- !u!1 &5495223813445836695
 GameObject:
   m_ObjectHideFlags: 0
@@ -4967,6 +4993,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &5575258966488527865
 GameObject:
   m_ObjectHideFlags: 0
@@ -5213,10 +5242,10 @@ RectTransform:
   m_Children: []
   m_Father: {fileID: 4135035022603262152}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 1}
-  m_AnchorMax: {x: 0, y: 1}
-  m_AnchoredPosition: {x: 300, y: -45}
-  m_SizeDelta: {x: 90, y: 90}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 0, y: 0}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!222 &1907506434243367445
 CanvasRenderer:
@@ -5453,6 +5482,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &6628803324434210194
 GameObject:
   m_ObjectHideFlags: 0
@@ -5730,6 +5762,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &7171872600515445021
 GameObject:
   m_ObjectHideFlags: 0
@@ -5926,7 +5961,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
+  m_Color: {r: 0.13274297, g: 0.15775225, b: 0.1792453, a: 1}
   m_RaycastTarget: 1
   m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
   m_Maskable: 1
@@ -6460,6 +6495,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &7791795766058856210
 GameObject:
   m_ObjectHideFlags: 0
@@ -6737,6 +6775,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1 &8383307798536982864
 GameObject:
   m_ObjectHideFlags: 0
@@ -7266,7 +7307,7 @@ MonoBehaviour:
   m_VertexBufferAutoSizeReduction: 0
   m_useMaxVisibleDescender: 1
   m_pageToDisplay: 1
-  m_margin: {x: 142.73438, y: 2.59021, z: 139.33597, w: 56.77916}
+  m_margin: {x: 142.73438, y: 2.59021, z: 149.46292, w: 56.77916}
   m_isUsingLegacyAnimationComponent: 0
   m_isVolumetricText: 0
   m_hasFontAssetChanged: 0
@@ -7820,6 +7861,9 @@ MonoBehaviour:
   lockedColor: {r: 0.35, g: 0.35, b: 0.35, a: 1}
   availableColor: {r: 0.55, g: 0.8, b: 1, a: 1}
   allocatedColor: {r: 1, g: 0.85, b: 0.35, a: 1}
+  maxedColor: {r: 1, g: 0.6, b: 0.2, a: 1}
+  levelText: {fileID: 0}
+  autoLevelFontSize: 16
 --- !u!1001 &6383375302343030989
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -7834,7 +7878,7 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 1713945062548444622, guid: f21a8fe18d59cdf409df0d29b3a367e5, type: 3}
       propertyPath: m_IsActive
-      value: 0
+      value: 1
       objectReference: {fileID: 0}
     - target: {fileID: 1796756300037820909, guid: f21a8fe18d59cdf409df0d29b3a367e5, type: 3}
       propertyPath: m_Enabled

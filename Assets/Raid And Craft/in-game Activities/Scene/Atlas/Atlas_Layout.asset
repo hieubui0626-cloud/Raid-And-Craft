@@ -25,6 +25,9 @@ MonoBehaviour:
     - Atlas_Node_2_5
     - Atlas_Node_2_6
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 1
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -36,6 +39,9 @@ MonoBehaviour:
     - Atlas_Node_3_6
     - Atlas_Node_3_1
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -47,6 +53,9 @@ MonoBehaviour:
     - Atlas_Node_3_1
     - Atlas_Node_3_2
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -58,6 +67,9 @@ MonoBehaviour:
     - Atlas_Node_3_2
     - Atlas_Node_3_3
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -69,6 +81,9 @@ MonoBehaviour:
     - Atlas_Node_3_3
     - Atlas_Node_3_4
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -80,6 +95,9 @@ MonoBehaviour:
     - Atlas_Node_3_4
     - Atlas_Node_3_5
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -91,6 +109,9 @@ MonoBehaviour:
     - Atlas_Node_3_5
     - Atlas_Node_3_6
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -100,6 +121,9 @@ MonoBehaviour:
     description: 
     neighborIds: []
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -109,6 +133,9 @@ MonoBehaviour:
     description: 
     neighborIds: []
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -118,6 +145,9 @@ MonoBehaviour:
     description: 
     neighborIds: []
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -127,6 +157,9 @@ MonoBehaviour:
     description: 
     neighborIds: []
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -136,6 +169,9 @@ MonoBehaviour:
     description: 
     neighborIds: []
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}
@@ -145,6 +181,9 @@ MonoBehaviour:
     description: 
     neighborIds: []
     unlockCost: 1
+    maxLevel: 5
+    costPerLevel: 
+    levelScale: 0.5
     isStart: 0
     modifiers:
     - {fileID: 11400000, guid: 3395ba1a29964b4b9f7f604dbcc6ea31, type: 2}

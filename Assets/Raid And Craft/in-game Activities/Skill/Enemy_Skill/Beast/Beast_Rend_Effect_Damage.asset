@@ -13,7 +13,7 @@ MonoBehaviour:
   m_Name: Beast_Rend_Effect_Damage
   m_EditorClassIdentifier: 
   damageMultiplier: 2.2
-  damageTypes: 00000000
+  damageTypes: 0000000002000000030000000400000005000000
   useBalanceProfile: 0
   scalingProfile: 2
   balanceConfig: {fileID: 0}

@@ -477,7 +477,13 @@ public class Player_Save : MonoBehaviour
             return false;
         }
 
-        bool ok = Section("Stash", () => RestoreInventory(stash, data.stash ?? new Inventory_Save()));
+        bool ok = Section("Stash", () =>
+        {
+            RestoreInventory(stash, data.stash ?? new Inventory_Save());
+            // Save cũ (12 x 10) bị gộp thành 12 x 14: nắn về cỡ mặc định nếu mọi món vẫn nằm trọn (không được thì giữ nguyên, không mất đồ).
+            if (stash.Width != Stash.DefaultColumns || stash.Height != Stash.DefaultRows)
+                stash.TryResize(Stash.DefaultColumns, Stash.DefaultRows);
+        });
 
         Special_Stash special = GetComponent<Special_Stash>();
         if (special != null)

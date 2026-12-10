@@ -9,8 +9,9 @@ using UnityEngine;
 [DisallowMultipleComponent]
 public class Stash : Grid_Item_Container
 {
-    public const int DefaultColumns = 12;
-    public const int DefaultRows = 10;
+    // 10 x 14 khớp khung tab "Stash" (ô vuông lấp đầy panel). Save cũ 12 x 10 được nắn lại khi nạp nếu đồ vẫn nằm vừa.
+    public const int DefaultColumns = 10;
+    public const int DefaultRows = 14;
 
     private static Stash active;
 

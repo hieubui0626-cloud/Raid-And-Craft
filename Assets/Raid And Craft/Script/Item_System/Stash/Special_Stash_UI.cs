@@ -33,11 +33,33 @@ public class Special_Stash_UI : MonoBehaviour
     [Tooltip("Số hàng ô trống tối thiểu của tab con kiểu lưới (như Influ).")]
     [SerializeField, Min(0)] private int gridMinRows = 7;
 
+    [Tooltip("Chiều rộng tối thiểu của một tab lớn. Tab không vừa khung thì trượt ngang (con lăn / thanh trượt).")]
+    [SerializeField, Min(40f)] private float tabMinWidth = 110f;
+    [Tooltip("Cỡ chữ của tab.")]
+    [SerializeField, Min(8f)] private float tabFontSize = 18f;
+    [Tooltip("Tự co giãn ô cho vừa chiều rộng (số cột = Layout.columns). Tắt = dùng Cell Size.")]
+    [SerializeField] private bool fitCellsToWidth = true;
+
+    [Header("Thanh trượt")]
+    [Tooltip("Độ dày thanh trượt dọc của lưới (cũng là cỡ núm).")]
+    [SerializeField, Min(6f)] private float sliderThickness = 16f;
+    [Tooltip("Độ dày thanh trượt ngang dưới hàng tab lớn.")]
+    [SerializeField, Min(4f)] private float tabSliderThickness = 10f;
+    [Tooltip("Sprite núm (để trống = vuông).")]
+    [SerializeField] private Sprite sliderKnobSprite;
+    [SerializeField] private Color sliderTrackColor = new Color(0.05f, 0.05f, 0.05f, 1f);
+    [SerializeField] private Color sliderKnobColor = new Color(0.02f, 0.02f, 0.02f, 1f);
+
     [Header("Màu / Sprite (trống = màu phẳng)")]
     [SerializeField] private Sprite cellSprite;
     [SerializeField] private Color cellColor = new Color(0.16f, 0.16f, 0.16f, 1f);
     [SerializeField] private Color tabOnColor = new Color(0.45f, 0.45f, 0.45f, 1f);
     [SerializeField] private Color tabOffColor = new Color(0.08f, 0.08f, 0.08f, 1f);
+    [Tooltip("Tab con đang chọn (kiểu bìa hồ sơ: trùng màu nền lưới).")]
+    [SerializeField] private Color subTabOnColor = new Color(0.36f, 0.36f, 0.36f, 1f);
+    [SerializeField] private Color subTabOffColor = new Color(0.2f, 0.2f, 0.2f, 1f);
+    [Tooltip("Nền vùng lưới ô.")]
+    [SerializeField] private Color contentBackColor = new Color(0.36f, 0.36f, 0.36f, 1f);
     [SerializeField, Range(0f, 1f)] private float emptyIconAlpha = 0.25f;
 
     private static Special_Stash_UI instance;
@@ -47,6 +69,7 @@ public class Special_Stash_UI : MonoBehaviour
     private static void ResetStatics() => instance = null;
 
     private RectTransform tabBar, subBar, scrollRoot, content;
+    private ScrollRect tabScroll, gridScroll;
     private readonly List<Image> tabImages = new List<Image>();
     private readonly List<Image> subImages = new List<Image>();
     private int currentTab; // -1 = tab Stash thường
@@ -56,6 +79,13 @@ public class Special_Stash_UI : MonoBehaviour
 
     private int TabOffset => generalPanel != null ? 1 : 0;
     public Stash_Layout Layout => layout;
+
+    /// <summary>Khoảng từ mép trên tới hàng tab con (= chỗ General Panel nên bắt đầu).</summary>
+    public float BodyTop => tabHeight + 2f + tabSliderThickness + 4f;
+
+    private const float SliderInset = 6f;
+    /// <summary>Bề rộng cột thanh trượt dọc bên phải vùng lưới (khoảng hở + thanh + lề).</summary>
+    public float SliderColumn => sliderThickness + SliderInset * 2f;
 
     private void Awake()
     {
@@ -93,18 +123,45 @@ public class Special_Stash_UI : MonoBehaviour
         built = true;
         var root = (RectTransform)transform;
 
-        tabBar = Bar("Tabs", root, 0f);
-        subBar = Bar("Sub_Tabs", root, tabHeight + 2f);
+        // Hàng tab lớn: trượt ngang (con lăn chuột / thanh trượt bên dưới) khi không đủ chỗ
+        tabBar = TabStrip(root, out tabScroll);
+        Scroll_Slider_Link tabSlider = Scroll_Slider_Link.Create("Tabs_Slider", root, tabScroll,
+            Scroll_Slider_Link.Axis.Horizontal, tabSliderThickness, sliderKnobSprite, sliderTrackColor, sliderKnobColor, false);
+        var tsRect = (RectTransform)tabSlider.transform;
+        tsRect.anchorMin = new Vector2(0f, 1f);
+        tsRect.anchorMax = new Vector2(1f, 1f);
+        tsRect.pivot = new Vector2(0.5f, 1f);
+        tsRect.offsetMin = new Vector2(padding, -(tabHeight + 2f + tabSliderThickness));
+        tsRect.offsetMax = new Vector2(-padding, -(tabHeight + 2f));
 
-        // Vùng cuộn
-        scrollRoot = UI_Builder.CreateStretchedChild("Scroll", root);
-        scrollRoot.offsetMax = new Vector2(0f, -(tabHeight * 2f + 6f));
-        var scroll = scrollRoot.gameObject.AddComponent<ScrollRect>();
+        subBar = Bar("Sub_Tabs", root, BodyTop);
+        subBar.GetComponent<HorizontalLayoutGroup>().spacing = 2f;
+
+        // Vùng lưới (nền + cuộn dọc + thanh trượt dọc bên phải). scrollRoot bật/tắt cả cụm.
+        scrollRoot = UI_Builder.CreateStretchedChild("Scroll_Area", root);
+        scrollRoot.offsetMin = new Vector2(padding, 0f);
+        scrollRoot.offsetMax = new Vector2(-padding, -(BodyTop + tabHeight));
+        var back = scrollRoot.gameObject.AddComponent<Image>();
+        back.color = contentBackColor;
+
+        RectTransform scrollRect = UI_Builder.CreateStretchedChild("Scroll", scrollRoot);
+        scrollRect.offsetMax = new Vector2(-SliderColumn, 0f);
+        var scroll = scrollRect.gameObject.AddComponent<Wheel_Scroll_Rect>();
+        gridScroll = scroll;
         scroll.horizontal = false;
         scroll.scrollSensitivity = 30f;
         scroll.movementType = ScrollRect.MovementType.Clamped;
 
-        RectTransform viewport = UI_Builder.CreateStretchedChild("Viewport", scrollRoot);
+        Scroll_Slider_Link gridSlider = Scroll_Slider_Link.Create("Grid_Slider", scrollRoot, scroll,
+            Scroll_Slider_Link.Axis.Vertical, sliderThickness, sliderKnobSprite, sliderTrackColor, sliderKnobColor, false);
+        var gsRect = (RectTransform)gridSlider.transform;
+        gsRect.anchorMin = new Vector2(1f, 0f);
+        gsRect.anchorMax = new Vector2(1f, 1f);
+        gsRect.pivot = new Vector2(1f, 0.5f);
+        gsRect.sizeDelta = new Vector2(sliderThickness, -SliderInset * 2f);
+        gsRect.anchoredPosition = new Vector2(-SliderInset, 0f);
+
+        RectTransform viewport = UI_Builder.CreateStretchedChild("Viewport", scrollRect);
         var vpImage = viewport.gameObject.AddComponent<Image>();
         vpImage.color = new Color(0f, 0f, 0f, 0.01f); // nhận cuộn chuột
         viewport.gameObject.AddComponent<RectMask2D>();
@@ -119,7 +176,7 @@ public class Special_Stash_UI : MonoBehaviour
         content.offsetMin = content.offsetMax = Vector2.zero;
         var v = contentGo.AddComponent<VerticalLayoutGroup>();
         v.padding = new RectOffset((int)padding, (int)padding, (int)padding, (int)padding);
-        v.spacing = 4f;
+        v.spacing = cellSpacing;
         v.childControlWidth = true;
         v.childControlHeight = true;
         v.childForceExpandWidth = true;
@@ -128,11 +185,11 @@ public class Special_Stash_UI : MonoBehaviour
         scroll.content = content;
 
         // Tab lớn
-        if (generalPanel != null) tabImages.Add(TabButton(tabBar, generalTabName, () => Select(-1, 0)));
+        if (generalPanel != null) tabImages.Add(TabButton(tabBar, generalTabName, () => Select(-1, 0), tabMinWidth));
         for (int t = 0; t < layout.tabs.Count; t++)
         {
             int index = t;
-            tabImages.Add(TabButton(tabBar, layout.tabs[t].name, () => Select(index, 0)));
+            tabImages.Add(TabButton(tabBar, layout.tabs[t].name, () => Select(index, 0), tabMinWidth));
         }
 
         if (generalPanel != null) currentTab = -1;
@@ -157,7 +214,46 @@ public class Special_Stash_UI : MonoBehaviour
         return rect;
     }
 
-    private Image TabButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
+    // Hàng tab lớn nằm trong ScrollRect ngang (khung cắt bằng RectMask2D, nội dung tự giãn theo số tab).
+    private RectTransform TabStrip(RectTransform parent, out ScrollRect scroll)
+    {
+        var viewGo = new GameObject("Tabs_View", typeof(RectTransform));
+        viewGo.transform.SetParent(parent, false);
+        var view = (RectTransform)viewGo.transform;
+        view.anchorMin = new Vector2(0f, 1f);
+        view.anchorMax = new Vector2(1f, 1f);
+        view.pivot = new Vector2(0.5f, 1f);
+        view.offsetMin = new Vector2(padding, -tabHeight);
+        view.offsetMax = new Vector2(-padding, 0f);
+        viewGo.AddComponent<Image>().color = new Color(0f, 0f, 0f, 0.004f); // nhận con lăn chuột
+        viewGo.AddComponent<RectMask2D>();
+
+        var stripGo = new GameObject("Tabs", typeof(RectTransform));
+        stripGo.transform.SetParent(view, false);
+        var strip = (RectTransform)stripGo.transform;
+        strip.anchorMin = new Vector2(0f, 0f);
+        strip.anchorMax = new Vector2(0f, 1f);
+        strip.pivot = new Vector2(0f, 0.5f);
+        strip.offsetMin = strip.offsetMax = Vector2.zero;
+        var h = stripGo.AddComponent<HorizontalLayoutGroup>();
+        h.spacing = 4f;
+        h.childControlWidth = true;
+        h.childControlHeight = true;
+        h.childForceExpandWidth = false;
+        h.childForceExpandHeight = true;
+        stripGo.AddComponent<ContentSizeFitter>().horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+
+        scroll = viewGo.AddComponent<Wheel_Scroll_Rect>();
+        scroll.vertical = false;
+        scroll.horizontal = true;
+        scroll.movementType = ScrollRect.MovementType.Clamped;
+        scroll.scrollSensitivity = 40f;
+        scroll.viewport = view;
+        scroll.content = strip;
+        return strip;
+    }
+
+    private Image TabButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick, float minWidth = 70f)
     {
         var go = new GameObject("Tab_" + label, typeof(RectTransform));
         go.transform.SetParent(parent, false);
@@ -165,14 +261,33 @@ public class Special_Stash_UI : MonoBehaviour
         img.color = tabOffColor;
         go.AddComponent<Button>().onClick.AddListener(onClick);
         var le = go.AddComponent<LayoutElement>();
-        le.minWidth = 70f;
+        le.minWidth = minWidth;
         le.flexibleWidth = 0f;
 
-        TextMeshProUGUI text = UI_Builder.CreateText("Label", go.transform, 15f, TextAlignmentOptions.Center);
+        TextMeshProUGUI text = UI_Builder.CreateText("Label", go.transform, tabFontSize, TextAlignmentOptions.Center);
         UI_Builder.Stretch(text.rectTransform, 2f);
         text.text = label;
-        le.preferredWidth = Mathf.Max(70f, text.GetPreferredValues(label).x + 20f);
+        text.raycastTarget = false;
+        le.preferredWidth = Mathf.Max(minWidth, text.GetPreferredValues(label).x + 24f);
         return img;
+    }
+
+    // Cuộn hàng tab lớn để tab đang chọn lọt vào khung.
+    private void RevealTab(int index)
+    {
+        if (tabScroll == null || index < 0 || index >= tabImages.Count) return;
+        Canvas.ForceUpdateCanvases();
+        RectTransform view = tabScroll.viewport;
+        RectTransform tab = tabImages[index].rectTransform;
+        float overflow = tabBar.rect.width - view.rect.width;
+        if (overflow <= 0f) return;
+
+        float left = tab.anchoredPosition.x - tab.rect.width * tab.pivot.x;   // trong toạ độ dải tab
+        float right = left + tab.rect.width;
+        float scrollX = -tabBar.anchoredPosition.x;
+        if (left < scrollX) scrollX = left;
+        else if (right > scrollX + view.rect.width) scrollX = right - view.rect.width;
+        tabScroll.horizontalNormalizedPosition = Mathf.Clamp01(scrollX / overflow);
     }
 
     // ------------------------------------------------------------------
@@ -187,6 +302,7 @@ public class Special_Stash_UI : MonoBehaviour
         if (tab >= layout.tabs.Count) tab = layout.tabs.Count - 1;
 
         bool tabChanged = tab != currentTab || subImages.Count == 0;
+        int previousSub = currentSub;
         currentTab = tab;
         currentSub = tab >= 0 ? Mathf.Clamp(sub, 0, Mathf.Max(0, layout.tabs[tab].subTabs.Count - 1)) : 0;
 
@@ -198,9 +314,18 @@ public class Special_Stash_UI : MonoBehaviour
         subBar.gameObject.SetActive(!general);
 
         if (tabChanged) RebuildSubTabs();
-        for (int i = 0; i < subImages.Count; i++) subImages[i].color = i == currentSub ? tabOnColor : tabOffColor;
+        for (int i = 0; i < subImages.Count; i++) subImages[i].color = i == currentSub ? subTabOnColor : subTabOffColor;
+        if (tabChanged) RevealTab(currentTab + TabOffset);
 
+        bool subChanged = tabChanged || currentSub != previousSub;
         Rebuild();
+        if (subChanged && gridScroll != null && content != null)
+        {
+            // Đổi tab / tab con: lưới về đầu
+            LayoutRebuilder.ForceRebuildLayoutImmediate(content);
+            gridScroll.StopMovement();
+            gridScroll.verticalNormalizedPosition = 1f;
+        }
     }
 
     private void RebuildSubTabs()
@@ -213,7 +338,7 @@ public class Special_Stash_UI : MonoBehaviour
         for (int s = 0; s < subs.Count; s++)
         {
             int index = s;
-            subImages.Add(TabButton(subBar, subs[s].name, () => Select(currentTab, index)));
+            subImages.Add(TabButton(subBar, subs[s].name, () => Select(currentTab, index), 90f));
         }
     }
 
@@ -270,12 +395,25 @@ public class Special_Stash_UI : MonoBehaviour
         t.gameObject.AddComponent<LayoutElement>().preferredHeight = 18f;
     }
 
+    // Cỡ ô hiện tại: Fit Cells To Width thì chia đều chiều rộng vùng lưới cho Layout.columns cột.
+    private float CellSizeNow
+    {
+        get
+        {
+            if (!fitCellsToWidth || content == null) return cellSize;
+            int cols = Mathf.Max(1, layout.columns);
+            float width = content.rect.width - padding * 2f - cellSpacing * (cols - 1);
+            return width > 16f * cols ? Mathf.Floor(width / cols) : cellSize;
+        }
+    }
+
     private RectTransform Grid()
     {
         var go = new GameObject("Grid", typeof(RectTransform));
         go.transform.SetParent(content, false);
         var g = go.AddComponent<GridLayoutGroup>();
-        g.cellSize = new Vector2(cellSize, cellSize);
+        float size = CellSizeNow;
+        g.cellSize = new Vector2(size, size);
         g.spacing = new Vector2(cellSpacing, cellSpacing);
         g.constraint = GridLayoutGroup.Constraint.FixedColumnCount;
         g.constraintCount = Mathf.Max(1, layout.columns);
@@ -311,7 +449,7 @@ public class Special_Stash_UI : MonoBehaviour
 
         if (count > 0)
         {
-            TextMeshProUGUI t = UI_Builder.CreateText("Count", go.transform, 13f, TextAlignmentOptions.BottomRight);
+            TextMeshProUGUI t = UI_Builder.CreateText("Count", go.transform, Mathf.Max(13f, CellSizeNow * 0.2f), TextAlignmentOptions.BottomRight);
             UI_Builder.Stretch(t.rectTransform, 3f);
             t.text = count.ToString();
         }
