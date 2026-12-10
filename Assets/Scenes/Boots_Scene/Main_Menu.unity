@@ -421,7 +421,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 57c3884e2e67bfe4bac52c7ca1d06dbf, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  slotId: slot_0
+  slotId: slot_1
   slotPrefix: slot_
   maxCharacterSlots: 5
   autoLoadOnStart: 1
@@ -1996,7 +1996,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a648e94ce60ab9a4facb538a6a243c8d, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  newGameScene: Base_1
+  newGameScene: W_0-1
   characterCreationScene: Character_Scene
   gameTitle: Raid And Craft
   startButton: {fileID: 2071667032}
