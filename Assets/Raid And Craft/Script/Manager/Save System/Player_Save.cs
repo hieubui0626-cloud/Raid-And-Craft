@@ -44,6 +44,7 @@ public class Player_Save : MonoBehaviour
             Stash stash = gameObject.AddComponent<Stash>();
             stash.TryResize(Stash.DefaultColumns, Stash.DefaultRows);
         }
+        if (GetComponent<Special_Stash>() == null) gameObject.AddComponent<Special_Stash>();
 
         if (stats == null) Debug.LogError($"[{nameof(Player_Save)}] Thiếu Character_Stats.", this);
     }
@@ -455,6 +456,12 @@ public class Player_Save : MonoBehaviour
         if (stash == null || data == null) return false;
 
         CaptureContainer(data.stash, stash);
+
+        data.special.Clear();
+        Special_Stash special = GetComponent<Special_Stash>();
+        if (special != null)
+            foreach (Special_Stash.Entry e in special.Entries)
+                if (e.item != null && e.count > 0) data.special.Add(new Special_Stash_Save { itemId = e.item.ItemId, count = e.count });
         return true;
     }
 
@@ -470,7 +477,25 @@ public class Player_Save : MonoBehaviour
             return false;
         }
 
-        return Section("Stash", () => RestoreInventory(stash, data.stash ?? new Inventory_Save()));
+        bool ok = Section("Stash", () => RestoreInventory(stash, data.stash ?? new Inventory_Save()));
+
+        Special_Stash special = GetComponent<Special_Stash>();
+        if (special != null)
+        {
+            ok &= Section("Special Stash", () =>
+            {
+                var list = new List<Special_Stash.Entry>();
+                if (data.special != null)
+                    foreach (Special_Stash_Save s in data.special)
+                    {
+                        Item_Data item = itemDatabase.Find(s.itemId);
+                        if (item == null) { LogMissing("vật phẩm", s.itemId); continue; }
+                        list.Add(new Special_Stash.Entry { item = item, count = s.count });
+                    }
+                special.SetAll(list);
+            });
+        }
+        return ok;
     }
 
     // Chạy một phần của việc nạp; lỗi một phần thì log rõ và các phần sau vẫn chạy. Trả về false nếu có ngoại lệ.

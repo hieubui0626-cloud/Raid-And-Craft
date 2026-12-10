@@ -287,4 +287,14 @@ public class Account_Save_Data
     public string saveTimeUtc;
 
     public Inventory_Save stash = new Inventory_Save();
+
+    /// <summary>Kho đặc biệt (Q6b): số lượng theo itemId, theo thứ tự gửi vào.</summary>
+    public List<Special_Stash_Save> special = new List<Special_Stash_Save>();
+}
+
+[Serializable]
+public class Special_Stash_Save
+{
+    public string itemId;
+    public int count;
 }

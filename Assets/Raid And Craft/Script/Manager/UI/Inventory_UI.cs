@@ -339,12 +339,18 @@ public class Inventory_UI : MonoBehaviour
         return MoveTo(target, cell, placement);
     }
 
-    // Đang ở Stash -> về Inventory; đang ở Inventory và panel Stash đang mở -> vào Stash.
+    // Đang ở Stash -> về Inventory; đang ở Inventory và panel Stash đang mở -> vào ô cố định (Stash đặc biệt) hoặc Stash thường.
     private bool TryQuickMoveStash(Vector2Int cell, Grid_Placement placement)
     {
         Grid_Item_Container target = null;
+        bool stashOpen = Stash_Panel.IsShowing || (Special_Stash_UI.Instance != null && Special_Stash_UI.Instance.isActiveAndEnabled);
         if (inventory is Stash) target = inventory.GetComponent<Inventory>();
-        else if (inventory is Inventory && Stash_Panel.IsShowing) target = Stash.Active;
+        else if (inventory is Inventory && stashOpen)
+        {
+            // Món có chỗ cố định trong Stash đặc biệt (Q6b) thì nhảy vào đúng ô đó.
+            if (Special_Stash_UI.TryDepositFromInventory(inventory, cell, placement)) return true;
+            target = Stash.Active;
+        }
         if (target == null) return false;
 
         MoveTo(target, cell, placement); // đích hết chỗ: vẫn coi là đã xử lý, không rơi xuống mặc trang bị
