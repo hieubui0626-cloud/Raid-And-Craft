@@ -23,6 +23,7 @@ public class Combat_Info_UI : MonoBehaviour
 
     private const string FloatingTextKey = "Setting_Combat_FloatingText";
     private const string HealthBarKey = "Setting_Combat_EnemyHealthBar";
+    private const string AilmentTextKey = "Setting_Combat_AilmentText";
 
     /// <summary>Bắn khi một trong hai cài đặt đổi giá trị.</summary>
     public static event Action OnSettingsChanged;
@@ -30,6 +31,22 @@ public class Combat_Info_UI : MonoBehaviour
     private static bool settingsLoaded;
     private static bool floatingTextEnabled = true;
     private static bool enemyHealthBarEnabled = true;
+    private static bool ailmentTextEnabled = true;
+
+    /// <summary>Bật/tắt chữ tên Ailment (Bleed, Freeze...) nổi trên đầu nhân vật khi vừa bị gây. Nút trong Pause Menu.</summary>
+    public static bool AilmentTextEnabled
+    {
+        get { LoadSettings(); return ailmentTextEnabled; }
+        set
+        {
+            LoadSettings();
+            if (ailmentTextEnabled == value) return;
+
+            ailmentTextEnabled = value;
+            PlayerPrefs.SetInt(AilmentTextKey, value ? 1 : 0);
+            OnSettingsChanged?.Invoke();
+        }
+    }
 
     /// <summary>Bật/tắt số sát thương nổi và chữ Miss/Block.</summary>
     public static bool FloatingTextEnabled
@@ -68,6 +85,7 @@ public class Combat_Info_UI : MonoBehaviour
 
         floatingTextEnabled = PlayerPrefs.GetInt(FloatingTextKey, 1) != 0;
         enemyHealthBarEnabled = PlayerPrefs.GetInt(HealthBarKey, 1) != 0;
+        ailmentTextEnabled = PlayerPrefs.GetInt(AilmentTextKey, 1) != 0;
     }
 
     // ------------------------------------------------------------------
@@ -233,7 +251,7 @@ public class Combat_Info_UI : MonoBehaviour
 
     private void HandleAilmentApplied(Character_Stats target, Ailment_Data data)
     {
-        if (!FloatingTextEnabled || !showAilmentNames || target == null || data == null) return;
+        if (!FloatingTextEnabled || !AilmentTextEnabled || !showAilmentNames || target == null || data == null) return;
         Vector3 position = target.transform.position + Vector3.up * (textSpawnHeight + 0.4f);
         SpawnText(position, data.displayName, data.color, 0.85f);
     }

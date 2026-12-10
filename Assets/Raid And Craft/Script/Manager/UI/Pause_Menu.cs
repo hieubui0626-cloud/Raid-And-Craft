@@ -127,6 +127,7 @@ public class Pause_Menu : MonoBehaviour
         AddText(panel, "Paused", 32f, 48f, FontStyles.Bold);
         CreateButton(panel, "Resume", Close);
         CreateButton(panel, "Save Game", SaveClicked);
+        ailmentTextLabel = CreateButton(panel, AilmentTextLabel(), ToggleAilmentText);
         CreateButton(panel, "Main Menu", MainMenuClicked);
         CreateButton(panel, "Quit Game", QuitClicked);
         messageText = AddText(panel, string.Empty, 20f, 30f, FontStyles.Normal);
@@ -141,7 +142,18 @@ public class Pause_Menu : MonoBehaviour
         return tmp;
     }
 
-    private static void CreateButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
+    private TextMeshProUGUI ailmentTextLabel;
+
+    private static string AilmentTextLabel() => "Ailment Text: " + (Combat_Info_UI.AilmentTextEnabled ? "On" : "Off");
+
+    // Bật/tắt chữ tên Ailment nổi trên đầu nhân vật (lưu PlayerPrefs).
+    private void ToggleAilmentText()
+    {
+        Combat_Info_UI.AilmentTextEnabled = !Combat_Info_UI.AilmentTextEnabled;
+        if (ailmentTextLabel != null) ailmentTextLabel.text = AilmentTextLabel();
+    }
+
+    private static TextMeshProUGUI CreateButton(RectTransform parent, string label, UnityEngine.Events.UnityAction onClick)
     {
         var go = new GameObject("Button", typeof(RectTransform), typeof(Image), typeof(Button), typeof(LayoutElement));
         go.transform.SetParent(parent, false);
@@ -156,5 +168,6 @@ public class Pause_Menu : MonoBehaviour
         TextMeshProUGUI text = UI_Builder.CreateText("Text", go.transform, 24f, TextAlignmentOptions.Center);
         UI_Builder.Stretch((RectTransform)text.transform, 12f);
         text.text = label;
+        return text;
     }
 }
