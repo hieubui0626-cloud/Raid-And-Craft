@@ -6,8 +6,10 @@ using UnityEngine;
 /// Tên NPC, tầm tương tác, thẻ tên, collider nằm ở Npc_Manager.
 /// </summary>
 [DisallowMultipleComponent]
-public class Npc_Craft : Npc_Feature
+public class Npc_Craft : Npc_Feature, ICraft_Station
 {
+    private const float CloseExtraDistance = 1.5f;
+
     [Header("Dữ liệu")]
     [SerializeField] private Recipe_Database recipes;
     [SerializeField] private Affix_Database affixDatabase;
@@ -25,6 +27,18 @@ public class Npc_Craft : Npc_Feature
     public int TableColumns => tableColumns;
     public int TableRows => tableRows;
     public float CellSize => cellSize;
+
+    public string StationName => NpcName;
+
+    /// <summary>Còn trong tầm NPC (cộng thêm một chút) thì bảng còn mở.</summary>
+    public bool IsUsableBy(Transform player)
+    {
+        if (player == null) return false;
+        Vector3 delta = Position - player.position;
+        delta.y = 0f;
+        float limit = InteractRange + CloseExtraDistance;
+        return delta.sqrMagnitude <= limit * limit;
+    }
 
     protected override string DefaultLabel => "Chế tạo / Rèn";
 
