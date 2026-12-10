@@ -6,6 +6,7 @@ using UnityEngine;
 /// - DamageOverTime (Bleed, Burn): Power = % sát thương của đòn gây ra mỗi giây.
 /// - DelayedBurst (Poison): Power = % sát thương Chaos của đòn, nổ một lần khi hết Duration.
 /// - StatDebuff (Chill, Shock, Arcane): hiệu lực % = (sát thương 1 hit / MaxHealth mục tiêu, tính %) x Power, kẹp [Min Effect, Max Effect].
+///   Mặc định Power = 1: 50 sát thương / 1000 máu = 5%; 50 / 100 = 50% (rồi kẹp trần).
 /// - Control (Freeze): đòn phải gây ít nhất Min Hit Percent % MaxHealth mục tiêu; sau khi hết có Immunity Time giây miễn nhiễm.
 /// Cơ hội gây = Base Chance + stat <Loại>Chance của bên đánh. Thời gian x (1 + <Loại>Duration%). Hiệu lực x (1 + <Loại>Effect%).
 /// </summary>
@@ -75,7 +76,7 @@ public class Ailment_Data : ScriptableObject
                 break;
             case Ailment_Type.Chill:
                 d.kind = Ailment_Kind.StatDebuff; d.triggerDamage = Damage_Type.Cold;
-                d.baseDuration = 2f; d.power = 3f; d.minEffect = 5f; d.maxEffect = 30f;
+                d.baseDuration = 2f; d.power = 1f; d.minEffect = 0f; d.maxEffect = 30f;
                 d.color = new Color(0.55f, 0.85f, 1f);
                 break;
             case Ailment_Type.Freeze:
@@ -85,12 +86,12 @@ public class Ailment_Data : ScriptableObject
                 break;
             case Ailment_Type.Shock:
                 d.kind = Ailment_Kind.StatDebuff; d.triggerDamage = Damage_Type.Lightning;
-                d.baseDuration = 2f; d.power = 5f; d.minEffect = 5f; d.maxEffect = 50f;
+                d.baseDuration = 2f; d.power = 1f; d.minEffect = 0f; d.maxEffect = 50f;
                 d.color = new Color(1f, 0.95f, 0.3f);
                 break;
             case Ailment_Type.Arcane:
                 d.kind = Ailment_Kind.StatDebuff; d.triggerDamage = Damage_Type.Magic;
-                d.baseDuration = 3f; d.power = 3f; d.minEffect = 5f; d.maxEffect = 30f;
+                d.baseDuration = 3f; d.power = 1f; d.minEffect = 0f; d.maxEffect = 30f;
                 d.color = new Color(0.75f, 0.45f, 1f);
                 break;
         }
