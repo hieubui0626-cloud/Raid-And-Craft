@@ -23,7 +23,6 @@ public class Combat_Info_UI : MonoBehaviour
 
     private const string FloatingTextKey = "Setting_Combat_FloatingText";
     private const string HealthBarKey = "Setting_Combat_EnemyHealthBar";
-    private const string AilmentTextKey = "Setting_Combat_AilmentText";
 
     /// <summary>Bắn khi một trong hai cài đặt đổi giá trị.</summary>
     public static event Action OnSettingsChanged;
@@ -31,22 +30,12 @@ public class Combat_Info_UI : MonoBehaviour
     private static bool settingsLoaded;
     private static bool floatingTextEnabled = true;
     private static bool enemyHealthBarEnabled = true;
-    private static bool ailmentTextEnabled = true;
 
-    /// <summary>Bật/tắt chữ tên Ailment (Bleed, Freeze...) nổi trên đầu nhân vật khi vừa bị gây. Nút trong Pause Menu.</summary>
-    public static bool AilmentTextEnabled
-    {
-        get { LoadSettings(); return ailmentTextEnabled; }
-        set
-        {
-            LoadSettings();
-            if (ailmentTextEnabled == value) return;
-
-            ailmentTextEnabled = value;
-            PlayerPrefs.SetInt(AilmentTextKey, value ? 1 : 0);
-            OnSettingsChanged?.Invoke();
-        }
-    }
+    /// <summary>
+    /// Bật/tắt chữ tên Ailment (Bleed, Freeze...) nổi trên đầu nhân vật khi vừa bị gây.
+    /// Chỉnh bằng ô 'Show Ailment Names' trên component (đổi được cả khi đang Play), hoặc gọi từ code.
+    /// </summary>
+    public static bool AilmentTextEnabled = true;
 
     /// <summary>Bật/tắt số sát thương nổi và chữ Miss/Block.</summary>
     public static bool FloatingTextEnabled
@@ -85,7 +74,6 @@ public class Combat_Info_UI : MonoBehaviour
 
         floatingTextEnabled = PlayerPrefs.GetInt(FloatingTextKey, 1) != 0;
         enemyHealthBarEnabled = PlayerPrefs.GetInt(HealthBarKey, 1) != 0;
-        ailmentTextEnabled = PlayerPrefs.GetInt(AilmentTextKey, 1) != 0;
     }
 
     // ------------------------------------------------------------------
@@ -116,7 +104,7 @@ public class Combat_Info_UI : MonoBehaviour
     [SerializeField] private Color blockColor = new Color(0.45f, 0.75f, 1f);
     [Tooltip("Số DoT / nổ Poison nhỏ hơn đòn thường. Màu lấy theo Ailment_Data.color của loại sát thương.")]
     [SerializeField] private float ailmentDamageScale = 0.8f;
-    [Tooltip("Hiện tên Ailment (Bleed, Freeze...) khi vừa gây lên mục tiêu.")]
+    [Tooltip("Hiện tên Ailment (Bleed, Freeze...) khi vừa gây lên mục tiêu. Đồng bộ với Combat_Info_UI.AilmentTextEnabled.")]
     [SerializeField] private bool showAilmentNames = true;
 
     [Header("Thanh máu Enemy")]
@@ -161,7 +149,14 @@ public class Combat_Info_UI : MonoBehaviour
 
     private void Awake()
     {
+        AilmentTextEnabled = showAilmentNames;
         BuildCanvas();
+    }
+
+    // Tick/bỏ tick 'Show Ailment Names' trong Inspector khi đang Play thì áp ngay.
+    private void OnValidate()
+    {
+        if (Application.isPlaying) AilmentTextEnabled = showAilmentNames;
     }
 
     private void OnEnable()
@@ -251,7 +246,7 @@ public class Combat_Info_UI : MonoBehaviour
 
     private void HandleAilmentApplied(Character_Stats target, Ailment_Data data)
     {
-        if (!FloatingTextEnabled || !AilmentTextEnabled || !showAilmentNames || target == null || data == null) return;
+        if (!FloatingTextEnabled || !AilmentTextEnabled || target == null || data == null) return;
         Vector3 position = target.transform.position + Vector3.up * (textSpawnHeight + 0.4f);
         SpawnText(position, data.displayName, data.color, 0.85f);
     }
