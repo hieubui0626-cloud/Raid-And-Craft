@@ -100,6 +100,9 @@ public class Player_Save_Data
     /// <summary>Id node Atlas đã mở (S7). Điểm Atlas tự tính lại, không lưu.</summary>
     public List<string> atlasUnlocked = new List<string>();
 
+    /// <summary>Cấp của từng node Atlas, cùng thứ tự với atlasUnlocked (Q5). Save cũ không có = mọi node cấp 1.</summary>
+    public List<int> atlasLevels = new List<int>();
+
     /// <summary>Trạng thái các Scene đã vào (quái đã hạ...) để Instance nhớ giữa các lần vào; reset theo quy chế Scene_Rules. Xem Scene_State_Store.</summary>
     public List<Scene_State_Entry> sceneStates = new List<Scene_State_Entry>();
 

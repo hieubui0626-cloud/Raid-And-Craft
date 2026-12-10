@@ -184,8 +184,14 @@ public class Player_Save : MonoBehaviour
         Boss_First_Kill_Store.Capture(data.bossFirstKills);
 
         data.atlasUnlocked.Clear();
+        data.atlasLevels.Clear();
         Player_Atlas atlas = GetComponent<Player_Atlas>();
-        if (atlas != null) data.atlasUnlocked.AddRange(atlas.UnlockedIds);
+        if (atlas != null)
+            foreach (string id in atlas.UnlockedIds)
+            {
+                data.atlasUnlocked.Add(id);
+                data.atlasLevels.Add(atlas.GetLevel(id));
+            }
 
         data.circuitUnlockedNodes.Clear();
         data.circuitSockets.Clear();
@@ -344,7 +350,7 @@ public class Player_Save : MonoBehaviour
         // Atlas trước Relic Grid: kích thước lưới gồm phần cộng của Atlas.
         Boss_First_Kill_Store.Restore(data.bossFirstKills);
         Player_Atlas atlas = GetComponent<Player_Atlas>();
-        if (atlas != null) ok &= Section("Atlas", () => atlas.RestoreUnlocked(data.atlasUnlocked));
+        if (atlas != null) ok &= Section("Atlas", () => atlas.RestoreUnlocked(data.atlasUnlocked, data.atlasLevels));
         Relic_Grid relicGrid = GetComponent<Relic_Grid>();
         if (relicGrid != null) ok &= Section("Relic Grid", () => RestoreInventory(relicGrid, data.relicGrid ?? new Inventory_Save()));
         if (equipment != null) ok &= Section("trang bị", () => RestoreEquipment(equipment, inventory, data.equipment));

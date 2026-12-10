@@ -24,7 +24,34 @@ public class Atlas_Node
     [Tooltip("Các node nối với node này. Chỉ cần khai báo MỘT phía, hệ thống tự nối hai chiều.")]
     public List<string> neighborIds = new List<string>();
 
+    [Tooltip("Điểm cho MỖI cấp (khi Cost Per Level trống).")]
     [Min(0)] public int unlockCost = 1;
+
+    [Header("Cấp độ (Q5)")]
+    [Tooltip("Số cấp tối đa. 1 = node thường (mở một lần).")]
+    [Min(1)] public int maxLevel = 1;
+    [Tooltip("Điểm riêng cho từng cấp (phần tử 0 = cấp 1). Trống hoặc thiếu = dùng Unlock Cost.")]
+    public List<int> costPerLevel = new List<int>();
+    [Tooltip("Hệ số tăng mỗi cấp: giá trị modifier ở cấp N = 1 + (N - 1) x Level Scale. Ví dụ 0.5: cấp 1..5 = x1, x1.5, x2, x2.5, x3.")]
+    [Min(0f)] public float levelScale = 0.5f;
+
+    /// <summary>Điểm để lên cấp 'level' (1 = mở node).</summary>
+    public int CostOfLevel(int level)
+    {
+        int i = level - 1;
+        return costPerLevel != null && i >= 0 && i < costPerLevel.Count ? Mathf.Max(0, costPerLevel[i]) : unlockCost;
+    }
+
+    /// <summary>Tổng điểm đã tiêu khi node ở cấp 'level' (node xuất phát: cấp 1 miễn phí).</summary>
+    public int TotalCost(int level)
+    {
+        int total = 0;
+        for (int l = isStart ? 2 : 1; l <= level; l++) total += CostOfLevel(l);
+        return total;
+    }
+
+    /// <summary>Hệ số giá trị modifier ở cấp 'level' (0 = chưa mở).</summary>
+    public float MagnitudeAt(int level) => level <= 0 ? 0f : 1f + (level - 1) * levelScale;
 
     [Tooltip("Node xuất phát: tự mở miễn phí, không gỡ được. Cần đúng một node.")]
     public bool isStart;

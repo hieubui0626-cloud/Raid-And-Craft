@@ -114,10 +114,13 @@ public class Atlas_UI : MonoBehaviour
                 continue;
             }
 
-            Atlas_Node_View.State state = atlas.IsUnlocked(v.NodeId) ? Atlas_Node_View.State.Allocated
+            atlas.Layout.TryGetNode(v.NodeId, out Atlas_Node node);
+            int level = atlas.GetLevel(v.NodeId);
+            Atlas_Node_View.State state = level >= node.maxLevel ? Atlas_Node_View.State.Maxed
+                : level > 0 ? Atlas_Node_View.State.Allocated
                 : atlas.CanUnlock(v.NodeId, out _) ? Atlas_Node_View.State.Available
                 : Atlas_Node_View.State.Locked;
-            v.Apply(state);
+            v.Apply(state, level, node.maxLevel);
         }
 
         if (pointsText != null) pointsText.text = $"Atlas Points: {atlas.AvailablePoints} / {atlas.EarnedPoints}";
@@ -140,19 +143,43 @@ public class Atlas_UI : MonoBehaviour
         sb.Append("<b>").Append(string.IsNullOrEmpty(node.displayName) ? node.id : node.displayName).Append("</b>\n");
         if (!string.IsNullOrWhiteSpace(node.description)) sb.Append("<color=#B8B8B8><i>").Append(node.description.Trim()).Append("</i></color>\n");
 
-        var hard = new List<string>();
-        var reward = new List<string>();
-        foreach (Scene_Rule_Modifier m in node.modifiers) if (m != null) m.GetEffectLines(hard, reward, 1f);
-        foreach (string l in hard) sb.Append("<color=#FF7A6B>").Append(l).Append("</color>\n");
-        foreach (string l in reward) sb.Append("<color=#F2C94C>").Append(l).Append("</color>\n");
+        int level = atlas.GetLevel(nodeId);
+        if (node.maxLevel > 1) sb.Append("<color=#FFD27F>Level ").Append(level).Append(" / ").Append(node.maxLevel).Append("</color>\n");
+
+        // Hiệu ứng cấp hiện tại (chưa mở thì cấp 1), rồi cấp kế tiếp nếu còn lên được.
+        AppendEffects(node, Mathf.Max(1, level), null);
+        if (level > 0 && level < node.maxLevel) AppendEffects(node, level + 1, "Next level:");
 
         Atlas_Region region = atlas.Layout.GetRegion(node.regionId);
         sb.Append("<color=#8FA3BF><size=85%>").Append(region != null ? "Region: " + region.displayName : "Affects all areas").Append("</size></color>\n");
 
-        if (atlas.IsUnlocked(nodeId)) sb.Append(node.isStart ? "<color=#8FA3BF>Start</color>" : "<color=#8FA3BF>Right click: remove (refund)</color>");
-        else sb.Append("<color=#8FA3BF>Cost: ").Append(node.unlockCost).Append(" point(s). Left click: allocate</color>");
+        if (level < node.maxLevel)
+            sb.Append("<color=#8FA3BF>Cost: ").Append(node.CostOfLevel(level + 1)).Append(" point(s). Left click: ")
+              .Append(level == 0 ? "allocate" : "level up").Append("</color>\n");
+        if (level > 0)
+        {
+            if (node.isStart && level == 1) sb.Append("<color=#8FA3BF>Start</color>");
+            else sb.Append("<color=#8FA3BF>Right click: ").Append(level > 1 ? "level down" : "remove").Append(" (refund)</color>");
+        }
 
         Item_Tooltip_UI.Instance.ShowText(sb.ToString());
+    }
+
+    private readonly List<string> hardLines = new List<string>();
+    private readonly List<string> rewardLines = new List<string>();
+
+    private void AppendEffects(Atlas_Node node, int level, string header)
+    {
+        hardLines.Clear();
+        rewardLines.Clear();
+        float magnitude = node.MagnitudeAt(level);
+        foreach (Scene_Rule_Modifier m in node.modifiers) if (m != null) m.GetEffectLines(hardLines, rewardLines, magnitude);
+        if (hardLines.Count == 0 && rewardLines.Count == 0) return;
+
+        if (header != null) sb.Append("<color=#8FA3BF><size=90%>").Append(header).Append("</size></color>\n");
+        string open = header != null ? "<size=90%>" : string.Empty, close = header != null ? "</size>" : string.Empty;
+        foreach (string l in hardLines) sb.Append(open).Append("<color=#FF7A6B>").Append(l).Append("</color>").Append(close).Append('\n');
+        foreach (string l in rewardLines) sb.Append(open).Append("<color=#F2C94C>").Append(l).Append("</color>").Append(close).Append('\n');
     }
 
     private void SetMessage(string message)
