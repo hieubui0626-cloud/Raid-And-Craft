@@ -47,8 +47,30 @@ public class Skill_Timing
     [Tooltip("Quãng (m) ngoài Dead Zone để tốc độ tăng dần từ 0 lên tối đa (mượt hơn khi con trỏ vừa ra khỏi vùng). 0 = chạy hết tốc ngay.")]
     [Min(0f)] public float followRampDistance = 1.5f;
 
+    [Tooltip("Kiểu đi theo con trỏ khi Follow Cursor While Channeling bật:\n" +
+             "Destination Ramp (cũ): con trỏ như điểm đến, Dead Zone lớn + tăng tốc dần theo khoảng cách.\n" +
+             "Direction Leash (mới): con trỏ chỉ là HƯỚNG (dây dắt). Player luôn đi hết tốc theo hướng Player -> con trỏ, " +
+             "không bao giờ 'tới nơi'; chỉ dừng khi con trỏ nằm trong Leash Dead Zone nhỏ.")]
+    public Follow_Cursor_Mode followMode = Follow_Cursor_Mode.Destination_Ramp;
+
+    [Tooltip("Direction Leash: bán kính (m) quanh Player, con trỏ nằm trong đó thì đứng yên (tránh xoay giật khi chuột đè lên Player).")]
+    [Min(0f)] public float leashDeadZone = 0.5f;
+
+    [Tooltip("Direction Leash: tốc độ bẻ hướng (độ/giây). 0 = đổi hướng tức thì. ~540-900 cho cảm giác 'lái' mượt.")]
+    [Min(0f)] public float leashTurnSpeed = 720f;
+
+    [Tooltip("Direction Leash: nhân thêm vào tốc độ (đã trừ Movement Speed Penalty). 1 = giữ nguyên.")]
+    [Min(0f)] public float leashSpeedMultiplier = 1f;
+
     [Header("Ngắt")]
     [Tooltip("Cho phép bị ngắt bởi hiệu ứng bên ngoài (choáng, đẩy lùi...) qua Skill_Caster.TryInterrupt(). " +
              "Chết và đổi skill luôn ngắt được, bất kể ô này.")]
     public bool interruptible = true;
+}
+
+/// <summary>Kiểu đi theo con trỏ khi Channeling (Skill_Timing.followMode).</summary>
+public enum Follow_Cursor_Mode
+{
+    Destination_Ramp = 0,
+    Direction_Leash = 1,
 }
