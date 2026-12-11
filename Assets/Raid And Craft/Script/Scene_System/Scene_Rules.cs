@@ -68,6 +68,16 @@ public class Scene_Rules : ScriptableObject
     [Tooltip("Phần trăm SÁT THƯƠNG của mọi quái trong Scene này so với prefab (100 = giữ nguyên, 50 = còn một nửa). Nhân vào mọi chỉ số tấn công (Physic/Magic/Fire/Cold/Lightning/Chaos).")]
     [SerializeField, Min(1f)] private float enemyDamagePercent = 100f;
 
+    [Header("Nhịp ra quái riêng cho Scene này (ghi đè Encounter Profile, 0 = dùng số của Profile)")]
+    [Tooltip("Số quái sống cùng lúc tối đa (Farming). 0 = dùng Max Alive của Encounter Profile.")]
+    [SerializeField, Min(0)] private int maxAliveOverride = 0;
+
+    [Tooltip("Giây giữa hai lần ra quái (Farming). 0 = dùng Spawn Interval của Encounter Profile.")]
+    [SerializeField, Min(0f)] private float spawnIntervalOverride = 0f;
+
+    [Tooltip("Số kill để gọi boss (Farming). 0 = dùng Kill Quota của Encounter Profile.")]
+    [SerializeField, Min(0)] private int killQuotaOverride = 0;
+
     [Header("Trạng thái Scene (quái đã hạ có được nhớ không)")]
     [Tooltip("Bật: quái đã hạ (qua Enemy_Spawn_Point) được nhớ theo nhân vật, vào lại vẫn chưa hồi sinh cho tới khi Scene được reset. Tắt: mỗi lần vào là một lượt mới đầy quái.")]
     [SerializeField] private bool persistState = true;
@@ -117,6 +127,9 @@ public class Scene_Rules : ScriptableObject
     public float CoinMultiplier => coinMultiplier;
     public float EnemyHealthPercent => Mathf.Max(1f, enemyHealthPercent);
     public float EnemyDamagePercent => Mathf.Max(1f, enemyDamagePercent);
+    public int MaxAliveOverride => maxAliveOverride;
+    public float SpawnIntervalOverride => spawnIntervalOverride;
+    public int KillQuotaOverride => killQuotaOverride;
     public bool PersistState => persistState;
     public float ResetAfterMinutes => resetAfterMinutes;
     public bool ResetWhenCleared => resetWhenCleared;

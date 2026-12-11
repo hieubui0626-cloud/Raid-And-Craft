@@ -17,6 +17,9 @@ MonoBehaviour:
   coinMultiplier: 1
   enemyHealthPercent: 60
   enemyDamagePercent: 50
+  maxAliveOverride: 4
+  spawnIntervalOverride: 3
+  killQuotaOverride: 12
   persistState: 1
   resetAfterMinutes: 30
   resetWhenCleared: 1
