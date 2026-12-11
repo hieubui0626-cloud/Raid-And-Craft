@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Danh sách mọi công thức Craft và thao tác Forge của game. Npc_Craft đọc từ đây để lọc kết quả.
-/// Tạo asset: Create -> Raid And Craft -> Craft -> Recipe Database, rồi chuột phải component -> "Thu thập mọi công thức".
+/// Tạo asset: Create -> RAC -> Database -> Recipe, rồi chuột phải component -> "Thu thập mọi công thức".
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Database/Recipe", fileName = "Recipe_Database")]
 public class Recipe_Database : ScriptableObject

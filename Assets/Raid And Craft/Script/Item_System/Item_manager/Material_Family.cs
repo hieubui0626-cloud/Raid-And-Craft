@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Một "họ" nguyên liệu: chuỗi nguyên liệu cùng loại theo bậc hiếm (ví dụ họ Iron: quặng sắt T1, sắt thô T2, sắt tinh chế T3).
 /// Scene khai báo những họ nào quái ở đó có thể rơi (Scene_Rules), tier quyết định theo level Scene; asset này chỉ trả đúng món theo tier.
-/// Tạo asset: Create -> Raid And Craft -> Items -> Material Family, kéo các Material_Item_Data của họ vào (mỗi bậc một món,
+/// Tạo asset: Create -> RAC -> Item -> Material -> Material Family, kéo các Material_Item_Data của họ vào (mỗi bậc một món,
 /// bậc lấy từ Rarity Tier của chính vật phẩm).
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Material/Material Family", fileName = "Family_New")]

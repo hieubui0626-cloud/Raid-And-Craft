@@ -7285,6 +7285,9 @@ MonoBehaviour:
   inventory: {fileID: 8652263826878527243}
   removalCostItem: {fileID: 0}
   removalCostCount: 0
+  starterSockets:
+  - {fileID: 11400000, guid: 85a4790bc6fb436c815d39e029c225e4, type: 2}
+  starterSkillSlot: 5
 --- !u!114 &8652263826878527243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7301,8 +7304,6 @@ MonoBehaviour:
   rows: 5
   startingItems:
   - item: {fileID: 11400000, guid: 548b8f4ea326f774784fc7baffd7283c, type: 2}
-    count: 1
-  - item: {fileID: 11400000, guid: 85a4790bc6fb436c815d39e029c225e4, type: 2}
     count: 1
   - item: {fileID: 11400000, guid: cb61fde55e9a75440966c6b5efdc3a97, type: 2}
     count: 1

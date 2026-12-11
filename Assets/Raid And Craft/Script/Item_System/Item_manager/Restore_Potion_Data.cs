@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Bình hồi máu/mana tức thời (tạo asset: Create -> Raid And Craft -> Items -> Restore Potion).
+/// Bình hồi máu/mana tức thời (tạo asset: Create -> RAC -> Item -> Consumable -> Restore Potion).
 /// Không dùng được khi đã chết, hoặc khi cả máu và mana (phần mà bình hồi) đều đã đầy.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Consumable/Restore Potion", fileName = "Potion_New")]

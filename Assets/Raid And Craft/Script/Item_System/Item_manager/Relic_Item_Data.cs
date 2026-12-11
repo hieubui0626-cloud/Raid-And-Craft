@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Relic (S6): vật phẩm tiêu hao đặt vào Relic Grid. Vào LƯỢT MỚI ở một node Instance thì mọi relic trong lưới bị dùng hết,
 /// modifier của chúng được thêm vào Scene với nguồn Relic (stack N = áp N lần). Continue lượt cũ thì relic giữ nguyên.
-/// Tạo asset: Create -> Raid And Craft -> Items -> Relic. Grid Size quyết định relic chiếm bao nhiêu ô trong lưới.
+/// Tạo asset: Create -> RAC -> Item -> Relic. Grid Size quyết định relic chiếm bao nhiêu ô trong lưới.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Relic", fileName = "Relic_New")]
 public class Relic_Item_Data : Item_Data

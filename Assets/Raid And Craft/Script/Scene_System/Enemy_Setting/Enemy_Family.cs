@@ -6,7 +6,7 @@ using UnityEngine;
 [Serializable] public struct Enemy_Boss_Entry { public GameObject prefab; [Min(0f)] public float weight; [Min(1)] public int minRank; }
 [Serializable] public struct Enemy_Family_Entry { public Enemy_Family family; [Min(0f)] public float weight; }
 
-/// <summary>Một nhóm quái theo chủ đề (Create -> Raid And Craft -> Enemy Family): creep + boss. Weight = 0 là bị bỏ qua.</summary>
+/// <summary>Một nhóm quái theo chủ đề (Create -> RAC -> Scene -> Enemy Family): creep + boss. Weight = 0 là bị bỏ qua.</summary>
 [CreateAssetMenu(menuName = "RAC/Scene/Enemy Family", fileName = "Enemy_Family")]
 public class Enemy_Family : ScriptableObject
 {

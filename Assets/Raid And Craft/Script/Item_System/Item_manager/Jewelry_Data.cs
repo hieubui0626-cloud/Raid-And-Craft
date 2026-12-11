@@ -11,7 +11,7 @@ public enum Jewelry_Kind
 /// <summary>
 /// Trang sức: Nhẫn (1 kháng nguyên tố), Đai (4 kháng), Dây chuyền (1 thuộc tính).
 /// Nhẫn mặc được ở cả Ring_R và Ring_L (Equip Slot trên asset là ô mặc định).
-/// Tạo asset: Create -> Raid And Craft -> Items -> Jewelry (hoặc sinh tự động bằng Craft_Catalog).
+/// Tạo asset: Create -> RAC -> Item -> Equipment -> Jewelry (hoặc sinh tự động bằng Craft_Catalog).
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Equipment/Jewelry", fileName = "Jewelry_New")]
 public class Jewelry_Data : Equippable_Item_Data

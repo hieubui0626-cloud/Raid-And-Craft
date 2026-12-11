@@ -22,7 +22,7 @@ public class Travel_Gate : Travel_Point_Base
     [SerializeField] private bool freshStart;
 
     [Header("Điều kiện mở cổng (tuỳ chọn)")]
-    [Tooltip("Mọi điều kiện phải đạt mới đi qua được. Tạo asset: Create -> Raid And Craft -> Travel. Trống = luôn mở.")]
+    [Tooltip("Mọi điều kiện phải đạt mới đi qua được. Tạo asset: Create -> RAC -> World -> Travel Condition. Trống = luôn mở.")]
     [SerializeField] private List<Travel_Condition> conditions = new List<Travel_Condition>();
 
     [Tooltip("Câu báo khi cổng đóng mà điều kiện không nêu lý do.")]

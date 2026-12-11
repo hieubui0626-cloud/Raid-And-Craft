@@ -5,7 +5,7 @@ using UnityEngine;
 /// <summary>
 /// Điều kiện mặc CHUNG theo Tier (ví dụ Tier 3 luôn cần Level 20), cộng với điều kiện riêng của từng món.
 /// Tier không có dòng riêng dùng dòng có Tier cao nhất không vượt quá; thấp hơn dòng đầu thì không có điều kiện chung.
-/// Gán vào ô 'Tier Requirements' của Character_Equipment (Player). Tạo asset: Create -> Raid And Craft -> Items -> Equip Tier Requirements.
+/// Gán vào ô 'Tier Requirements' của Character_Equipment (Player). Tạo asset: Create -> RAC -> Item -> Equipment -> Tier Requirements.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Equipment/Tier Requirements", fileName = "Equip_Tier_Requirements")]
 public class Equip_Tier_Requirement_Table : ScriptableObject

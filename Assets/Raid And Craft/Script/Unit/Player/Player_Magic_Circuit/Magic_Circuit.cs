@@ -51,6 +51,13 @@ public class Magic_Circuit : MonoBehaviour
     [Tooltip("Số lượng trừ mỗi lần gỡ. 0 = miễn phí.")]
     [SerializeField, Min(0)] private int removalCostCount = 0;
 
+    [Header("Nhân vật mới")]
+    [Tooltip("Lắp sẵn vào node xuất phát khi tạo nhân vật mới (không lấy từ Inventory). Nhân vật đã có save thì dùng dữ liệu save thay thế.")]
+    [SerializeField] private List<Item_Data> starterSockets = new List<Item_Data>();
+
+    [Tooltip("Skill của Skill Rune lắp sẵn đầu tiên được gán vào ô này (0-9 = 1,2,3,4,5,Q,W,E,R,T; 5 = Q). -1 = không gán.")]
+    [SerializeField, Range(-1, Player_Skill_Slots.SlotCount - 1)] private int starterSkillSlot = 5;
+
     private Character_Stats stats;
     private Player_Skill_Slots skillSlots;
     private Player_Circuit_Points points;
@@ -93,6 +100,42 @@ public class Magic_Circuit : MonoBehaviour
         }
 
         UnlockInternal(start);
+    }
+
+    // Chạy sau mọi Awake (Player_Skill_Slots đã dọn kho skill). Có save thì Player_Save nạp sau đó:
+    // ResetState thu hồi đồ lắp sẵn (không trả về Inventory) rồi lắp lại theo save, nên không bị nhân đôi.
+    private void Start()
+    {
+        SocketStarterItems();
+    }
+
+    private void SocketStarterItems()
+    {
+        if (starterSockets == null || starterSockets.Count == 0) return;
+
+        Circuit_Node start = layout.StartNode;
+        bool skillAssigned = false;
+
+        foreach (Item_Data item in starterSockets)
+        {
+            if (item == null) continue;
+
+            int index = FirstEmptySocket(start.id);
+            if (index < 0 || !RestoreSocket(start.id, index, item))
+            {
+                Debug.LogWarning($"[{nameof(Magic_Circuit)}] Không lắp sẵn được '{item.name}' vào node xuất phát '{start.id}' (hết ô hoặc vật phẩm không hợp lệ).", this);
+                continue;
+            }
+
+            OnSocketChanged?.Invoke(start.id, index);
+
+            if (!skillAssigned && starterSkillSlot >= 0 && item is Skill_Rune_Data rune && rune.Skill != null)
+            {
+                skillAssigned = skillSlots.Assign(starterSkillSlot, rune.Skill);
+            }
+        }
+
+        OnCircuitChanged?.Invoke();
     }
 
     // ------------------------------------------------------------------

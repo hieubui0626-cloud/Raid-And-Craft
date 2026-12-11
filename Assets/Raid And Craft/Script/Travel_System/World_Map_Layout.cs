@@ -69,7 +69,7 @@ public class Map_Node_Data
 }
 
 /// <summary>
-/// Bản đồ thế giới (tạo asset: Create -> Raid And Craft -> World Map Layout). Chỉ là DỮ LIỆU: node, đường nối, loại.
+/// Bản đồ thế giới (tạo asset: Create -> RAC -> World -> World Map Layout). Chỉ là DỮ LIỆU: node, đường nối, loại.
 /// Trạng thái (node nào Unlocked/Complete) nằm ở Player_Map_Progress và được suy ra từ danh sách Instance đã Complete.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/World/World Map Layout", fileName = "World_Map_Layout")]

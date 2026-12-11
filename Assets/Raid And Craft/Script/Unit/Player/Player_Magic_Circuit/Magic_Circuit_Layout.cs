@@ -57,7 +57,7 @@ public class Circuit_Node
 }
 
 /// <summary>
-/// Bản đồ Magic Circuit (tạo asset: Create -> Raid And Craft -> Magic Circuit Layout).
+/// Bản đồ Magic Circuit (tạo asset: Create -> RAC -> Magic Circuit -> Layout).
 /// Chứa toàn bộ node, đường nối và vùng hiệu ứng. Chỉ là dữ liệu; trạng thái (node nào đã mở, vật phẩm nào đã lắp) nằm ở Magic_Circuit.
 /// Số node nên LỚN hơn số điểm tối đa của nhân vật, để người chơi phải chọn hướng đi.
 /// </summary>

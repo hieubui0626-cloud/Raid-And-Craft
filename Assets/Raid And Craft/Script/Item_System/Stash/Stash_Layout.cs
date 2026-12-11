@@ -51,7 +51,7 @@ public class Stash_Tab
 /// Bố cục Stash đặc biệt (Q6b): tab lớn (Material, Rune, Blueprint, Relic) -> tab con (Base, Influ...) -> ô.
 /// Mỗi món có đúng một chỗ: ô cố định trong Section đầu tiên chứa nó, không thì tab con đầu tiên có Filter khớp.
 /// Món không có chỗ nào (trang bị, thứ chưa phân loại) đi vào Stash thường (lưới Q6a).
-/// Tạo asset: Create -> Raid And Craft -> Items -> Stash Layout, gán Craft Catalog + Item Database rồi chuột phải "Tự điền mặc định".
+/// Tạo asset: Create -> RAC -> Stash -> Stash Layout, gán Craft Catalog + Item Database rồi chuột phải "Tự điền mặc định".
 /// Đặt tên "Stash_Layout" trong thư mục Resources thì Special_Stash_UI tự tìm.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Stash/Stash Layout", fileName = "Stash_Layout")]

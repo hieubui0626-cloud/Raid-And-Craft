@@ -7,7 +7,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Menu Raid And Craft -> Test Craft Filter: tạo asset tạm trong bộ nhớ (không ghi vào project) rồi kiểm tra Craft_Filter:
+/// Menu RAC -> Tools -> Self Test -> Craft Filter: tạo asset tạm trong bộ nhớ (không ghi vào project) rồi kiểm tra Craft_Filter:
 /// lọc dần theo nguyên liệu/Blueprint, nguyên liệu dư, trừ Tier thấp trước, Tier món, Coin, các thao tác Forge và điều kiện ẩn.
 /// Kết quả ở Console.
 /// </summary>

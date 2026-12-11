@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Danh sách MỌI Influ của game, để tra theo InfluId khi load save (trang bị lưu id của Influ, không lưu asset).
-/// Tạo asset: chuột phải Project -> Create -> Raid And Craft -> Influ Database, rồi chuột phải component -> "Thu thập mọi Influ".
+/// Tạo asset: chuột phải Project -> Create -> RAC -> Database -> Influ, rồi chuột phải component -> "Thu thập mọi Influ".
 /// Thêm Influ mới thì nhớ thêm vào đây, nếu không món có Influ đó sẽ mất hiệu ứng khi load (có log cảnh báo).
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Database/Influ", fileName = "Influ_Database")]

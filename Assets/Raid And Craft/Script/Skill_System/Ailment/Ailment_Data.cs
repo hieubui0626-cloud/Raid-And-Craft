@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Cấu hình MỘT Ailment (Create -> Raid And Craft -> Ailment). Không tạo asset nào thì dùng giá trị mặc định trong code (CreateDefault).
+/// Cấu hình MỘT Ailment (Create -> RAC -> Skill -> Ailment). Không tạo asset nào thì dùng giá trị mặc định trong code (CreateDefault).
 /// Độ mạnh luôn tính theo sát thương ĐÃ TRỪ kháng/Armor của loại tương ứng trong đòn gây ra nó.
 /// - DamageOverTime (Bleed, Burn): Power = % sát thương của đòn gây ra mỗi giây.
 /// - DelayedBurst (Poison): Power = % sát thương Chaos của đòn, nổ một lần khi hết Duration.

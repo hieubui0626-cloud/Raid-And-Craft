@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Skill Rune (trước đây gọi là Spell Stone): lắp vào ô Magic Circuit thì nhân vật có thêm một skill
-/// (tạo asset: Create -> Raid And Craft -> Items -> Skill Rune).
+/// (tạo asset: Create -> RAC -> Magic Circuit -> Skill Rune).
 /// Magic Circuit là NGUỒN SKILL DUY NHẤT của Player (chốt 09-12-2026): kho skill = skill của các Skill Rune đang lắp.
 /// Gỡ ra thì skill biến mất khỏi kho và khỏi ô kỹ năng đã gán. Không lắp được 2 Skill Rune cùng skill.
 /// Hệ số hiệu ứng của vùng chưa tác động lên skill.

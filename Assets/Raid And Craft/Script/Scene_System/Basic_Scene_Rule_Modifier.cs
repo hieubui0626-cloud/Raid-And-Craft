@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Modifier dựng sẵn (Create -> Raid And Craft -> Scene Modifier -> Basic).
+/// Modifier dựng sẵn (Create -> RAC -> Scene -> Modifier -> Basic).
 /// Mọi giá trị là MỘT stack; Scene cộng dồn theo số stack và hệ số bậc Rank (magnitude).
 /// Bonus dạng phần trăm: 0.1 = +10% mỗi stack (cộng, không nhân). Level/Tier cộng thẳng, làm tròn theo magnitude.
 /// Danh sách (họ nguyên liệu, family quái) chỉ thêm một lần dù nhiều stack.
