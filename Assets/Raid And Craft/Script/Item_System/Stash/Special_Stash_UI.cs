@@ -23,6 +23,16 @@ public class Special_Stash_UI : MonoBehaviour
     [SerializeField] private GameObject generalPanel;
     [SerializeField] private string generalTabName = "Stash";
 
+    [Header("Deposit All")]
+    [Tooltip("Nút gửi hết (tuỳ chọn). Hoặc tự gắn OnClick -> DepositAll().")]
+    [SerializeField] private Button depositAllButton;
+    [Tooltip("Nhóm món mà Deposit All gửi đi (mặc định không gồm Consumable để giữ thuốc trên người).")]
+    [SerializeField] private List<Stash_Filter> depositAllFilters = new List<Stash_Filter>
+    {
+        Stash_Filter.MaterialBase, Stash_Filter.MaterialInflu, Stash_Filter.StatRune,
+        Stash_Filter.SkillRune, Stash_Filter.Blueprint, Stash_Filter.Relic,
+    };
+
     [Header("Bố cục")]
     [SerializeField, Min(16f)] private float cellSize = 56f;
     [SerializeField, Min(0f)] private float cellSpacing = 4f;
@@ -90,6 +100,7 @@ public class Special_Stash_UI : MonoBehaviour
     private void Awake()
     {
         if (layout == null) layout = Resources.Load<Stash_Layout>("Stash_Layout");
+        if (depositAllButton != null) depositAllButton.onClick.AddListener(() => DepositAll());
     }
 
     private void OnEnable()
@@ -488,6 +499,17 @@ public class Special_Stash_UI : MonoBehaviour
 
         if (Craft_UI.CtrlHeld)
         {
+            // Bảng Craft/Forge đang mở và món hợp tab: lên bàn thẳng từ Stash (Q6c).
+            if (Craft_UI.IsShowing)
+            {
+                int onTable = Craft_UI.Instance.AddToTable(cell.item, take);
+                if (onTable >= 0)
+                {
+                    if (onTable > 0) special.TryRemove(cell.item, onTable);
+                    return;
+                }
+            }
+
             Inventory inventory = FindInventory();
             if (inventory == null) return;
             int notFit = inventory.Add(cell.item, take);
@@ -501,6 +523,40 @@ public class Special_Stash_UI : MonoBehaviour
             Item_Tooltip_UI.HideIfExists();
             drag.SetHeld(new Grid_Placement(cell.item, null, take, default));
         }
+    }
+
+    /// <summary>
+    /// Deposit All (Q6c): gửi mọi món trong Inventory có chỗ cố định trong Layout và thuộc nhóm Deposit All Filters vào kho đặc biệt.
+    /// Gắn vào OnClick của nút, hoặc gán Deposit All Button. Trả về số chồng đã gửi.
+    /// </summary>
+    public int DepositAll()
+    {
+        Inventory inventory = FindInventory();
+        if (inventory == null || special == null || layout == null) return 0;
+
+        var list = new List<Grid_Placement>();
+        for (int i = 0; i < inventory.PlacementCount; i++) list.Add(inventory.GetPlacement(i));
+
+        int moved = 0;
+        foreach (Grid_Placement p in list)
+        {
+            if (p.Instance != null || !Special_Stash.CanStore(p.Item) || !InDepositFilters(p.Item)) continue;
+            if (!layout.TryFind(p.Item, out _, out _)) continue;
+
+            int space = special.SpaceFor(p.Item);
+            int n = Mathf.Min(space, p.Count);
+            if (n <= 0 || !inventory.TryRemove(p.Item, n)) continue;
+            int left = special.Add(p.Item, n);
+            if (left > 0) inventory.Add(p.Item, left);
+            moved++;
+        }
+        return moved;
+    }
+
+    private bool InDepositFilters(Item_Data item)
+    {
+        foreach (Stash_Filter f in depositAllFilters) if (Stash_Layout.Matches(f, item)) return true;
+        return false;
     }
 
     /// <summary>

@@ -281,7 +281,14 @@ public class Inventory_UI : MonoBehaviour
 
         if (Craft_UI.CtrlHeld)
         {
-            // Ctrl + chuột trái: chuyển nhanh giữa Inventory và Stash (panel Stash đang mở). Ưu tiên trước mọi thao tác khác.
+            // Ctrl + chuột trái: bảng Craft/Forge đang mở và món hợp tab -> lên bàn (từ Inventory hoặc Stash). Ưu tiên cao nhất.
+            if (Craft_UI.IsShowing && (inventory is Inventory || inventory is Stash) && Craft_UI.Instance.TryQuickAddFrom(inventory, placement))
+            {
+                Item_Tooltip_UI.HideIfExists();
+                return;
+            }
+
+            // Ctrl + chuột trái: chuyển nhanh giữa Inventory và Stash (panel Stash đang mở).
             if (TryQuickMoveStash(cell, placement))
             {
                 Item_Tooltip_UI.HideIfExists();
