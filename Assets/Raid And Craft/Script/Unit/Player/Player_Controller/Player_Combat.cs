@@ -20,7 +20,7 @@ public class Player_Combat : MonoBehaviour
     [Tooltip("Ghi đè kiểu Follow Cursor cho MỌI skill (để so sánh nhanh, đổi được lúc Play). Use Skill = theo Skill_Timing.followMode.")]
     [SerializeField] private Follow_Mode_Override followModeOverride = Follow_Mode_Override.Use_Skill;
     [Tooltip("Phím đổi qua lại Old/New lúc Play (None = tắt).")]
-    [SerializeField] private Key toggleFollowModeKey = Key.F10;
+    [SerializeField] private Key toggleFollowModeKey = Key.F11;
 
     private enum Follow_Mode_Override { Use_Skill, Force_Destination_Ramp, Force_Direction_Leash }
 
