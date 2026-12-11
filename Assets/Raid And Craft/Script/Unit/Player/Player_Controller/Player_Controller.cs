@@ -5,6 +5,24 @@ using UnityEngine.Serialization;
 
 public class Player_Controller : MonoBehaviour
 {
+    // ------------------------------------------------------------------
+    // CÀI ĐẶT GAME (cho menu Settings sau này, lưu PlayerPrefs)
+    //   Player_Controller.CursorAnchorMove = toggle.isOn;
+    // Chưa từng đặt thì dùng ô Move Style trên component.
+    // ------------------------------------------------------------------
+
+    private const string CursorAnchorMoveKey = "Setting_Move_CursorAnchor";
+
+    /// <summary>Người chơi chọn kiểu di chuyển: true = Cursor Anchor, false = Click To Move. Đổi được lúc đang chơi.</summary>
+    public static bool CursorAnchorMove
+    {
+        get => PlayerPrefs.GetInt(CursorAnchorMoveKey, -1) == 1;
+        set => PlayerPrefs.SetInt(CursorAnchorMoveKey, value ? 1 : 0);
+    }
+
+    /// <summary>true nếu người chơi đã từng chọn (khi đó bỏ qua ô Move Style trên component).</summary>
+    public static bool HasMoveStyleSetting => PlayerPrefs.HasKey(CursorAnchorMoveKey);
+
     [Header("Player")]
     [FormerlySerializedAs("Player")] // Giữ tham chiếu đã gán trong Scene/Prefab
     [SerializeField] private GameObject player;
@@ -16,8 +34,11 @@ public class Player_Controller : MonoBehaviour
 
     [Tooltip("Click To Move: click/giữ chuột = đi tới điểm (tìm đường).\n" +
              "Cursor Anchor: nhấn chuột đặt ĐIỂM NEO trên màn hình; giữ chuột thì Player đi theo hướng chuột lệch khỏi điểm neo, " +
-             "mặt nhìn con trỏ (kéo lùi = đi lùi). Nhấn rồi thả mà không kéo = click đi tới điểm như cũ (tìm đường).")]
+             "mặt nhìn con trỏ (kéo lùi = đi lùi). Nhấn rồi thả mà không kéo = click đi tới điểm như cũ (tìm đường).\n" +
+             "Đây là giá trị MẶC ĐỊNH; người chơi chọn trong Settings (Player_Controller.CursorAnchorMove) thì theo lựa chọn đó.")]
     [SerializeField] private Move_Style moveStyle = Move_Style.Click_To_Move;
+
+    private bool UseCursorAnchor => HasMoveStyleSetting ? CursorAnchorMove : moveStyle == Move_Style.Cursor_Anchor;
 
     [Tooltip("Cursor Anchor: chuột lệch khỏi điểm neo dưới mức này (pixel, màn hình 1080p) thì đứng yên.")]
     [Min(0f)] [SerializeField] private float anchorDeadZonePixels = 15f;
@@ -138,7 +159,7 @@ public class Player_Controller : MonoBehaviour
         // Đang kênh skill tự đi theo chuột (Player_Combat lo di chuyển): bỏ qua click để không có hai lệnh đi cùng lúc.
         if (caster != null && caster.IsFollowingCursor) return;
 
-        if (moveStyle == Move_Style.Cursor_Anchor && !IsChannelingWithMovement())
+        if (UseCursorAnchor && !IsChannelingWithMovement())
         {
             UpdateCursorAnchor(input);
             return;
