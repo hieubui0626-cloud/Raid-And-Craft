@@ -20,20 +20,20 @@ MonoBehaviour:
     wholeNumber: 1
     ranges:
     - tier: 1
-      min: 54
-      max: 120
+      min: 22
+      max: 48
     - tier: 2
-      min: 132
-      max: 228
+      min: 53
+      max: 91
     - tier: 3
-      min: 234
-      max: 348
+      min: 94
+      max: 139
     - tier: 4
-      min: 360
-      max: 492
+      min: 144
+      max: 197
     - tier: 5
-      min: 510
-      max: 660
+      min: 204
+      max: 264
   sharedRoll: 0
   format: Add {0} to maximum Heath
   weight: 100
