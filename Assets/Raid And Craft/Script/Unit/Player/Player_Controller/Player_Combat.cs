@@ -22,9 +22,11 @@ public class Player_Combat : MonoBehaviour
     [Tooltip("Phím đổi qua lại Old/New lúc Play (None = tắt).")]
     [SerializeField] private Key toggleFollowModeKey = Key.F6;
 
-    private enum Follow_Mode_Override { Use_Skill, Force_Destination_Ramp, Force_Direction_Leash }
+    private enum Follow_Mode_Override { Use_Skill, Force_Destination_Ramp, Force_Direction_Leash, Force_Cursor_Anchor }
 
     private Vector3 leashDirection; // hướng đang đi của Direction Leash (bẻ dần về phía con trỏ)
+    private Vector2 cursorAnchor;   // điểm neo (toạ độ màn hình) của Cursor Anchor
+    private bool hasCursorAnchor;
 
     private Skill_Caster caster;
     private Character_Stats stats;
@@ -42,9 +44,13 @@ public class Player_Combat : MonoBehaviour
     {
         if (toggleFollowModeKey != Key.None && Keyboard.current != null && Keyboard.current[toggleFollowModeKey].wasPressedThisFrame)
         {
-            followModeOverride = followModeOverride == Follow_Mode_Override.Force_Direction_Leash
-                ? Follow_Mode_Override.Force_Destination_Ramp
-                : Follow_Mode_Override.Force_Direction_Leash;
+            // Use Skill -> Destination Ramp -> Direction Leash -> Cursor Anchor -> Destination Ramp ...
+            followModeOverride = followModeOverride switch
+            {
+                Follow_Mode_Override.Force_Destination_Ramp => Follow_Mode_Override.Force_Direction_Leash,
+                Follow_Mode_Override.Force_Direction_Leash => Follow_Mode_Override.Force_Cursor_Anchor,
+                _ => Follow_Mode_Override.Force_Destination_Ramp,
+            };
             Debug.Log($"[{nameof(Player_Combat)}] Follow Cursor khi Channeling: {followModeOverride}", this);
         }
 
@@ -55,6 +61,7 @@ public class Player_Combat : MonoBehaviour
     {
         Follow_Mode_Override.Force_Destination_Ramp => Follow_Cursor_Mode.Destination_Ramp,
         Follow_Mode_Override.Force_Direction_Leash => Follow_Cursor_Mode.Direction_Leash,
+        Follow_Mode_Override.Force_Cursor_Anchor => Follow_Cursor_Mode.Cursor_Anchor,
         _ => timing.followMode,
     };
 
@@ -67,6 +74,7 @@ public class Player_Combat : MonoBehaviour
         if (stats.IsDead || !caster.IsFollowingCursor)
         {
             leashDirection = Vector3.zero;
+            hasCursorAnchor = false;
             return;
         }
 
@@ -83,7 +91,16 @@ public class Player_Combat : MonoBehaviour
         toCursor.y = 0f;
         float distance = toCursor.magnitude;
 
-        if (ResolveFollowMode(timing) == Follow_Cursor_Mode.Direction_Leash)
+        Follow_Cursor_Mode mode = ResolveFollowMode(timing);
+        if (mode != Follow_Cursor_Mode.Cursor_Anchor) hasCursorAnchor = false;
+
+        if (mode == Follow_Cursor_Mode.Cursor_Anchor)
+        {
+            MoveByCursorAnchor(timing, input.MousePosition, aimPoint);
+            return;
+        }
+
+        if (mode == Follow_Cursor_Mode.Direction_Leash)
         {
             MoveByLeash(timing, toCursor, distance);
             return;
@@ -98,6 +115,53 @@ public class Player_Combat : MonoBehaviour
 
         Vector3 step = toCursor / distance * (agent.speed * ramp * Time.deltaTime);
         agent.Move(step);
+    }
+
+    /// <summary>
+    /// Cursor Anchor: vị trí chuột trên màn hình lúc bắt đầu kênh là ĐIỂM NEO. Player đi theo hướng chuột lệch khỏi điểm neo
+    /// (như cần analog ảo), còn mặt luôn nhìn con trỏ, nên kéo chuột lùi = đi lùi mà vẫn nhắm về phía trước.
+    /// Đo trên màn hình (không phải thế giới) để camera bám Player không làm hướng bị trôi. Tốc độ = agent.speed.
+    /// </summary>
+    private void MoveByCursorAnchor(Skill_Timing timing, Vector2 mouse, Vector3 aimPoint)
+    {
+        FaceTowards(aimPoint);
+
+        if (!hasCursorAnchor)
+        {
+            cursorAnchor = mouse;
+            hasCursorAnchor = true;
+            return;
+        }
+
+        float pixelScale = Screen.height / 1080f;
+        float maxRadius = timing.anchorMaxRadiusPixels * pixelScale;
+        float deadZone = timing.anchorDeadZonePixels * pixelScale;
+
+        if (timing.anchorRecenterSpeed > 0f)
+            cursorAnchor = Vector2.MoveTowards(cursorAnchor, mouse, timing.anchorRecenterSpeed * pixelScale * Time.deltaTime);
+
+        Vector2 offset = mouse - cursorAnchor;
+        float length = offset.magnitude;
+        if (length > maxRadius)
+        {
+            // Kéo điểm neo theo chuột: đổi hướng chỉ cần lệch chuột một đoạn ngắn.
+            cursorAnchor = mouse - offset / length * maxRadius;
+            offset = mouse - cursorAnchor;
+            length = maxRadius;
+        }
+
+        if (length <= deadZone || length < 0.0001f) return;
+
+        // Đổi hướng màn hình -> hướng mặt đất theo camera.
+        Transform cam = mainCamera != null ? mainCamera.transform : null;
+        if (cam == null) return;
+        Vector3 right = cam.right; right.y = 0f; right.Normalize();
+        Vector3 forward = Vector3.ProjectOnPlane(cam.up, Vector3.up);
+        if (forward.sqrMagnitude < 0.0001f) forward = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
+        forward.Normalize();
+
+        Vector3 direction = (right * offset.x + forward * offset.y).normalized;
+        agent.Move(direction * (agent.speed * timing.leashSpeedMultiplier * Time.deltaTime));
     }
 
     /// <summary>

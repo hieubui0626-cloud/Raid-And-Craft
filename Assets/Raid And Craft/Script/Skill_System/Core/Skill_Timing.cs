@@ -50,7 +50,9 @@ public class Skill_Timing
     [Tooltip("Kiểu đi theo con trỏ khi Follow Cursor While Channeling bật:\n" +
              "Destination Ramp (cũ): con trỏ như điểm đến, Dead Zone lớn + tăng tốc dần theo khoảng cách.\n" +
              "Direction Leash (mới): con trỏ chỉ là HƯỚNG (dây dắt). Player luôn đi hết tốc theo hướng Player -> con trỏ, " +
-             "không bao giờ 'tới nơi'; chỉ dừng khi con trỏ nằm trong Leash Dead Zone nhỏ.")]
+             "không bao giờ 'tới nơi'; chỉ dừng khi con trỏ nằm trong Leash Dead Zone nhỏ.\n" +
+             "Cursor Anchor (mới): lúc bắt đầu kênh, vị trí chuột trên màn hình thành ĐIỂM NEO. Hướng đi = hướng chuột lệch khỏi điểm neo " +
+             "(kéo chuột lùi = đi lùi, kéo ngang = đi ngang), mặt LUÔN nhìn con trỏ. Tốc độ lấy từ Player.")]
     public Follow_Cursor_Mode followMode = Follow_Cursor_Mode.Destination_Ramp;
 
     [Tooltip("Direction Leash: bán kính (m) quanh Player, con trỏ nằm trong đó thì đứng yên (tránh xoay giật khi chuột đè lên Player).")]
@@ -61,6 +63,17 @@ public class Skill_Timing
 
     [Tooltip("Direction Leash: nhân thêm vào tốc độ (đã trừ Movement Speed Penalty). 1 = giữ nguyên.")]
     [Min(0f)] public float leashSpeedMultiplier = 1f;
+
+    [Tooltip("Cursor Anchor: chuột lệch khỏi điểm neo dưới mức này (pixel, theo màn hình 1080p) thì đứng yên.")]
+    [Min(0f)] public float anchorDeadZonePixels = 15f;
+
+    [Tooltip("Cursor Anchor: chuột lệch xa hơn mức này (pixel 1080p) thì điểm neo bị kéo theo chuột, " +
+             "nên đổi hướng chỉ cần lệch chuột một đoạn ngắn về phía muốn đi.")]
+    [Min(1f)] public float anchorMaxRadiusPixels = 120f;
+
+    [Tooltip("Cursor Anchor: tốc độ (pixel/giây) điểm neo tự trôi về chỗ chuột. 0 = neo đứng yên (giữ chuột lệch = đi mãi). " +
+             ">0 = dừng chuột một lúc thì Player tự dừng.")]
+    [Min(0f)] public float anchorRecenterSpeed = 0f;
 
     [Header("Ngắt")]
     [Tooltip("Cho phép bị ngắt bởi hiệu ứng bên ngoài (choáng, đẩy lùi...) qua Skill_Caster.TryInterrupt(). " +
@@ -73,4 +86,5 @@ public enum Follow_Cursor_Mode
 {
     Destination_Ramp = 0,
     Direction_Leash = 1,
+    Cursor_Anchor = 2,
 }
