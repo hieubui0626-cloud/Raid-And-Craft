@@ -48,23 +48,10 @@ public class Skill_Timing
     [Min(0f)] public float followRampDistance = 1.5f;
 
     [Tooltip("Kiểu đi theo con trỏ khi Follow Cursor While Channeling bật:\n" +
-             "Destination Ramp (cũ): con trỏ như điểm đến, Dead Zone lớn + tăng tốc dần theo khoảng cách.\n" +
-             "Direction Leash (mới): con trỏ chỉ là HƯỚNG (dây dắt). Player luôn đi hết tốc theo hướng Player -> con trỏ, " +
-             "không bao giờ 'tới nơi'; chỉ dừng khi con trỏ nằm trong Leash Dead Zone nhỏ.\n" +
-             "Cursor Anchor (mới): lúc bắt đầu kênh, vị trí chuột trên màn hình thành ĐIỂM NEO. Hướng đi = hướng chuột lệch khỏi điểm neo " +
-             "(kéo chuột lùi = đi lùi, kéo ngang = đi ngang), mặt LUÔN nhìn con trỏ. Tốc độ lấy từ Player.\n" +
-             "Mouse Drag (mới): Player đi theo CHUYỂN ĐỘNG của chuột (vị trí chuột so với khung trước): rê chuột hướng nào đi hướng đó, " +
-             "chuột đứng yên = dừng. Mặt luôn nhìn con trỏ (đi lùi/ngang được). Rê nhanh = đi nhanh, tối đa = tốc độ Player.")]
+             "Destination Ramp: con trỏ như điểm đến, Dead Zone + tăng tốc dần theo khoảng cách (dùng Follow Dead Zone / Ramp Distance).\n" +
+             "Cursor Anchor: lúc bắt đầu kênh, vị trí chuột trên màn hình thành ĐIỂM NEO. Hướng đi = hướng chuột lệch khỏi điểm neo " +
+             "(kéo chuột lùi = đi lùi, kéo ngang = đi ngang), mặt LUÔN nhìn con trỏ. Tốc độ lấy từ Player.")]
     public Follow_Cursor_Mode followMode = Follow_Cursor_Mode.Destination_Ramp;
-
-    [Tooltip("Direction Leash: bán kính (m) quanh Player, con trỏ nằm trong đó thì đứng yên (tránh xoay giật khi chuột đè lên Player).")]
-    [Min(0f)] public float leashDeadZone = 0.5f;
-
-    [Tooltip("Direction Leash: tốc độ bẻ hướng (độ/giây). 0 = đổi hướng tức thì. ~540-900 cho cảm giác 'lái' mượt.")]
-    [Min(0f)] public float leashTurnSpeed = 720f;
-
-    [Tooltip("Direction Leash: nhân thêm vào tốc độ (đã trừ Movement Speed Penalty). 1 = giữ nguyên.")]
-    [Min(0f)] public float leashSpeedMultiplier = 1f;
 
     [Tooltip("Cursor Anchor: chuột lệch khỏi điểm neo dưới mức này (pixel, theo màn hình 1080p) thì đứng yên.")]
     [Min(0f)] public float anchorDeadZonePixels = 15f;
@@ -77,15 +64,6 @@ public class Skill_Timing
              ">0 = dừng chuột một lúc thì Player tự dừng.")]
     [Min(0f)] public float anchorRecenterSpeed = 0f;
 
-    [Tooltip("Mouse Drag: tốc độ rê chuột (pixel/giây, 1080p) để Player đạt tốc độ tối đa. Rê chậm hơn = đi chậm hơn.")]
-    [Min(1f)] public float dragFullSpeedPixels = 500f;
-
-    [Tooltip("Mouse Drag: rê chậm hơn mức này (pixel/giây, 1080p) coi như chuột đứng yên => dừng.")]
-    [Min(0f)] public float dragDeadPixels = 40f;
-
-    [Tooltip("Mouse Drag: thời gian làm mượt chuyển động chuột (giây). Lớn = mượt, trễ hơn; 0 = thô.")]
-    [Min(0f)] public float dragSmoothing = 0.08f;
-
     [Header("Ngắt")]
     [Tooltip("Cho phép bị ngắt bởi hiệu ứng bên ngoài (choáng, đẩy lùi...) qua Skill_Caster.TryInterrupt(). " +
              "Chết và đổi skill luôn ngắt được, bất kể ô này.")]
@@ -96,7 +74,6 @@ public class Skill_Timing
 public enum Follow_Cursor_Mode
 {
     Destination_Ramp = 0,
-    Direction_Leash = 1,
+    // Giữ số 2 để asset đã chọn Cursor_Anchor không bị đổi (1, 3 là các kiểu thử nghiệm đã bỏ).
     Cursor_Anchor = 2,
-    Mouse_Drag = 3,
 }
