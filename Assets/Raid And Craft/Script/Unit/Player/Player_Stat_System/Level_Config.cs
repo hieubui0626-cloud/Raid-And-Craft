@@ -52,6 +52,23 @@ public class Level_Config : ScriptableObject
         return required >= int.MaxValue ? int.MaxValue : Mathf.Max(1, (int)System.Math.Round(required));
     }
 
+    [Header("Đường cong sức mạnh theo level (chỉ dùng cho Enemy)")]
+    [Tooltip("Phần trăm MÁU quái theo level (trục X = level, trục Y = %, 100 = giữ nguyên). Nhân thêm với Enemy Health % của Scene_Rules. " +
+             "Để trống (không có key) = 100%. Player bỏ trống.")]
+    public AnimationCurve healthPercentByLevel = new AnimationCurve();
+
+    [Tooltip("Phần trăm SÁT THƯƠNG quái theo level (100 = giữ nguyên). Nhân thêm với Enemy Damage % của Scene_Rules. Để trống = 100%.")]
+    public AnimationCurve damagePercentByLevel = new AnimationCurve();
+
+    public float GetHealthPercent(int level) => EvaluatePercent(healthPercentByLevel, level);
+    public float GetDamagePercent(int level) => EvaluatePercent(damagePercentByLevel, level);
+
+    private static float EvaluatePercent(AnimationCurve curve, int level)
+    {
+        if (curve == null || curve.length == 0) return 100f;
+        return Mathf.Max(1f, curve.Evaluate(level));
+    }
+
     [Header("Điểm Magic Circuit")]
     [Tooltip("Số điểm Magic Circuit có ngay ở cấp 1.")]
     [Min(0)] public int startingCircuitPoints = 1;

@@ -40,9 +40,14 @@ public class Enemy_Scene_Level : MonoBehaviour
                 stats.AddModifier(e.stat, new Player_Stat_Modifier(e.value, e.modifierType, this));
 
             // Cân bằng theo Scene (Scene_Rules: Enemy Health % / Enemy Damage %), nhân riêng (PercentMult).
-            ApplyPercent(stats, Player_Stat_Type.MaxHealth, rules.Base.EnemyHealthPercent);
+            // + Đường cong theo level trong Level_Config của Enemy. Hai hệ số nhân với nhau.
+            Level_Config config = level.Config;
+            int lv = rules.Level;
+            float healthPercent = rules.Base.EnemyHealthPercent * (config != null ? config.GetHealthPercent(lv) : 100f) / 100f;
+            float damagePercent = rules.Base.EnemyDamagePercent * (config != null ? config.GetDamagePercent(lv) : 100f) / 100f;
+            ApplyPercent(stats, Player_Stat_Type.MaxHealth, healthPercent);
             foreach (Player_Stat_Type offence in OffenceStats)
-                ApplyPercent(stats, offence, rules.Base.EnemyDamagePercent);
+                ApplyPercent(stats, offence, damagePercent);
 
             if (!stats.IsDead) stats.RestoreFull();
         }
