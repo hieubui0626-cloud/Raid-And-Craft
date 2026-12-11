@@ -16,7 +16,7 @@ public static class Craft_Filter_SelfTest
     private static int failed;
     private static readonly List<UnityEngine.Object> created = new List<UnityEngine.Object>();
 
-    [MenuItem("Raid And Craft/Test Craft Filter")]
+    [MenuItem("RAC/Tools/Self Test/Craft Filter")]
     public static void Run()
     {
         failed = 0;

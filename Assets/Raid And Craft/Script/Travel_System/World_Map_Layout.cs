@@ -72,7 +72,7 @@ public class Map_Node_Data
 /// Bản đồ thế giới (tạo asset: Create -> Raid And Craft -> World Map Layout). Chỉ là DỮ LIỆU: node, đường nối, loại.
 /// Trạng thái (node nào Unlocked/Complete) nằm ở Player_Map_Progress và được suy ra từ danh sách Instance đã Complete.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/World Map Layout", fileName = "World_Map_Layout")]
+[CreateAssetMenu(menuName = "RAC/World/World Map Layout", fileName = "World_Map_Layout")]
 public class World_Map_Layout : ScriptableObject
 {
     [SerializeField] private List<Map_Node_Data> nodes = new List<Map_Node_Data>();

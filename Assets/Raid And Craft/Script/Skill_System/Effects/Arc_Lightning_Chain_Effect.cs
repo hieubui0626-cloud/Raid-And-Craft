@@ -15,7 +15,7 @@ using UnityEngine;
 /// Theo mẫu effect KÉO DÀI như Blade_Storm_Effect: BeginChannel() lúc bắt đầu, EndChannel() trong finally, dừng khi
 /// context.IsAlive = false. Muốn vừa đi vừa kênh: bật Skill_Data > Timing > Allow Movement.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Skill Effects/Arc Lightning Chain", fileName = "Effect_Arc_Lightning_Chain")]
+[CreateAssetMenu(menuName = "RAC/Skill/Effect/Arc Lightning Chain", fileName = "Effect_Arc_Lightning_Chain")]
 public class Arc_Lightning_Chain_Effect : Skill_Effect
 {
     [Header("Sát thương mỗi nhịp")]

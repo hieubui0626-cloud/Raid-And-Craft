@@ -66,7 +66,7 @@ public class Atlas_Node
 /// <summary>
 /// Bản đồ Atlas (S7, Create -> Raid And Craft -> Atlas Layout): node, đường nối, vùng. Chỉ là dữ liệu; node nào đã mở nằm ở Player_Atlas.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Atlas Layout", fileName = "Atlas_Layout")]
+[CreateAssetMenu(menuName = "RAC/World/Atlas Layout", fileName = "Atlas_Layout")]
 public class Atlas_Layout : ScriptableObject
 {
     [SerializeField] private List<Atlas_Region> regions = new List<Atlas_Region>();

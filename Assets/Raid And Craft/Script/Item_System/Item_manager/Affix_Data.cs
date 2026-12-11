@@ -10,7 +10,7 @@ using UnityEngine;
 /// - weight: trọng số khi bốc trong pool (lớn = hay ra).
 /// Tạo asset: Create -> Raid And Craft -> Affix.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Affix", fileName = "Affix_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Affix", fileName = "Affix_New")]
 public class Affix_Data : ScriptableObject
 {
     [Serializable]

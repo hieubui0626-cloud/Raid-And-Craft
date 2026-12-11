@@ -9,7 +9,7 @@ using UnityEngine;
 /// context.IsAlive = false. Skill_Caster nhờ vậy tự vào trạng thái Channeling, áp khoá di chuyển/xoay theo
 /// Skill_Data.timing.channelLock và chờ tới khi effect này báo xong.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Skill Effects/Blade Storm", fileName = "Effect_Blade_Storm")]
+[CreateAssetMenu(menuName = "RAC/Skill/Effect/Blade Storm", fileName = "Effect_Blade_Storm")]
 public class Blade_Storm_Effect : Skill_Effect
 {
     [Header("Mỗi nhịp gây sát thương")]

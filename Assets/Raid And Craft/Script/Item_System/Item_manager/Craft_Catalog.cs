@@ -10,7 +10,7 @@ using UnityEngine;
 /// (icon, model, cấu hình đòn đánh của vũ khí...) được giữ.
 /// Tạo asset: Create -> Raid And Craft -> Craft -> Craft Catalog, rồi chuột phải component -> "Điền mặc định theo thiết kế".
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Craft/Craft Catalog", fileName = "Craft_Catalog")]
+[CreateAssetMenu(menuName = "RAC/Craft/Craft Catalog", fileName = "Craft_Catalog")]
 public class Craft_Catalog : ScriptableObject
 {
     public const int TierCount = 5;
@@ -159,9 +159,6 @@ public class Craft_Catalog : ScriptableObject
     public Material_Family elementalDust;
     [Tooltip("Affix của Elemental Dust (sát thương nguyên tố). Nút 'Sinh / cập nhật asset' ghi pool này vào Dust T1-T5.")]
     public List<Affix_Data> dustAffixPool = new List<Affix_Data>();
-
-    [Tooltip("Họ cũ cần xoá (Copper, Aluminum, Steel). Trống = tool tự tìm theo tên.")]
-    public List<Material_Family> removeFamilies = new List<Material_Family>();
 
     [Header("Đồ phòng thủ: giá trị T1 của Áo thuần (100%)")]
     public float armorT1 = 20f;

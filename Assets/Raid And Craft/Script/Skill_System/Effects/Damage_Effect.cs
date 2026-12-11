@@ -6,7 +6,7 @@ using UnityEngine;
 /// Gây sát thương: quạt cận chiến hoặc đạn. Có thể lấy cách đánh/loại sát thương từ vũ khí đang cầm.
 /// Mục tiêu trúng đòn tức thì được ghi vào context.HitTargets để hiệu ứng sau dùng lại.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Skill Effects/Damage", fileName = "Effect_Damage")]
+[CreateAssetMenu(menuName = "RAC/Skill/Effect/Damage", fileName = "Effect_Damage")]
 public class Damage_Effect : Skill_Effect
 {
     [Header("Sát thương")]

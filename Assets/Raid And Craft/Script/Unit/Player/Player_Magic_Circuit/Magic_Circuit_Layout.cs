@@ -61,7 +61,7 @@ public class Circuit_Node
 /// Chứa toàn bộ node, đường nối và vùng hiệu ứng. Chỉ là dữ liệu; trạng thái (node nào đã mở, vật phẩm nào đã lắp) nằm ở Magic_Circuit.
 /// Số node nên LỚN hơn số điểm tối đa của nhân vật, để người chơi phải chọn hướng đi.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Magic Circuit Layout", fileName = "Magic_Circuit_Layout")]
+[CreateAssetMenu(menuName = "RAC/Magic Circuit/Layout", fileName = "Magic_Circuit_Layout")]
 public class Magic_Circuit_Layout : ScriptableObject
 {
     [SerializeField] private List<Circuit_Zone> zones = new List<Circuit_Zone>();

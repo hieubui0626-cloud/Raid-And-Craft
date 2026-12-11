@@ -3,7 +3,7 @@ using System.Text;
 using UnityEngine;
 
 /// <summary>Cộng chỉ số trong một khoảng thời gian (dùng chung Stat_Modifier_Entry như trang bị, Rune, Influ).</summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Consumable/Stat Buff", fileName = "Buff_Stat")]
+[CreateAssetMenu(menuName = "RAC/Item/Consumable/Effect/Stat Buff", fileName = "Buff_Stat")]
 public class Stat_Buff_Effect : Buff_Effect
 {
     [SerializeField] private List<Stat_Modifier_Entry> modifiers = new List<Stat_Modifier_Entry>();

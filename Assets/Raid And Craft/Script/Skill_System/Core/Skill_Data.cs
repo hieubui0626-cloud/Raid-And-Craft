@@ -68,7 +68,7 @@ public class Skill_Damage_Entry
     [Min(0f)] public float damageMultiplier = 1f;
 }
 
-[CreateAssetMenu(menuName = "Raid And Craft/Skill Data", fileName = "Skill_New")]
+[CreateAssetMenu(menuName = "RAC/Skill/Skill Data", fileName = "Skill_New")]
 public class Skill_Data : ScriptableObject
 {
     [Header("Thông tin cơ bản")]

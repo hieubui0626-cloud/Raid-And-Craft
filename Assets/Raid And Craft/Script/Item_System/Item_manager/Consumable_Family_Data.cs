@@ -6,7 +6,7 @@ using UnityEngine;
 /// Tạo asset: Create -> Raid And Craft -> Items -> Consumable Family, rồi kéo vào ô Family của từng vật phẩm tiêu hao.
 /// Vật phẩm không có Family thì không có hồi chiêu.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Consumable Family", fileName = "Family_Consumable_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Consumable/Consumable Family", fileName = "Family_Consumable_New")]
 public class Consumable_Family_Data : ScriptableObject
 {
     [SerializeField] private string displayName = "Potion";

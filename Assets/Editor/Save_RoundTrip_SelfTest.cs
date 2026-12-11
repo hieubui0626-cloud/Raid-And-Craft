@@ -2,10 +2,10 @@
 using UnityEditor;
 using UnityEngine;
 
-/// <summary>Menu "Raid And Craft/Test Save Round Trip": Item_Instance → save → JSON → tải lại, so sánh Tier/Affix/Influ/roll/variant.</summary>
+/// <summary>Menu "RAC/Tools/Self Test/Save Round Trip": Item_Instance → save → JSON → tải lại, so sánh Tier/Affix/Influ/roll/variant.</summary>
 public static class Save_RoundTrip_SelfTest
 {
-    [MenuItem("Raid And Craft/Test Save Round Trip")]
+    [MenuItem("RAC/Tools/Self Test/Save Round Trip")]
     public static void Run()
     {
         Item_Database items = FindAsset<Item_Database>();

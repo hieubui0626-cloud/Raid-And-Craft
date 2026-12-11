@@ -55,7 +55,7 @@ public struct Damage_Scaling_Profile
 /// Cấu hình balance trung tâm cho các nhóm attack. Có thể dùng chung một asset cho nhiều Damage_Effect.
 /// Chỉnh các hệ số tại Inspector để cân bằng mà không sửa Combat_Formulas.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Combat/Damage Balance Config", fileName = "Damage_Balance_Config")]
+[CreateAssetMenu(menuName = "RAC/Config/Damage Balance", fileName = "Damage_Balance_Config")]
 public sealed class Damage_Balance_Config : ScriptableObject
 {
     [Header("Weapon Attack")]

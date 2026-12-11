@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>Hồi máu tức thời (cố định + phần trăm máu tối đa) cho các mục tiêu được chọn.</summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Skill Effects/Heal", fileName = "Effect_Heal")]
+[CreateAssetMenu(menuName = "RAC/Skill/Effect/Heal", fileName = "Effect_Heal")]
 public class Heal_Effect : Skill_Effect
 {
     public Skill_Target_Mode targetMode = Skill_Target_Mode.Self;

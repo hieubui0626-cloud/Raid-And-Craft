@@ -6,7 +6,7 @@ using UnityEngine;
 /// Tạo asset: chuột phải Project -> Create -> Raid And Craft -> Influ Database, rồi chuột phải component -> "Thu thập mọi Influ".
 /// Thêm Influ mới thì nhớ thêm vào đây, nếu không món có Influ đó sẽ mất hiệu ứng khi load (có log cảnh báo).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Influ Database", fileName = "Influ_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Influ", fileName = "Influ_Database")]
 public class Influ_Database : ScriptableObject
 {
     [SerializeField] private List<Influ_Data> influs = new List<Influ_Data>();

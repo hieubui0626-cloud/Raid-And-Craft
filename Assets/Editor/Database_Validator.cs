@@ -9,7 +9,7 @@ using UnityEngine;
 /// </summary>
 public static class Database_Validator
 {
-    [MenuItem("Raid And Craft/Kiểm tra Database")]
+    [MenuItem("RAC/Tools/Kiểm tra Database")]
     public static void ValidateAll()
     {
         int problems = 0;

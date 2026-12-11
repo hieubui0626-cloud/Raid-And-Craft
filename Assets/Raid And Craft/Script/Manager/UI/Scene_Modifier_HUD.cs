@@ -5,14 +5,13 @@ using UnityEngine;
 using UnityEngine.InputSystem;
 
 /// <summary>
-/// Bảng modifier của Scene: giữ Tab để hiện, thả ra thì ẩn. Gắn lên Panel (cần CanvasGroup).
+/// Bảng modifier của Scene: giữ Tab (Game_Keys.ShowSceneModifiers) để hiện, thả ra thì ẩn. Gắn lên Panel (cần CanvasGroup).
 /// Chiều ngang co giãn theo dòng dài nhất (Content Size Fitter trên Panel, Text tắt Wrapping).
 /// </summary>
 [RequireComponent(typeof(CanvasGroup))]
 public class Scene_Modifier_HUD : MonoBehaviour
 {
     [SerializeField] private TMP_Text text;
-    [SerializeField] private Key holdKey = Key.Tab;
     [Tooltip("Hiện phần tổng (Level, EXP, Coin, rơi đồ sau khi cộng mọi modifier).")]
     [SerializeField] private bool showTotals = true;
 
@@ -33,7 +32,7 @@ public class Scene_Modifier_HUD : MonoBehaviour
     {
         if (bound != Scene_Info.Active) Bind(Scene_Info.Active);
 
-        bool held = Keyboard.current != null && Keyboard.current[holdKey].isPressed;
+        bool held = Keyboard.current != null && Keyboard.current[Game_Keys.ShowSceneModifiers].isPressed;
         if (held && dirty) Rebuild();
         SetVisible(held);
     }

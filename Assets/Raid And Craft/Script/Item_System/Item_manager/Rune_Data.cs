@@ -6,7 +6,7 @@ using UnityEngine;
 /// Dùng lại Stat_Modifier_Entry (chỉ số + kiểu modifier + giá trị).
 /// Giá trị được nhân với hệ số hiệu ứng của vùng (zone) chứa ô: ô nằm trong vùng +25% thì rune mạnh hơn 25%.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Rune", fileName = "Rune_New")]
+[CreateAssetMenu(menuName = "RAC/Magic Circuit/Stat Rune", fileName = "Rune_New")]
 public class Rune_Data : Circuit_Item_Data
 {
     [Header("Chỉ số cộng khi lắp")]

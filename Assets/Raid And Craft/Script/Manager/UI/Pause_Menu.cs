@@ -1,14 +1,14 @@
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
 /// <summary>
 /// Menu tạm dừng (Esc): Tiếp tục / Lưu game / Về Main Menu / Thoát game. TỰ có mặt trong mọi Scene chơi (Scene có Player_Save), không cần đặt tay.
 /// Về Main Menu và Thoát đều lưu trước. Tên Scene Main Menu chỉnh ở Save_Manager.
-/// Esc đang đóng bảng Map thì không mở Pause Menu cùng lúc.
+/// Esc đang đóng một panel (Map, Stash, Shop, Craft...) thì không mở Pause Menu cùng lúc (xem UI_Escape).
 /// </summary>
+[DefaultExecutionOrder(-1000)] // Chạy trước panel: Esc đóng Pause Menu thì panel bên dưới không đóng theo.
 public class Pause_Menu : MonoBehaviour
 {
     private static readonly Color PanelColor = new Color(0.05f, 0.06f, 0.09f, 0.96f);
@@ -58,10 +58,19 @@ public class Pause_Menu : MonoBehaviour
 
     private void Update()
     {
-        if (Keyboard.current == null || !Keyboard.current.escapeKey.wasPressedThisFrame) return;
+        if (!IsOpen || !UI_Escape.Pressed) return;
 
-        if (IsOpen) Close();
-        else if (!World_Map_UI.IsOpenOrJustClosed) Open();
+        UI_Escape.MarkUsedByPause();
+        Close();
+    }
+
+    // Mở ở LateUpdate: lúc này mọi panel đã xử lý Esc trong Update.
+    private void LateUpdate()
+    {
+        if (IsOpen || !UI_Escape.Pressed) return;
+        if (UI_Escape.UsedByPanelThisFrame || World_Map_UI.IsOpenOrJustClosed) return;
+
+        Open();
     }
 
     public void Open()

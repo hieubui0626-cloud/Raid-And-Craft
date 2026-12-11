@@ -13,7 +13,7 @@ public enum Jewelry_Kind
 /// Nhẫn mặc được ở cả Ring_R và Ring_L (Equip Slot trên asset là ô mặc định).
 /// Tạo asset: Create -> Raid And Craft -> Items -> Jewelry (hoặc sinh tự động bằng Craft_Catalog).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Jewelry", fileName = "Jewelry_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Equipment/Jewelry", fileName = "Jewelry_New")]
 public class Jewelry_Data : Equippable_Item_Data
 {
     [Header("Jewelry")]

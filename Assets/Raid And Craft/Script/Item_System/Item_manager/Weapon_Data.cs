@@ -37,7 +37,7 @@ public enum Weapon_Hand_Type
 /// Kế thừa Equippable_Item_Data.
 /// </summary>
 [CreateAssetMenu(
-    menuName = "Raid And Craft/Items/Weapon",
+    menuName = "RAC/Item/Equipment/Weapon",
     fileName = "Weapon_New")]
 public class Weapon_Data : Equippable_Item_Data
 {

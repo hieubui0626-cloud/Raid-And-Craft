@@ -7,7 +7,7 @@ using UnityEngine;
 [Serializable] public struct Enemy_Family_Entry { public Enemy_Family family; [Min(0f)] public float weight; }
 
 /// <summary>Một nhóm quái theo chủ đề (Create -> Raid And Craft -> Enemy Family): creep + boss. Weight = 0 là bị bỏ qua.</summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Enemy Family", fileName = "Enemy_Family")]
+[CreateAssetMenu(menuName = "RAC/Scene/Enemy Family", fileName = "Enemy_Family")]
 public class Enemy_Family : ScriptableObject
 {
     [Tooltip("Id ổn định để lưu. Trống = tên asset.")]

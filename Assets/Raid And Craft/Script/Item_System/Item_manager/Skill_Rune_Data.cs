@@ -7,7 +7,7 @@ using UnityEngine;
 /// Gỡ ra thì skill biến mất khỏi kho và khỏi ô kỹ năng đã gán. Không lắp được 2 Skill Rune cùng skill.
 /// Hệ số hiệu ứng của vùng chưa tác động lên skill.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Skill Rune", fileName = "SkillRune_New")]
+[CreateAssetMenu(menuName = "RAC/Magic Circuit/Skill Rune", fileName = "SkillRune_New")]
 public class Skill_Rune_Data : Circuit_Item_Data
 {
     [Header("Skill được thêm khi lắp")]

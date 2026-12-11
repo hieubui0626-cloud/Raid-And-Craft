@@ -7,7 +7,7 @@ using UnityEngine;
 /// Dùng được khi có ÍT NHẤT một Effect dùng được (ví dụ máu đầy vẫn uống được nếu có buff).
 /// Nên đặt Stack Type = Stackable, Max Stack > 1, và (tuỳ chọn) Family để có hồi chiêu.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Effect Consumable", fileName = "Consumable_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Consumable/Effect Consumable", fileName = "Consumable_New")]
 public class Effect_Consumable_Data : Consumable_Item_Data
 {
     [SerializeField] private List<Consumable_Effect> effects = new List<Consumable_Effect>();
