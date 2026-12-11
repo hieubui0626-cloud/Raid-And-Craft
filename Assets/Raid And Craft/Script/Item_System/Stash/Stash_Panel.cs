@@ -34,6 +34,7 @@ public class Stash_Panel : MonoBehaviour
     private IWorld_Interactable source; // Stash_Object hoặc Npc_Manager (Npc_Stash)
     private Transform player;
     private bool openedInventory;
+    private bool openedHere;
 
     private void Awake()
     {
@@ -51,6 +52,7 @@ public class Stash_Panel : MonoBehaviour
             return;
         }
 
+        openedHere = false;
         source = stashObject;
         player = playerTransform;
         stashPanel.SetActive(true);
@@ -59,8 +61,20 @@ public class Stash_Panel : MonoBehaviour
         if (openedInventory) inventoryPanel.SetActive(true);
     }
 
+    /// <summary>
+    /// Mở Stash ngay tại chỗ (không cần rương/NPC), chỉ khi đang ở vùng an toàn (Safe_Area: Town hoặc Safe_Zone).
+    /// Player_Craft dùng khi mở Craft bằng phím N. Rời vùng an toàn thì tự đóng.
+    /// </summary>
+    public void OpenHere(Transform playerTransform)
+    {
+        if (!Safe_Area.IsSafe) return;
+        Open(null, playerTransform);
+        openedHere = IsOpen;
+    }
+
     public void Close()
     {
+        openedHere = false;
         if (stashPanel != null) stashPanel.SetActive(false);
         if (closeInventoryWithStash && openedInventory && inventoryPanel != null) inventoryPanel.SetActive(false);
         openedInventory = false;
@@ -83,6 +97,8 @@ public class Stash_Panel : MonoBehaviour
             float limit = source.InteractRange + CloseExtraDistance;
             gone = delta.sqrMagnitude > limit * limit;
         }
+
+        if (openedHere && !Safe_Area.IsSafe) gone = true;
 
         if (escape || gone) Close();
     }

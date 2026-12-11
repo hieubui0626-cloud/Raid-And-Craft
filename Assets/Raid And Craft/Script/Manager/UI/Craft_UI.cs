@@ -6,7 +6,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Giao diện Craft/Forge của Npc_Craft (hai tab, mỗi tab một bàn Craft_Table riêng). Tự dựng bằng code, không cần đặt vào Scene.
+/// Giao diện Craft/Forge của Npc_Craft hoặc Player_Craft (ICraft_Station; hai tab, mỗi tab một bàn Craft_Table riêng). Tự dựng bằng code, không cần đặt vào Scene.
 /// - Bàn lưới: click trái nhấc / thả (dùng Item_Drag_Controller như Inventory). Chỉ nhận vật phẩm có công dụng Crafting. Ctrl + chuột trái: chuyển nhanh món giữa Inventory và bàn.
 /// - Danh sách kết quả lọc dần theo nội dung bàn (Craft_Filter). Còn nhiều dòng thì click một dòng để chốt.
 /// - Nút Craft/Forge chỉ sáng khi trạng thái Ready (đủ nguyên liệu và Coin). Craft: thành phẩm vào Inventory. Forge: sửa món ngay trong bàn.
@@ -17,7 +17,6 @@ public class Craft_UI : MonoBehaviour
     private const float Padding = 12f;
     private const float CellGap = 1f;
     private const float MinPanelWidth = 440f;
-    private const float CloseExtraDistance = 1.5f;
     private const float PreviewMinWidth = 260f;
     private const float PreviewMaxWidth = 560f;
     private const int MaxResultRows = 5;
@@ -68,7 +67,10 @@ public class Craft_UI : MonoBehaviour
     private bool hoverShown;
     private Vector2Int hoverOrigin;
 
-    private Npc_Craft npc;
+    private ICraft_Station npc; // Npc_Craft hoặc Player_Craft
+
+    /// <summary>Nguồn đang mở bảng (null nếu đóng).</summary>
+    public ICraft_Station Station => IsOpen ? npc : null;
     private Inventory inventory;
     private Player_Wallet wallet;
     private Transform player;
@@ -123,7 +125,7 @@ public class Craft_UI : MonoBehaviour
     // MỞ / ĐÓNG
     // ------------------------------------------------------------------
 
-    public void Open(Npc_Craft npcCraft, World_Item_Picker interactor)
+    public void Open(ICraft_Station npcCraft, World_Item_Picker interactor)
     {
         if (npcCraft == null || interactor == null) return;
 
@@ -137,7 +139,7 @@ public class Craft_UI : MonoBehaviour
         craftTable.TryResize(npc.TableColumns, npc.TableRows);
         forgeTable.TryResize(npc.TableColumns, npc.TableRows);
 
-        titleText.text = npc.NpcName;
+        titleText.text = npc.StationName;
         messageText.text = string.Empty;
         forgeTab = false;
         chosenRecipe = null;
@@ -223,15 +225,7 @@ public class Craft_UI : MonoBehaviour
         if (!IsOpen) return;
 
         bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-        bool gone = npc == null || player == null;
-
-        if (!gone)
-        {
-            Vector3 delta = npc.Position - player.position;
-            delta.y = 0f;
-            float limit = npc.InteractRange + CloseExtraDistance;
-            gone = delta.sqrMagnitude > limit * limit;
-        }
+        bool gone = npc == null || (npc is Object o && o == null) || player == null || !npc.IsUsableBy(player);
 
         if (escape || gone)
         {
@@ -783,23 +777,17 @@ public class Craft_UI : MonoBehaviour
     /// tab Craft nhận Blueprint và nguyên liệu; tab Forge nhận đúng MỘT món trang bị và nguyên liệu.
     /// False nếu không phù hợp hoặc bàn hết chỗ (có báo lý do trên bảng); khi đó người gọi có thể làm việc khác (mặc đồ...).
     /// </summary>
-    public bool TryQuickAdd(Grid_Placement placement)
+    public bool TryQuickAdd(Grid_Placement placement) => TryQuickAddFrom(inventory, placement);
+
+    /// <summary>
+    /// Ctrl + chuột trái từ một kho bất kỳ (Inventory, Stash): món phù hợp tab hiện tại thì lên bàn.
+    /// False = món không dùng được ở tab này (để nơi gọi xử lý tiếp).
+    /// </summary>
+    public bool TryQuickAddFrom(IItem_Container source, Grid_Placement placement)
     {
-        if (!IsOpen || inventory == null || placement.IsEmpty) return false;
-
-        Item_Data item = placement.Item;
-        if (!item.CanBeUsedFor(Item_Usage.Crafting)) return false;
-
-        bool suitable = forgeTab
-            ? item is Material_Item_Data || item is Equippable_Item_Data
-            : item is Material_Item_Data || item is Blueprint_Item_Data;
-        if (!suitable) return false;
-
-        if (forgeTab && item is Equippable_Item_Data && Craft_Inputs.From(Table).Equipment != null)
-        {
-            ShowMessage("Only one piece of equipment on the Forge table.", false);
-            return true;
-        }
+        if (!IsOpen || source == null || placement.IsEmpty) return false;
+        if (!SuitsTable(placement.Item)) return false;
+        if (ForgeHasEquipment(placement.Item)) return true; // đã báo lỗi, coi như đã xử lý
 
         if (placement.Instance != null)
         {
@@ -809,14 +797,45 @@ public class Craft_UI : MonoBehaviour
                 return true;
             }
 
-            if (inventory.TryRemoveInstance(placement.Instance) && !Table.AddInstance(placement.Instance)) inventory.AddInstance(placement.Instance);
+            if (source.TryRemoveInstance(placement.Instance) && !Table.AddInstance(placement.Instance)) source.AddInstance(placement.Instance);
             return true;
         }
 
-        int left = Table.Add(item, placement.Count);
+        int left = Table.Add(placement.Item, placement.Count);
         int moved = placement.Count - left;
-        if (moved > 0) inventory.TryRemove(item, moved);
+        if (moved > 0) source.TryRemove(placement.Item, moved);
         if (left > 0) ShowMessage("The table is full.", false);
+        return true;
+    }
+
+    /// <summary>
+    /// Đưa tối đa count món xếp chồng lên bàn (dùng cho Stash đặc biệt, không phải IItem_Container).
+    /// Trả về số đã lên bàn; -1 nếu món không dùng được ở tab hiện tại.
+    /// </summary>
+    public int AddToTable(Item_Data item, int count)
+    {
+        if (!IsOpen || item == null || count <= 0 || item.UsesInstance) return -1;
+        if (!SuitsTable(item) || ForgeHasEquipment(item)) return -1;
+
+        int left = Table.Add(item, count);
+        if (left > 0) ShowMessage("The table is full.", false);
+        return count - left;
+    }
+
+    // Món có hợp tab hiện tại không (Craft: nguyên liệu + Blueprint; Forge: nguyên liệu + trang bị).
+    private bool SuitsTable(Item_Data item)
+    {
+        if (item == null || !item.CanBeUsedFor(Item_Usage.Crafting)) return false;
+        return forgeTab
+            ? item is Material_Item_Data || item is Equippable_Item_Data
+            : item is Material_Item_Data || item is Blueprint_Item_Data;
+    }
+
+    // Bàn Forge chỉ nhận một trang bị: đã có thì báo lỗi.
+    private bool ForgeHasEquipment(Item_Data item)
+    {
+        if (!forgeTab || !(item is Equippable_Item_Data) || Craft_Inputs.From(Table).Equipment == null) return false;
+        ShowMessage("Only one piece of equipment on the Forge table.", false);
         return true;
     }
 

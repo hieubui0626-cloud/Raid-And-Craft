@@ -26,8 +26,8 @@ public class Input_Manager : MonoBehaviour
         Key.Q, Key.W, Key.E, Key.R, Key.T,
     };
 
-    /// <summary>Phím mở/đóng panel, theo thứ tự enum Panel_Hotkey: C, V, B, N, M.</summary>
-    public static readonly Key[] PanelHotkeyKeys = { Key.C, Key.V, Key.B, Key.N, Key.M };
+    /// <summary>Phím mở/đóng panel, theo thứ tự enum Panel_Hotkey: C, V, B, N (Atlas), M, N (Craft).</summary>
+    public static readonly Key[] PanelHotkeyKeys = { Key.C, Key.V, Key.B, Key.N, Key.M, Key.N };
 
     private readonly bool[] panelHotkeyPressed = new bool[PanelHotkeyKeys.Length];
 

@@ -14,6 +14,9 @@ using UnityEngine.UI;
 [DisallowMultipleComponent]
 public class Atlas_UI : MonoBehaviour
 {
+    [Tooltip("Mở/đóng Atlas bằng phím N. Mặc định tắt: N dành cho Craft (Player_Craft); Atlas mở từ nút World Map.")]
+    [SerializeField] private bool openWithHotkey = false;
+
     [SerializeField] private RectTransform panelRoot;
     [SerializeField] private RectTransform viewport;
     [SerializeField] private RectTransform content;
@@ -77,7 +80,7 @@ public class Atlas_UI : MonoBehaviour
     private void Update()
     {
         Input_Manager input = Input_Manager.Instance;
-        bool hotkey = input != null && input.IsPanelHotkeyPressed(Panel_Hotkey.Atlas);
+        bool hotkey = openWithHotkey && input != null && input.IsPanelHotkeyPressed(Panel_Hotkey.Atlas);
 
         if (IsOpen)
         {
