@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Cấu hình tăng cấp (tạo asset: chuột phải Project -> Create -> Raid And Craft -> Level Config).
+/// Cấu hình tăng cấp (tạo asset: chuột phải Project -> Create -> RAC -> Config -> Level).
 /// Một asset dùng chung được cho nhiều nhân vật; Player và từng loại Enemy có thể dùng asset khác nhau.
 /// Cấp tối đa KHÔNG nằm ở đây mà là chỉ số MaxCharacterLevel của nhân vật (để Magic Circuit, trang bị, modifier... nâng trần được).
 /// </summary>

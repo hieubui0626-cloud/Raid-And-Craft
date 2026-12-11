@@ -7013,7 +7013,7 @@ MonoBehaviour:
   inventory: {fileID: 8652263826878527243}
   weapon: {fileID: 0}
   startingEquipment:
-  - {fileID: 11400000, guid: 5e4124d3181df9245b52b018a14fc758, type: 2}
+  - {fileID: 11400000, guid: 68df8c46eea4bdd4ba680751d7cbf669, type: 2}
   tierRequirements: {fileID: 11400000, guid: e6ae6d566b518694cafbf169715fad0f, type: 2}
   showAttackSourceDebug: 1
 --- !u!114 &603003315755472178
@@ -7285,6 +7285,9 @@ MonoBehaviour:
   inventory: {fileID: 8652263826878527243}
   removalCostItem: {fileID: 0}
   removalCostCount: 0
+  starterSockets:
+  - {fileID: 11400000, guid: 85a4790bc6fb436c815d39e029c225e4, type: 2}
+  starterSkillSlot: 5
 --- !u!114 &8652263826878527243
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -7300,17 +7303,15 @@ MonoBehaviour:
   columns: 12
   rows: 5
   startingItems:
-  - item: {fileID: 11400000, guid: dfa23279937c02043aab08a6009d5546, type: 2}
+  - item: {fileID: 11400000, guid: 548b8f4ea326f774784fc7baffd7283c, type: 2}
     count: 1
-  - item: {fileID: 11400000, guid: 85a4790bc6fb436c815d39e029c225e4, type: 2}
-    count: 1
-  - item: {fileID: 11400000, guid: 56eedc17943ee744c864c29887ee5079, type: 2}
+  - item: {fileID: 11400000, guid: cb61fde55e9a75440966c6b5efdc3a97, type: 2}
     count: 1
   - item: {fileID: 11400000, guid: edb4aa6cf9934f64a9d84f2fe8cee24d, type: 2}
     count: 19
   - item: {fileID: 11400000, guid: edb4aa6cf9934f64a9d84f2fe8cee24d, type: 2}
     count: 15
-  - item: {fileID: 11400000, guid: e10e3a75578a15b4791ff58217f833ee, type: 2}
+  - item: {fileID: 11400000, guid: 63ded731a7c3b7a44a983a58f57d1b65, type: 2}
     count: 1
 --- !u!114 &2865970881023412018
 MonoBehaviour:

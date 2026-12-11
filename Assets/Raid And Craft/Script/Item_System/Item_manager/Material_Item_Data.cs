@@ -6,7 +6,7 @@ using UnityEngine;
 /// Nguyên liệu (Raw Material...): vật phẩm xếp chồng dùng cho hệ craft sau này (quặng, sắt thô...).
 /// Công dụng: Crafting (đặt vào bàn Craft/Forge).
 /// Rarity Tier là bậc hiếm (1 = thường). Tooltip và thẻ tên trên đất tô màu theo bậc này.
-/// Tạo asset: Create -> Raid And Craft -> Items -> Material. Nhớ đặt Stack Type = Stackable và Max Stack > 1.
+/// Tạo asset: Create -> RAC -> Item -> Material -> Material. Nhớ đặt Stack Type = Stackable và Max Stack > 1.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Material/Material", fileName = "Material_New")]
 public class Material_Item_Data : Item_Data

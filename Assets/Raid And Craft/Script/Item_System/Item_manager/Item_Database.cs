@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Danh sách MỌI vật phẩm của game, để tra theo itemId khi load save
-/// (tạo asset: chuột phải Project -> Create -> Raid And Craft -> Item Database, rồi kéo hết Item_Data vào).
+/// (tạo asset: chuột phải Project -> Create -> RAC -> Database -> Item, rồi kéo hết Item_Data vào).
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Database/Item", fileName = "Item_Database")]
 public class Item_Database : ScriptableObject

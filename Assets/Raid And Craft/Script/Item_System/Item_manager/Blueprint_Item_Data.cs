@@ -5,7 +5,7 @@ using UnityEngine;
 /// Bỏ Blueprint vào bàn Craft cùng nguyên liệu thì danh sách kết quả chỉ còn loại món mà Blueprint thiết kế.
 /// Crafted Base: loại món (base) Blueprint này cho craft ra. P5 sẽ nối thêm Craft_Recipe (nguyên liệu bắt buộc, maxTier, coinCost).
 /// Công dụng: Crafting. Bị trừ 1 mỗi lần craft thành công (do Craft_Service, P5).
-/// Tạo asset: Create -> Raid And Craft -> Items -> Blueprint. Nên đặt Stack Type = Stackable và Max Stack lớn hơn 1.
+/// Tạo asset: Create -> RAC -> Craft -> Blueprint. Nên đặt Stack Type = Stackable và Max Stack lớn hơn 1.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Craft/Blueprint", fileName = "Blueprint_New")]
 public class Blueprint_Item_Data : Item_Data

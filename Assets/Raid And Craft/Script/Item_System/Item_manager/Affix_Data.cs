@@ -8,7 +8,7 @@ using UnityEngine;
 /// - allowedSlots: ô trang bị roll được affix này (trống = mọi ô).
 /// - exclusionGroup: các affix cùng nhóm không cùng xuất hiện trên một món (ví dụ hai affix tăng sát thương vật lý).
 /// - weight: trọng số khi bốc trong pool (lớn = hay ra).
-/// Tạo asset: Create -> Raid And Craft -> Affix.
+/// Tạo asset: Create -> RAC -> Item -> Affix.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Affix", fileName = "Affix_New")]
 public class Affix_Data : ScriptableObject

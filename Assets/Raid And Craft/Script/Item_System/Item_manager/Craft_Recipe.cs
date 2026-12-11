@@ -10,7 +10,7 @@ using UnityEngine;
 /// - Max Tier: Tier món craft ra bị kẹp bởi giá trị này.
 /// - Coin Cost: cố định, không tăng theo Tier.
 /// Bỏ dư nguyên liệu được, chỉ trừ phần cần.
-/// Tạo asset: Create -> Raid And Craft -> Craft -> Recipe, rồi thêm vào Recipe_Database.
+/// Tạo asset: Create -> RAC -> Craft -> Recipe, rồi thêm vào Recipe_Database.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Craft/Recipe", fileName = "Recipe_New")]
 public class Craft_Recipe : ScriptableObject

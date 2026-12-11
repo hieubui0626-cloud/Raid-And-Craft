@@ -26,7 +26,7 @@ public struct Loot_Drop
 }
 
 /// <summary>
-/// Bảng rơi vật phẩm (tạo asset: Create -> Raid And Craft -> Loot Table). Mỗi dòng tung xác suất RIÊNG.
+/// Bảng rơi vật phẩm (tạo asset: Create -> RAC -> Scene -> Loot Table). Mỗi dòng tung xác suất RIÊNG.
 /// Dùng chung một asset cho nhiều quái cùng hạng (rank): ví dụ Loot_Rank1 rơi Raw Material bậc 1, Loot_Rank2 rơi bậc 2...
 /// Theo thiết kế craft, quái chỉ rơi NGUYÊN LIỆU (và Coin), không rơi trang bị.
 /// </summary>

@@ -569,7 +569,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d8a4f9db8108744ab321b1c61d05189, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 11400000, guid: e10e3a75578a15b4791ff58217f833ee, type: 2}
+  item: {fileID: 11400000, guid: 63ded731a7c3b7a44a983a58f57d1b65, type: 2}
   count: 1
   pickupRange: 1.6
   showLabel: 1
@@ -989,7 +989,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 5d8a4f9db8108744ab321b1c61d05189, type: 3}
   m_Name: 
   m_EditorClassIdentifier: 
-  item: {fileID: 11400000, guid: e10e3a75578a15b4791ff58217f833ee, type: 2}
+  item: {fileID: 11400000, guid: 63ded731a7c3b7a44a983a58f57d1b65, type: 2}
   count: 1
   pickupRange: 1.6
   showLabel: 1

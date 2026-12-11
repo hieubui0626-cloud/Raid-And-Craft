@@ -17,7 +17,7 @@ public enum Forge_Operation_Type
 
 /// <summary>
 /// Một thao tác Forge: loại, số đơn vị Material cần tiêu thụ và Coin (cố định, không tăng theo Tier).
-/// Tạo asset: Create -> Raid And Craft -> Craft -> Forge Operation, rồi thêm vào Recipe_Database.
+/// Tạo asset: Create -> RAC -> Craft -> Forge Operation, rồi thêm vào Recipe_Database.
 /// Bỏ dư nguyên liệu được, chỉ trừ phần cần (từ Tier thấp lên cao); Material "hiệu lực" của thao tác là món bậc cao nhất trong phần tiêu thụ.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Craft/Forge Operation", fileName = "Forge_New")]

@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Menu Raid And Craft -> Kiểm tra Database: với Item_Database, Influ_Database, Affix_Database, Recipe_Database báo
+/// Menu RAC -> Tools -> Kiểm tra Database: với Item_Database, Influ_Database, Affix_Database, Recipe_Database báo
 /// (1) asset trong project chưa được thêm vào database, (2) ô trống, (3) id trùng nhau.
 /// </summary>
 public static class Database_Validator

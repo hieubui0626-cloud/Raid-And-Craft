@@ -1038,7 +1038,7 @@ MonoBehaviour:
   affixDatabase: {fileID: 11400000, guid: 64da9eec098cdb3458df5ff1596dd4d3, type: 2}
   Influ_material: {fileID: 11400000, guid: dbb1d90859d5afd43843ba7d65bc3009, type: 2}
   targetSlot: 1
-  blueprint: {fileID: 11400000, guid: 96475074688d997478fbe3cd17eabf0a, type: 2}
+  blueprint: {fileID: 11400000, guid: 4861bf893925edc439ead724f246d1f9, type: 2}
 --- !u!114 &619068762
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -2713,11 +2713,11 @@ PrefabInstance:
     - target: {fileID: 2313822409976868995, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: entries.Array.data[0].item
       value: 
-      objectReference: {fileID: 11400000, guid: 96475074688d997478fbe3cd17eabf0a, type: 2}
+      objectReference: {fileID: 11400000, guid: 4861bf893925edc439ead724f246d1f9, type: 2}
     - target: {fileID: 2313822409976868995, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: entries.Array.data[1].item
       value: 
-      objectReference: {fileID: 11400000, guid: 96475074688d997478fbe3cd17eabf0a, type: 2}
+      objectReference: {fileID: 11400000, guid: 4861bf893925edc439ead724f246d1f9, type: 2}
     - target: {fileID: 2313822409976868995, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: entries.Array.data[1].count
       value: 1
@@ -2836,11 +2836,11 @@ PrefabInstance:
     - target: {fileID: 2313822409976868995, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: entries.Array.data[0].item
       value: 
-      objectReference: {fileID: 11400000, guid: 96475074688d997478fbe3cd17eabf0a, type: 2}
+      objectReference: {fileID: 11400000, guid: 4861bf893925edc439ead724f246d1f9, type: 2}
     - target: {fileID: 2313822409976868995, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: entries.Array.data[1].item
       value: 
-      objectReference: {fileID: 11400000, guid: 96475074688d997478fbe3cd17eabf0a, type: 2}
+      objectReference: {fileID: 11400000, guid: 4861bf893925edc439ead724f246d1f9, type: 2}
     - target: {fileID: 2313822409976868995, guid: a03bd0070111e9546915b36237228ee7, type: 3}
       propertyPath: entries.Array.data[1].count
       value: 1
@@ -3505,7 +3505,7 @@ PrefabInstance:
     - target: {fileID: 2504697917920924712, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: 'startingEquipment.Array.data[0]'
       value: 
-      objectReference: {fileID: 11400000, guid: f7d8d3224bdb3de418438d6ac5ccebf4, type: 2}
+      objectReference: {fileID: 11400000, guid: af604cd53c29def4c8c06974911cf418, type: 2}
     - target: {fileID: 2576656398995915598, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0

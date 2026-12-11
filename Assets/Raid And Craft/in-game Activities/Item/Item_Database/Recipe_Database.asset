@@ -73,7 +73,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 349eb5abd29773e4ca6ce5ccf494d07f, type: 2}
   - {fileID: 11400000, guid: ed2db82accd916544bbbcef71098e62a, type: 2}
   - {fileID: 11400000, guid: 297be56e84ae8dc4b920ab2d240f25fd, type: 2}
-  - {fileID: 11400000, guid: 6e0472ad5a6259b4da4b9ed622162f3b, type: 2}
   forgeOperations:
   - {fileID: 11400000, guid: d3d4ea780b7f2664f8986786b83be33a, type: 2}
   - {fileID: 11400000, guid: a351b0e08999de24b8ba2b5bc2e52b8b, type: 2}

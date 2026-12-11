@@ -2,7 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// Rune: lắp vào ô Magic Circuit thì cộng chỉ số cho nhân vật (tạo asset: Create -> Raid And Craft -> Items -> Rune).
+/// Rune: lắp vào ô Magic Circuit thì cộng chỉ số cho nhân vật (tạo asset: Create -> RAC -> Magic Circuit -> Stat Rune).
 /// Dùng lại Stat_Modifier_Entry (chỉ số + kiểu modifier + giá trị).
 /// Giá trị được nhân với hệ số hiệu ứng của vùng (zone) chứa ô: ô nằm trong vùng +25% thì rune mạnh hơn 25%.
 /// </summary>

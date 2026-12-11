@@ -3,7 +3,7 @@ using System.Collections.Generic;
 using UnityEngine;
 
 /// <summary>
-/// DỮ LIỆU một kỹ năng (Create -> Raid And Craft -> Skill Data).
+/// DỮ LIỆU một kỹ năng (Create -> RAC -> Skill -> Skill Data).
 /// Chỉ chứa thông tin chung: tên, icon, chi phí, hồi chiêu và DANH SÁCH HIỆU ỨNG.
 /// Mọi hành vi (gây sát thương, hồi máu, làm chậm...) nằm trong các asset Skill_Effect.
 /// Thêm hành vi mới = viết thêm một class kế thừa Skill_Effect, KHÔNG sửa file này.

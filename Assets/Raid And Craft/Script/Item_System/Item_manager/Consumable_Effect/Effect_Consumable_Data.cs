@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Vật phẩm tiêu hao linh hoạt: gán một danh sách Consumable_Effect (hồi tức thời, buff chỉ số, hồi dần...).
-/// Tạo asset: Create -> Raid And Craft -> Items -> Effect Consumable, rồi kéo các Effect vào danh sách.
+/// Tạo asset: Create -> RAC -> Item -> Consumable -> Effect Consumable, rồi kéo các Effect vào danh sách.
 /// Dùng được khi có ÍT NHẤT một Effect dùng được (ví dụ máu đầy vẫn uống được nếu có buff).
 /// Nên đặt Stack Type = Stackable, Max Stack > 1, và (tuỳ chọn) Family để có hồi chiêu.
 /// </summary>

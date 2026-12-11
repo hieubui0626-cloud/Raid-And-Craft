@@ -8,7 +8,7 @@ using UnityEngine;
 /// Material, Material_Family, Item, Blueprint, Recipe rồi thêm vào Item_Database / Recipe_Database. Game chạy không đọc asset này.
 /// Sửa số liệu ở đây rồi bấm lại nút: asset cũ được cập nhật theo itemId (không tạo trùng), các chỉnh tay khác trên món
 /// (icon, model, cấu hình đòn đánh của vũ khí...) được giữ.
-/// Tạo asset: Create -> Raid And Craft -> Craft -> Craft Catalog, rồi chuột phải component -> "Điền mặc định theo thiết kế".
+/// Tạo asset: Create -> RAC -> Craft -> Craft Catalog, rồi chuột phải component -> "Điền mặc định theo thiết kế".
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Craft/Craft Catalog", fileName = "Craft_Catalog")]
 public class Craft_Catalog : ScriptableObject

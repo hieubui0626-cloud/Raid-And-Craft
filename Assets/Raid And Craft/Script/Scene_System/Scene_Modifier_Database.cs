@@ -13,7 +13,7 @@ public struct Modifier_Rank_Tier
 
 /// <summary>
 /// Danh sách MỌI Scene_Rule_Modifier: tra theo ModifierId (khi load save) và bốc ngẫu nhiên theo Rank (Farming).
-/// Tạo asset: Create -> Raid And Craft -> Scene Modifier Database, rồi chuột phải -> "Thu thập mọi modifier".
+/// Tạo asset: Create -> RAC -> Database -> Scene Modifier, rồi chuột phải -> "Thu thập mọi modifier".
 /// Lên Rank: bốc 1 Difficulty + 1 Reward. Giá trị stack chốt theo bậc Rank lúc bốc. Trọng số giảm dần theo số stack đã có.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Database/Scene Modifier", fileName = "Scene_Modifier_Database")]

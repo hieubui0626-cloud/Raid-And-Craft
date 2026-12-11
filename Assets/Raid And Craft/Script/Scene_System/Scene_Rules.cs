@@ -40,7 +40,7 @@ public struct Rank_Rule
 }
 
 /// <summary>
-/// QUY CHẾ CỦA SCENE (tạo asset: Create -> Raid And Craft -> Scene Rules, kéo vào ô Rules của Scene_Info).
+/// QUY CHẾ CỦA SCENE (tạo asset: Create -> RAC -> Scene -> Scene Rules, kéo vào ô Rules của Scene_Info).
 /// Scene quyết định cho quái ở đó: level, hệ số EXP, những họ nguyên liệu có thể rơi và tier của món rơi.
 /// Nhờ vậy CÙNG MỘT loại quái rơi đồ khác nhau tuỳ Scene: quái chỉ khai báo "rơi nguyên liệu với xác suất/số lượng này" (Enemy_Reward),
 /// Scene chọn cụ thể rơi họ nào, tier nào.

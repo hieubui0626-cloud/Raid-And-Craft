@@ -4,7 +4,7 @@ using UnityEditor;
 using UnityEngine;
 
 /// <summary>
-/// Menu Raid And Craft -> Test Roll/Tier Rules: chạy các kiểm tra thuần C# của Tier_Rules và Roll_Rules, kết quả in ở Console.
+/// Menu RAC -> Tools -> Self Test -> Roll-Tier Rules: chạy các kiểm tra thuần C# của Tier_Rules và Roll_Rules, kết quả in ở Console.
 /// (Phần cần asset thật như TryRollAffix thì thử bằng hàm debug trên món.)
 /// </summary>
 public static class Roll_Rules_SelfTest

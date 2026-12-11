@@ -47,7 +47,7 @@ public class Character_Level : MonoBehaviour
         if (config == null)
         {
             Debug.LogWarning($"[{nameof(Character_Level)}] Chưa gán Level_Config, dùng giá trị mặc định. " +
-                             "Tạo asset: Create -> Raid And Craft -> Level Config.", this);
+                             "Tạo asset: Create -> RAC -> Config -> Level.", this);
             config = ScriptableObject.CreateInstance<Level_Config>();
         }
 

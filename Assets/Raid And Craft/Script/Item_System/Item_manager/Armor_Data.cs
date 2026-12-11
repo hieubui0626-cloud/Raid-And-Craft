@@ -21,7 +21,7 @@ public enum Armor_Base_Type
 /// <summary>
 /// Đồ phòng thủ mặc lên người: Head, Body, Gloves, Boots. Khiên vẫn là Weapon_Data (Weapon Kind = Shield).
 /// Chỉ số Base nằm ở Stat Modifiers / Base Rolls như mọi trang bị; Base Type chỉ để phân loại và hiển thị.
-/// Tạo asset: Create -> Raid And Craft -> Items -> Armor (hoặc sinh tự động bằng Craft_Catalog).
+/// Tạo asset: Create -> RAC -> Item -> Equipment -> Armor (hoặc sinh tự động bằng Craft_Catalog).
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Item/Equipment/Armor", fileName = "Armor_New")]
 public class Armor_Data : Equippable_Item_Data

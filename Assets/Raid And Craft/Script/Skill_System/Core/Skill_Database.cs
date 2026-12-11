@@ -3,7 +3,7 @@ using UnityEngine;
 
 /// <summary>
 /// Danh sách MỌI skill của game, để tra theo SkillId khi load save (kho skill và ô skill lưu id, không lưu asset).
-/// Tạo asset: chuột phải Project -> Create -> Raid And Craft -> Skill Database, rồi chuột phải component -> "Thu thập mọi Skill".
+/// Tạo asset: chuột phải Project -> Create -> RAC -> Database -> Skill, rồi chuột phải component -> "Thu thập mọi Skill".
 /// Thêm skill mới thì nhớ thêm vào đây, nếu không skill đó sẽ biến mất khi load (có log cảnh báo).
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Database/Skill", fileName = "Skill_Database")]

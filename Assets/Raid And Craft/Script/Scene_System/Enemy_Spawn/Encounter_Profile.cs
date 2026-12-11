@@ -2,7 +2,7 @@ using UnityEngine;
 
 public enum Scene_Spawn_Mode { BossRush = 0, Farming = 1 }
 
-/// <summary>Nhịp spawn của Farming, dùng chung nhiều Scene (Create -> Raid And Craft -> Encounter Profile).</summary>
+/// <summary>Nhịp spawn của Farming, dùng chung nhiều Scene (Create -> RAC -> Scene -> Encounter Profile).</summary>
 [CreateAssetMenu(menuName = "RAC/Scene/Encounter Profile", fileName = "Encounter_Profile")]
 public class Encounter_Profile : ScriptableObject
 {
