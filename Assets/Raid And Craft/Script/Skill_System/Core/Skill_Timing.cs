@@ -52,7 +52,9 @@ public class Skill_Timing
              "Direction Leash (mới): con trỏ chỉ là HƯỚNG (dây dắt). Player luôn đi hết tốc theo hướng Player -> con trỏ, " +
              "không bao giờ 'tới nơi'; chỉ dừng khi con trỏ nằm trong Leash Dead Zone nhỏ.\n" +
              "Cursor Anchor (mới): lúc bắt đầu kênh, vị trí chuột trên màn hình thành ĐIỂM NEO. Hướng đi = hướng chuột lệch khỏi điểm neo " +
-             "(kéo chuột lùi = đi lùi, kéo ngang = đi ngang), mặt LUÔN nhìn con trỏ. Tốc độ lấy từ Player.")]
+             "(kéo chuột lùi = đi lùi, kéo ngang = đi ngang), mặt LUÔN nhìn con trỏ. Tốc độ lấy từ Player.\n" +
+             "Mouse Drag (mới): Player đi theo CHUYỂN ĐỘNG của chuột (vị trí chuột so với khung trước): rê chuột hướng nào đi hướng đó, " +
+             "chuột đứng yên = dừng. Mặt luôn nhìn con trỏ (đi lùi/ngang được). Rê nhanh = đi nhanh, tối đa = tốc độ Player.")]
     public Follow_Cursor_Mode followMode = Follow_Cursor_Mode.Destination_Ramp;
 
     [Tooltip("Direction Leash: bán kính (m) quanh Player, con trỏ nằm trong đó thì đứng yên (tránh xoay giật khi chuột đè lên Player).")]
@@ -75,6 +77,15 @@ public class Skill_Timing
              ">0 = dừng chuột một lúc thì Player tự dừng.")]
     [Min(0f)] public float anchorRecenterSpeed = 0f;
 
+    [Tooltip("Mouse Drag: tốc độ rê chuột (pixel/giây, 1080p) để Player đạt tốc độ tối đa. Rê chậm hơn = đi chậm hơn.")]
+    [Min(1f)] public float dragFullSpeedPixels = 500f;
+
+    [Tooltip("Mouse Drag: rê chậm hơn mức này (pixel/giây, 1080p) coi như chuột đứng yên => dừng.")]
+    [Min(0f)] public float dragDeadPixels = 40f;
+
+    [Tooltip("Mouse Drag: thời gian làm mượt chuyển động chuột (giây). Lớn = mượt, trễ hơn; 0 = thô.")]
+    [Min(0f)] public float dragSmoothing = 0.08f;
+
     [Header("Ngắt")]
     [Tooltip("Cho phép bị ngắt bởi hiệu ứng bên ngoài (choáng, đẩy lùi...) qua Skill_Caster.TryInterrupt(). " +
              "Chết và đổi skill luôn ngắt được, bất kể ô này.")]
@@ -87,4 +98,5 @@ public enum Follow_Cursor_Mode
     Destination_Ramp = 0,
     Direction_Leash = 1,
     Cursor_Anchor = 2,
+    Mouse_Drag = 3,
 }
