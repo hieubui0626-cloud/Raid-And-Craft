@@ -61,6 +61,13 @@ public class Scene_Rules : ScriptableObject
     [Tooltip("Nhân với Coin của quái trong Scene này.")]
     [SerializeField, Min(0f)] private float coinMultiplier = 1f;
 
+    [Header("Độ mạnh quái (cân bằng theo Scene)")]
+    [Tooltip("Phần trăm MÁU tối đa của mọi quái trong Scene này so với prefab (100 = giữ nguyên, 60 = còn 60%). Áp lúc quái xuất hiện, kể cả boss.")]
+    [SerializeField, Min(1f)] private float enemyHealthPercent = 100f;
+
+    [Tooltip("Phần trăm SÁT THƯƠNG của mọi quái trong Scene này so với prefab (100 = giữ nguyên, 50 = còn một nửa). Nhân vào mọi chỉ số tấn công (Physic/Magic/Fire/Cold/Lightning/Chaos).")]
+    [SerializeField, Min(1f)] private float enemyDamagePercent = 100f;
+
     [Header("Trạng thái Scene (quái đã hạ có được nhớ không)")]
     [Tooltip("Bật: quái đã hạ (qua Enemy_Spawn_Point) được nhớ theo nhân vật, vào lại vẫn chưa hồi sinh cho tới khi Scene được reset. Tắt: mỗi lần vào là một lượt mới đầy quái.")]
     [SerializeField] private bool persistState = true;
@@ -108,6 +115,8 @@ public class Scene_Rules : ScriptableObject
     public int SceneLevel => Mathf.Max(1, sceneLevel);
     public float ExpMultiplier => expMultiplier;
     public float CoinMultiplier => coinMultiplier;
+    public float EnemyHealthPercent => Mathf.Max(1f, enemyHealthPercent);
+    public float EnemyDamagePercent => Mathf.Max(1f, enemyDamagePercent);
     public bool PersistState => persistState;
     public float ResetAfterMinutes => resetAfterMinutes;
     public bool ResetWhenCleared => resetWhenCleared;

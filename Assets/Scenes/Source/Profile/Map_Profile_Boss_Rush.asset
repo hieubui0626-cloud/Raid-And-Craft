@@ -14,9 +14,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   mode: 0
   creeps: []
-  maxAlive: 8
-  spawnInterval: 1.5
-  killQuota: 30
+  maxAlive: 4
+  spawnInterval: 3
+  killQuota: 12
   bossPrefab: {fileID: 0}
   anchorRadius: 4
   minPlayerDistance: 8

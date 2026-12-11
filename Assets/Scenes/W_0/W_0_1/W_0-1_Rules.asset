@@ -13,8 +13,10 @@ MonoBehaviour:
   m_Name: W_0-1_Rules
   m_EditorClassIdentifier: 
   sceneLevel: 1
-  expMultiplier: 1
+  expMultiplier: 1.5
   coinMultiplier: 1
+  enemyHealthPercent: 60
+  enemyDamagePercent: 50
   persistState: 1
   resetAfterMinutes: 30
   resetWhenCleared: 1

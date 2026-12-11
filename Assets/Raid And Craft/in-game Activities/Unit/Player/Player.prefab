@@ -7085,11 +7085,11 @@ MonoBehaviour:
   - type: 13
     baseValue: 50
   - type: 8
-    baseValue: 5
+    baseValue: 15
   - type: 9
     baseValue: 5
   - type: 16
-    baseValue: 0
+    baseValue: 15
   - type: 17
     baseValue: 0
   - type: 18
