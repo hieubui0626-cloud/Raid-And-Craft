@@ -4,7 +4,7 @@ using UnityEngine;
 /// <summary>
 /// Một tác dụng gán được lên vật phẩm tiêu hao (Effect_Consumable_Data), giống cách Influ_Data gắn lên trang bị.
 /// Thêm loại mới: kế thừa lớp này (hoặc Buff_Effect nếu có thời hạn), ghi đè CanApply / Apply / Describe,
-/// đặt [CreateAssetMenu(menuName = "Raid And Craft/Consumable/&lt;Tên&gt;")]. Asset dùng chung được cho nhiều vật phẩm.
+/// đặt [CreateAssetMenu(menuName = "RAC/Item/Consumable/Effect/&lt;Tên&gt;")]. Asset dùng chung được cho nhiều vật phẩm.
 /// </summary>
 public abstract class Consumable_Effect : ScriptableObject
 {

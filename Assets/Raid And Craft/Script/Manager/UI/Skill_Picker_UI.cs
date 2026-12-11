@@ -2,7 +2,6 @@ using System;
 using System.Collections.Generic;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
@@ -57,8 +56,7 @@ public class Skill_Picker_UI : MonoBehaviour
     {
         if (!IsOpen) return;
 
-        Keyboard keyboard = Keyboard.current;
-        if (keyboard != null && keyboard.escapeKey.wasPressedThisFrame) Close();
+        if (UI_Escape.ClosePressed()) Close();
     }
 
     /// <summary>Số cột (>= 1), số hàng hiển thị trước khi phải cuộn (>= 1) và cạnh ô vuông (pixel, theo độ phân giải 1080p).</summary>

@@ -5,7 +5,7 @@ using UnityEngine;
 /// mọi điều kiện phải đạt thì cổng mới mở.
 /// Thêm điều kiện mới = viết một class kế thừa Travel_Condition, ví dụ "đã giết boss X" (khi có hệ tiến trình/quest):
 ///
-///   [CreateAssetMenu(menuName = "Raid And Craft/Travel/Boss Killed")]
+///   [CreateAssetMenu(menuName = "RAC/World/Travel Condition/Boss Killed")]
 ///   public class Boss_Killed_Condition : Travel_Condition
 ///   {
 ///       [SerializeField] private string bossId;

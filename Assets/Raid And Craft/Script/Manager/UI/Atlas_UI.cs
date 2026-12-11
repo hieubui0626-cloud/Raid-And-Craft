@@ -2,11 +2,10 @@ using System.Collections.Generic;
 using System.Text;
 using TMPro;
 using UnityEngine;
-using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
-/// Canvas Atlas (S7). Bạn tự vẽ nền, nút node (Atlas_Node_View) và đường nối; script lo mở/đóng (phím Panel_Hotkey.Atlas = N, Esc),
+/// Canvas Atlas (S7). Bạn tự vẽ nền, nút node (Atlas_Node_View) và đường nối; script lo mở/đóng (mở từ nút trên World Map, đóng bằng Esc hoặc nút X),
 /// pan/zoom (Map_Pan_Zoom), đổi hình node, tooltip, mở/gỡ node.
 /// Đặt lên object LUÔN BẬT; Panel Root là object con bật/tắt. Cấu trúc: Panel Root > Viewport (RectMask2D) > Content (nền + mọi nút node).
 /// Đường nối: Auto Lines tự vẽ giữa các nút theo Neighbor Ids của Atlas_Layout (lần mở đầu tiên), màu theo trạng thái. Tắt nếu bạn tự vẽ.
@@ -15,7 +14,6 @@ using UnityEngine.UI;
 public class Atlas_UI : MonoBehaviour
 {
     [Tooltip("Mở/đóng Atlas bằng phím N. Mặc định tắt: N dành cho Craft (Player_Craft); Atlas mở từ nút World Map.")]
-    [SerializeField] private bool openWithHotkey = false;
 
     [SerializeField] private RectTransform panelRoot;
     [SerializeField] private RectTransform viewport;
@@ -79,15 +77,7 @@ public class Atlas_UI : MonoBehaviour
 
     private void Update()
     {
-        Input_Manager input = Input_Manager.Instance;
-        bool hotkey = openWithHotkey && input != null && input.IsPanelHotkeyPressed(Panel_Hotkey.Atlas);
-
-        if (IsOpen)
-        {
-            bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-            if (hotkey || esc) Close();
-        }
-        else if (hotkey) Open();
+        if (IsOpen && UI_Escape.ClosePressed()) Close();
     }
 
     public void Toggle() { if (IsOpen) Close(); else Open(); }

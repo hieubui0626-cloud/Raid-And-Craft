@@ -30,7 +30,7 @@ public struct Loot_Drop
 /// Dùng chung một asset cho nhiều quái cùng hạng (rank): ví dụ Loot_Rank1 rơi Raw Material bậc 1, Loot_Rank2 rơi bậc 2...
 /// Theo thiết kế craft, quái chỉ rơi NGUYÊN LIỆU (và Coin), không rơi trang bị.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Loot Table", fileName = "Loot_Table")]
+[CreateAssetMenu(menuName = "RAC/Scene/Loot Table", fileName = "Loot_Table")]
 public class Loot_Table : ScriptableObject
 {
     [SerializeField] private List<Loot_Entry> entries = new List<Loot_Entry>();

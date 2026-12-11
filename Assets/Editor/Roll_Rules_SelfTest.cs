@@ -11,7 +11,7 @@ public static class Roll_Rules_SelfTest
 {
     private static int failed;
 
-    [MenuItem("Raid And Craft/Test Roll-Tier Rules")]
+    [MenuItem("RAC/Tools/Self Test/Roll-Tier Rules")]
     public static void Run()
     {
         failed = 0;

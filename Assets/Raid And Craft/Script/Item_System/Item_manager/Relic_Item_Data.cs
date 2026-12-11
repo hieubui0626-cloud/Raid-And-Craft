@@ -6,7 +6,7 @@ using UnityEngine;
 /// modifier của chúng được thêm vào Scene với nguồn Relic (stack N = áp N lần). Continue lượt cũ thì relic giữ nguyên.
 /// Tạo asset: Create -> Raid And Craft -> Items -> Relic. Grid Size quyết định relic chiếm bao nhiêu ô trong lưới.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Relic", fileName = "Relic_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Relic", fileName = "Relic_New")]
 public class Relic_Item_Data : Item_Data
 {
     [Header("Relic")]

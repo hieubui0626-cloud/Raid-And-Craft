@@ -7,7 +7,7 @@ using UnityEngine;
 /// Công dụng: Crafting. Bị trừ 1 mỗi lần craft thành công (do Craft_Service, P5).
 /// Tạo asset: Create -> Raid And Craft -> Items -> Blueprint. Nên đặt Stack Type = Stackable và Max Stack lớn hơn 1.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Blueprint", fileName = "Blueprint_New")]
+[CreateAssetMenu(menuName = "RAC/Craft/Blueprint", fileName = "Blueprint_New")]
 public class Blueprint_Item_Data : Item_Data
 {
     [Header("Blueprint")]

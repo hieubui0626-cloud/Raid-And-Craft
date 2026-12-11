@@ -5,7 +5,7 @@ using UnityEngine;
 /// Danh sách mọi công thức Craft và thao tác Forge của game. Npc_Craft đọc từ đây để lọc kết quả.
 /// Tạo asset: Create -> Raid And Craft -> Craft -> Recipe Database, rồi chuột phải component -> "Thu thập mọi công thức".
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Craft/Recipe Database", fileName = "Recipe_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Recipe", fileName = "Recipe_Database")]
 public class Recipe_Database : ScriptableObject
 {
     [SerializeField] private List<Craft_Recipe> craftRecipes = new List<Craft_Recipe>();

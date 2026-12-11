@@ -1,7 +1,6 @@
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-using UnityEngine.InputSystem;
 using TMPro;
 
 /// <summary>
@@ -205,7 +204,7 @@ public class Equipment_Slot_UI : MonoBehaviour, IPointerClickHandler, IPointerEn
         {
             if (eventData.button != PointerEventData.InputButton.Left) return;
 
-            if (Keyboard.current != null && Keyboard.current.ctrlKey.isPressed)
+            if (Game_Keys.QuickMoveHeld)
             {
                 // Ctrl + chuột trái: tháo món về Inventory.
                 equipment.TryUnequip(slot);

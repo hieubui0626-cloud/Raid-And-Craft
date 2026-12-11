@@ -16,7 +16,7 @@ public struct Modifier_Rank_Tier
 /// Tạo asset: Create -> Raid And Craft -> Scene Modifier Database, rồi chuột phải -> "Thu thập mọi modifier".
 /// Lên Rank: bốc 1 Difficulty + 1 Reward. Giá trị stack chốt theo bậc Rank lúc bốc. Trọng số giảm dần theo số stack đã có.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Scene Modifier Database", fileName = "Scene_Modifier_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Scene Modifier", fileName = "Scene_Modifier_Database")]
 public class Scene_Modifier_Database : ScriptableObject
 {
     [SerializeField] private List<Scene_Rule_Modifier> modifiers = new List<Scene_Rule_Modifier>();

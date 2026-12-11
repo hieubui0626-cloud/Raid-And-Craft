@@ -7,7 +7,7 @@ using UnityEngine;
 /// Bonus dạng phần trăm: 0.1 = +10% mỗi stack (cộng, không nhân). Level/Tier cộng thẳng, làm tròn theo magnitude.
 /// Danh sách (họ nguyên liệu, family quái) chỉ thêm một lần dù nhiều stack.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Scene Modifier/Basic", fileName = "Scene_Modifier")]
+[CreateAssetMenu(menuName = "RAC/Scene/Modifier/Basic", fileName = "Scene_Modifier")]
 public class Basic_Scene_Rule_Modifier : Scene_Rule_Modifier
 {
     [Header("Phần khó (không có trần)")]

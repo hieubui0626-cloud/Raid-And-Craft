@@ -90,7 +90,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 8fb05220d5f12c24bb13e945cd99919b, type: 2}
   - {fileID: 11400000, guid: ebd28b66de3ee8646b79bec984eaf4b4, type: 2}
   - {fileID: 11400000, guid: 52bd64c2ae7c68c46ad758326a4e3f5c, type: 2}
-  removeFamilies: []
   armorT1: 20
   evadeT1: 15
   healthT1: 25

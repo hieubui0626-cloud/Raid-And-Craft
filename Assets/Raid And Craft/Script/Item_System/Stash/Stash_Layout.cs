@@ -54,7 +54,7 @@ public class Stash_Tab
 /// Tạo asset: Create -> Raid And Craft -> Items -> Stash Layout, gán Craft Catalog + Item Database rồi chuột phải "Tự điền mặc định".
 /// Đặt tên "Stash_Layout" trong thư mục Resources thì Special_Stash_UI tự tìm.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Stash Layout", fileName = "Stash_Layout")]
+[CreateAssetMenu(menuName = "RAC/Stash/Stash Layout", fileName = "Stash_Layout")]
 public class Stash_Layout : ScriptableObject
 {
     [Tooltip("Số cột của lưới ô (mỗi họ nguyên liệu T1..T5 = một hàng khi để 5).")]

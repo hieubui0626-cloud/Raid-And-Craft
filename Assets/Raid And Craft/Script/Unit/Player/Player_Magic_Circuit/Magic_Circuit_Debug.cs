@@ -1,13 +1,12 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 /// <summary>
 /// DEBUG Magic Circuit (gắn lên Player, cùng Magic_Circuit). Chỉ để thử, xoá/tắt khi build thật.
-/// - Phím Add Points Key (mặc định F7) hoặc chuột phải component -> "Debug: Cộng điểm": +Points Per Press điểm Circuit.
+/// - Phím F7 (Game_Keys, chỉ Editor / Development Build) hoặc chuột phải component -> "Debug: Cộng điểm": +Points Per Press điểm Circuit.
 ///   Điểm debug KHÔNG lưu save (tải lại thì mất; node đã mở vẫn được lưu nên có thể thiếu điểm -> cộng lại).
-/// - Phím Give Items Key (mặc định F8) hoặc "Debug: Nhận Rune": thêm toàn bộ danh sách Items vào Inventory.
+/// - Phím F8 hoặc "Debug: Nhận Rune": thêm toàn bộ danh sách Items vào Inventory.
 /// - "Debug: Mở toàn bộ node" (chỉ ContextMenu): cộng đủ điểm rồi mở hết node.
 /// </summary>
 [DisallowMultipleComponent]
@@ -21,8 +20,6 @@ public class Magic_Circuit_Debug : MonoBehaviour
     }
 
     [SerializeField] private bool enableHotkeys = true;
-    [SerializeField] private Key addPointsKey = Key.F7;
-    [SerializeField] private Key giveItemsKey = Key.F8;
     [SerializeField, Min(1)] private int pointsPerPress = 10;
 
     [Tooltip("Vật phẩm nhận khi bấm Give Items (Rune chỉ số, Skill Rune...).")]
@@ -41,9 +38,9 @@ public class Magic_Circuit_Debug : MonoBehaviour
 
     private void Update()
     {
-        if (!enableHotkeys || Keyboard.current == null) return;
-        if (Keyboard.current[addPointsKey].wasPressedThisFrame) AddPoints();
-        if (Keyboard.current[giveItemsKey].wasPressedThisFrame) GiveItems();
+        if (!enableHotkeys) return;
+        if (Game_Keys.DebugPressed(Game_Keys.DebugCircuitPoints)) AddPoints();
+        if (Game_Keys.DebugPressed(Game_Keys.DebugCircuitItems)) GiveItems();
     }
 
     [ContextMenu("Debug: Cộng điểm Circuit")]

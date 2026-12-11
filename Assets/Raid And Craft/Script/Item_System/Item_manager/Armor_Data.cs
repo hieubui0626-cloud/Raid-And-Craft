@@ -23,7 +23,7 @@ public enum Armor_Base_Type
 /// Chỉ số Base nằm ở Stat Modifiers / Base Rolls như mọi trang bị; Base Type chỉ để phân loại và hiển thị.
 /// Tạo asset: Create -> Raid And Craft -> Items -> Armor (hoặc sinh tự động bằng Craft_Catalog).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Armor", fileName = "Armor_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Equipment/Armor", fileName = "Armor_New")]
 public class Armor_Data : Equippable_Item_Data
 {
     [Header("Armor")]

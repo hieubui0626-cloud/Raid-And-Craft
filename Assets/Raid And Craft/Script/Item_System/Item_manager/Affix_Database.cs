@@ -5,7 +5,7 @@ using UnityEngine;
 /// Danh sách MỌI Affix của game: tra theo affixId (load save, reroll) và bốc pool theo ô trang bị (craft).
 /// Tạo asset: Create -> Raid And Craft -> Affix Database, rồi chuột phải component -> "Thu thập mọi Affix trong project".
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Affix Database", fileName = "Affix_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Affix", fileName = "Affix_Database")]
 public class Affix_Database : ScriptableObject
 {
     [SerializeField] private List<Affix_Data> affixes = new List<Affix_Data>();

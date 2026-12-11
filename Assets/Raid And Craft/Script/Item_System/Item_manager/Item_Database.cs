@@ -5,7 +5,7 @@ using UnityEngine;
 /// Danh sách MỌI vật phẩm của game, để tra theo itemId khi load save
 /// (tạo asset: chuột phải Project -> Create -> Raid And Craft -> Item Database, rồi kéo hết Item_Data vào).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Item Database", fileName = "Item_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Item", fileName = "Item_Database")]
 public class Item_Database : ScriptableObject
 {
     [SerializeField] private List<Item_Data> items = new List<Item_Data>();

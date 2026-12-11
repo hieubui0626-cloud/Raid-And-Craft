@@ -140,7 +140,7 @@ public class Magic_Circuit_UI : MonoBehaviour
 
         if (IsOpen)
         {
-            bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool esc = UI_Escape.ClosePressed();
             if (hotkey || esc) { Close(); return; }
 
             Grid_Placement held = Item_Drag_Controller.IsHoldingItem ? Item_Drag_Controller.Instance.Held : default;

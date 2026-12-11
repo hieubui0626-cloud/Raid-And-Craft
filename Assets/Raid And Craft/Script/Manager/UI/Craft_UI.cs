@@ -224,7 +224,7 @@ public class Craft_UI : MonoBehaviour
     {
         if (!IsOpen) return;
 
-        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        bool escape = UI_Escape.ClosePressed();
         bool gone = npc == null || (npc is Object o && o == null) || player == null || !npc.IsUsableBy(player);
 
         if (escape || gone)
@@ -739,7 +739,7 @@ public class Craft_UI : MonoBehaviour
     // ------------------------------------------------------------------
 
     /// <summary>Đang giữ Ctrl (phím tắt chuyển nhanh đồ: Inventory -> bàn, bàn -> Inventory, mặc đồ).</summary>
-    public static bool CtrlHeld => Keyboard.current != null && Keyboard.current.ctrlKey.isPressed;
+    public static bool CtrlHeld => Game_Keys.QuickMoveHeld;
 
     /// <summary>
     /// Save dùng: đồ đang nằm trên hai bàn Craft/Forge (đã rời Inventory, không lưu thì mất khi thoát lúc đang mở bảng).

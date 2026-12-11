@@ -7,7 +7,7 @@ using UnityEngine;
 /// Đặt asset tên "Ailment_Database" trong một thư mục Resources để dùng; không có thì mọi Ailment dùng giá trị mặc định trong code.
 /// Loại nào không có trong danh sách cũng dùng mặc định.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Ailment Database", fileName = "Ailment_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Ailment", fileName = "Ailment_Database")]
 public class Ailment_Database : ScriptableObject
 {
     public const string ResourcePath = "Ailment_Database";

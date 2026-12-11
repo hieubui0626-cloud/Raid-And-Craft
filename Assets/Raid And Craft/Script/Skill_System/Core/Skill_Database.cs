@@ -6,7 +6,7 @@ using UnityEngine;
 /// Tạo asset: chuột phải Project -> Create -> Raid And Craft -> Skill Database, rồi chuột phải component -> "Thu thập mọi Skill".
 /// Thêm skill mới thì nhớ thêm vào đây, nếu không skill đó sẽ biến mất khi load (có log cảnh báo).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Skill Database", fileName = "Skill_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Skill", fileName = "Skill_Database")]
 public class Skill_Database : ScriptableObject
 {
     [SerializeField] private List<Skill_Data> skills = new List<Skill_Data>();

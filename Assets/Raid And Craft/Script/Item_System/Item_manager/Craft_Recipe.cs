@@ -12,7 +12,7 @@ using UnityEngine;
 /// Bỏ dư nguyên liệu được, chỉ trừ phần cần.
 /// Tạo asset: Create -> Raid And Craft -> Craft -> Recipe, rồi thêm vào Recipe_Database.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Craft/Recipe", fileName = "Recipe_New")]
+[CreateAssetMenu(menuName = "RAC/Craft/Recipe", fileName = "Recipe_New")]
 public class Craft_Recipe : ScriptableObject
 {
     [Serializable]

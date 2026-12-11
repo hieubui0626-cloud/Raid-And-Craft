@@ -10,7 +10,7 @@ using UnityEngine;
 /// - Control (Freeze): đòn phải gây ít nhất Min Hit Percent % MaxHealth mục tiêu; sau khi hết có Immunity Time giây miễn nhiễm.
 /// Cơ hội gây = Base Chance + stat <Loại>Chance của bên đánh. Thời gian x (1 + <Loại>Duration%). Hiệu lực x (1 + <Loại>Effect%).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Ailment", fileName = "Ailment_")]
+[CreateAssetMenu(menuName = "RAC/Skill/Ailment", fileName = "Ailment_New")]
 public class Ailment_Data : ScriptableObject
 {
     public Ailment_Type type;

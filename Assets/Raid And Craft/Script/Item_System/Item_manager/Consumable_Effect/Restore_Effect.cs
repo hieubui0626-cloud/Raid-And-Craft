@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>Hồi tức thời máu/mana. Chỉ dùng được khi phần được hồi chưa đầy.</summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Consumable/Restore", fileName = "Effect_Restore")]
+[CreateAssetMenu(menuName = "RAC/Item/Consumable/Effect/Restore", fileName = "Effect_Restore")]
 public class Restore_Effect : Consumable_Effect
 {
     [Min(0f)] [SerializeField] private float health = 50f;

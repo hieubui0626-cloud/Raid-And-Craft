@@ -23,8 +23,8 @@ public class Stat_Influ_Cluster
 }
 
 [CreateAssetMenu(
-    menuName = "Raid And Craft/Influ/Stat Influ",
-    fileName = "Stat_Influ_Data")]
+    menuName = "RAC/Item/Influ/Stat Influ",
+    fileName = "StatInflu_New")]
 public sealed class Stat_Influ_Data : Influ_Data
 {
     [Header("Các cụm stat")]

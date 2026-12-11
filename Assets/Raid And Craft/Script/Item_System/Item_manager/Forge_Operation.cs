@@ -20,7 +20,7 @@ public enum Forge_Operation_Type
 /// Tạo asset: Create -> Raid And Craft -> Craft -> Forge Operation, rồi thêm vào Recipe_Database.
 /// Bỏ dư nguyên liệu được, chỉ trừ phần cần (từ Tier thấp lên cao); Material "hiệu lực" của thao tác là món bậc cao nhất trong phần tiêu thụ.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Craft/Forge Operation", fileName = "Forge_New")]
+[CreateAssetMenu(menuName = "RAC/Craft/Forge Operation", fileName = "Forge_New")]
 public class Forge_Operation : ScriptableObject
 {
     [SerializeField] private string operationId;

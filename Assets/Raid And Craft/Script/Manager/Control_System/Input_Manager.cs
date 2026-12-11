@@ -19,23 +19,15 @@ public class Input_Manager : MonoBehaviour
     /// <summary>Số ô kỹ năng: 1-5 và Q-W-E-R-T.</summary>
     public const int SkillSlotCount = 10;
 
-    /// <summary>Phím của từng ô kỹ năng theo thứ tự ô 0..9 (1, 2, 3, 4, 5, Q, W, E, R, T).</summary>
-    public static readonly Key[] SkillSlotKeys =
-    {
-        Key.Digit1, Key.Digit2, Key.Digit3, Key.Digit4, Key.Digit5,
-        Key.Q, Key.W, Key.E, Key.R, Key.T,
-    };
+    /// <summary>Phím của từng ô kỹ năng theo thứ tự ô 0..9 (bảng phím ở Game_Keys).</summary>
+    public static Key[] SkillSlotKeys => Game_Keys.SkillSlots;
 
-    /// <summary>Phím mở/đóng panel, theo thứ tự enum Panel_Hotkey: C, V, B, N (Atlas), M, N (Craft).</summary>
-    public static readonly Key[] PanelHotkeyKeys = { Key.C, Key.V, Key.B, Key.N, Key.M, Key.N };
-
-    private readonly bool[] panelHotkeyPressed = new bool[PanelHotkeyKeys.Length];
-
-    /// <summary>Phím mở/đóng panel này vừa được nhấn trong frame này.</summary>
+    /// <summary>Phím mở/đóng panel này vừa được nhấn trong frame này (phím lấy từ Game_Keys.PanelKey).</summary>
     public bool IsPanelHotkeyPressed(Panel_Hotkey hotkey)
     {
-        int index = (int)hotkey;
-        return index >= 0 && index < panelHotkeyPressed.Length && panelHotkeyPressed[index];
+        Keyboard keyboard = Keyboard.current;
+        Key key = Game_Keys.PanelKey(hotkey);
+        return keyboard != null && key != Key.None && keyboard[key].wasPressedThisFrame;
     }
 
     private readonly bool[] skillSlotPressed = new bool[SkillSlotCount];
@@ -100,7 +92,6 @@ public class Input_Manager : MonoBehaviour
                 skillSlotPressed[i] = false;
                 skillSlotHeld[i] = false;
             }
-            for (int i = 0; i < panelHotkeyPressed.Length; i++) panelHotkeyPressed[i] = false;
             return;
         }
 
@@ -111,11 +102,6 @@ public class Input_Manager : MonoBehaviour
             var key = keyboard[SkillSlotKeys[i]];
             skillSlotPressed[i] = key.wasPressedThisFrame;
             skillSlotHeld[i] = key.isPressed;
-        }
-
-        for (int i = 0; i < panelHotkeyPressed.Length; i++)
-        {
-            panelHotkeyPressed[i] = keyboard[PanelHotkeyKeys[i]].wasPressedThisFrame;
         }
     }
 }

@@ -20,7 +20,7 @@ public enum Item_Stack_Type
 /// Công dụng (Item_Usage): mỗi tính năng hỏi CanBeUsedFor(...) trước khi nhận vật phẩm, xem Item_Usage.
 /// Quy tắc: itemId là khoá duy nhất dùng để save/load, KHÔNG đổi sau khi đã có save.
 /// Mọi loại vật phẩm tạo asset chung một menu: Create -> Raid And Craft -> Items -> (Weapon / Rune / Skill Rune...).
-/// Thêm loại mới: kế thừa lớp này (hoặc Circuit_Item_Data / Equippable_Item_Data) và đặt menuName = "Raid And Craft/Items/&lt;Tên&gt;".
+/// Thêm loại mới: kế thừa lớp này (hoặc Circuit_Item_Data / Equippable_Item_Data) và đặt menuName = "RAC/Item/&lt;Nhóm&gt;/&lt;Tên&gt;".
 ///
 /// Phân loại xếp chồng: Stack Type = Stackable (tới Max Stack) hoặc NonStackable (luôn 1 vật phẩm mỗi chỗ).
 /// Inventory dạng lưới (grid): Grid Size là số ô rộng x cao vật phẩm chiếm (mặc định 1x1). Vật phẩm không xoay.

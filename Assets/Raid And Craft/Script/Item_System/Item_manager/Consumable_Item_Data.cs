@@ -2,7 +2,7 @@ using UnityEngine;
 
 /// <summary>
 /// Lớp gốc của vật phẩm TIÊU HAO dùng một lần (thuốc, thức ăn, cuộn giấy...). Công dụng: QuickUse (đặt lên thanh quick use).
-/// Thêm loại mới: kế thừa lớp này, ghi đè TryUse, đặt [CreateAssetMenu(menuName = "Raid And Craft/Items/&lt;Tên&gt;")].
+/// Thêm loại mới: kế thừa lớp này, ghi đè TryUse, đặt [CreateAssetMenu(menuName = "RAC/Item/&lt;Nhóm&gt;/&lt;Tên&gt;")].
 /// Nên đặt Stack Type = Stackable và Max Stack > 1 cho asset.
 /// Hồi chiêu: kéo một Consumable_Family_Data vào ô Family; mọi vật phẩm cùng family dùng chung thời gian hồi (chỉnh trong asset family).
 /// Không có Family = không hồi chiêu.

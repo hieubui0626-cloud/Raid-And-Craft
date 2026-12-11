@@ -149,7 +149,7 @@ public class Shop_UI : MonoBehaviour
     {
         if (!IsOpen) return;
 
-        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        bool escape = UI_Escape.ClosePressed();
         bool gone = shop == null || player == null;
 
         if (!gone)

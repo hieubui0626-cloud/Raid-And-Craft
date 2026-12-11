@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>Hồi máu/mana đều theo giây trong suốt thời hạn buff.</summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Consumable/Heal Over Time", fileName = "Buff_HealOverTime")]
+[CreateAssetMenu(menuName = "RAC/Item/Consumable/Effect/Heal Over Time", fileName = "Buff_HealOverTime")]
 public class Heal_Over_Time_Effect : Buff_Effect
 {
     [Min(0f)] [SerializeField] private float healthPerSecond = 5f;

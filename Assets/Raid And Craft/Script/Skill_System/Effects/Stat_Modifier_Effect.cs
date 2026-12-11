@@ -8,7 +8,7 @@ public enum Stat_Modifier_Duration_Mode
 }
 
 [CreateAssetMenu(
-    menuName = "Raid And Craft/Skill Effects/Stat Modifier",
+    menuName = "RAC/Skill/Effect/Stat Modifier",
     fileName = "Effect_Stat_Modifier")]
 public class Stat_Modifier_Effect : Skill_Effect
 {

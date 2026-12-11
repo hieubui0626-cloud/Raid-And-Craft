@@ -15,8 +15,8 @@ using UnityEngine;
 /// mô tả tự sinh của từng rule (đã tính roll, chỉ gồm các khối hợp ô; rule không khối nào hợp thì thành rỗng).
 /// </summary>
 [CreateAssetMenu(
-    menuName = "Raid And Craft/Influ/Effect Influ",
-    fileName = "Effect_Influ_Data")]
+    menuName = "RAC/Item/Influ/Effect Influ",
+    fileName = "EffectInflu_New")]
 public sealed class Effect_Influ_Data : Influ_Data
 {
     [Header("Luật (Trigger -> Condition -> Action)")]

@@ -13,8 +13,6 @@ using Object = UnityEngine.Object;
 /// - "Sinh / cập nhật asset": tạo hoặc cập nhật Material, Material_Family, Item (Armor/Weapon/Jewelry), Blueprint, Recipe theo bảng,
 ///   rồi thêm vào mọi Item_Database / Recipe_Database. Chạy lại an toàn: tìm theo đường dẫn {Output Folder}/.../{id}.asset.
 /// - "Điền Affix theo họ": chia Affix hiện có vào từng họ và Elemental Dust (ghi vào nguyên liệu khi Sinh asset).
-/// - "Dọn họ cũ": gỡ họ Copper/Aluminum/Steel khỏi Recipe,
-///   Scene_Rules, Item_Database rồi xoá asset của chúng.
 /// </summary>
 [CustomEditor(typeof(Craft_Catalog))]
 public class Craft_Catalog_Editor : Editor
@@ -26,12 +24,10 @@ public class Craft_Catalog_Editor : Editor
         EditorGUILayout.HelpBox(
             "1. Kéo họ đã có vào Families (ví dụ Iron_Material_Family vào dòng Metal), kéo Elemental Dust vào Elemental Dust.\n" +
             "2. Bấm 'Sinh / cập nhật asset'.\n" +
-            "3. Bấm 'Dọn họ cũ' (một lần) để xoá Copper, Aluminum, Steel.\n" +
             "Affix: 'Điền Affix theo họ' chia Affix hiện có vào từng họ (sửa tay được), rồi bấm lại 'Sinh / cập nhật asset' để ghi vào nguyên liệu.",
             MessageType.Info);
 
         if (GUILayout.Button("Sinh / cập nhật asset", GUILayout.Height(28))) Craft_Catalog_Generator.Generate(catalog);
-        if (GUILayout.Button("Dọn họ cũ (Copper, Aluminum, Steel)")) Craft_Catalog_Generator.CleanupOldFamilies(catalog);
         if (GUILayout.Button("Điền Affix theo họ (đề xuất)")) Craft_Catalog_Generator.FillDefaultAffixPools(catalog);
         if (GUILayout.Button("Cập nhật mô tả nguyên liệu")) Craft_Catalog_Generator.UpdateAllMaterialDescriptions();
 
@@ -42,8 +38,6 @@ public class Craft_Catalog_Editor : Editor
 
 public static class Craft_Catalog_Generator
 {
-    private static readonly string[] OldFamilyNames = { "Copper", "Aluminum", "Steel" };
-
     // ------------------------------------------------------------------
     // SINH ASSET
     // ------------------------------------------------------------------
@@ -434,108 +428,6 @@ public static class Craft_Catalog_Generator
         return whole ? Mathf.Max(1f, Mathf.Round(value)) : (float)Math.Round(value, 2);
     }
 
-    // ------------------------------------------------------------------
-    // DỌN HỌ CŨ
-    // ------------------------------------------------------------------
-
-    public static void CleanupOldFamilies(Craft_Catalog catalog)
-    {
-        if (catalog == null) return;
-
-        List<Material_Family> remove = new List<Material_Family>();
-        foreach (Material_Family f in catalog.removeFamilies) if (f != null) remove.Add(f);
-        if (remove.Count == 0) remove = FindOldFamilies();
-
-        var names = new StringBuilder();
-        foreach (Material_Family f in remove) names.Append(f.name).Append(", ");
-
-        if (!EditorUtility.DisplayDialog("Dọn họ cũ",
-                $"Sẽ XOÁ các họ: {names}\n" +
-                "và gỡ chúng khỏi Recipe, Scene_Rules, Item_Database.\n\nCó thể khôi phục bằng git nếu cần. Tiếp tục?",
-                "Dọn", "Huỷ"))
-        {
-            return;
-        }
-
-        var log = new StringBuilder();
-
-        // 2) Gỡ tham chiếu
-        var removedFamilies = new HashSet<Material_Family>(remove);
-        var removedItems = new HashSet<Object>();
-        foreach (Material_Family f in remove)
-            foreach (Material_Item_Data m in f.Items)
-                if (m != null) removedItems.Add(m);
-
-        foreach (Craft_Recipe recipe in LoadAll<Craft_Recipe>())
-        {
-            var list = GetField(recipe, "requirements") as List<Craft_Recipe.Material_Requirement>;
-            if (list == null) continue;
-
-            int before = list.Count;
-            list.RemoveAll(r => r.family != null && removedFamilies.Contains(r.family));
-            if (list.Count == before) continue;
-
-            EditorUtility.SetDirty(recipe);
-            log.AppendLine($"- Recipe '{recipe.name}': gỡ {before - list.Count} dòng họ cũ. Kiểm tra lại hoặc xoá recipe này.");
-        }
-
-        foreach (Scene_Rules rules in LoadAll<Scene_Rules>())
-        {
-            var list = GetField(rules, "materialFamilies") as List<Scene_Family_Entry>;
-            if (list == null) continue;
-
-            int before = list.Count;
-            list.RemoveAll(e => e.family != null && removedFamilies.Contains(e.family));
-            if (list.Count == before) continue;
-
-            EditorUtility.SetDirty(rules);
-            log.AppendLine($"- Scene_Rules '{rules.name}': gỡ {before - list.Count} họ cũ. Nhớ thêm họ mới (Metal, Wood...).");
-        }
-
-        foreach (Item_Database db in LoadAll<Item_Database>())
-        {
-            var list = GetField(db, "items") as List<Item_Data>;
-            if (list == null) continue;
-
-            int before = list.Count;
-            list.RemoveAll(i => i == null || removedItems.Contains(i));
-            if (list.Count == before) continue;
-
-            EditorUtility.SetDirty(db);
-            log.AppendLine($"- Item_Database '{db.name}': gỡ {before - list.Count} món.");
-        }
-
-        AssetDatabase.SaveAssets();
-
-        // 3) Xoá asset
-        int deleted = 0;
-        foreach (Object o in removedItems)
-            if (AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(o))) deleted++;
-        foreach (Material_Family f in remove)
-            if (AssetDatabase.DeleteAsset(AssetDatabase.GetAssetPath(f))) deleted++;
-
-        catalog.removeFamilies.Clear();
-        EditorUtility.SetDirty(catalog);
-        AssetDatabase.SaveAssets();
-        AssetDatabase.Refresh();
-
-        Debug.Log($"[Craft_Catalog] Dọn xong: xoá {deleted} asset.\n{log}", catalog);
-    }
-
-    private static List<Material_Family> FindOldFamilies()
-    {
-        var result = new List<Material_Family>();
-        foreach (Material_Family f in LoadAll<Material_Family>())
-        {
-            foreach (string n in OldFamilyNames)
-            {
-                if (f.name.IndexOf(n, StringComparison.OrdinalIgnoreCase) >= 0) { result.Add(f); break; }
-            }
-        }
-
-        return result;
-    }
-
     // Đề xuất chia Affix theo họ (theo tên asset Affix): sắt = giáp/vật lý/chặn/Str, da = né/chính xác/chí mạng/Agi,
     // gỗ = sát thương chí mạng/tốc độ, vải = máu/hồi phục, tinh thể = phép/mana/Int, đá quý = thuộc tính đôi/tất cả,
     // Elemental Dust = sát thương nguyên tố.
@@ -685,7 +577,7 @@ public static class Craft_Catalog_Generator
     private const string MaterialDescriptionHeader = "Material for crafting";
 
     /// <summary>Ghi lại mô tả của mọi nguyên liệu theo mẫu (gọi lại sau khi sửa tay Affix Pool / Influ của nguyên liệu).</summary>
-    [MenuItem("Raid And Craft/Craft/Cập nhật mô tả nguyên liệu")]
+    [MenuItem("RAC/Tools/Craft/Cập nhật mô tả nguyên liệu")]
     public static void UpdateAllMaterialDescriptions()
     {
         int changed = 0, total = 0;

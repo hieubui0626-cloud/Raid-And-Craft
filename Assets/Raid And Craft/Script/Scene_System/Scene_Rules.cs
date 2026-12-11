@@ -48,7 +48,7 @@ public struct Rank_Rule
 /// - Tier chính của món rơi = 1 + (Scene Level - 1) / Levels Per Tier; mỗi lần rơi có thể lệch lên/xuống một bậc theo xác suất.
 /// Một asset dùng chung được cho nhiều Scene cùng cấp.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Scene Rules", fileName = "Scene_Rules")]
+[CreateAssetMenu(menuName = "RAC/Scene/Scene Rules", fileName = "Scene_Rules")]
 public class Scene_Rules : ScriptableObject
 {
     [Header("Cấp độ và EXP")]

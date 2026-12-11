@@ -86,7 +86,7 @@ public class Stash_Panel : MonoBehaviour
     {
         if (!IsOpen) return;
 
-        bool escape = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+        bool escape = UI_Escape.ClosePressed();
         bool gone = false;
         bool sourceAlive = source != null && !(source is Object o && o == null);
         if (!sourceAlive && source != null) gone = true;

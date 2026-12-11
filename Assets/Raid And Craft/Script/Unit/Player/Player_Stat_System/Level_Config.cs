@@ -7,7 +7,7 @@ using UnityEngine;
 /// Một asset dùng chung được cho nhiều nhân vật; Player và từng loại Enemy có thể dùng asset khác nhau.
 /// Cấp tối đa KHÔNG nằm ở đây mà là chỉ số MaxCharacterLevel của nhân vật (để Magic Circuit, trang bị, modifier... nâng trần được).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Level Config", fileName = "Level_Config")]
+[CreateAssetMenu(menuName = "RAC/Config/Level", fileName = "Level_Config")]
 public class Level_Config : ScriptableObject
 {
     /// <summary>Mỗi cấp (từ cấp 2 trở đi) cộng thêm perLevel vào chỉ số này (dạng Flat).</summary>

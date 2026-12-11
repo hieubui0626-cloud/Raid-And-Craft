@@ -9,7 +9,7 @@ using UnityEngine;
 /// - Công dụng: Equip (khi Equip Slot khác None) và Crafting (đặt vào bàn Forge).
 /// - Trang bị luôn NonStackable (không xếp chồng), bất kể cấu hình trong Inspector.
 /// - Stat Modifiers: chỉ số cộng cho người mặc (Character_Equipment gỡ/cộng theo Source = vật phẩm này).
-/// Thêm loại trang bị mới: kế thừa lớp này, đặt [CreateAssetMenu(menuName = "Raid And Craft/Items/&lt;Tên&gt;")], thêm dữ liệu riêng.
+/// Thêm loại trang bị mới: kế thừa lớp này, đặt [CreateAssetMenu(menuName = "RAC/Item/&lt;Nhóm&gt;/&lt;Tên&gt;")], thêm dữ liệu riêng.
 /// </summary>
 public abstract class Equippable_Item_Data : Item_Data
 {

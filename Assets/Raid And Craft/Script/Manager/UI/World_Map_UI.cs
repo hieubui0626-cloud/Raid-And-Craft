@@ -131,7 +131,7 @@ public class World_Map_UI : MonoBehaviour
 
         if (IsOpen)
         {
-            bool escPressed = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
+            bool escPressed = UI_Escape.ClosePressed();
             if (mPressed || escPressed) Close();
         }
         else if (mPressed)

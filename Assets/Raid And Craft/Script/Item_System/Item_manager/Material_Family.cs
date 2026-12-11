@@ -7,7 +7,7 @@ using UnityEngine;
 /// Tạo asset: Create -> Raid And Craft -> Items -> Material Family, kéo các Material_Item_Data của họ vào (mỗi bậc một món,
 /// bậc lấy từ Rarity Tier của chính vật phẩm).
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Material Family", fileName = "Family_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Material/Material Family", fileName = "Family_New")]
 public class Material_Family : ScriptableObject
 {
     [SerializeField] private List<Material_Item_Data> items = new List<Material_Item_Data>();

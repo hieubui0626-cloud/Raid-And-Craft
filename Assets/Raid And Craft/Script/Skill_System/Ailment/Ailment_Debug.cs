@@ -1,14 +1,13 @@
 using UnityEngine;
-using UnityEngine.InputSystem;
 
 /// <summary>
 /// DEBUG Ailment (gắn lên Player). Chỉ để thử, tắt/xoá khi build thật. Hai cách:
 /// 1) ÉP CƠ HỘI khi đánh thật: Force Player -> Enemy / Force Enemy -> Player = cơ hội (%) thay cho cơ hội thật
 ///    (vẫn cần đòn có loại sát thương phù hợp, không bị block). Only Selected Type = chỉ ép loại đang chọn.
 /// 2) GÂY THẲNG (không cần đánh): như thể trúng một đòn bằng Debug Hit Percent % MaxHealth của mục tiêu.
-///    - Apply To Player Key (F9): quái gần nhất gây Selected Type lên Player.
-///    - Apply To Enemies Key (F10): Player gây Selected Type lên quái trong Enemy Radius (hoặc quái gần nhất).
-///    - Cycle Type Key (F11): đổi Selected Type. Clear Key (F12): xoá mọi Ailment trên Player và quái xung quanh.
+///    - F9: quái gần nhất gây Selected Type lên Player.
+///    - F10: Player gây Selected Type lên quái trong Enemy Radius (hoặc quái gần nhất).
+///    - F11: đổi Selected Type. F12: xoá mọi Ailment trên Player và quái xung quanh.
 ///    Hoặc chuột phải component -> các mục "Debug: ...".
 /// </summary>
 [DisallowMultipleComponent]
@@ -31,12 +30,8 @@ public class Ailment_Debug : MonoBehaviour
     [Tooltip("Bán kính tìm quái khi gây lên quái. 0 = chỉ quái gần nhất.")]
     [SerializeField, Min(0f)] private float enemyRadius = 8f;
 
-    [Header("Phím")]
+    [Header("Phím (F9-F12, bảng ở Game_Keys; chỉ chạy trong Editor / Development Build)")]
     [SerializeField] private bool enableHotkeys = true;
-    [SerializeField] private Key applyToPlayerKey = Key.F9;
-    [SerializeField] private Key applyToEnemiesKey = Key.F10;
-    [SerializeField] private Key cycleTypeKey = Key.F11;
-    [SerializeField] private Key clearKey = Key.F12;
 
     private Character_Stats player;
 
@@ -61,11 +56,11 @@ public class Ailment_Debug : MonoBehaviour
 
     private void Update()
     {
-        if (!enableHotkeys || Keyboard.current == null) return;
-        if (Keyboard.current[applyToPlayerKey].wasPressedThisFrame) ApplyToPlayer();
-        if (Keyboard.current[applyToEnemiesKey].wasPressedThisFrame) ApplyToEnemies();
-        if (Keyboard.current[cycleTypeKey].wasPressedThisFrame) CycleType();
-        if (Keyboard.current[clearKey].wasPressedThisFrame) ClearAll();
+        if (!enableHotkeys) return;
+        if (Game_Keys.DebugPressed(Game_Keys.DebugAilmentToPlayer)) ApplyToPlayer();
+        if (Game_Keys.DebugPressed(Game_Keys.DebugAilmentToEnemies)) ApplyToEnemies();
+        if (Game_Keys.DebugPressed(Game_Keys.DebugAilmentCycleType)) CycleType();
+        if (Game_Keys.DebugPressed(Game_Keys.DebugAilmentClear)) ClearAll();
     }
 
     [ContextMenu("Debug: Quái -> Player (Selected Type)")]

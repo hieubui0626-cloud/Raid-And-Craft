@@ -2,7 +2,7 @@
 using UnityEngine;
 
 /// <summary>Mọi Enemy_Family của game, tra theo FamilyId (S4 lưu family của lượt).</summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Enemy Family Database", fileName = "Enemy_Family_Database")]
+[CreateAssetMenu(menuName = "RAC/Database/Enemy Family", fileName = "Enemy_Family_Database")]
 public class Enemy_Family_Database : ScriptableObject
 {
     [SerializeField] private List<Enemy_Family> families = new List<Enemy_Family>();

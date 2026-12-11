@@ -8,7 +8,7 @@ using UnityEngine;
 /// Rarity Tier là bậc hiếm (1 = thường). Tooltip và thẻ tên trên đất tô màu theo bậc này.
 /// Tạo asset: Create -> Raid And Craft -> Items -> Material. Nhớ đặt Stack Type = Stackable và Max Stack > 1.
 /// </summary>
-[CreateAssetMenu(menuName = "Raid And Craft/Items/Material", fileName = "Material_New")]
+[CreateAssetMenu(menuName = "RAC/Item/Material/Material", fileName = "Material_New")]
 public class Material_Item_Data : Item_Data
 {
     [Header("Nguyên liệu")]

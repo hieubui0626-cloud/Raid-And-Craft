@@ -59,7 +59,7 @@ public class Item_Tooltip_UI : MonoBehaviour
     private bool shownAlways;
     private bool shownAlt;
 
-    private static bool AltHeld => Keyboard.current != null && Keyboard.current.altKey.isPressed;
+    private static bool AltHeld => Game_Keys.DetailHeld;
 
     public bool IsVisible => canvas != null && canvas.gameObject.activeSelf;
 
