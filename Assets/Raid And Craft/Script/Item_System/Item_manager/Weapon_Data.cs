@@ -1,10 +1,11 @@
 
 using System;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// Phân loại chi tiết loại vũ khí.
-/// Không thay thế Weapon_Family hiện tại.
+/// Không thay thế Weapon_Class hiện tại.
 /// </summary>
 public enum Weapon_Kind
 {
@@ -50,10 +51,11 @@ public class Weapon_Data : Equippable_Item_Data
     [Header("Weapon Classification")]
 
     [Tooltip(
-        "Họ vũ khí dùng để kiểm tra Skill Requirement. " +
+        "Lớp vũ khí (Weapon Class) dùng để kiểm tra Skill Requirement. " +
         "Giữ tương thích với hệ thống cũ.")]
-    public Weapon_Family weaponFamily =
-        Weapon_Family.Unclassified;
+    [FormerlySerializedAs("weaponFamily")]
+    public Weapon_Class weaponClass =
+        Weapon_Class.Unclassified;
 
     [Tooltip(
         "Phân loại chi tiết: Sword, Axe, Dagger, Bow, Staff...")]

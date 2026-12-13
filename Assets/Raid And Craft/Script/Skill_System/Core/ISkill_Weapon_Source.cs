@@ -39,7 +39,7 @@ public readonly struct Skill_Weapon_Attack
     public readonly Damage_Type[] AttackSources;
     public readonly float DamageMultiplier;
     public readonly Weapon_Attack_Archetype Archetype;
-    public readonly Weapon_Family Family;
+    public readonly Weapon_Class WeaponClass;
 
     /// <summary>
     /// Loại animation đòn đánh của vũ khí.
@@ -64,8 +64,8 @@ public readonly struct Skill_Weapon_Attack
             Skill_Animation_Type.None,
         Weapon_Attack_Archetype archetype =
             Weapon_Attack_Archetype.Auto,
-        Weapon_Family family =
-            Weapon_Family.Unclassified,
+        Weapon_Class weaponClass =
+            Weapon_Class.Unclassified,
         Damage_Type[] attackSources = null,
         object excludedStatSource = null,
         Skill_Weapon_Source_Slot sourceSlot =
@@ -76,7 +76,7 @@ public readonly struct Skill_Weapon_Attack
         AttackSources = attackSources;
         DamageMultiplier = damageMultiplier;
         Animation = animation;
-        Family = family;
+        WeaponClass = weaponClass;
         ExcludedStatSource = excludedStatSource;
         SourceSlot = sourceSlot;
 

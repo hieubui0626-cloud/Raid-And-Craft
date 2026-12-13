@@ -113,7 +113,7 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
             w.damageMultiplier,
             w.attackAnimation,
             w.attackArchetype,
-            w.weaponFamily,
+            w.weaponClass,
             w.attackSources,
             oppositeWeapon,
             sourceSlot

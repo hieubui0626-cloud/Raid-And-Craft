@@ -38,6 +38,10 @@ public class Craft_Catalog_Editor : Editor
 
 public static class Craft_Catalog_Generator
 {
+    // Thư mục sinh cũ (Item/Generated) để dời asset sang tên theo quy chuẩn.
+    private static string legacyRoot;
+    private static readonly HashSet<string> usedIds = new HashSet<string>();
+
     // ------------------------------------------------------------------
     // SINH ASSET
     // ------------------------------------------------------------------
@@ -46,8 +50,10 @@ public static class Craft_Catalog_Generator
     {
         if (catalog == null) return;
 
-        string root = catalog.outputFolder.TrimEnd('/');
+        string root = Asset_Naming.Root(catalog);
+        legacyRoot = Asset_Naming.LegacyRoot(root);
         EnsureFolder(root);
+        usedIds.Clear();
 
         var created = new List<Object>();
         var recipes = new List<Craft_Recipe>();
@@ -110,9 +116,12 @@ public static class Craft_Catalog_Generator
         int addedItems = AddToItemDatabases(created);
         int addedRecipes = AddToRecipeDatabases(recipes);
 
+        int removedFolders = Asset_Naming.DeleteEmptyFolders(legacyRoot);
+
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
 
+        if (removedFolders > 0) log.AppendLine($"- Đã xoá {removedFolders} thư mục cũ rỗng trong {legacyRoot}.");
         Debug.Log($"[Craft_Catalog] Xong: {created.Count} vật phẩm, {recipes.Count} recipe. " +
                   $"Thêm mới vào Item_Database: {addedItems}, Recipe_Database: {addedRecipes}.\n{log}", catalog);
     }
@@ -123,7 +132,10 @@ public static class Craft_Catalog_Generator
     {
         string name = string.IsNullOrEmpty(row.displayName) ? row.key : row.displayName;
 
-        if (row.family != null)
+        // Họ do generator sinh trước đây (Item/Generated/Materials) thì sinh lại để dời sang tên mới; họ làm tay (Iron...) giữ nguyên.
+        bool generatedBefore = row.family != null &&
+                               AssetDatabase.GetAssetPath(row.family).StartsWith($"{legacyRoot}/Materials/");
+        if (row.family != null && !generatedBefore)
         {
             // Họ có sẵn (Iron -> Metal): giữ itemId, chỉ đổi tên hiển thị.
             foreach (Material_Item_Data m in row.family.Items)
@@ -137,14 +149,16 @@ public static class Craft_Catalog_Generator
             return;
         }
 
-        string folder = $"{root}/Materials/{row.key}";
+        string familyName = Asset_Naming.Pascal(row.key);
+        string folder = $"{root}/Material/{familyName}";
         EnsureFolder(folder);
 
         var items = new List<Material_Item_Data>();
         for (int tier = 1; tier <= Craft_Catalog.TierCount; tier++)
         {
-            string id = $"{row.key.ToLowerInvariant()}_T{tier}";
-            Material_Item_Data m = LoadOrCreate<Material_Item_Data>($"{folder}/{row.key}_T{tier}.asset", null);
+            string id = $"Mat_{familyName}_T{tier}";
+            Material_Item_Data m = LoadOrCreate<Material_Item_Data>($"{folder}/{id}.asset", null,
+                $"{legacyRoot}/Materials/{row.key}/{row.key}_T{tier}.asset");
 
             SetField(m, "itemId", id);
             SetField(m, "displayName", $"{name} T{tier}");
@@ -158,7 +172,8 @@ public static class Craft_Catalog_Generator
             created.Add(m);
         }
 
-        Material_Family family = LoadOrCreate<Material_Family>($"{folder}/Family_{row.key}.asset", null);
+        Material_Family family = LoadOrCreate<Material_Family>($"{folder}/Mat_{familyName}.asset", null,
+            $"{legacyRoot}/Materials/{row.key}/Family_{row.key}.asset");
         SetField(family, "items", items);
         EditorUtility.SetDirty(family);
         row.family = family;
@@ -177,7 +192,8 @@ public static class Craft_Catalog_Generator
         string n1 = FamilyName(catalog, f1);
         string n2 = FamilyName(catalog, f2);
 
-        string id = $"{slot.slot.ToString().ToLowerInvariant()}_{type.ToString().ToLowerInvariant()}";
+        string legacyId = $"{slot.slot.ToString().ToLowerInvariant()}_{type.ToString().ToLowerInvariant()}";
+        string id = Asset_Naming.Equip("Armor", slot.slot.ToString(), type.ToString());
         string displayName = hybrid ? $"{n1}-{n2} {slot.nameSuffix}" : $"{n1} {slot.nameSuffix}";
 
         var stats = new List<Craft_Catalog.Stat_Row>();
@@ -189,12 +205,12 @@ public static class Craft_Catalog_Generator
             ? new List<Craft_Catalog.Material_Count> { new Craft_Catalog.Material_Count(f1, slot.hybridMajor), new Craft_Catalog.Material_Count(f2, slot.hybridMinor) }
             : new List<Craft_Catalog.Material_Count> { new Craft_Catalog.Material_Count(f1, slot.pureCount) };
 
-        Armor_Data item = LoadOrCreate<Armor_Data>($"{root}/Armor/{id}.asset", null);
+        Armor_Data item = LoadOrCreate<Armor_Data>($"{root}/Equipment/Armor/{id}.asset", null, $"{legacyRoot}/Armor/{legacyId}.asset");
         item.baseType = type;
         SetupEquippable(catalog, item, id, displayName, slot.slot, slot.gridSize, stats, null);
         created.Add(item);
 
-        BuildBlueprintAndRecipe(catalog, root, id, displayName, item, materials, slot.coin, created, recipes, log);
+        BuildBlueprintAndRecipe(catalog, root, id, legacyId, displayName, item, materials, slot.coin, created, recipes, log);
     }
 
     // ---------------- Khiên ----------------
@@ -202,7 +218,8 @@ public static class Craft_Catalog_Generator
     private static void BuildShield(Craft_Catalog catalog, string root, Craft_Catalog.Shield_Row row, Weapon_Data template,
         List<Object> created, List<Craft_Recipe> recipes, StringBuilder log)
     {
-        string id = $"shield_{row.key}";
+        string legacyId = $"shield_{row.key}";
+        string id = Asset_Naming.Equip("Armor", "Shield", row.key);
 
         float main = MainArmorT1(catalog, row.mainStat) * catalog.shieldValuePercent;
         var stats = new List<Craft_Catalog.Stat_Row>
@@ -211,7 +228,7 @@ public static class Craft_Catalog_Generator
             new Craft_Catalog.Stat_Row(Player_Stat_Type.BlockChance, catalog.shieldBlockT1, true),
         };
 
-        Weapon_Data item = LoadOrCreate($"{root}/Shield/{id}.asset", template);
+        Weapon_Data item = LoadOrCreate($"{root}/Equipment/Armor/{id}.asset", template, $"{legacyRoot}/Shield/{legacyId}.asset");
         item.weaponKind = Weapon_Kind.Shield;
         item.handType = Weapon_Hand_Type.OneHand;
         SetupEquippable(catalog, item, id, row.displayName, Equipment_Slot.OffHand, catalog.shieldGridSize, stats, null);
@@ -223,7 +240,7 @@ public static class Craft_Catalog_Generator
             new Craft_Catalog.Material_Count(row.familyKey, row.otherCount),
         };
 
-        BuildBlueprintAndRecipe(catalog, root, id, row.displayName, item, materials, row.coin, created, recipes, log);
+        BuildBlueprintAndRecipe(catalog, root, id, legacyId, row.displayName, item, materials, row.coin, created, recipes, log);
     }
 
     private static float MainArmorT1(Craft_Catalog catalog, Player_Stat_Type stat)
@@ -242,7 +259,15 @@ public static class Craft_Catalog_Generator
     private static void BuildWeapon(Craft_Catalog catalog, string root, Craft_Catalog.Weapon_Row row,
         List<Object> created, List<Craft_Recipe> recipes, StringBuilder log)
     {
-        string id = $"weapon_{row.key}";
+        string legacyId = $"weapon_{row.key}";
+        string kindName = row.kind == Weapon_Kind.Unclassified || row.kind == Weapon_Kind.Other
+            ? Asset_Naming.StripHandSuffix(row.key) : row.kind.ToString();
+        string id = Asset_Naming.Equip("Weapon", kindName, row.hand == Weapon_Hand_Type.TwoHand ? "2H" : "1H");
+        if (!usedIds.Add(id))
+        {
+            log.AppendLine($"- {row.key}: trùng tên {id} với dòng khác (cùng Kind + số tay), thêm key vào tên.");
+            id = Asset_Naming.Equip("Weapon", kindName, (row.hand == Weapon_Hand_Type.TwoHand ? "2H_" : "1H_") + row.key);
+        }
 
         Player_Stat_Type minStat = row.magic ? Player_Stat_Type.MagicDamageMin : Player_Stat_Type.PhysicDamageMin;
         Player_Stat_Type maxStat = row.magic ? Player_Stat_Type.MagicDamageMax : Player_Stat_Type.PhysicDamageMax;
@@ -273,15 +298,15 @@ public static class Craft_Catalog_Generator
         }
 
         Weapon_Data template = FindTemplate(row.template, TemplateName(row.kind));
-        Weapon_Data item = LoadOrCreate($"{root}/Weapon/{id}.asset", template);
+        Weapon_Data item = LoadOrCreate($"{root}/Equipment/Weapon/{id}.asset", template, $"{legacyRoot}/Weapon/{legacyId}.asset");
         item.weaponKind = row.kind;
         item.handType = row.hand;
-        item.weaponFamily = row.family;
+        item.weaponClass = row.weaponClass;
         SetupEquippable(catalog, item, id, row.displayName, Equipment_Slot.MainHand, row.gridSize, stats, fixedLines,
             row.magic ? "MagicDamage" : "PhysicalDamage");
         created.Add(item);
 
-        BuildBlueprintAndRecipe(catalog, root, id, row.displayName, item, row.materials, row.coin, created, recipes, log);
+        BuildBlueprintAndRecipe(catalog, root, id, legacyId, row.displayName, item, row.materials, row.coin, created, recipes, log);
     }
 
     // Vũ khí mới chưa có asset mẫu thì mượn loại gần nhất.
@@ -307,14 +332,15 @@ public static class Craft_Catalog_Generator
     private static void BuildJewelry(Craft_Catalog catalog, string root, Craft_Catalog.Jewelry_Row row,
         List<Object> created, List<Craft_Recipe> recipes, StringBuilder log)
     {
-        string id = $"jewelry_{row.key}";
+        string legacyId = $"jewelry_{row.key}";
+        string id = Asset_Naming.Equip("Jewelry", row.kind.ToString(), Asset_Naming.StripPrefix(row.key, row.kind.ToString()));
 
-        Jewelry_Data item = LoadOrCreate<Jewelry_Data>($"{root}/Jewelry/{id}.asset", null);
+        Jewelry_Data item = LoadOrCreate<Jewelry_Data>($"{root}/Equipment/Jewelry/{id}.asset", null, $"{legacyRoot}/Jewelry/{legacyId}.asset");
         item.kind = row.kind;
         SetupEquippable(catalog, item, id, row.displayName, row.slot, row.gridSize, row.stats, null);
         created.Add(item);
 
-        BuildBlueprintAndRecipe(catalog, root, id, row.displayName, item, row.materials, row.coin, created, recipes, log);
+        BuildBlueprintAndRecipe(catalog, root, id, legacyId, row.displayName, item, row.materials, row.coin, created, recipes, log);
     }
 
     // ---------------- Chung ----------------
@@ -375,12 +401,13 @@ public static class Craft_Catalog_Generator
         EditorUtility.SetDirty(item);
     }
 
-    private static void BuildBlueprintAndRecipe(Craft_Catalog catalog, string root, string id, string displayName,
+    private static void BuildBlueprintAndRecipe(Craft_Catalog catalog, string root, string id, string legacyId, string displayName,
         Equippable_Item_Data result, List<Craft_Catalog.Material_Count> materials, int coin,
         List<Object> created, List<Craft_Recipe> recipes, StringBuilder log)
     {
-        Blueprint_Item_Data bp = LoadOrCreate<Blueprint_Item_Data>($"{root}/Blueprint/bp_{id}.asset", null);
-        SetField(bp, "itemId", $"bp_{id}");
+        string bpId = Asset_Naming.Blueprint(id);
+        Blueprint_Item_Data bp = LoadOrCreate<Blueprint_Item_Data>($"{root}/Blueprint/{bpId}.asset", null, $"{legacyRoot}/Blueprint/bp_{legacyId}.asset");
+        SetField(bp, "itemId", bpId);
         SetField(bp, "displayName", $"Blueprint: {displayName}");
         SetField(bp, "stackType", Item_Stack_Type.Stackable);
         if (bp.MaxStack <= 1) SetField(bp, "maxStack", 20);
@@ -401,8 +428,9 @@ public static class Craft_Catalog_Generator
             requirements.Add(new Craft_Recipe.Material_Requirement { family = family.family, count = m.count });
         }
 
-        Craft_Recipe recipe = LoadOrCreate<Craft_Recipe>($"{root}/Recipe/recipe_{id}.asset", null);
-        SetField(recipe, "recipeId", $"recipe_{id}");
+        string recipeId = Asset_Naming.Recipe(id);
+        Craft_Recipe recipe = LoadOrCreate<Craft_Recipe>($"{root}/Recipe/{recipeId}.asset", null, $"{legacyRoot}/Recipe/recipe_{legacyId}.asset");
+        SetField(recipe, "recipeId", recipeId);
         SetField(recipe, "blueprint", bp);
         SetField(recipe, "requirements", requirements);
         SetField(recipe, "result", result);
@@ -468,7 +496,9 @@ public static class Craft_Catalog_Generator
     /// <summary>Tạo (nếu chưa có) các Affix kháng nguyên tố cho Elemental Dust, thêm vào Affix_Database.</summary>
     private static void EnsureResistanceAffixes(Craft_Catalog catalog)
     {
-        string folder = catalog.outputFolder.TrimEnd('/') + "/Affix";
+        string root = Asset_Naming.Root(catalog);
+        string folder = root + "/Affix_Data/Resistance_Affix";
+        legacyRoot = Asset_Naming.LegacyRoot(root);
         var created = new List<Affix_Data>
         {
             EnsureAffix(folder, "Add_Fire_Resistance_Affix", "Add Fire Resistance", "Add {0} to Fire Resistance", "Fire Resistance", SingleResist, false, Player_Stat_Type.FireResistance),
@@ -493,7 +523,7 @@ public static class Craft_Catalog_Generator
     private static Affix_Data EnsureAffix(string folder, string fileName, string displayName, string format, string group,
         float[,] ranges, bool shared, params Player_Stat_Type[] stats)
     {
-        Affix_Data affix = LoadOrCreate<Affix_Data>($"{folder}/{fileName}.asset", null);
+        Affix_Data affix = LoadOrCreate<Affix_Data>($"{folder}/{fileName}.asset", null, $"{legacyRoot}/Affix/{fileName}.asset");
 
         var components = new List<Affix_Data.Affix_Component>();
         foreach (Player_Stat_Type stat in stats)
@@ -692,12 +722,23 @@ public static class Craft_Catalog_Generator
     // TIỆN ÍCH
     // ------------------------------------------------------------------
 
-    private static T LoadOrCreate<T>(string path, T template) where T : ScriptableObject
+    /// <summary>
+    /// Nạp asset ở path, chưa có thì tạo. legacyPath: đường dẫn theo cách đặt tên cũ; nếu còn thì DỜI + ĐỔI TÊN sang path
+    /// (giữ GUID nên mọi tham chiếu trong Database, Scene, Prefab vẫn đúng).
+    /// </summary>
+    private static T LoadOrCreate<T>(string path, T template, string legacyPath = null) where T : ScriptableObject
     {
         var existing = AssetDatabase.LoadAssetAtPath<T>(path);
         if (existing != null) return existing;
 
         EnsureFolder(System.IO.Path.GetDirectoryName(path).Replace('\\', '/'));
+
+        if (!string.IsNullOrEmpty(legacyPath) && AssetDatabase.LoadAssetAtPath<T>(legacyPath) != null)
+        {
+            string error = AssetDatabase.MoveAsset(legacyPath, path);
+            if (string.IsNullOrEmpty(error)) return AssetDatabase.LoadAssetAtPath<T>(path);
+            Debug.LogWarning($"[Craft_Catalog] Không dời được {legacyPath} -> {path}: {error}");
+        }
 
         T asset = template != null ? Object.Instantiate(template) : ScriptableObject.CreateInstance<T>();
         AssetDatabase.CreateAsset(asset, path);

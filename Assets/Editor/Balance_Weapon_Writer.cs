@@ -6,7 +6,7 @@ using UnityEngine;
 
 /// <summary>
 /// Bước 2a của Tiêu chuẩn cân bằng: ghi vũ khí từ Weight Map (Balance_Standard.weapons) vào Craft_Catalog.weapons.
-/// Ghi: loại, số tay, nhóm vũ khí, sát thương T1 (Physic/Magic theo x, vũ khí lai có cả hai), tốc độ, chỉ số đặc trưng.
+/// Ghi: loại (Kind), số tay, lớp (Weapon Class), sát thương T1 (Physic/Magic theo x, vũ khí lai có cả hai), tốc độ, chỉ số đặc trưng.
 /// GIỮ NGUYÊN của dòng có sẵn: nguyên liệu, Coin, mẫu (template), kích thước lưới.
 /// Vũ khí mới mượn các thứ đó từ dòng "templateKey". Sau khi ghi, bấm "Sinh / cập nhật asset" trên Craft_Catalog.
 /// Có Undo (Ctrl+Z).
@@ -79,15 +79,15 @@ public static class Balance_Weapon_Writer
         if (h == Balance_Standard.Hand_Options.TwoHand || h == Balance_Standard.Hand_Options.Both) yield return true;
     }
 
-    private static Weapon_Family FamilyOf(Balance_Math.Weapon_Result r, float x)
+    private static Weapon_Class ClassOf(Balance_Math.Weapon_Result r, float x)
     {
         bool two = r.twoHand;
         if (r.mode == Balance_Standard.Attack_Mode.Ranged)
         {
-            if (x > 0f) return two ? Weapon_Family.Magic_Two_Hand : Weapon_Family.Magic_One_Hand;
-            return two ? Weapon_Family.Ranged_Two_Hand : Weapon_Family.Ranged_One_Hand;
+            if (x > 0f) return two ? Weapon_Class.Magic_Two_Hand : Weapon_Class.Magic_One_Hand;
+            return two ? Weapon_Class.Ranged_Two_Hand : Weapon_Class.Ranged_One_Hand;
         }
-        return two ? Weapon_Family.Melee_Two_Hand : Weapon_Family.Melee_One_Hand;
+        return two ? Weapon_Class.Melee_Two_Hand : Weapon_Class.Melee_One_Hand;
     }
 
     public static void Write(Balance_Standard standard, Craft_Catalog catalog, bool removeMissing)
@@ -152,7 +152,7 @@ public static class Balance_Weapon_Writer
                 : e.displayName;
             row.kind = KindOf(e);
             row.hand = p.twoHand ? Weapon_Hand_Type.TwoHand : Weapon_Hand_Type.OneHand;
-            row.family = FamilyOf(r, e.x);
+            row.weaponClass = ClassOf(r, e.x);
             row.attackSpeed = (float)System.Math.Round(r.attacksPerSecond, 3);
 
             // Sát thương: loại chính = loại nhiều hơn; vũ khí lai ghi thêm loại còn lại (bỏ nếu < 5% đòn).
