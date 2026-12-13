@@ -302,11 +302,49 @@ public static class Craft_Catalog_Generator
         item.weaponKind = row.kind;
         item.handType = row.hand;
         item.weaponClass = row.weaponClass;
+        ApplyAttackMode(item, row);
         SetupEquippable(catalog, item, id, row.displayName, Equipment_Slot.MainHand, row.gridSize, stats, fixedLines,
             row.magic ? "MagicDamage" : "PhysicalDamage");
         created.Add(item);
 
         BuildBlueprintAndRecipe(catalog, root, id, legacyId, row.displayName, item, row.materials, row.coin, created, recipes, log);
+    }
+
+    /// <summary>Ghi kiểu đánh + tầm từ Catalog (Weight Map) vào Attack Delivery. Bản sao delivery để không sửa mẫu.</summary>
+    private static void ApplyAttackMode(Weapon_Data item, Craft_Catalog.Weapon_Row row)
+    {
+        if (row.attackMode == Weapon_Attack_Mode.Unspecified) return;
+        item.attackMode = row.attackMode;
+
+        Skill_Delivery d = CopyDelivery(item.attackDelivery);
+        if (row.attackMode == Weapon_Attack_Mode.Ranged)
+        {
+            d.type = Skill_Delivery_Type.Projectile;
+            if (row.range > 0f) d.projectileLifetime = row.range / Mathf.Max(0.1f, d.projectileSpeed);
+        }
+        else
+        {
+            d.type = Skill_Delivery_Type.Melee_Arc;
+            if (row.range > 0f) d.range = row.range;
+        }
+        item.attackDelivery = d;
+
+        Skill_Delivery r = CopyDelivery(item.rangedDelivery);
+        r.type = Skill_Delivery_Type.Projectile;
+        if (row.attackMode == Weapon_Attack_Mode.Hybrid && row.rangedRange > 0f)
+            r.projectileLifetime = row.rangedRange / Mathf.Max(0.1f, r.projectileSpeed);
+        item.rangedDelivery = r;
+    }
+
+    private static Skill_Delivery CopyDelivery(Skill_Delivery d)
+    {
+        if (d == null) return new Skill_Delivery();
+        return new Skill_Delivery
+        {
+            type = d.type, range = d.range, arcAngle = d.arcAngle, maxTargets = d.maxTargets,
+            projectilePrefab = d.projectilePrefab, projectileSpeed = d.projectileSpeed,
+            projectileLifetime = d.projectileLifetime, pierce = d.pierce,
+        };
     }
 
     // Vũ khí mới chưa có asset mẫu thì mượn loại gần nhất.

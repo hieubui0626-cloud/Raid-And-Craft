@@ -79,15 +79,14 @@ public static class Balance_Weapon_Writer
         if (h == Balance_Standard.Hand_Options.TwoHand || h == Balance_Standard.Hand_Options.Both) yield return true;
     }
 
-    private static Weapon_Class ClassOf(Balance_Math.Weapon_Result r, float x)
+    private static Weapon_Attack_Mode ModeOf(Balance_Standard.Attack_Mode m)
     {
-        bool two = r.twoHand;
-        if (r.mode == Balance_Standard.Attack_Mode.Ranged)
+        switch (m)
         {
-            if (x > 0f) return two ? Weapon_Class.Magic_Two_Hand : Weapon_Class.Magic_One_Hand;
-            return two ? Weapon_Class.Ranged_Two_Hand : Weapon_Class.Ranged_One_Hand;
+            case Balance_Standard.Attack_Mode.Ranged: return Weapon_Attack_Mode.Ranged;
+            case Balance_Standard.Attack_Mode.Hybrid: return Weapon_Attack_Mode.Hybrid;
+            default: return Weapon_Attack_Mode.Melee;
         }
-        return two ? Weapon_Class.Melee_Two_Hand : Weapon_Class.Melee_One_Hand;
     }
 
     public static void Write(Balance_Standard standard, Craft_Catalog catalog, bool removeMissing)
@@ -152,7 +151,19 @@ public static class Balance_Weapon_Writer
                 : e.displayName;
             row.kind = KindOf(e);
             row.hand = p.twoHand ? Weapon_Hand_Type.TwoHand : Weapon_Hand_Type.OneHand;
-            row.weaponClass = ClassOf(r, e.x);
+            row.attackMode = ModeOf(r.mode);
+            row.weaponClass = Weapon_Data.DeriveClass(row.attackMode, p.twoHand, r.magicHit > r.physicalHit);
+            if (r.mode == Balance_Standard.Attack_Mode.Hybrid)
+            {
+                // Đòn chính = cận (tầm với), đòn phụ = xa ngắn (tầm Weight Map).
+                row.range = (float)System.Math.Round(standard.meleeReach.y + (p.twoHand ? standard.twoHandReachBonus : 0f), 2);
+                row.rangedRange = (float)System.Math.Round(r.range, 2);
+            }
+            else
+            {
+                row.range = (float)System.Math.Round(r.range, 2);
+                row.rangedRange = 0f;
+            }
             row.attackSpeed = (float)System.Math.Round(r.attacksPerSecond, 3);
 
             // Sát thương: loại chính = loại nhiều hơn; vũ khí lai ghi thêm loại còn lại (bỏ nếu < 5% đòn).

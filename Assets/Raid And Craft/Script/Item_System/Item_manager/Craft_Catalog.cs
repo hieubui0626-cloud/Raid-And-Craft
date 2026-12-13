@@ -106,6 +106,12 @@ public class Craft_Catalog : ScriptableObject
         public float secondaryDamageMaxT1;
         [Tooltip("Hệ số tốc độ đánh cố định của loại (không roll). 1 = không đổi; 1.25 = nhanh hơn 25% (ActionSpeed Percent Mult).")]
         [Min(0.1f)] public float attackSpeed = 1f;
+        [Tooltip("Kiểu đánh theo Weight Map. Unspecified = giữ Attack Delivery của mẫu.")]
+        public Weapon_Attack_Mode attackMode = Weapon_Attack_Mode.Unspecified;
+        [Tooltip("Tầm đòn chính (m): Melee/Hybrid = tầm với, Ranged = tầm bắn. 0 = giữ của mẫu.")]
+        [Min(0f)] public float range;
+        [Tooltip("Hybrid: tầm đòn xa ngắn (m). 0 = không có.")]
+        [Min(0f)] public float rangedRange;
         public List<Stat_Row> signatureStats = new List<Stat_Row>();
         public List<Material_Count> materials = new List<Material_Count>();
         [Min(0)] public int coin = 80;

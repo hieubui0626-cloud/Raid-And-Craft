@@ -211,9 +211,9 @@ public class Damage_Effect : Skill_Effect
         }
 
         Damage_Scaling_Profile_Type profileType =
-            attack.Archetype == Weapon_Attack_Archetype.Magic
-                ? Damage_Scaling_Profile_Type.MagicWeapon
-                : Damage_Scaling_Profile_Type.PhysicalWeapon;
+            attack.Archetype == Weapon_Attack_Archetype.Magic ? Damage_Scaling_Profile_Type.MagicWeapon
+            : attack.Archetype == Weapon_Attack_Archetype.Hybrid ? Damage_Scaling_Profile_Type.HybridWeapon
+            : Damage_Scaling_Profile_Type.PhysicalWeapon;
 
         return Combat_Formulas.BuildAttack(
             stats,
@@ -504,12 +504,22 @@ public class Damage_Effect : Skill_Effect
         Damage_Type.Chaos
     };
 
+    private static readonly Damage_Type[] DefaultHybridAttackSources =
+    {
+        Damage_Type.Physic,
+        Damage_Type.Magic,
+        Damage_Type.Fire,
+        Damage_Type.Cold,
+        Damage_Type.Lightning,
+        Damage_Type.Chaos
+    };
+
     private static Damage_Type[] GetLegacyAttackSources(
         Weapon_Attack_Archetype archetype)
     {
-        return archetype == Weapon_Attack_Archetype.Magic
-            ? DefaultMagicAttackSources
-            : DefaultPhysicalAttackSources;
+        if (archetype == Weapon_Attack_Archetype.Magic) return DefaultMagicAttackSources;
+        if (archetype == Weapon_Attack_Archetype.Hybrid) return DefaultHybridAttackSources;
+        return DefaultPhysicalAttackSources;
     }
 
     private static void PerformMeleeArc(

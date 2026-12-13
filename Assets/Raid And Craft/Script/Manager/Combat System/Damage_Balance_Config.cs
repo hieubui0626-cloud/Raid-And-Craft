@@ -9,7 +9,8 @@ public enum Damage_Scaling_Profile_Type
     PureMagicSpell = 2,
     ElementalSpell = 3,
     PhysicalConversionSpell = 4,
-    HybridSpell = 5
+    HybridSpell = 5,
+    HybridWeapon = 6
 }
 
 /// <summary>
@@ -63,6 +64,9 @@ public sealed class Damage_Balance_Config : ScriptableObject
         new Damage_Scaling_Profile(2.00f, 0f, 0.40f, 0.40f, 0.40f, 0.40f);
     public Damage_Scaling_Profile magicWeapon =
         new Damage_Scaling_Profile(0f, 1.10f, 0.80f, 0.80f, 0.80f, 0.80f);
+    [Tooltip("Vũ khí lai (base có cả Physic và Magic): mỗi loại giữ hệ số của vũ khí thuần, nguyên tố lấy trung bình.")]
+    public Damage_Scaling_Profile hybridWeapon =
+        new Damage_Scaling_Profile(2.00f, 1.10f, 0.60f, 0.60f, 0.60f, 0.60f);
 
     [Header("Spell")]
     public Damage_Scaling_Profile pureMagicSpell =
@@ -80,6 +84,7 @@ public sealed class Damage_Balance_Config : ScriptableObject
         {
             case Damage_Scaling_Profile_Type.PhysicalWeapon: return physicalWeapon;
             case Damage_Scaling_Profile_Type.MagicWeapon: return magicWeapon;
+            case Damage_Scaling_Profile_Type.HybridWeapon: return hybridWeapon;
             case Damage_Scaling_Profile_Type.PureMagicSpell: return pureMagicSpell;
             case Damage_Scaling_Profile_Type.ElementalSpell: return elementalSpell;
             case Damage_Scaling_Profile_Type.PhysicalConversionSpell: return physicalConversionSpell;
@@ -95,6 +100,8 @@ public sealed class Damage_Balance_Config : ScriptableObject
         {
             case Damage_Scaling_Profile_Type.MagicWeapon:
                 return new Damage_Scaling_Profile(0f, 1.10f, 0.80f, 0.80f, 0.80f, 0.80f);
+            case Damage_Scaling_Profile_Type.HybridWeapon:
+                return new Damage_Scaling_Profile(2f, 1.10f, 0.60f, 0.60f, 0.60f, 0.60f);
             case Damage_Scaling_Profile_Type.PureMagicSpell:
                 return new Damage_Scaling_Profile(0f, 1.80f, 0.40f, 0.40f, 0.40f, 0.40f);
             case Damage_Scaling_Profile_Type.ElementalSpell:
@@ -110,12 +117,12 @@ public sealed class Damage_Balance_Config : ScriptableObject
 }
 
 /// <summary>
-/// Auto giữ tương thích với Weapon_Data cũ: suy ra Physical/Magic từ damageTypes[0].
-/// Có thể chọn Physical hoặc Magic rõ ràng trong Inspector khi cần.
+/// Kiểu sát thương đòn đánh vũ khí. Weapon_Data tự suy từ dòng sát thương base (Physic, Magic, hoặc cả hai = Hybrid).
 /// </summary>
 public enum Weapon_Attack_Archetype
 {
     Auto = 0,
     Physical = 1,
-    Magic = 2
+    Magic = 2,
+    Hybrid = 3
 }
