@@ -19,7 +19,13 @@ public enum Weapon_Kind
     Saber = 8,  // Đao
     Mace = 9,   // Chuỳ
     Spear = 10, // Giáo
-    Wand = 11
+    Wand = 11,
+    Crossbow = 12,
+    Wrist_Bow = 13,
+    Gauntlet = 14,
+    Darts = 15,
+    Blade = 16,
+    Scepter = 17
 }
 
 /// <summary>

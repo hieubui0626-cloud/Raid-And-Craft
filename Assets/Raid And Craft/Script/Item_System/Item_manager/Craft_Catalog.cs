@@ -99,6 +99,9 @@ public class Craft_Catalog : ScriptableObject
         [Tooltip("Sát thương nhỏ nhất / lớn nhất ở T1 (giữa khoảng roll).")]
         public float damageMinT1 = 5f;
         public float damageMaxT1 = 10f;
+        [Tooltip("Vũ khí lai: sát thương loại CÒN LẠI (Physic nếu 'magic' bật, Magic nếu tắt) ở T1. 0 = không có.")]
+        public float secondaryDamageMinT1;
+        public float secondaryDamageMaxT1;
         [Tooltip("Hệ số tốc độ đánh cố định của loại (không roll). 1 = không đổi; 1.25 = nhanh hơn 25% (ActionSpeed Percent Mult).")]
         [Min(0.1f)] public float attackSpeed = 1f;
         public List<Stat_Row> signatureStats = new List<Stat_Row>();

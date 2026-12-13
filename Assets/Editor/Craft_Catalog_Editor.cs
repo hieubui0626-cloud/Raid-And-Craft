@@ -252,6 +252,12 @@ public static class Craft_Catalog_Generator
             new Craft_Catalog.Stat_Row(minStat, row.damageMinT1),
             new Craft_Catalog.Stat_Row(maxStat, row.damageMaxT1),
         };
+        // Vũ khí lai (Weight Map): thêm cặp sát thương loại còn lại.
+        if (row.secondaryDamageMinT1 > 0f || row.secondaryDamageMaxT1 > 0f)
+        {
+            stats.Add(new Craft_Catalog.Stat_Row(row.magic ? Player_Stat_Type.PhysicDamageMin : Player_Stat_Type.MagicDamageMin, row.secondaryDamageMinT1));
+            stats.Add(new Craft_Catalog.Stat_Row(row.magic ? Player_Stat_Type.PhysicDamageMax : Player_Stat_Type.MagicDamageMax, row.secondaryDamageMaxT1));
+        }
         stats.AddRange(row.signatureStats);
 
         // Tốc độ đánh: dòng cố định (không roll).
@@ -285,9 +291,12 @@ public static class Craft_Catalog_Generator
         {
             case Weapon_Kind.Axe:
             case Weapon_Kind.Spear: return "Axe";
-            case Weapon_Kind.Bow: return "Bow";
+            case Weapon_Kind.Bow:
+            case Weapon_Kind.Crossbow:
+            case Weapon_Kind.Wrist_Bow: return "Bow";
             case Weapon_Kind.Staff:
-            case Weapon_Kind.Wand: return "Staff";
+            case Weapon_Kind.Wand:
+            case Weapon_Kind.Scepter: return "Staff";
             case Weapon_Kind.Shield: return "Shield";
             default: return "Sword";
         }

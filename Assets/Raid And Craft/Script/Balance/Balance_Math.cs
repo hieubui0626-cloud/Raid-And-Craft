@@ -272,6 +272,9 @@ public static class Balance_Math
             }
         }
 
+        if (e.rangeOverride > 0f)
+            r.range = e.rangeOverride + (twoHand && r.mode == Balance_Standard.Attack_Mode.Melee ? b.twoHandReachBonus : 0f);
+
         float radius = Mathf.Max(Mathf.Abs(x), Mathf.Abs(y));
         r.attacksPerSecond = b.speedAtCenter - (b.speedAtCenter - b.speedAtCorner) * radius;
         r.dps = dps * (1f - b.signatureShare);
@@ -302,5 +305,9 @@ public static class Balance_Math
         if (pp <= 0.0001f || !TryGetUnit(b, stat, type, out var unit)) return;
         float value = unit.scalesWithTier ? ValueOfPP(b, unit, pp, tier) : pp * unit.perPP * Q(b, tier);
         list.Add((stat, type, value));
+
+        // % sát thương: chỉ cần khai báo dòng Min, dòng Max tự đi kèm cùng giá trị.
+        if (type != Player_Stat_Modifier_Type.Flat && (stat == Player_Stat_Type.PhysicDamageMin || stat == Player_Stat_Type.MagicDamageMin))
+            list.Add((stat == Player_Stat_Type.PhysicDamageMin ? Player_Stat_Type.PhysicDamageMax : Player_Stat_Type.MagicDamageMax, type, value));
     }
 }

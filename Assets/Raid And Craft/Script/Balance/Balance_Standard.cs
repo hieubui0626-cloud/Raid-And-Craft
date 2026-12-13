@@ -75,6 +75,12 @@ public class Balance_Standard : ScriptableObject
         public Hand_Options hands = Hand_Options.OneHand;
         [Tooltip("Auto = theo y. Ghi đè khi muốn cố định (ví dụ Dagger = Melee).")]
         public Attack_Mode modeOverride = Attack_Mode.Auto;
+        [Tooltip("Tầm đánh cố định (m). 0 = tự tính theo y.")]
+        [Min(0f)] public float rangeOverride;
+        [Tooltip("Loại vũ khí ghi vào Craft_Catalog. Unclassified = tự đoán theo key.")]
+        public Weapon_Kind kind = Weapon_Kind.Unclassified;
+        [Tooltip("Vũ khí MỚI (chưa có dòng trong Craft_Catalog) mượn nguyên liệu, Coin, kích thước, mẫu từ dòng có key này. Trống = tự đoán.")]
+        public string templateKey;
         [Tooltip("Trống = chỉ số đặc trưng theo trọng số 4 góc (Corner Signatures).")]
         public List<Signature_Stat> signature = new List<Signature_Stat>();
         [TextArea] public string note;
@@ -82,8 +88,9 @@ public class Balance_Standard : ScriptableObject
         public Weapon_Map_Entry() { }
 
         public Weapon_Map_Entry(string key, string displayName, float x, float y, Hand_Options hands,
-            Attack_Mode mode = Attack_Mode.Auto, string note = null, params Signature_Stat[] signature)
+            Attack_Mode mode = Attack_Mode.Auto, float rangeOverride = 0f, string note = null, params Signature_Stat[] signature)
         {
+            this.rangeOverride = rangeOverride;
             this.key = key;
             this.displayName = displayName;
             this.x = x;
@@ -195,7 +202,7 @@ public class Balance_Standard : ScriptableObject
         new Signature_Stat(Player_Stat_Type.CriticalChance, Player_Stat_Modifier_Type.Flat, 1f),
     };
 
-    [Header("Weight Map vũ khí: toạ độ (bản vẽ 3 của người dùng, 13/12)")]
+    [Header("Weight Map vũ khí: toạ độ (bản 4 của người dùng, 13/12)")]
     public List<Weapon_Map_Entry> weapons = DefaultWeapons();
 
     // ------------------------------------------------------------------
@@ -284,6 +291,12 @@ public class Balance_Standard : ScriptableObject
             new Stat_Unit(Player_Stat_Type.MovementSpeed, P, 0.03f, false),
             new Stat_Unit(Player_Stat_Type.MaxHealth, P, 0.03f, false),
             new Stat_Unit(Player_Stat_Type.MaxMana, P, 0.03f, false),
+
+            // PercentMult (more, nhân riêng): đắt hơn PercentAdd vì không bị loãng. Chỉ dùng cho đặc trưng vũ khí / nguồn hiếm.
+            new Stat_Unit(Player_Stat_Type.PhysicDamageMin, Player_Stat_Modifier_Type.PercentMult, 0.03f, false),
+            new Stat_Unit(Player_Stat_Type.PhysicDamageMax, Player_Stat_Modifier_Type.PercentMult, 0.03f, false),
+            new Stat_Unit(Player_Stat_Type.MagicDamageMin, Player_Stat_Modifier_Type.PercentMult, 0.03f, false),
+            new Stat_Unit(Player_Stat_Type.MagicDamageMax, Player_Stat_Modifier_Type.PercentMult, 0.03f, false),
         };
     }
 
@@ -291,33 +304,62 @@ public class Balance_Standard : ScriptableObject
     {
         const Player_Stat_Modifier_Type F = Player_Stat_Modifier_Type.Flat;
         const Player_Stat_Modifier_Type P = Player_Stat_Modifier_Type.PercentAdd;
+        const Player_Stat_Modifier_Type M = Player_Stat_Modifier_Type.PercentMult;
+        const Attack_Mode Auto = Attack_Mode.Auto;
+        // Bản 4 của người dùng (13/12). % sát thương chỉ cần khai báo dòng Min: dòng Max tự đi kèm.
         return new List<Weapon_Map_Entry>
         {
-            new Weapon_Map_Entry("crossbow", "Crossbow", -0.92f, 0.92f, Hand_Options.TwoHand),
-            new Weapon_Map_Entry("bow", "Bow", -0.63f, 0.69f, Hand_Options.TwoHand),
-            new Weapon_Map_Entry("wrist_bow", "Wrist Bow", -0.10f, 0.51f, Hand_Options.OneHand),
-            new Weapon_Map_Entry("wand", "Wand", 0.09f, 0.51f, Hand_Options.OneHand),
-            new Weapon_Map_Entry("staff", "Staff", 0.90f, 0.91f, Hand_Options.TwoHand),
-            new Weapon_Map_Entry("gauntlet", "Gauntlet", -0.05f, 0.02f, Hand_Options.OneHand, Attack_Mode.Auto,
-                "Lai: đòn xa dạng chưởng (tạm giữ).",
+            new Weapon_Map_Entry("crossbow", "Crossbow", -1f, 1f, Hand_Options.TwoHand, Auto, 0f,
+                "Đòn đơn mạnh nhất nhánh Range Physical, hướng build 'shotgun'. Cân nhắc xuyên giáp.",
+                new Signature_Stat(Player_Stat_Type.PhysicDamageMin, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.PhysicDamageMin, M, 0.5f)),
+            new Weapon_Map_Entry("bow", "Bow", -0.7f, 0.7f, Hand_Options.TwoHand, Auto, 0f,
+                "Sát thương trung bình nhánh Range Physical.",
+                new Signature_Stat(Player_Stat_Type.ActionSpeed, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.CriticalDamage, F, 0.5f)),
+            new Weapon_Map_Entry("wrist_bow", "Wrist Bow", -0.2f, 0.4f, Hand_Options.OneHand, Auto, 0f,
+                "Sát thương thấp nhánh Range Physical, tốc độ cao, Accuracy cộng thẳng.",
                 new Signature_Stat(Player_Stat_Type.ActionSpeed, P, 0.5f),
                 new Signature_Stat(Player_Stat_Type.Accuracy, F, 0.5f)),
-            new Weapon_Map_Entry("darts", "Darts", 0.05f, 0.03f, Hand_Options.OneHand, Attack_Mode.Auto,
-                "Lai: ném (kunai, chakram).",
-                new Signature_Stat(Player_Stat_Type.ChainProjectile, F, 0.5f),
-                new Signature_Stat(Player_Stat_Type.BleedChance, F, 0.5f)),
-            new Weapon_Map_Entry("sword", "Sword", 0f, -0.05f, Hand_Options.Both, Attack_Mode.Auto,
-                "Lai: kiếm khí (phần phép).",
-                new Signature_Stat(Player_Stat_Type.BlockChance, F, 0.5f),
-                new Signature_Stat(Player_Stat_Type.AreaModifier, F, 0.5f)),
-            new Weapon_Map_Entry("dagger", "Dagger", 0f, -0.31f, Hand_Options.OneHand, Attack_Mode.Melee,
-                "Cố định Cận chiến.",
-                new Signature_Stat(Player_Stat_Type.CriticalChance, F, 0.5f),
+            new Weapon_Map_Entry("wand", "Wand", 0.5f, 0.4f, Hand_Options.OneHand, Auto, 0f,
+                "Cân bằng nhất nhánh Magic Cast, hợp build self cast.",
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.ManaRegen, F, 0.5f)),
+            new Weapon_Map_Entry("staff", "Staff", 1f, 0.91f, Hand_Options.TwoHand, Auto, 0f,
+                "Sát thương cao nhánh Magic Cast, chậm; build cast Ailment/Shock. Cân nhắc xuyên kháng phép.",
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, M, 0.5f)),
+            new Weapon_Map_Entry("gauntlet", "Gauntlet", 0f, 0f, Hand_Options.OneHand, Auto, 0f,
+                "Lai: đòn xa dạng chưởng (tạm giữ). Nhanh nhất, hướng build trigger.",
+                new Signature_Stat(Player_Stat_Type.Accuracy, F, 0.5f),
+                new Signature_Stat(Player_Stat_Type.ActionSpeed, P, 0.5f)),
+            new Weapon_Map_Entry("darts", "Darts", 0f, 0f, Hand_Options.OneHand, Auto, 0f,
+                "Lai: ném (kunai, chakram). Build stack Ailment.",
+                new Signature_Stat(Player_Stat_Type.BleedChance, F, 1f)),
+            new Weapon_Map_Entry("sword", "Sword", 0f, -0.4f, Hand_Options.Both, Attack_Mode.Hybrid, 0f,
+                "Lai: kiếm khí (phần phép). Vũ khí cân bằng nhất.",
+                new Signature_Stat(Player_Stat_Type.PhysicDamageMin, P, 0.4f),
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, P, 0.4f),
+                new Signature_Stat(Player_Stat_Type.ActionSpeed, P, 0.2f)),
+            new Weapon_Map_Entry("dagger", "Dagger", 0f, -0.2f, Hand_Options.OneHand, Attack_Mode.Melee, 1.6f,
+                "Cố định Cận chiến, build Critical.",
+                new Signature_Stat(Player_Stat_Type.CriticalChance, F, 1f)),
+            new Weapon_Map_Entry("blade", "Blade", -0.5f, -0.38f, Hand_Options.OneHand, Auto, 0f,
+                "Thay Saber. Cân bằng nhánh Physical melee.",
+                new Signature_Stat(Player_Stat_Type.Accuracy, F, 0.5f),
                 new Signature_Stat(Player_Stat_Type.CriticalDamage, F, 0.5f)),
-            new Weapon_Map_Entry("blade", "Blade", -0.34f, -0.38f, Hand_Options.OneHand, Attack_Mode.Auto, "Thay Saber."),
-            new Weapon_Map_Entry("mace", "Mace", 0f, -0.86f, Hand_Options.Both),
-            new Weapon_Map_Entry("axe", "Axe", -0.92f, -0.92f, Hand_Options.Both),
-            new Weapon_Map_Entry("scepter", "Scepter", 0.81f, -0.81f, Hand_Options.Both),
+            new Weapon_Map_Entry("mace", "Mace", 0f, -0.65f, Hand_Options.Both, Auto, 0f,
+                "Cân bằng nhất Melee hybrid, chậm hơn Sword.",
+                new Signature_Stat(Player_Stat_Type.PhysicDamageMin, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, P, 0.5f)),
+            new Weapon_Map_Entry("axe", "Axe", -1f, -0.65f, Hand_Options.Both, Auto, 0f,
+                "Physical cao nhất nhánh Melee Physical, chậm.",
+                new Signature_Stat(Player_Stat_Type.PhysicDamageMin, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.PhysicDamageMin, M, 0.5f)),
+            new Weapon_Map_Entry("scepter", "Scepter", 1f, -0.65f, Hand_Options.Both, Auto, 0f,
+                "Magic cao nhất nhánh Attack Magic, chậm.",
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, P, 0.5f),
+                new Signature_Stat(Player_Stat_Type.MagicDamageMin, M, 0.5f)),
         };
     }
 
