@@ -428,7 +428,7 @@ MonoBehaviour:
   autoSaveInterval: 60
   loadSavedScene: 1
   mainMenuScene: Main_Menu
-  fallbackBaseScene: Base_1
+  fallbackBaseScene: Base_1-1
 --- !u!4 &87204966
 Transform:
   m_ObjectHideFlags: 0
