@@ -106,7 +106,7 @@ MonoBehaviour:
   damageMultiplier: 1.5
   attackDelivery:
     type: 0
-    range: 2.2
+    range: 1.8
     arcAngle: 90
     maxTargets: 5
     projectilePrefab: {fileID: 0}

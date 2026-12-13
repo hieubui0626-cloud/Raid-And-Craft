@@ -1,0 +1,479 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4369c43ceacc445db22e7dbdef47c129, type: 3}
+  m_Name: Balance_Standard
+  m_EditorClassIdentifier: 
+  sTier:
+  - 1
+  - 1.6
+  - 2.4
+  - 3.4
+  - 4.6
+  qTier:
+  - 1
+  - 1.25
+  - 1.5
+  - 1.75
+  - 2
+  levelsPerTier: 10
+  enemyLevel1Factor: 0.85
+  postCapGrowthPerLevel: 0.006
+  statUnits:
+  - stat: 3
+    modifierType: 0
+    perPP: 10
+    scalesWithTier: 1
+  - stat: 4
+    modifierType: 0
+    perPP: 10
+    scalesWithTier: 1
+  - stat: 8
+    modifierType: 0
+    perPP: 10
+    scalesWithTier: 1
+  - stat: 9
+    modifierType: 0
+    perPP: 10
+    scalesWithTier: 1
+  - stat: 11
+    modifierType: 0
+    perPP: 10
+    scalesWithTier: 1
+  - stat: 14
+    modifierType: 0
+    perPP: 0.25
+    scalesWithTier: 1
+  - stat: 15
+    modifierType: 0
+    perPP: 0.25
+    scalesWithTier: 1
+  - stat: 0
+    modifierType: 0
+    perPP: 2
+    scalesWithTier: 1
+  - stat: 1
+    modifierType: 0
+    perPP: 2
+    scalesWithTier: 1
+  - stat: 2
+    modifierType: 0
+    perPP: 2
+    scalesWithTier: 1
+  - stat: 5
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 28
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 6
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 29
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 21
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 22
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 23
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 24
+    modifierType: 0
+    perPP: 0.5
+    scalesWithTier: 1
+  - stat: 12
+    modifierType: 0
+    perPP: 3
+    scalesWithTier: 0
+  - stat: 13
+    modifierType: 0
+    perPP: 12
+    scalesWithTier: 0
+  - stat: 10
+    modifierType: 0
+    perPP: 3
+    scalesWithTier: 0
+  - stat: 48
+    modifierType: 0
+    perPP: 4
+    scalesWithTier: 0
+  - stat: 17
+    modifierType: 0
+    perPP: 4
+    scalesWithTier: 0
+  - stat: 18
+    modifierType: 0
+    perPP: 4
+    scalesWithTier: 0
+  - stat: 19
+    modifierType: 0
+    perPP: 4
+    scalesWithTier: 0
+  - stat: 20
+    modifierType: 0
+    perPP: 3
+    scalesWithTier: 0
+  - stat: 16
+    modifierType: 0
+    perPP: 3
+    scalesWithTier: 0
+  - stat: 31
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 30
+    modifierType: 0
+    perPP: 0.25
+    scalesWithTier: 0
+  - stat: 49
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 50
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 51
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 52
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 53
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 54
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 55
+    modifierType: 0
+    perPP: 5
+    scalesWithTier: 0
+  - stat: 5
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 28
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 6
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 29
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 21
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 22
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 23
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 24
+    modifierType: 1
+    perPP: 0.04
+    scalesWithTier: 0
+  - stat: 7
+    modifierType: 1
+    perPP: 0.03
+    scalesWithTier: 0
+  - stat: 25
+    modifierType: 1
+    perPP: 0.03
+    scalesWithTier: 0
+  - stat: 3
+    modifierType: 1
+    perPP: 0.03
+    scalesWithTier: 0
+  - stat: 4
+    modifierType: 1
+    perPP: 0.03
+    scalesWithTier: 0
+  affixLinePP: 1.5
+  weaponAffixStats: 050000001c000000060000001d00000015000000160000001700000018000000
+  weaponAffixMultiplier: 2
+  affixRollSpread: 0.2
+  minMaxPairLowFactor: 0.6
+  bodyPP: 4
+  helmPP: 2
+  glovesPP: 1.6
+  bootsPP: 1.6
+  shieldPP: 3
+  ringPP: 2
+  beltPP: 2
+  amuletPP: 3
+  runePP: 2
+  weaponDpsOneHand: 7.5
+  twoHandMultiplier: 1.7
+  signatureShare: 0.2
+  signaturePP: 8
+  speedAtCorner: 1.2
+  speedAtCenter: 1.8
+  rangedFromY: 0.3
+  meleeBelowY: -0.3
+  meleeReach: {x: 1.5, y: 2.5}
+  rangedRange: {x: 8, y: 15}
+  hybridRange: 6
+  hybridTax: 0.05
+  rangedTax: 0.1
+  twoHandReachBonus: 0.5
+  cornerSignatures:
+  - stat: 11
+    modifierType: 0
+    share: 1
+  - stat: 4
+    modifierType: 0
+    share: 1
+  - stat: 13
+    modifierType: 0
+    share: 1
+  - stat: 12
+    modifierType: 0
+    share: 1
+  weapons:
+  - key: crossbow
+    displayName: Crossbow
+    x: -1
+    y: 1
+    hands: 2
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 5
+      modifierType: 1
+      share: 0.5
+    note: "S\xE1t Th\u01B0\u01A1ng m\u1EA1nh nh\u1EA5t trong nh\xE1nh Range Physical
+      attack \u0111\u1ECBnh h\u01B0\u1EDBng build ki\u1EC3u :shot gun\", c\xE2n nh\u1EAFc
+      th\xEAm stat increase pens physical reduction"
+  - key: bow
+    displayName: Bow
+    x: -0.7
+    y: 0.7
+    hands: 2
+    modeOverride: 3
+    rangeOverride: 0
+    signature:
+    - stat: 7
+      modifierType: 1
+      share: 0.5
+    - stat: 13
+      modifierType: 0
+      share: 0.5
+    note: "S\xE1t Th\u01B0\u01A1ng trung b\xECnh trong nh\xE1nh Range Physical attack, "
+  - key: wrist_bow
+    displayName: Wrist Bow
+    x: -0.2
+    y: 0.4
+    hands: 1
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 7
+      modifierType: 1
+      share: 0.5
+    - stat: 11
+      modifierType: 0
+      share: 0.5
+    note: "S\xE1t Th\u01B0\u01A1ng th\u1EA5p trong nh\xE1nh Range Physical attack,
+      nh\u01B0ng action speed cao, AC \u0111\u01B0\u1EE3c + th\u1EB3ng"
+  - key: wand
+    displayName: Wand
+    x: 0.5
+    y: 0.4
+    hands: 1
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 6
+      modifierType: 1
+      share: 0.5
+    - stat: 15
+      modifierType: 0
+      share: 0.5
+    note: "S\xE1t Th\u01B0\u01A1ng trung b\xECnh trong nh\xE1nh Magic Cast t\u1ED1c
+      \u0111\u1ED9 trung b\xECnh, c\xE2n b\u1EB1ng nh\u1EA5t trong m\xE3ng Magic
+      Weapond ph\xF9 h\u1EE3p c\xE1c build self cast"
+  - key: staff
+    displayName: Staff
+    x: 1
+    y: 0.91
+    hands: 2
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 6
+      modifierType: 1
+      share: 0.5
+    note: "S\xE1t Th\u01B0\u01A1ng cao trong nh\xE1nh Magic Cast t\u1ED1c \u0111\u1ED9
+      th\u1EA5p, \u0111\u1ECBnh h\u01B0\u1EDBng cho cast build cast l\u1EA5y Ailment
+      ho\u1EB7c shock damage, c\xE2n nh\u1EAFc th\xEAm stat increase pens magic reduction"
+  - key: gauntlet
+    displayName: Gauntlet
+    x: 0
+    y: 0
+    hands: 1
+    modeOverride: 2
+    rangeOverride: 0
+    signature:
+    - stat: 11
+      modifierType: 0
+      share: 0.5
+    - stat: 7
+      modifierType: 1
+      share: 0.5
+    note: "Lai: \u0111\xF2n xa d\u1EA1ng ch\u01B0\u1EDFng (t\u1EA1m gi\u1EEF). v\u0169
+      kh\xED c\xF3 t\u1ED1c \u0111\u1ED9 cao nh\u1EA5t \u0111\u1ECBnh h\u01B0\u1EDBng
+      cho c\xE1c build trigger (crit trigger, count trigger, hit trigger,..)"
+  - key: darts
+    displayName: Darts
+    x: 0
+    y: 0
+    hands: 1
+    modeOverride: 2
+    rangeOverride: 0
+    signature:
+    - stat: 49
+      modifierType: 0
+      share: 1
+    note: "Lai: n\xE9m (kunai, chakram). t\u1ED1c \u0111\u1ED9 th\u1EA5p h\u01A1n
+      gaulet ph\xF9 h\u1EE3p cho c\xE1c build stack Ailment"
+  - key: sword
+    displayName: Sword
+    x: 0
+    y: -0.4
+    hands: 3
+    modeOverride: 2
+    rangeOverride: 0
+    signature:
+    - stat: 5
+      modifierType: 1
+      share: 0.4
+    - stat: 6
+      modifierType: 1
+      share: 0.4
+    - stat: 7
+      modifierType: 1
+      share: 0.2
+    note: "Lai: ki\u1EBFm kh\xED (ph\u1EA7n ph\xE9p). v\u0169 kh\xED c\xE2n b\u1EB1ng
+      nh\u1EA5t"
+  - key: dagger
+    displayName: Dagger
+    x: 0
+    y: -0.2
+    hands: 1
+    modeOverride: 1
+    rangeOverride: 1.6
+    signature:
+    - stat: 12
+      modifierType: 0
+      share: 1
+    note: "C\u1ED1 \u0111\u1ECBnh C\u1EADn chi\u1EBFn. \u0111\u1ECBnh h\u01B0\u1EDBng
+      choi build ch\xFA trong Critical"
+  - key: blade
+    displayName: Blade
+    x: -0.5
+    y: -0.38
+    hands: 1
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 11
+      modifierType: 0
+      share: 0.5
+    - stat: 13
+      modifierType: 0
+      share: 0.5
+    note: "C\xE2n b\u1EB1ng trong nh\xE1nh Physcal melee "
+  - key: mace
+    displayName: Mace
+    x: 0
+    y: -0.65
+    hands: 3
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 5
+      modifierType: 1
+      share: 0.5
+    - stat: 6
+      modifierType: 1
+      share: 0.5
+    note: "C\xE2n b\u1EB1ng nh\u1EA5t cho m\xE3ng Melee Hybird physical v\xE0 magic
+      nh\u01B0ng t\u1ED1c \u0111\u1ED9 th\u1EA5p h\u01A1n Sword h\u01B0\u1EDBng v\u1EC1
+      melee"
+  - key: axe
+    displayName: Axe
+    x: -1
+    y: -0.65
+    hands: 3
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 5
+      modifierType: 1
+      share: 0.5
+    - stat: 5
+      modifierType: 2
+      share: 0.5
+    note: "C\xF3 ch\u1EC9 s\u1ED1 Physical cao nh\u1EA5t trong nh\xE1nh Melee Physical,
+      t\u1ED1c \u0111\u1ED9 ch\u1EADm"
+  - key: scepter
+    displayName: Scepter
+    x: 1
+    y: -0.65
+    hands: 3
+    modeOverride: 0
+    rangeOverride: 0
+    signature:
+    - stat: 6
+      modifierType: 1
+      share: 0.5
+    - stat: 6
+      modifierType: 2
+      share: 0.5
+    note: "C\xF3 ch\u1EC9 s\u1ED1 Magic cao nh\u1EA5t trong nh\xE1nh Attack Magic,t\u1ED1c
+      \u0111\u1ED9 ch\u1EADm"
+  ttkCreep: 2
+  ttdPack: 20
+  packSize: 3
+  ttkBoss: 40
+  ttdBoss: 15
+  rankHealthPercent: 10
+  rankDamagePercent: 6
+  rankBlockPenetrationPercent: 5
+  capResistance: 75
+  capBlockChance: 75
+  capCritChance: 75
+  capActionSpeedMultiplier: 2.5
+  capMovementSpeedPercent: 60
