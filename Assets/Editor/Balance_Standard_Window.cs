@@ -35,6 +35,9 @@ public class Balance_Standard_Window : EditorWindow
         if (catalog == null) catalog = FindFirst<Craft_Catalog>();
     }
 
+    // Vẽ lại ~10 lần/giây để thấy ngay số vừa sửa trong Inspector
+    private void OnInspectorUpdate() => Repaint();
+
     private static T FindFirst<T>() where T : Object
     {
         foreach (string guid in AssetDatabase.FindAssets("t:" + typeof(T).Name))
@@ -101,8 +104,8 @@ public class Balance_Standard_Window : EditorWindow
         onlyWarnings = EditorGUILayout.ToggleLeft("Chỉ hiện affix lệch > 30% hoặc có cảnh báo", onlyWarnings);
         EditorGUILayout.LabelField("Giá trị giữa khoảng roll. Tỉ lệ = hiện tại / chuẩn (1.0 = đúng chuẩn).", EditorStyles.miniLabel);
 
-        string[] head = { "Affix", "Chỉ số", "Kiểu", "T1 hiện / chuẩn", "T5 hiện / chuẩn", "Tỉ lệ T1", "Tỉ lệ T5", "Ghi chú" };
-        float[] widths = { 200, 130, 70, 120, 120, 60, 60, 260 };
+        string[] head = { "Vũ khí", "Tay", "x, y", "Kiểu", "Đòn/giây", "Đòn TB", "Phys / Magic", "Tầm (m)", "Đặc trưng", "Hiện tại (Catalog)", "Ghi chú" };
+        float[] widths = { 90, 40, 90, 60, 60, 60, 90, 60, 360, 200, 400 };
         Row(head, widths, true);
         md.AppendLine("| " + string.Join(" | ", head) + " |");
         md.AppendLine("|" + new string('-', 3) + string.Concat(System.Linq.Enumerable.Repeat("|---", head.Length - 1)) + "|");
@@ -185,7 +188,8 @@ public class Balance_Standard_Window : EditorWindow
                 {
                     e.displayName, twoHand ? "2" : "1", $"{F(e.x, 2)}, {F(e.y, 2)}", ModeName(r.mode),
                     F(r.attacksPerSecond, 2), F(r.avgHit, 1), $"{F(r.physicalHit, 1)} / {F(r.magicHit, 1)}",
-                    F(r.range, 1), sig.ToString(), CatalogInfo(e.key)
+                    F(r.range, 1), sig.ToString(), CatalogInfo(e.key),
+                    string.IsNullOrEmpty(e.note) ? "" : e.note.Replace("\n", " ")
                 };
                 Row(cells, widths, false);
                 md.AppendLine("| " + string.Join(" | ", cells) + " |");

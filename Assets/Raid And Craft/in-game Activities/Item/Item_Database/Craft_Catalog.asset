@@ -154,6 +154,36 @@ MonoBehaviour:
     otherCount: 6
     coin: 90
   weapons:
+  - key: crossbow
+    displayName: CrossBow
+    kind: 4
+    hand: 2
+    family: 4
+    magic: 0
+    damageMinT1: 9
+    damageMaxT1: 17
+    attackSpeed: 0.85
+    signatureStats:
+    - stat: 4
+      modifierType: 0
+      t1Value: 15
+      signature: 1
+      wholeNumber: 1
+    - stat: 31
+      modifierType: 0
+      t1Value: 8
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Crystal
+      count: 7
+    - familyKey: Wood
+      count: 6
+    - familyKey: Cloth
+      count: 2
+    coin: 120
+    template: {fileID: 0}
+    gridSize: {x: 2, y: 4}
   - key: dagger
     displayName: Dagger
     kind: 3
@@ -198,29 +228,6 @@ MonoBehaviour:
     - familyKey: Wood
       count: 1
     - familyKey: Leather
-      count: 2
-    coin: 80
-    template: {fileID: 0}
-    gridSize: {x: 1, y: 3}
-  - key: saber
-    displayName: Saber
-    kind: 8
-    hand: 1
-    family: 1
-    magic: 0
-    damageMinT1: 6
-    damageMaxT1: 11
-    attackSpeed: 0.95
-    signatureStats:
-    - stat: 13
-      modifierType: 0
-      t1Value: 10
-      signature: 1
-      wholeNumber: 0
-    materials:
-    - familyKey: Metal
-      count: 8
-    - familyKey: Wood
       count: 2
     coin: 80
     template: {fileID: 0}
@@ -273,36 +280,6 @@ MonoBehaviour:
     coin: 120
     template: {fileID: 0}
     gridSize: {x: 2, y: 4}
-  - key: spear
-    displayName: Spear
-    kind: 10
-    hand: 2
-    family: 2
-    magic: 0
-    damageMinT1: 8
-    damageMaxT1: 15
-    attackSpeed: 0.9
-    signatureStats:
-    - stat: 11
-      modifierType: 0
-      t1Value: 8
-      signature: 1
-      wholeNumber: 1
-    - stat: 12
-      modifierType: 0
-      t1Value: 2
-      signature: 1
-      wholeNumber: 0
-    materials:
-    - familyKey: Wood
-      count: 7
-    - familyKey: Metal
-      count: 4
-    - familyKey: Leather
-      count: 2
-    coin: 110
-    template: {fileID: 0}
-    gridSize: {x: 2, y: 4}
   - key: bow
     displayName: Bow
     kind: 4
@@ -353,6 +330,36 @@ MonoBehaviour:
     gridSize: {x: 1, y: 3}
   - key: staff
     displayName: Staff
+    kind: 5
+    hand: 2
+    family: 6
+    magic: 1
+    damageMinT1: 9
+    damageMaxT1: 17
+    attackSpeed: 0.85
+    signatureStats:
+    - stat: 4
+      modifierType: 0
+      t1Value: 15
+      signature: 1
+      wholeNumber: 1
+    - stat: 31
+      modifierType: 0
+      t1Value: 8
+      signature: 1
+      wholeNumber: 0
+    materials:
+    - familyKey: Crystal
+      count: 7
+    - familyKey: Wood
+      count: 6
+    - familyKey: Cloth
+      count: 2
+    coin: 120
+    template: {fileID: 0}
+    gridSize: {x: 2, y: 4}
+  - key: scepter
+    displayName: Scepter
     kind: 5
     hand: 2
     family: 6

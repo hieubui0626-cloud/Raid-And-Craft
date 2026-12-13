@@ -75,6 +75,8 @@ public class Balance_Standard : ScriptableObject
         public Hand_Options hands = Hand_Options.OneHand;
         [Tooltip("Auto = theo y. Ghi đè khi muốn cố định (ví dụ Dagger = Melee).")]
         public Attack_Mode modeOverride = Attack_Mode.Auto;
+        [Tooltip("Tầm đánh cố định (m). 0 = tự tính theo y.")]
+        [Min(0f)] public float rangeOverride;
         [Tooltip("Trống = chỉ số đặc trưng theo trọng số 4 góc (Corner Signatures).")]
         public List<Signature_Stat> signature = new List<Signature_Stat>();
         [TextArea] public string note;
