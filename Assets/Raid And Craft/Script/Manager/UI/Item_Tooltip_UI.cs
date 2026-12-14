@@ -304,20 +304,22 @@ public class Item_Tooltip_UI : MonoBehaviour
 
     private void AppendWeaponInfo(Weapon_Data weapon)
     {
-        if (weapon == null) return;
+        if (weapon == null || weapon.IsShield()) return;
 
-        if (weapon.damageTypes != null && weapon.damageTypes.Length > 0)
+        Damage_Type[] types = weapon.BaseDamageTypes;
+        sb.Append("Damage: <color=#FFD27F>");
+        for (int i = 0; i < types.Length; i++)
         {
-            sb.Append("Damage: <color=#FFD27F>");
-            for (int i = 0; i < weapon.damageTypes.Length; i++)
-            {
-                if (i > 0) sb.Append(", ");
-                sb.Append(weapon.damageTypes[i]);
-            }
-            sb.Append("</color>");
-            if (!Mathf.Approximately(weapon.damageMultiplier, 1f)) sb.Append("  x").Append(weapon.damageMultiplier.ToString("0.##"));
-            sb.Append('\n');
+            if (i > 0) sb.Append(", ");
+            sb.Append(types[i]);
         }
+        sb.Append("</color>");
+        if (!Mathf.Approximately(weapon.damageMultiplier, 1f)) sb.Append("  x").Append(weapon.damageMultiplier.ToString("0.##"));
+        sb.Append('\n');
+
+        Weapon_Attack_Mode mode = weapon.EffectiveAttackMode;
+        sb.Append("Attack: <color=#FFD27F>").Append(mode).Append("</color>  ")
+          .Append(weapon.AttackRange.ToString("0.#")).Append(" m\n");
     }
 
     // Flat: "+5 Stat" | PercentAdd: "+10% Stat" (giá trị x100) | PercentMult: "x1.1 Stat".

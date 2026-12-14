@@ -323,6 +323,11 @@ public class Player_Stats_UI : MonoBehaviour
             return damageType == Damage_Type.Magic;
         }
 
+        if (attack.Archetype == Weapon_Attack_Archetype.Hybrid)
+        {
+            return damageType == Damage_Type.Physic || damageType == Damage_Type.Magic;
+        }
+
         if (attack.Archetype == Weapon_Attack_Archetype.Physical)
         {
             return damageType == Damage_Type.Physic;

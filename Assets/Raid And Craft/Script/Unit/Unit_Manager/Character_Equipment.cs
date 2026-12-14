@@ -109,11 +109,11 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
 
         attack = new Skill_Weapon_Attack(
             w.attackDelivery,
-            w.damageTypes,
+            w.BaseDamageTypes,
             w.damageMultiplier,
             w.attackAnimation,
-            w.attackArchetype,
-            w.weaponFamily,
+            w.Archetype,
+            w.WeaponClass,
             w.attackSources,
             oppositeWeapon,
             sourceSlot

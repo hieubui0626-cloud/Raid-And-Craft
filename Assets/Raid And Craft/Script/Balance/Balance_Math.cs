@@ -305,7 +305,9 @@ public static class Balance_Math
         if (pp <= 0.0001f || !TryGetUnit(b, stat, type, out var unit)) return;
         float value = unit.scalesWithTier ? ValueOfPP(b, unit, pp, tier) : pp * unit.perPP * Q(b, tier);
         list.Add((stat, type, value));
+
+        // % sát thương: chỉ cần khai báo dòng Min, dòng Max tự đi kèm cùng giá trị.
         if (type != Player_Stat_Modifier_Type.Flat && (stat == Player_Stat_Type.PhysicDamageMin || stat == Player_Stat_Type.MagicDamageMin))
-        list.Add((stat == Player_Stat_Type.PhysicDamageMin ? Player_Stat_Type.PhysicDamageMax : Player_Stat_Type.MagicDamageMax, type, value));
+            list.Add((stat == Player_Stat_Type.PhysicDamageMin ? Player_Stat_Type.PhysicDamageMax : Player_Stat_Type.MagicDamageMax, type, value));
     }
 }

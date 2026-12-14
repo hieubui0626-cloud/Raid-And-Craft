@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// DỮ LIỆU một kỹ năng (Create -> RAC -> Skill -> Skill Data).
@@ -8,7 +9,7 @@ using UnityEngine;
 /// Mọi hành vi (gây sát thương, hồi máu, làm chậm...) nằm trong các asset Skill_Effect.
 /// Thêm hành vi mới = viết thêm một class kế thừa Skill_Effect, KHÔNG sửa file này.
 /// </summary>
-public enum Weapon_Family
+public enum Weapon_Class
 {
     Unclassified = 0,
     Melee_One_Hand = 1,
@@ -56,7 +57,8 @@ public enum Skill_Weapon_Requirement_Mode
 public class Skill_Weapon_Requirement
 {
     public Skill_Weapon_Requirement_Mode mode = Skill_Weapon_Requirement_Mode.AllWeapons;
-    public List<Weapon_Family> allowedFamilies = new List<Weapon_Family>();
+    [FormerlySerializedAs("allowedFamilies")]
+    public List<Weapon_Class> allowedClasses = new List<Weapon_Class>();
     public bool allowUnarmed;
 }
 

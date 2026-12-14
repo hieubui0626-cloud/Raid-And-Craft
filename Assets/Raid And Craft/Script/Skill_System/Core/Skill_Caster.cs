@@ -220,8 +220,8 @@ public class Skill_Caster : MonoBehaviour
 
             case Skill_Weapon_Requirement_Mode.Restricted:
                 if (!hasWeapon) return requirement.allowUnarmed;
-                return requirement.allowedFamilies != null &&
-                       requirement.allowedFamilies.Contains(weapon.Family);
+                return requirement.allowedClasses != null &&
+                       requirement.allowedClasses.Contains(weapon.WeaponClass);
 
             case Skill_Weapon_Requirement_Mode.Unarmed:
                 return !hasWeapon;

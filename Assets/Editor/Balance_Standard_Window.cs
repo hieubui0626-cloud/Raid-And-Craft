@@ -7,7 +7,7 @@ using UnityEngine;
 
 /// <summary>
 /// RAC -> Balance -> Balance Standard Preview.
-/// Xem trước số do Tiêu chuẩn cân bằng sinh ra, so với số hiện tại. BƯỚC 1: CHỈ XEM, không ghi asset nào.
+/// Xem trước số do Tiêu chuẩn cân bằng sinh ra, so với số hiện tại. Bước 2a: tab Vũ khí ghi được vào Craft_Catalog; tab khác chỉ xem.
 /// Nút "Copy Markdown" chép bảng đang xem để gửi lại cho Claude.
 /// </summary>
 public class Balance_Standard_Window : EditorWindow
@@ -22,6 +22,7 @@ public class Balance_Standard_Window : EditorWindow
     private Vector2 scroll;
     private bool onlyWarnings;
     private int weaponTier = 1;
+    private bool removeMissingWeapons;
 
     [MenuItem("RAC/Balance/Balance Standard Preview")]
     public static void Open()
@@ -35,7 +36,7 @@ public class Balance_Standard_Window : EditorWindow
         if (catalog == null) catalog = FindFirst<Craft_Catalog>();
     }
 
-    // Vẽ lại ~10 lần/giây để thấy ngay số vừa sửa trong Inspector
+    // Vẽ lại ~10 lần/giây để thấy ngay số vừa sửa trong Inspector.
     private void OnInspectorUpdate() => Repaint();
 
     private static T FindFirst<T>() where T : Object
@@ -50,7 +51,7 @@ public class Balance_Standard_Window : EditorWindow
 
     private void OnGUI()
     {
-        EditorGUILayout.HelpBox("Bước 1: chỉ xem trước. Chưa ghi số vào Affix, Craft_Catalog hay Level_Config.", MessageType.Info);
+        EditorGUILayout.HelpBox("Tab Vũ khí có nút ghi vào Craft_Catalog (bước 2a). Affix và Level_Config vẫn chỉ xem trước.", MessageType.Info);
 
         standard = (Balance_Standard)EditorGUILayout.ObjectField("Balance Standard", standard, typeof(Balance_Standard), false);
         catalog = (Craft_Catalog)EditorGUILayout.ObjectField("Craft Catalog (so sánh)", catalog, typeof(Craft_Catalog), false);
@@ -164,8 +165,15 @@ public class Balance_Standard_Window : EditorWindow
     {
         weaponTier = EditorGUILayout.IntSlider("Tier", weaponTier, 1, Balance_Standard.TierCount);
 
-        string[] head = { "Vũ khí", "Tay", "x, y", "Kiểu", "Đòn/giây", "Đòn TB", "Phys / Magic", "Tầm (m)", "Đặc trưng", "Hiện tại (Catalog)" };
-        float[] widths = { 90, 40, 90, 60, 60, 60, 90, 60, 260, 200 };
+        using (new EditorGUI.DisabledScope(catalog == null))
+        {
+            removeMissingWeapons = EditorGUILayout.ToggleLeft("Khi ghi: xoá dòng Craft_Catalog không có trên map (ví dụ saber, spear)", removeMissingWeapons);
+            if (GUILayout.Button("Ghi vũ khí vào Craft_Catalog", GUILayout.Height(26)))
+                Balance_Weapon_Writer.Write(standard, catalog, removeMissingWeapons);
+        }
+
+        string[] head = { "Vũ khí", "Tay", "x, y", "Kiểu", "Đòn/giây", "Đòn TB", "Phys / Magic", "Tầm (m)", "Đặc trưng", "Hiện tại (Catalog)", "Ghi chú" };
+        float[] widths = { 90, 40, 90, 60, 60, 60, 90, 60, 360, 200, 400 };
         Row(head, widths, true);
         md.AppendLine($"Tier {weaponTier}\n");
         md.AppendLine("| " + string.Join(" | ", head) + " |");
@@ -188,7 +196,7 @@ public class Balance_Standard_Window : EditorWindow
                 {
                     e.displayName, twoHand ? "2" : "1", $"{F(e.x, 2)}, {F(e.y, 2)}", ModeName(r.mode),
                     F(r.attacksPerSecond, 2), F(r.avgHit, 1), $"{F(r.physicalHit, 1)} / {F(r.magicHit, 1)}",
-                    F(r.range, 1), sig.ToString(), CatalogInfo(e.key),
+                    F(r.range, 1), sig.ToString(), CatalogInfo(Balance_Weapon_Writer.FindRowKey(catalog, e, twoHand)),
                     string.IsNullOrEmpty(e.note) ? "" : e.note.Replace("\n", " ")
                 };
                 Row(cells, widths, false);
@@ -220,7 +228,10 @@ public class Balance_Standard_Window : EditorWindow
         foreach (var w in catalog.weapons)
         {
             if (w == null || w.key != key) continue;
-            return $"T1 {F(w.damageMinT1)}-{F(w.damageMaxT1)}, x{F(w.attackSpeed, 2)} tốc, {w.hand}";
+            string dmg = $"{(w.magic ? "M" : "P")} {F(w.damageMinT1)}-{F(w.damageMaxT1)}";
+            if (w.secondaryDamageMinT1 > 0f || w.secondaryDamageMaxT1 > 0f)
+                dmg += $" + {(w.magic ? "P" : "M")} {F(w.secondaryDamageMinT1)}-{F(w.secondaryDamageMaxT1)}";
+            return $"{w.key}: T1 {dmg}, x{F(w.attackSpeed, 2)} tốc, {w.hand}";
         }
         return "(chưa có trong Catalog)";
     }

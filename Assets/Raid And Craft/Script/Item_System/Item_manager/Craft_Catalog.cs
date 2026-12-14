@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>
 /// Bảng thiết kế Material_Family (6 họ Base + Elemental Dust + Saint Soul) và mọi món craft (đồ phòng thủ, Khiên, vũ khí, trang sức).
@@ -93,14 +94,24 @@ public class Craft_Catalog : ScriptableObject
         public string displayName;
         public Weapon_Kind kind;
         public Weapon_Hand_Type hand = Weapon_Hand_Type.OneHand;
-        public Weapon_Family family = Weapon_Family.Melee_One_Hand;
+        [FormerlySerializedAs("family")]
+        public Weapon_Class weaponClass = Weapon_Class.Melee_One_Hand;
         [Tooltip("Bật: sát thương Base là Magic Damage (Wand, Staff), tắt: Physic Damage.")]
         public bool magic;
         [Tooltip("Sát thương nhỏ nhất / lớn nhất ở T1 (giữa khoảng roll).")]
         public float damageMinT1 = 5f;
         public float damageMaxT1 = 10f;
+        [Tooltip("Vũ khí lai: sát thương loại CÒN LẠI (Physic nếu 'magic' bật, Magic nếu tắt) ở T1. 0 = không có.")]
+        public float secondaryDamageMinT1;
+        public float secondaryDamageMaxT1;
         [Tooltip("Hệ số tốc độ đánh cố định của loại (không roll). 1 = không đổi; 1.25 = nhanh hơn 25% (ActionSpeed Percent Mult).")]
         [Min(0.1f)] public float attackSpeed = 1f;
+        [Tooltip("Kiểu đánh theo Weight Map. Unspecified = giữ Attack Delivery của mẫu.")]
+        public Weapon_Attack_Mode attackMode = Weapon_Attack_Mode.Unspecified;
+        [Tooltip("Tầm đòn chính (m): Melee/Hybrid = tầm với, Ranged = tầm bắn. 0 = giữ của mẫu.")]
+        [Min(0f)] public float range;
+        [Tooltip("Hybrid: tầm đòn xa ngắn (m). 0 = không có.")]
+        [Min(0f)] public float rangedRange;
         public List<Stat_Row> signatureStats = new List<Stat_Row>();
         public List<Material_Count> materials = new List<Material_Count>();
         [Min(0)] public int coin = 80;
@@ -140,7 +151,8 @@ public class Craft_Catalog : ScriptableObject
     // ------------------------------------------------------------------
 
     [Header("Thư mục sinh asset")]
-    public string outputFolder = "Assets/Raid And Craft/in-game Activities/Item/Generated";
+    [Tooltip("Thư mục gốc Domain Item. Asset sinh vào Equipment/Weapon|Armor|Jewelry, Material/{Họ}, Blueprint, Recipe (quy chuẩn tên).")]
+    public string outputFolder = "Assets/Raid And Craft/in-game Activities/Item";
 
     [Header("Tier")]
     [Tooltip("Hệ số Base chính theo Tier (T1..T5) so với giá trị T1.")]
@@ -299,31 +311,31 @@ public class Craft_Catalog : ScriptableObject
 
         weapons = new List<Weapon_Row>
         {
-            Weapon("dagger", "Dagger", Weapon_Kind.Dagger, Weapon_Hand_Type.OneHand, Weapon_Family.Melee_One_Hand, false, 3f, 7f, 1.25f, 70,
+            Weapon("dagger", "Dagger", Weapon_Kind.Dagger, Weapon_Hand_Type.OneHand, Weapon_Class.Melee_One_Hand, false, 3f, 7f, 1.25f, 70,
                 new[] { new Stat_Row(Player_Stat_Type.CriticalChance, 3f, true) },
                 new Material_Count("Metal", 5), new Material_Count("Leather", 3)),
-            Weapon("sword", "Sword", Weapon_Kind.Sword, Weapon_Hand_Type.OneHand, Weapon_Family.Melee_One_Hand, false, 5f, 10f, 1f, 80,
+            Weapon("sword", "Sword", Weapon_Kind.Sword, Weapon_Hand_Type.OneHand, Weapon_Class.Melee_One_Hand, false, 5f, 10f, 1f, 80,
                 new[] { new Stat_Row(Player_Stat_Type.Accuracy, 10f, true, true) },
                 new Material_Count("Metal", 7), new Material_Count("Wood", 1), new Material_Count("Leather", 2)),
-            Weapon("saber", "Saber", Weapon_Kind.Saber, Weapon_Hand_Type.OneHand, Weapon_Family.Melee_One_Hand, false, 6f, 11f, 0.95f, 80,
+            Weapon("saber", "Saber", Weapon_Kind.Saber, Weapon_Hand_Type.OneHand, Weapon_Class.Melee_One_Hand, false, 6f, 11f, 0.95f, 80,
                 new[] { new Stat_Row(Player_Stat_Type.CriticalDamage, 10f, true) },
                 new Material_Count("Metal", 8), new Material_Count("Wood", 2)),
-            Weapon("mace", "Mace", Weapon_Kind.Mace, Weapon_Hand_Type.OneHand, Weapon_Family.Melee_One_Hand, false, 7f, 13f, 0.85f, 90,
+            Weapon("mace", "Mace", Weapon_Kind.Mace, Weapon_Hand_Type.OneHand, Weapon_Class.Melee_One_Hand, false, 7f, 13f, 0.85f, 90,
                 new[] { new Stat_Row(Player_Stat_Type.AreaModifier, 8f, true) },
                 new Material_Count("Metal", 8), new Material_Count("Wood", 3)),
-            Weapon("axe", "Axe", Weapon_Kind.Axe, Weapon_Hand_Type.TwoHand, Weapon_Family.Melee_Two_Hand, false, 10f, 18f, 0.8f, 120,
+            Weapon("axe", "Axe", Weapon_Kind.Axe, Weapon_Hand_Type.TwoHand, Weapon_Class.Melee_Two_Hand, false, 10f, 18f, 0.8f, 120,
                 new[] { new Stat_Row(Player_Stat_Type.CriticalDamage, 15f, true) },
                 new Material_Count("Metal", 8), new Material_Count("Wood", 4), new Material_Count("Leather", 3)),
-            Weapon("spear", "Spear", Weapon_Kind.Spear, Weapon_Hand_Type.TwoHand, Weapon_Family.Melee_Two_Hand, false, 8f, 15f, 0.9f, 110,
+            Weapon("spear", "Spear", Weapon_Kind.Spear, Weapon_Hand_Type.TwoHand, Weapon_Class.Melee_Two_Hand, false, 8f, 15f, 0.9f, 110,
                 new[] { new Stat_Row(Player_Stat_Type.Accuracy, 8f, true, true), new Stat_Row(Player_Stat_Type.CriticalChance, 2f, true) },
                 new Material_Count("Wood", 7), new Material_Count("Metal", 4), new Material_Count("Leather", 2)),
-            Weapon("bow", "Bow", Weapon_Kind.Bow, Weapon_Hand_Type.TwoHand, Weapon_Family.Ranged_Two_Hand, false, 6f, 12f, 1f, 110,
+            Weapon("bow", "Bow", Weapon_Kind.Bow, Weapon_Hand_Type.TwoHand, Weapon_Class.Ranged_Two_Hand, false, 6f, 12f, 1f, 110,
                 new[] { new Stat_Row(Player_Stat_Type.Accuracy, 12f, true, true) },
                 new Material_Count("Wood", 7), new Material_Count("Leather", 4), new Material_Count("Cloth", 2)),
-            Weapon("wand", "Wand", Weapon_Kind.Wand, Weapon_Hand_Type.OneHand, Weapon_Family.Magic_One_Hand, true, 5f, 10f, 1.1f, 80,
+            Weapon("wand", "Wand", Weapon_Kind.Wand, Weapon_Hand_Type.OneHand, Weapon_Class.Magic_One_Hand, true, 5f, 10f, 1.1f, 80,
                 new[] { new Stat_Row(Player_Stat_Type.CriticalChance, 3f, true) },
                 new Material_Count("Crystal", 6), new Material_Count("Wood", 3)),
-            Weapon("staff", "Staff", Weapon_Kind.Staff, Weapon_Hand_Type.TwoHand, Weapon_Family.Magic_Two_Hand, true, 9f, 17f, 0.85f, 120,
+            Weapon("staff", "Staff", Weapon_Kind.Staff, Weapon_Hand_Type.TwoHand, Weapon_Class.Magic_Two_Hand, true, 9f, 17f, 0.85f, 120,
                 new[] { new Stat_Row(Player_Stat_Type.MaxMana, 15f, true, true), new Stat_Row(Player_Stat_Type.AreaModifier, 8f, true) },
                 new Material_Count("Crystal", 7), new Material_Count("Wood", 6), new Material_Count("Cloth", 2)),
         };
@@ -347,12 +359,12 @@ public class Craft_Catalog : ScriptableObject
         foreach (Jewelry_Row j in jewelry) j.gridSize = j.kind == Jewelry_Kind.Belt ? new Vector2Int(2, 1) : Vector2Int.one;
     }
 
-    private static Weapon_Row Weapon(string key, string name, Weapon_Kind kind, Weapon_Hand_Type hand, Weapon_Family family, bool magic,
+    private static Weapon_Row Weapon(string key, string name, Weapon_Kind kind, Weapon_Hand_Type hand, Weapon_Class weaponClass, bool magic,
         float min, float max, float speed, int coin, Stat_Row[] signature, params Material_Count[] materials)
     {
         return new Weapon_Row
         {
-            key = key, displayName = name, kind = kind, hand = hand, family = family, magic = magic,
+            key = key, displayName = name, kind = kind, hand = hand, weaponClass = weaponClass, magic = magic,
             damageMinT1 = min, damageMaxT1 = max, attackSpeed = speed, coin = coin,
             signatureStats = new List<Stat_Row>(signature), materials = new List<Material_Count>(materials),
         };
