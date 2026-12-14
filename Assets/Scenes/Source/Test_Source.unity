@@ -1060,10 +1060,6 @@ MonoBehaviour:
   debugHitPercent: 10
   enemyRadius: 8
   enableHotkeys: 1
-  applyToPlayerKey: 94
-  applyToEnemiesKey: 95
-  cycleTypeKey: 96
-  clearKey: 97
 --- !u!1001 &661189470
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -3046,6 +3042,10 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 41982798871641748, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
+      propertyPath: referenceRunSpeed
+      value: 2
+      objectReference: {fileID: 0}
     - target: {fileID: 140833311306183786, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: m_AnchorMax.y
       value: 0
@@ -3928,16 +3928,16 @@ PrefabInstance:
       objectReference: {fileID: 0}
     - target: {fileID: 8652263826878527243, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: startingItems.Array.size
-      value: 0
+      value: 2
       objectReference: {fileID: 0}
     - target: {fileID: 8652263826878527243, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: startingItems.Array.data[0].item
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 67b618bd067bef24ebd850fd8c99e38b, type: 2}
     - target: {fileID: 8652263826878527243, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: startingItems.Array.data[1].item
       value: 
-      objectReference: {fileID: 0}
+      objectReference: {fileID: 11400000, guid: 01630e0717f223e49a14360051109a99, type: 2}
     - target: {fileID: 8652263826878527243, guid: d5ccfaf4abf19f140a45177e908139bc, type: 3}
       propertyPath: startingItems.Array.data[2].item
       value: 

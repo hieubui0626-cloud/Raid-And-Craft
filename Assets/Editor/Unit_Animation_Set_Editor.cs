@@ -75,7 +75,7 @@ public class Unit_Animation_Set_Editor : Editor
     // Build
     // ------------------------------------------------------------------
 
-    private static void Build(Unit_Animation_Set set)
+    public static void Build(Unit_Animation_Set set)
     {
         AnimatorController ctrl = set.builtController as AnimatorController;
         string path;
@@ -264,6 +264,7 @@ public class Unit_Animation_Set_Editor : Editor
         foreach (Unit_Action_Clip action in set.actions)
         {
             if (action == null || action.clip == null || action.type == Skill_Animation_Type.None) continue;
+            action.Sanitize();
             if (!used.Add(action.type))
             {
                 Debug.LogWarning($"[Unit_Animation_Set] {action.type} bị khai báo hai lần, bỏ dòng sau.", set);
@@ -298,9 +299,12 @@ public class Unit_Animation_Set_Editor : Editor
             loop.speedParameter = "Skill_Anim_Speed";
             loop.speedParameterActive = true;
 
+            // Chạy hết clip mở đầu rồi mới vào vòng lặp (skill Channel không có Windup vẫn thấy động tác mở đầu).
             AnimatorStateTransition toLoop = st.AddTransition(loop);
             toLoop.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Channeling");
-            Configure(toLoop, 0.1f, false);
+            toLoop.hasExitTime = true;
+            toLoop.exitTime = 0.9f;
+            Configure(toLoop, 0.1f, false, keepExitTime: true);
 
             AnimatorStateTransition endLoop = loop.AddTransition(empty);
             endLoop.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");

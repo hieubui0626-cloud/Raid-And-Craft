@@ -53,6 +53,15 @@ public class Unit_Animation_Set : ScriptableObject
     [Tooltip("Controller được Build ra (trống = tạo cạnh asset này, tên <Set>_Controller).")]
     public RuntimeAnimatorController builtController;
 
+    // Bấm "+" trên list rỗng, Unity tạo phần tử toàn số 0 (không dùng giá trị mặc định của field):
+    // baseSpeed = 0 làm đòn đánh đứng hình, exitTime = 0 làm thoát state ngay. Sửa về mặc định.
+    private void OnValidate()
+    {
+        if (actions == null) return;
+        foreach (Unit_Action_Clip a in actions)
+            a?.Sanitize();
+    }
+
     public Unit_Action_Clip FindAction(Skill_Animation_Type type)
     {
         foreach (Unit_Action_Clip a in actions)
@@ -78,4 +87,11 @@ public class Unit_Action_Clip
 
     [Tooltip("Rời state khi clip chạy tới tỉ lệ này (0.85 = 85%), để chuyển mượt về di chuyển.")]
     [Range(0.3f, 1f)] public float exitTime = 0.85f;
+
+    /// <summary>Đưa giá trị 0 / ngoài khoảng (phần tử list mới tạo) về mặc định.</summary>
+    public void Sanitize()
+    {
+        if (baseSpeed < 0.05f) baseSpeed = 1f;
+        if (exitTime < 0.3f || exitTime > 1f) exitTime = 0.85f;
+    }
 }
