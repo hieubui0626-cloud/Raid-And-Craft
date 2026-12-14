@@ -1,0 +1,298 @@
+using System.Collections.Generic;
+using System.IO;
+using UnityEditor;
+using UnityEditor.Animations;
+using UnityEngine;
+
+/// <summary>
+/// Inspector của Unit_Animation_Set: 3 nút
+///   1. Create Upper Body Mask   tạo AvatarMask thân trên (để vừa chạy vừa đánh).
+///   2. Build Animator Controller dựng lại controller từ clip trong Set (giữ nguyên GUID, build lại bao nhiêu lần cũng được).
+///   3. Setup Selected Unit       chọn Player / quái trong Hierarchy hoặc Prefab Mode: gán controller, tắt Root Motion,
+///                                thêm Unit_Locomotion_Animator + Skill_Animation_Driver lên GameObject có Animator.
+/// </summary>
+[CustomEditor(typeof(Unit_Animation_Set))]
+public class Unit_Animation_Set_Editor : Editor
+{
+    public override void OnInspectorGUI()
+    {
+        DrawDefaultInspector();
+
+        var set = (Unit_Animation_Set)target;
+        EditorGUILayout.Space(10);
+        EditorGUILayout.LabelField("Công cụ", EditorStyles.boldLabel);
+
+        if (GUILayout.Button("1. Create Upper Body Mask")) CreateUpperBodyMask(set);
+        if (GUILayout.Button("2. Build Animator Controller")) Build(set);
+
+        using (new EditorGUI.DisabledScope(set.builtController == null || Selection.activeGameObject == null))
+        {
+            string label = Selection.activeGameObject != null
+                ? $"3. Setup Selected Unit ({Selection.activeGameObject.name})"
+                : "3. Setup Selected Unit (chọn unit trong Hierarchy trước)";
+            if (GUILayout.Button(label)) SetupUnit(set, Selection.activeGameObject);
+        }
+
+        EditorGUILayout.HelpBox(
+            "Clip Mixamo: tải bản In Place, Rig = Humanoid (Avatar: Copy From Player_Model), bật Loop Time cho clip chạy/channel.\n" +
+            "Skill: chọn Animation Type trong Skill_Data (đòn đánh mặc định bật Use Weapon Animation). " +
+            "Muốn sát thương khớp khung hình: thêm Animation Event 'Skill_Fire' vào clip + bật Fire On Animation Event.",
+            MessageType.Info);
+    }
+
+    // ------------------------------------------------------------------
+
+    private static string DefaultPath(Unit_Animation_Set set, string suffix, string ext)
+    {
+        string path = AssetDatabase.GetAssetPath(set);
+        string dir = Path.GetDirectoryName(path)?.Replace('\\', '/');
+        return $"{dir}/{set.name}_{suffix}.{ext}";
+    }
+
+    private static void CreateUpperBodyMask(Unit_Animation_Set set)
+    {
+        var mask = new AvatarMask();
+        for (int i = 0; i < (int)AvatarMaskBodyPart.LastBodyPart; i++)
+        {
+            var part = (AvatarMaskBodyPart)i;
+            bool upper = part == AvatarMaskBodyPart.Body || part == AvatarMaskBodyPart.Head ||
+                         part == AvatarMaskBodyPart.LeftArm || part == AvatarMaskBodyPart.RightArm ||
+                         part == AvatarMaskBodyPart.LeftFingers || part == AvatarMaskBodyPart.RightFingers ||
+                         part == AvatarMaskBodyPart.LeftHandIK || part == AvatarMaskBodyPart.RightHandIK;
+            mask.SetHumanoidBodyPartActive(part, upper);
+        }
+
+        string path = AssetDatabase.GenerateUniqueAssetPath(DefaultPath(set, "Upper_Body", "mask"));
+        AssetDatabase.CreateAsset(mask, path);
+        Undo.RecordObject(set, "Assign Upper Body Mask");
+        set.actionMask = mask;
+        EditorUtility.SetDirty(set);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Unit_Animation_Set] Đã tạo {path} và gán vào Action Mask.", mask);
+    }
+
+    // ------------------------------------------------------------------
+    // Build
+    // ------------------------------------------------------------------
+
+    private static void Build(Unit_Animation_Set set)
+    {
+        AnimatorController ctrl = set.builtController as AnimatorController;
+        string path;
+        if (ctrl == null)
+        {
+            path = DefaultPath(set, "Controller", "controller");
+            ctrl = AssetDatabase.LoadAssetAtPath<AnimatorController>(path);
+            if (ctrl == null) ctrl = AnimatorController.CreateAnimatorControllerAtPath(path);
+        }
+        path = AssetDatabase.GetAssetPath(ctrl);
+
+        Clear(ctrl, path);
+        AddParameters(ctrl);
+        BuildBaseLayer(ctrl, set);
+        BuildActionLayer(ctrl, set);
+
+        set.builtController = ctrl;
+        EditorUtility.SetDirty(set);
+        EditorUtility.SetDirty(ctrl);
+        AssetDatabase.SaveAssets();
+        AssetDatabase.ImportAsset(path);
+        Debug.Log($"[Unit_Animation_Set] Đã build {path}.", ctrl);
+    }
+
+    // Xoá sạch layer, tham số và mọi sub-asset (state machine, state, blend tree) nhưng GIỮ file controller (GUID không đổi).
+    private static void Clear(AnimatorController ctrl, string path)
+    {
+        ctrl.layers = new AnimatorControllerLayer[0];
+        ctrl.parameters = new AnimatorControllerParameter[0];
+        foreach (Object sub in AssetDatabase.LoadAllAssetsAtPath(path))
+        {
+            if (sub != null && sub != ctrl) Object.DestroyImmediate(sub, true);
+        }
+    }
+
+    private static void AddParameters(AnimatorController ctrl)
+    {
+        ctrl.AddParameter("MoveX", AnimatorControllerParameterType.Float);
+        ctrl.AddParameter("MoveZ", AnimatorControllerParameterType.Float);
+        ctrl.AddParameter("Move_Speed", AnimatorControllerParameterType.Float);
+        ctrl.AddParameter(new AnimatorControllerParameter { name = "Move_Anim_Speed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
+
+        ctrl.AddParameter("Skill_Anim_Type", AnimatorControllerParameterType.Int);
+        ctrl.AddParameter(new AnimatorControllerParameter { name = "Skill_Anim_Speed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
+        ctrl.AddParameter("Skill_Start", AnimatorControllerParameterType.Trigger);
+        ctrl.AddParameter("Skill_Channeling", AnimatorControllerParameterType.Bool);
+        ctrl.AddParameter("Skill_Interrupt", AnimatorControllerParameterType.Trigger);
+    }
+
+    private static AnimatorStateMachine NewStateMachine(AnimatorController ctrl, string name)
+    {
+        var sm = new AnimatorStateMachine { name = name, hideFlags = HideFlags.HideInHierarchy };
+        AssetDatabase.AddObjectToAsset(sm, ctrl);
+        return sm;
+    }
+
+    private static void BuildBaseLayer(AnimatorController ctrl, Unit_Animation_Set set)
+    {
+        AnimatorStateMachine sm = NewStateMachine(ctrl, "Base Layer");
+        ctrl.AddLayer(new AnimatorControllerLayer { name = "Base Layer", defaultWeight = 1f, stateMachine = sm });
+
+        AnimatorState state = sm.AddState("Locomotion", new Vector3(300, 100, 0));
+        state.speedParameter = "Move_Anim_Speed";
+        state.speedParameterActive = true;
+
+        var tree = new BlendTree
+        {
+            name = "Locomotion_Tree",
+            hideFlags = HideFlags.HideInHierarchy,
+            blendType = BlendTreeType.FreeformDirectional2D,
+            blendParameter = "MoveX",
+            blendParameterY = "MoveZ",
+            useAutomaticThresholds = false
+        };
+        AssetDatabase.AddObjectToAsset(tree, ctrl);
+
+        if (set.idle != null) tree.AddChild(set.idle, Vector2.zero);
+        if (set.runForward != null) tree.AddChild(set.runForward, new Vector2(0f, 1f));
+
+        AnimationClip back = set.runBackward != null ? set.runBackward : set.runForward;
+        if (back != null)
+        {
+            tree.AddChild(back, new Vector2(0f, -1f));
+            if (set.runBackward == null)
+            {
+                ChildMotion[] children = tree.children;
+                children[children.Length - 1].timeScale = -1f;
+                tree.children = children;
+            }
+        }
+        if (set.strafeLeft != null) tree.AddChild(set.strafeLeft, new Vector2(-1f, 0f));
+        if (set.strafeRight != null) tree.AddChild(set.strafeRight, new Vector2(1f, 0f));
+
+        if (tree.children.Length == 0)
+            Debug.LogWarning("[Unit_Animation_Set] Chưa có clip di chuyển nào (Idle / Run Forward): Locomotion trống.", set);
+
+        state.motion = tree;
+        sm.defaultState = state;
+    }
+
+    private static void BuildActionLayer(AnimatorController ctrl, Unit_Animation_Set set)
+    {
+        AnimatorStateMachine sm = NewStateMachine(ctrl, "Action");
+        ctrl.AddLayer(new AnimatorControllerLayer
+        {
+            name = "Action",
+            defaultWeight = 1f,
+            blendingMode = AnimatorLayerBlendingMode.Override,
+            avatarMask = set.actionMask,
+            stateMachine = sm
+        });
+
+        // Empty (không motion) = layer không đè gì, Base chạy bình thường.
+        AnimatorState empty = sm.AddState("Empty", new Vector3(300, 0, 0));
+        sm.defaultState = empty;
+
+        AnimatorStateTransition interrupt = sm.AddAnyStateTransition(empty);
+        interrupt.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Interrupt");
+        Configure(interrupt, set.actionBlendOut, false);
+
+        var used = new HashSet<Skill_Animation_Type>();
+        int row = 0;
+        foreach (Unit_Action_Clip action in set.actions)
+        {
+            if (action == null || action.clip == null || action.type == Skill_Animation_Type.None) continue;
+            if (!used.Add(action.type))
+            {
+                Debug.LogWarning($"[Unit_Animation_Set] {action.type} bị khai báo hai lần, bỏ dòng sau.", set);
+                continue;
+            }
+
+            row++;
+            AnimatorState st = sm.AddState(action.type.ToString(), new Vector3(600, row * 70, 0));
+            st.motion = action.clip;
+            st.speed = action.baseSpeed;
+            st.speedParameter = "Skill_Anim_Speed";
+            st.speedParameterActive = true;
+
+            // Vào: Skill_Start + đúng loại. Cho phép tự chuyển vào chính nó để đánh liên tục thì clip chạy lại từ đầu.
+            AnimatorStateTransition enter = sm.AddAnyStateTransition(st);
+            enter.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Start");
+            enter.AddCondition(AnimatorConditionMode.Equals, (int)action.type, "Skill_Anim_Type");
+            Configure(enter, set.actionBlendIn, true);
+
+            // Ra: hết clip (Exit Time) và không còn Channeling. Không có clip lặp thì giữ khung cuối tới khi hết kênh.
+            AnimatorStateTransition exit = st.AddTransition(empty);
+            exit.hasExitTime = true;
+            exit.exitTime = action.exitTime;
+            exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
+            Configure(exit, set.actionBlendOut, false, keepExitTime: true);
+
+            if (action.channelLoop == null) continue;
+
+            AnimatorState loop = sm.AddState(action.type + "_Channel", new Vector3(900, row * 70, 0));
+            loop.motion = action.channelLoop;
+            loop.speedParameter = "Skill_Anim_Speed";
+            loop.speedParameterActive = true;
+
+            AnimatorStateTransition toLoop = st.AddTransition(loop);
+            toLoop.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Channeling");
+            Configure(toLoop, 0.1f, false);
+
+            AnimatorStateTransition endLoop = loop.AddTransition(empty);
+            endLoop.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
+            Configure(endLoop, set.actionBlendOut, false);
+        }
+
+        if (row == 0)
+            Debug.LogWarning("[Unit_Animation_Set] Chưa có clip đòn đánh nào: layer Action chỉ có Empty.", set);
+    }
+
+    private static void Configure(AnimatorStateTransition t, float duration, bool toSelf, bool keepExitTime = false)
+    {
+        if (!keepExitTime) t.hasExitTime = false;
+        t.hasFixedDuration = true;
+        t.duration = duration;
+        t.canTransitionToSelf = toSelf;
+        t.interruptionSource = TransitionInterruptionSource.None;
+    }
+
+    // ------------------------------------------------------------------
+    // Setup
+    // ------------------------------------------------------------------
+
+    private static void SetupUnit(Unit_Animation_Set set, GameObject unit)
+    {
+        Animator animator = unit.GetComponentInChildren<Animator>(true);
+        if (animator == null)
+        {
+            Debug.LogError($"[Unit_Animation_Set] {unit.name} không có Animator (model) nào bên trong.", unit);
+            return;
+        }
+
+        GameObject host = animator.gameObject;
+        Undo.RecordObject(animator, "Setup Unit Animation");
+        animator.runtimeAnimatorController = set.builtController;
+        animator.applyRootMotion = false; // NavMeshAgent lo di chuyển
+
+        var locomotion = host.GetComponent<Unit_Locomotion_Animator>();
+        if (locomotion == null) locomotion = Undo.AddComponent<Unit_Locomotion_Animator>(host);
+        var so = new SerializedObject(locomotion);
+        so.FindProperty("animator").objectReferenceValue = animator;
+        so.FindProperty("animationSet").objectReferenceValue = set;
+        so.FindProperty("referenceRunSpeed").floatValue = set.referenceRunSpeed;
+        so.ApplyModifiedProperties();
+
+        var driver = host.GetComponent<Skill_Animation_Driver>();
+        if (driver == null) driver = Undo.AddComponent<Skill_Animation_Driver>(host);
+        var driverSo = new SerializedObject(driver);
+        driverSo.FindProperty("animator").objectReferenceValue = animator;
+        Skill_Caster caster = host.GetComponentInParent<Skill_Caster>();
+        if (caster != null) driverSo.FindProperty("caster").objectReferenceValue = caster;
+        driverSo.ApplyModifiedProperties();
+
+        PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
+        EditorUtility.SetDirty(host);
+        Debug.Log($"[Unit_Animation_Set] Đã setup {host.name}: controller {set.builtController.name}, " +
+                  $"Locomotion + Skill_Animation_Driver{(caster == null ? " (CHƯA thấy Skill_Caster ở cha)" : "")}.", host);
+    }
+}

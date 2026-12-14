@@ -1,0 +1,70 @@
+using System;
+using System.Collections.Generic;
+using UnityEngine;
+
+/// <summary>
+/// Bộ clip animation của một loại unit (Player, một loại quái...). Điền clip vào đây rồi bấm
+/// "Build Animator Controller" ở Inspector: tool tự dựng Animator Controller đúng tham số mà
+/// Unit_Locomotion_Animator và Skill_Animation_Driver cần, không phải nối state bằng tay.
+///
+/// Layer Base: Blend Tree 2D di chuyển (Idle + 4 hướng chạy) theo MoveX / MoveZ, tính theo hướng NHÌN của unit,
+///             nên đi lùi / đi ngang khi mặt nhìn cursor (Cursor Anchor) ra đúng clip.
+/// Layer Action: mỗi Skill_Animation_Type một state; Empty = không đè gì lên Base.
+///
+/// Clip Mixamo: tải bản "In Place", Rig = Humanoid, bật Loop Time cho clip di chuyển / channel.
+/// </summary>
+[CreateAssetMenu(menuName = "RAC/Animation/Unit Animation Set", fileName = "Unit_Animation_Set_New")]
+public class Unit_Animation_Set : ScriptableObject
+{
+    [Header("Di chuyển (Layer Base)")]
+    public AnimationClip idle;
+    public AnimationClip runForward;
+    [Tooltip("Trống = dùng Run Forward chạy ngược (tốc độ -1).")]
+    public AnimationClip runBackward;
+    [Tooltip("Trống = bỏ hướng này (Blend Tree tự trộn Forward/Backward).")]
+    public AnimationClip strafeLeft;
+    public AnimationClip strafeRight;
+
+    [Tooltip("Tốc độ (m/s) mà clip chạy được quay. Unit chạy nhanh hơn thì clip tua nhanh theo để chân không trượt.")]
+    [Min(0.1f)] public float referenceRunSpeed = 4f;
+
+    [Header("Đòn đánh / phép (Layer Action)")]
+    [Tooltip("Trống = Action đè cả người. Gán mask thân trên để vừa chạy vừa đánh (skill bật Allow Movement).")]
+    public AvatarMask actionMask;
+
+    [Tooltip("Thời gian chuyển (giây) vào / ra state đòn đánh.")]
+    [Min(0f)] public float actionBlendIn = 0.05f;
+    [Min(0f)] public float actionBlendOut = 0.15f;
+
+    public List<Unit_Action_Clip> actions = new List<Unit_Action_Clip>();
+
+    [Header("Đường dẫn")]
+    [Tooltip("Controller được Build ra (trống = tạo cạnh asset này, tên <Set>_Controller).")]
+    public RuntimeAnimatorController builtController;
+
+    public Unit_Action_Clip FindAction(Skill_Animation_Type type)
+    {
+        foreach (Unit_Action_Clip a in actions)
+            if (a != null && a.type == type) return a;
+        return null;
+    }
+}
+
+[Serializable]
+public class Unit_Action_Clip
+{
+    public Skill_Animation_Type type = Skill_Animation_Type.Attack_Slash;
+
+    [Tooltip("Clip ra đòn (gồm cả gồng + vung). Thêm Animation Event 'Skill_Fire' đúng khung chạm, rồi bật " +
+             "'Fire On Animation Event' trong Skill_Timing của skill để sát thương khớp khung hình.")]
+    public AnimationClip clip;
+
+    [Tooltip("Clip lặp khi Channeling (Blade Storm, Arc Lightning...). Trống = giữ khung cuối của Clip.")]
+    public AnimationClip channelLoop;
+
+    [Tooltip("Nhân thêm tốc độ clip (ngoài Action Speed). Dùng khi clip gốc quá chậm / nhanh so với Windup Time.")]
+    [Min(0.05f)] public float baseSpeed = 1f;
+
+    [Tooltip("Rời state khi clip chạy tới tỉ lệ này (0.85 = 85%), để chuyển mượt về di chuyển.")]
+    [Range(0.3f, 1f)] public float exitTime = 0.85f;
+}
