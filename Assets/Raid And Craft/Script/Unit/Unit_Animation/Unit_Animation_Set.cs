@@ -9,6 +9,7 @@ using UnityEngine;
 ///
 /// Layer Base: Blend Tree 2D di chuyển (Idle + 4 hướng chạy) theo MoveX / MoveZ, tính theo hướng NHÌN của unit,
 ///             nên đi lùi / đi ngang khi mặt nhìn cursor (Cursor Anchor) ra đúng clip.
+/// Layer Base còn có Death / Stun. Layer Hit: giật người khi trúng đòn.
 /// Layer Action: mỗi Skill_Animation_Type một state; Empty = không đè gì lên Base.
 ///
 /// Clip Mixamo: tải bản "In Place", Rig = Humanoid, bật Loop Time cho clip di chuyển / channel.
@@ -27,6 +28,16 @@ public class Unit_Animation_Set : ScriptableObject
 
     [Tooltip("Tốc độ (m/s) mà clip chạy được quay. Unit chạy nhanh hơn thì clip tua nhanh theo để chân không trượt.")]
     [Min(0.1f)] public float referenceRunSpeed = 4f;
+
+    [Header("Phản ứng (Death / Hit / Stun)")]
+    [Tooltip("Clip chết (không Loop). Trống = không có state Death.")]
+    public AnimationClip death;
+    [Tooltip("Clip giật người khi trúng đòn (ngắn, 0.2–0.4 s). Trống = không có layer Hit.")]
+    public AnimationClip hitReact;
+    [Tooltip("Độ mạnh layer Hit (0.5 = trộn một nửa với động tác đang làm).")]
+    [Range(0f, 1f)] public float hitReactWeight = 0.6f;
+    [Tooltip("Clip lặp khi bị khống chế (Freeze / Stun). Trống = đứng yên tư thế hiện tại.")]
+    public AnimationClip stunLoop;
 
     [Header("Đòn đánh / phép (Layer Action)")]
     [Tooltip("Trống = Action đè cả người. Gán mask thân trên để vừa chạy vừa đánh (skill bật Allow Movement).")]

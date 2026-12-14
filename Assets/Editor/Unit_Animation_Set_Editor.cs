@@ -90,6 +90,7 @@ public class Unit_Animation_Set_Editor : Editor
         Clear(ctrl, path);
         AddParameters(ctrl);
         BuildBaseLayer(ctrl, set);
+        BuildHitLayer(ctrl, set);
         BuildActionLayer(ctrl, set);
 
         set.builtController = ctrl;
@@ -123,6 +124,10 @@ public class Unit_Animation_Set_Editor : Editor
         ctrl.AddParameter("Skill_Start", AnimatorControllerParameterType.Trigger);
         ctrl.AddParameter("Skill_Channeling", AnimatorControllerParameterType.Bool);
         ctrl.AddParameter("Skill_Interrupt", AnimatorControllerParameterType.Trigger);
+
+        ctrl.AddParameter("Dead", AnimatorControllerParameterType.Bool);
+        ctrl.AddParameter("Hit_React", AnimatorControllerParameterType.Trigger);
+        ctrl.AddParameter("Stunned", AnimatorControllerParameterType.Bool);
     }
 
     private static AnimatorStateMachine NewStateMachine(AnimatorController ctrl, string name)
@@ -174,6 +179,60 @@ public class Unit_Animation_Set_Editor : Editor
 
         state.motion = tree;
         sm.defaultState = state;
+
+        // Stun: vào khi Stunned (và chưa chết), ra khi hết.
+        AnimatorState stun = sm.AddState("Stun", new Vector3(600, 0, 0));
+        stun.motion = set.stunLoop; // trống = giữ tư thế
+        AnimatorStateTransition toStun = sm.AddAnyStateTransition(stun);
+        toStun.AddCondition(AnimatorConditionMode.If, 0f, "Stunned");
+        toStun.AddCondition(AnimatorConditionMode.IfNot, 0f, "Dead");
+        Configure(toStun, 0.1f, false);
+        AnimatorStateTransition fromStun = stun.AddTransition(state);
+        fromStun.AddCondition(AnimatorConditionMode.IfNot, 0f, "Stunned");
+        Configure(fromStun, 0.15f, false);
+
+        if (set.death == null) return;
+
+        // Death: vào từ mọi state, nằm yên tới khi hồi sinh (Dead = false).
+        AnimatorState death = sm.AddState("Death", new Vector3(600, 200, 0));
+        death.motion = set.death;
+        AnimatorStateTransition toDeath = sm.AddAnyStateTransition(death);
+        toDeath.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+        Configure(toDeath, 0.1f, false);
+        AnimatorStateTransition revive = death.AddTransition(state);
+        revive.AddCondition(AnimatorConditionMode.IfNot, 0f, "Dead");
+        Configure(revive, 0.2f, false);
+    }
+
+    private static void BuildHitLayer(AnimatorController ctrl, Unit_Animation_Set set)
+    {
+        if (set.hitReact == null) return;
+
+        AnimatorStateMachine sm = NewStateMachine(ctrl, "Hit");
+        ctrl.AddLayer(new AnimatorControllerLayer
+        {
+            name = "Hit",
+            defaultWeight = set.hitReactWeight,
+            blendingMode = AnimatorLayerBlendingMode.Override,
+            avatarMask = set.actionMask,
+            stateMachine = sm
+        });
+
+        AnimatorState empty = sm.AddState("Empty", new Vector3(300, 0, 0));
+        sm.defaultState = empty;
+
+        AnimatorState hit = sm.AddState("Hit_React", new Vector3(600, 0, 0));
+        hit.motion = set.hitReact;
+
+        AnimatorStateTransition enter = sm.AddAnyStateTransition(hit);
+        enter.AddCondition(AnimatorConditionMode.If, 0f, "Hit_React");
+        enter.AddCondition(AnimatorConditionMode.IfNot, 0f, "Dead");
+        Configure(enter, 0.03f, true);
+
+        AnimatorStateTransition exit = hit.AddTransition(empty);
+        exit.hasExitTime = true;
+        exit.exitTime = 0.8f;
+        Configure(exit, 0.12f, false, keepExitTime: true);
     }
 
     private static void BuildActionLayer(AnimatorController ctrl, Unit_Animation_Set set)
@@ -195,6 +254,10 @@ public class Unit_Animation_Set_Editor : Editor
         AnimatorStateTransition interrupt = sm.AddAnyStateTransition(empty);
         interrupt.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Interrupt");
         Configure(interrupt, set.actionBlendOut, false);
+
+        AnimatorStateTransition onDeath = sm.AddAnyStateTransition(empty);
+        onDeath.AddCondition(AnimatorConditionMode.If, 0f, "Dead");
+        Configure(onDeath, 0.1f, false);
 
         var used = new HashSet<Skill_Animation_Type>();
         int row = 0;
@@ -218,6 +281,7 @@ public class Unit_Animation_Set_Editor : Editor
             AnimatorStateTransition enter = sm.AddAnyStateTransition(st);
             enter.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Start");
             enter.AddCondition(AnimatorConditionMode.Equals, (int)action.type, "Skill_Anim_Type");
+            enter.AddCondition(AnimatorConditionMode.IfNot, 0f, "Dead");
             Configure(enter, set.actionBlendIn, true);
 
             // Ra: hết clip (Exit Time) và không còn Channeling. Không có clip lặp thì giữ khung cuối tới khi hết kênh.
@@ -282,6 +346,12 @@ public class Unit_Animation_Set_Editor : Editor
         so.FindProperty("referenceRunSpeed").floatValue = set.referenceRunSpeed;
         so.ApplyModifiedProperties();
 
+        var reaction = host.GetComponent<Unit_Reaction_Animator>();
+        if (reaction == null) reaction = Undo.AddComponent<Unit_Reaction_Animator>(host);
+        var reactionSo = new SerializedObject(reaction);
+        reactionSo.FindProperty("animator").objectReferenceValue = animator;
+        reactionSo.ApplyModifiedProperties();
+
         var driver = host.GetComponent<Skill_Animation_Driver>();
         if (driver == null) driver = Undo.AddComponent<Skill_Animation_Driver>(host);
         var driverSo = new SerializedObject(driver);
@@ -293,6 +363,6 @@ public class Unit_Animation_Set_Editor : Editor
         PrefabUtility.RecordPrefabInstancePropertyModifications(animator);
         EditorUtility.SetDirty(host);
         Debug.Log($"[Unit_Animation_Set] Đã setup {host.name}: controller {set.builtController.name}, " +
-                  $"Locomotion + Skill_Animation_Driver{(caster == null ? " (CHƯA thấy Skill_Caster ở cha)" : "")}.", host);
+                  $"Locomotion + Reaction + Skill_Animation_Driver{(caster == null ? " (CHƯA thấy Skill_Caster ở cha)" : "")}.", host);
     }
 }
