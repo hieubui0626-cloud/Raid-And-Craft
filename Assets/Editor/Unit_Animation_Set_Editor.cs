@@ -93,6 +93,11 @@ public class Unit_Animation_Set_Editor : Editor
         BuildHitLayer(ctrl, set);
         BuildActionLayer(ctrl, set);
 
+        // Foot IK (Humanoid): bàn chân bám đúng vị trí trong clip gốc.
+        foreach (AnimatorControllerLayer layer in ctrl.layers)
+            foreach (ChildAnimatorState child in layer.stateMachine.states)
+                child.state.iKOnFeet = set.humanoidFootIK;
+
         set.builtController = ctrl;
         EditorUtility.SetDirty(set);
         EditorUtility.SetDirty(ctrl);
