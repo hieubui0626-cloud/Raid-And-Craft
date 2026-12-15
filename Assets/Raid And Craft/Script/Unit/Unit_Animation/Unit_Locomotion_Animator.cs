@@ -25,6 +25,12 @@ public class Unit_Locomotion_Animator : MonoBehaviour
     [SerializeField] private Unit_Animation_Set animationSet;
     [Min(0.1f)] [SerializeField] private float referenceRunSpeed = 4f;
 
+    [Tooltip("Tắt: chỉ phát một clip của hướng gần nhất (không trộn). Có Animation Set thì lấy theo Set.")]
+    [SerializeField] private bool blendDirections = true;
+
+    /// <summary>Bật/tắt trộn hướng lúc chạy (ví dụ từ menu Settings / debug).</summary>
+    public bool BlendDirections { get => blendDirections; set => blendDirections = value; }
+
     [Tooltip("Thời gian làm mượt (giây) cho MoveX/MoveZ. Lớn hơn = đổi hướng mềm hơn.")]
     [Min(0f)] [SerializeField] private float dampTime = 0.1f;
 
@@ -54,7 +60,11 @@ public class Unit_Locomotion_Animator : MonoBehaviour
             var agent = GetComponentInParent<UnityEngine.AI.NavMeshAgent>();
             root = agent != null ? agent.transform : transform.root;
         }
-        if (animationSet != null) referenceRunSpeed = animationSet.referenceRunSpeed;
+        if (animationSet != null)
+        {
+            referenceRunSpeed = animationSet.referenceRunSpeed;
+            blendDirections = animationSet.blendDirections;
+        }
         CacheParameters();
     }
 
@@ -101,6 +111,15 @@ public class Unit_Locomotion_Animator : MonoBehaviour
         float speed = smoothedVelocity.magnitude;
         Vector3 local = speed < idleThreshold ? Vector3.zero : root.InverseTransformDirection(smoothedVelocity);
         Vector3 normalized = Vector3.ClampMagnitude(local / referenceRunSpeed, 1f);
+
+        // Không trộn: dồn hướng về trục gần nhất (tiến / lùi / trái / phải) để chỉ một clip chạy.
+        if (!blendDirections && normalized.sqrMagnitude > 0.0001f)
+        {
+            float m = normalized.magnitude;
+            normalized = Mathf.Abs(normalized.x) > Mathf.Abs(normalized.z)
+                ? new Vector3(Mathf.Sign(normalized.x) * m, 0f, 0f)
+                : new Vector3(0f, 0f, Mathf.Sign(normalized.z) * m);
+        }
 
         if (hasX) animator.SetFloat(MoveXHash, normalized.x);
         if (hasZ) animator.SetFloat(MoveZHash, normalized.z);

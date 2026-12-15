@@ -29,6 +29,19 @@ public class Unit_Animation_Set : ScriptableObject
     [Tooltip("Tốc độ (m/s) mà clip chạy được quay. Unit chạy nhanh hơn thì clip tua nhanh theo để chân không trượt.")]
     [Min(0.1f)] public float referenceRunSpeed = 4f;
 
+    [Header("Trộn procedural (tắt nếu pose bị vỡ)")]
+    [Tooltip("Bật: trộn các clip chạy theo hướng (đi chéo = trộn Forward + Strafe).\n" +
+             "Tắt: chỉ phát ĐÚNG MỘT clip của hướng gần nhất, giữ nguyên pose như trong Blender.")]
+    public bool blendDirections = true;
+
+    [Tooltip("Bật: Hit React là một layer trộn lên động tác đang làm (theo Hit React Weight).\n" +
+             "Tắt: không có layer Hit (không giật người). Cần Build lại Controller.")]
+    public bool hitReactLayer = true;
+
+    [Tooltip("Bật: layer Action dùng Action Mask (thân trên, chân vẫn chạy).\n" +
+             "Tắt: đòn đánh phát cả người, đúng pose gốc. Cần Build lại Controller.")]
+    public bool useActionMask = true;
+
     [Header("Phản ứng (Death / Hit / Stun)")]
     [Tooltip("Clip chết (không Loop). Trống = không có state Death.")]
     public AnimationClip death;
