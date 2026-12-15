@@ -206,7 +206,7 @@ public class Unit_Animation_Set_Editor : Editor
 
     private static void BuildHitLayer(AnimatorController ctrl, Unit_Animation_Set set)
     {
-        if (set.hitReact == null) return;
+        if (set.hitReact == null || !set.hitReactLayer) return;
 
         AnimatorStateMachine sm = NewStateMachine(ctrl, "Hit");
         ctrl.AddLayer(new AnimatorControllerLayer
@@ -214,7 +214,7 @@ public class Unit_Animation_Set_Editor : Editor
             name = "Hit",
             defaultWeight = set.hitReactWeight,
             blendingMode = AnimatorLayerBlendingMode.Override,
-            avatarMask = set.actionMask,
+            avatarMask = set.useActionMask ? set.actionMask : null,
             stateMachine = sm
         });
 
@@ -243,7 +243,7 @@ public class Unit_Animation_Set_Editor : Editor
             name = "Action",
             defaultWeight = 1f,
             blendingMode = AnimatorLayerBlendingMode.Override,
-            avatarMask = set.actionMask,
+            avatarMask = set.useActionMask ? set.actionMask : null,
             stateMachine = sm
         });
 
