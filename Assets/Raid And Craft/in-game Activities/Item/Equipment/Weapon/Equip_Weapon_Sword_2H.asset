@@ -1,0 +1,254 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97dc401df84ed1f4da2124b4f990e159, type: 3}
+  m_Name: Equip_Weapon_Sword_2H
+  m_EditorClassIdentifier: 
+  itemId: Equip_Weapon_Sword_2H
+  displayName: Sword (2H)
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 4}
+  allowedUsage: -1
+  equipSlot: 1
+  requirements: []
+  statModifiers:
+  - stat: 5
+    modifierType: 0
+    value: 1.86
+  - stat: 28
+    modifierType: 0
+    value: 4.35
+  - stat: 6
+    modifierType: 0
+    value: 1.86
+  - stat: 29
+    modifierType: 0
+    value: 4.35
+  - stat: 5
+    modifierType: 1
+    value: 0.22
+  - stat: 28
+    modifierType: 1
+    value: 0.22
+  - stat: 6
+    modifierType: 1
+    value: 0.22
+  - stat: 29
+    modifierType: 1
+    value: 0.22
+  - stat: 7
+    modifierType: 1
+    value: 0.08
+  - stat: 7
+    modifierType: 2
+    value: 0.56
+  baseRolls:
+  - stat: 5
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 1.58
+      max: 2.14
+    - tier: 2
+      min: 2.53
+      max: 3.42
+    - tier: 3
+      min: 3.79
+      max: 5.13
+    - tier: 4
+      min: 5.38
+      max: 7.27
+    - tier: 5
+      min: 7.27
+      max: 9.84
+  - stat: 28
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 3.7
+      max: 5
+    - tier: 2
+      min: 5.92
+      max: 8
+    - tier: 3
+      min: 8.87
+      max: 12.01
+    - tier: 4
+      min: 12.57
+      max: 17.01
+    - tier: 5
+      min: 17.01
+      max: 23.01
+  - stat: 6
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 1.58
+      max: 2.14
+    - tier: 2
+      min: 2.53
+      max: 3.42
+    - tier: 3
+      min: 3.79
+      max: 5.13
+    - tier: 4
+      min: 5.38
+      max: 7.27
+    - tier: 5
+      min: 7.27
+      max: 9.84
+  - stat: 29
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 3.7
+      max: 5
+    - tier: 2
+      min: 5.92
+      max: 8
+    - tier: 3
+      min: 8.87
+      max: 12.01
+    - tier: 4
+      min: 12.57
+      max: 17.01
+    - tier: 5
+      min: 17.01
+      max: 23.01
+  - stat: 5
+    modifierType: 1
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.19
+      max: 0.25
+    - tier: 2
+      min: 0.23
+      max: 0.31
+    - tier: 3
+      min: 0.28
+      max: 0.38
+    - tier: 4
+      min: 0.32
+      max: 0.44
+    - tier: 5
+      min: 0.37
+      max: 0.5
+  - stat: 28
+    modifierType: 1
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.19
+      max: 0.25
+    - tier: 2
+      min: 0.23
+      max: 0.31
+    - tier: 3
+      min: 0.28
+      max: 0.38
+    - tier: 4
+      min: 0.32
+      max: 0.44
+    - tier: 5
+      min: 0.37
+      max: 0.5
+  - stat: 6
+    modifierType: 1
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.19
+      max: 0.25
+    - tier: 2
+      min: 0.23
+      max: 0.31
+    - tier: 3
+      min: 0.28
+      max: 0.38
+    - tier: 4
+      min: 0.32
+      max: 0.44
+    - tier: 5
+      min: 0.37
+      max: 0.5
+  - stat: 29
+    modifierType: 1
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.19
+      max: 0.25
+    - tier: 2
+      min: 0.23
+      max: 0.31
+    - tier: 3
+      min: 0.28
+      max: 0.38
+    - tier: 4
+      min: 0.32
+      max: 0.44
+    - tier: 5
+      min: 0.37
+      max: 0.5
+  - stat: 7
+    modifierType: 1
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.07
+      max: 0.09
+    - tier: 2
+      min: 0.09
+      max: 0.12
+    - tier: 3
+      min: 0.1
+      max: 0.14
+    - tier: 4
+      min: 0.12
+      max: 0.17
+    - tier: 5
+      min: 0.14
+      max: 0.19
+  weaponFamily: 0
+  weaponKind: 1
+  handType: 2
+  attackArchetype: 0
+  attackSources: 
+  damageTypes: 00000000
+  damageMultiplier: 1
+  attackDelivery:
+    type: 0
+    range: 3
+    arcAngle: 90
+    maxTargets: 3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 1.5
+    pierce: 0
+  attackAnimation: 1

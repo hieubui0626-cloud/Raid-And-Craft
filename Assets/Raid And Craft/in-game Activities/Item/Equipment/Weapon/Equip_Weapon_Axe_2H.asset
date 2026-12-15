@@ -1,0 +1,147 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97dc401df84ed1f4da2124b4f990e159, type: 3}
+  m_Name: Equip_Weapon_Axe_2H
+  m_EditorClassIdentifier: 
+  itemId: Equip_Weapon_Axe_2H
+  displayName: Axe
+  description: 
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 4}
+  allowedUsage: 9
+  equipSlot: 1
+  requirements: []
+  statModifiers:
+  - stat: 5
+    modifierType: 0
+    value: 5.1
+  - stat: 28
+    modifierType: 0
+    value: 11.9
+  - stat: 5
+    modifierType: 1
+    value: 0.27
+  - stat: 28
+    modifierType: 1
+    value: 0.27
+  - stat: 7
+    modifierType: 2
+    value: 0.2
+  baseRolls:
+  - stat: 5
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 4.34
+      max: 5.86
+    - tier: 2
+      min: 6.94
+      max: 9.38
+    - tier: 3
+      min: 10.4
+      max: 14.08
+    - tier: 4
+      min: 14.74
+      max: 19.94
+    - tier: 5
+      min: 19.94
+      max: 26.98
+  - stat: 28
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 10.11
+      max: 13.68
+    - tier: 2
+      min: 16.18
+      max: 21.9
+    - tier: 3
+      min: 24.28
+      max: 32.84
+    - tier: 4
+      min: 34.39
+      max: 46.53
+    - tier: 5
+      min: 46.53
+      max: 62.95
+  - stat: 5
+    modifierType: 1
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.23
+      max: 0.31
+    - tier: 2
+      min: 0.29
+      max: 0.39
+    - tier: 3
+      min: 0.35
+      max: 0.47
+    - tier: 4
+      min: 0.4
+      max: 0.55
+    - tier: 5
+      min: 0.46
+      max: 0.63
+  - stat: 28
+    modifierType: 1
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.23
+      max: 0.31
+    - tier: 2
+      min: 0.29
+      max: 0.39
+    - tier: 3
+      min: 0.35
+      max: 0.47
+    - tier: 4
+      min: 0.4
+      max: 0.55
+    - tier: 5
+      min: 0.46
+      max: 0.63
+  weaponKind: 2
+  handType: 2
+  attackMode: 1
+  weaponClass: 2
+  attackDelivery:
+    type: 0
+    range: 2.5
+    arcAngle: 90
+    maxTargets: 3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 1.5
+    pierce: 0
+  rangedDelivery:
+    type: 1
+    range: 2
+    arcAngle: 90
+    maxTargets: 3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 1.5
+    pierce: 0
+  attackAnimation: 1
+  damageMultiplier: 2
+  attackSources: 

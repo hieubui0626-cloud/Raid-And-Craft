@@ -1,0 +1,139 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97dc401df84ed1f4da2124b4f990e159, type: 3}
+  m_Name: Equip_Weapon_Staff_2H
+  m_EditorClassIdentifier: 
+  itemId: Equip_Weapon_Staff_2H
+  displayName: Staff
+  description: 
+  icon: {fileID: 10907, guid: 0000000000000000f000000000000000, type: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 2, y: 4}
+  allowedUsage: 9
+  equipSlot: 1
+  requirements: []
+  statModifiers:
+  - stat: 6
+    modifierType: 0
+    value: 4.66
+  - stat: 29
+    modifierType: 0
+    value: 10.86
+  - stat: 6
+    modifierType: 1
+    value: 0.27
+  - stat: 29
+    modifierType: 1
+    value: 0.27
+  - stat: 7
+    modifierType: 2
+    value: 0.2
+  baseRolls:
+  - stat: 6
+    modifierType: 0
+    rollGroup: MagicDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 3.96
+      max: 5.36
+    - tier: 2
+      min: 6.34
+      max: 8.57
+    - tier: 3
+      min: 9.51
+      max: 12.86
+    - tier: 4
+      min: 13.47
+      max: 18.22
+    - tier: 5
+      min: 18.22
+      max: 24.65
+  - stat: 29
+    modifierType: 0
+    rollGroup: MagicDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 9.23
+      max: 12.49
+    - tier: 2
+      min: 14.77
+      max: 19.98
+    - tier: 3
+      min: 22.15
+      max: 29.97
+    - tier: 4
+      min: 31.39
+      max: 42.46
+    - tier: 5
+      min: 42.46
+      max: 57.45
+  - stat: 6
+    modifierType: 1
+    rollGroup: MagicDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.23
+      max: 0.31
+    - tier: 2
+      min: 0.29
+      max: 0.39
+    - tier: 3
+      min: 0.35
+      max: 0.47
+    - tier: 4
+      min: 0.4
+      max: 0.55
+    - tier: 5
+      min: 0.46
+      max: 0.63
+  - stat: 29
+    modifierType: 1
+    rollGroup: MagicDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.23
+      max: 0.31
+    - tier: 2
+      min: 0.29
+      max: 0.39
+    - tier: 3
+      min: 0.35
+      max: 0.47
+    - tier: 4
+      min: 0.4
+      max: 0.55
+    - tier: 5
+      min: 0.46
+      max: 0.63
+  weaponFamily: 0
+  weaponKind: 5
+  handType: 2
+  attackArchetype: 0
+  attackSources: 
+  damageTypes: 00000000
+  damageMultiplier: 1
+  attackDelivery:
+    type: 1
+    range: 3
+    arcAngle: 90
+    maxTargets: 3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 0.94
+    pierce: 0
+  attackAnimation: 4

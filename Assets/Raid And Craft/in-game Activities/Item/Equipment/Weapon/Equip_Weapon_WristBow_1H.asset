@@ -1,0 +1,185 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 97dc401df84ed1f4da2124b4f990e159, type: 3}
+  m_Name: Equip_Weapon_WristBow_1H
+  m_EditorClassIdentifier: 
+  itemId: Equip_Weapon_WristBow_1H
+  displayName: Wrist Bow
+  description: 
+  icon: {fileID: 0}
+  worldModel: {fileID: 0}
+  stackType: 1
+  maxStack: 1
+  gridSize: {x: 1, y: 3}
+  allowedUsage: -1
+  equipSlot: 1
+  requirements: []
+  statModifiers:
+  - stat: 5
+    modifierType: 0
+    value: 1.36
+  - stat: 28
+    modifierType: 0
+    value: 3.18
+  - stat: 6
+    modifierType: 0
+    value: 0.91
+  - stat: 29
+    modifierType: 0
+    value: 2.12
+  - stat: 7
+    modifierType: 1
+    value: 0.12
+  - stat: 11
+    modifierType: 0
+    value: 40
+  - stat: 7
+    modifierType: 2
+    value: 0.56
+  baseRolls:
+  - stat: 5
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 1.16
+      max: 1.56
+    - tier: 2
+      min: 1.85
+      max: 2.5
+    - tier: 3
+      min: 2.77
+      max: 3.75
+    - tier: 4
+      min: 3.93
+      max: 5.32
+    - tier: 5
+      min: 5.32
+      max: 7.19
+  - stat: 28
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 2.7
+      max: 3.66
+    - tier: 2
+      min: 4.32
+      max: 5.85
+    - tier: 3
+      min: 6.49
+      max: 8.78
+    - tier: 4
+      min: 9.19
+      max: 12.43
+    - tier: 5
+      min: 12.43
+      max: 16.82
+  - stat: 6
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.77
+      max: 1.05
+    - tier: 2
+      min: 1.24
+      max: 1.67
+    - tier: 3
+      min: 1.86
+      max: 2.51
+    - tier: 4
+      min: 2.63
+      max: 3.56
+    - tier: 5
+      min: 3.56
+      max: 4.81
+  - stat: 29
+    modifierType: 0
+    rollGroup: PhysicalDamage
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 1.8
+      max: 2.44
+    - tier: 2
+      min: 2.88
+      max: 3.9
+    - tier: 3
+      min: 4.32
+      max: 5.85
+    - tier: 4
+      min: 6.13
+      max: 8.29
+    - tier: 5
+      min: 8.29
+      max: 11.21
+  - stat: 7
+    modifierType: 1
+    rollGroup: 
+    wholeNumber: 0
+    ranges:
+    - tier: 1
+      min: 0.1
+      max: 0.14
+    - tier: 2
+      min: 0.13
+      max: 0.17
+    - tier: 3
+      min: 0.15
+      max: 0.21
+    - tier: 4
+      min: 0.18
+      max: 0.24
+    - tier: 5
+      min: 0.2
+      max: 0.28
+  - stat: 11
+    modifierType: 0
+    rollGroup: 
+    wholeNumber: 1
+    ranges:
+    - tier: 1
+      min: 34
+      max: 46
+    - tier: 2
+      min: 54
+      max: 74
+    - tier: 3
+      min: 82
+      max: 110
+    - tier: 4
+      min: 116
+      max: 156
+    - tier: 5
+      min: 156
+      max: 212
+  weaponFamily: 0
+  weaponKind: 13
+  handType: 1
+  attackArchetype: 0
+  attackSources: 
+  damageTypes: 00000000
+  damageMultiplier: 1
+  attackDelivery:
+    type: 1
+    range: 2
+    arcAngle: 90
+    maxTargets: 3
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 0.6
+    pierce: 0
+  attackAnimation: 3
