@@ -13,11 +13,19 @@ MonoBehaviour:
   m_Name: Player_Animation_Set_New
   m_EditorClassIdentifier: 
   idle: {fileID: 2408415752935716001, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
+  combatIdle: {fileID: -8141109892201979544, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
+  combatHoldTime: 3
+  combatRelaxTime: 0.4
   runForward: {fileID: -8162813779531273223, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   runBackward: {fileID: 4363140994577107561, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   strafeLeft: {fileID: -3425491321408684890, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   strafeRight: {fileID: 6752946279608971096, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
-  referenceRunSpeed: 2
+  referenceRunSpeed: 4
+  blendDirections: 1
+  hitReactLayer: 1
+  useActionMask: 1
+  splitLegsWhileMoving: 1
+  humanoidFootIK: 1
   death: {fileID: 2050364735767434335, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   hitReact: {fileID: -2990219151434346505, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   hitReactWeight: 0.6
@@ -32,22 +40,12 @@ MonoBehaviour:
     baseSpeed: 1
     exitTime: 0.85
   - type: 1
-    clip: {fileID: -2235103721268580925, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
-    channelLoop: {fileID: 0}
-    baseSpeed: 1
-    exitTime: 0.85
-  - type: 1
     clip: {fileID: 7481954376189951617, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
   - type: 2
     clip: {fileID: 5129369981313442546, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
-    channelLoop: {fileID: 0}
-    baseSpeed: 1
-    exitTime: 0.85
-  - type: 2
-    clip: {fileID: -1070875474213442367, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
@@ -76,4 +74,5 @@ MonoBehaviour:
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
+  referenceModel: {fileID: 919132149155446097, guid: 4978acadef15d8249aebfdd7d4959a52, type: 3}
   builtController: {fileID: 9100000, guid: 6e6df2e4172c2684d98b2964080bd97a, type: 2}

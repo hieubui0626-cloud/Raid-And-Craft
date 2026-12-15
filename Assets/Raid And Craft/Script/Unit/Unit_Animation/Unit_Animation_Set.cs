@@ -18,7 +18,15 @@ using UnityEngine;
 public class Unit_Animation_Set : ScriptableObject
 {
     [Header("Di chuyển (Layer Base)")]
+    [Tooltip("Đứng thường (thả lỏng).")]
     public AnimationClip idle;
+    [Tooltip("Đứng thủ thế. Trống = luôn dùng Idle. Có clip: vừa ra đòn / trúng đòn / bị khống chế thì đứng thế này, " +
+             "hết Combat Hold Time mới từ từ về Idle. Nên có tư thế chân giống các clip đòn đánh để chân không trượt khi đánh liên tục.")]
+    public AnimationClip combatIdle;
+    [Tooltip("Giữ thế thủ (giây) sau hành động cuối cùng rồi mới về Idle.")]
+    [Min(0f)] public float combatHoldTime = 3f;
+    [Tooltip("Thời gian (giây) chuyển từ thế thủ về Idle.")]
+    [Min(0.01f)] public float combatRelaxTime = 0.4f;
     public AnimationClip runForward;
     [Tooltip("Trống = dùng Run Forward chạy ngược (tốc độ -1).")]
     public AnimationClip runBackward;
@@ -41,6 +49,12 @@ public class Unit_Animation_Set : ScriptableObject
     [Tooltip("Bật: layer Action dùng Action Mask (thân trên, chân vẫn chạy).\n" +
              "Tắt: đòn đánh phát cả người, đúng pose gốc. Cần Build lại Controller.")]
     public bool useActionMask = true;
+
+    [Tooltip("Bật: đòn đánh tách thân. Thân trên luôn đánh; chân đứng yên thì theo clip đánh (nhấc chân như Blender), " +
+             "đang di chuyển thì chân chạy theo Locomotion (không bị kéo lê trên sàn). Tạo thêm layer Action_Legs, " +
+             "Unit_Locomotion_Animator tự chỉnh weight.\n" +
+             "Bật cái này thì bỏ qua Use Action Mask cho layer Action. Cần Build lại Controller.")]
+    public bool splitLegsWhileMoving = true;
 
     [Tooltip("Chỉ Rig Humanoid: bật Foot IK cho mọi state, bàn chân đặt ĐÚNG vị trí như trong clip gốc " +
              "(sửa chân xoè / duỗi thẳng do retarget). Rig Generic không cần. Cần Build lại Controller.")]
@@ -65,6 +79,11 @@ public class Unit_Animation_Set : ScriptableObject
     [Min(0f)] public float actionBlendOut = 0.15f;
 
     public List<Unit_Action_Clip> actions = new List<Unit_Action_Clip>();
+
+    [Header("Kiểm tra (nút 4, 5 ở Inspector)")]
+    [Tooltip("FBX model nhân vật (Humanoid) dùng làm chuẩn: T-pose để sửa avatar của file animation (nút 4) " +
+             "và model để đo khi kiểm tra bộ animation (nút 5).")]
+    public GameObject referenceModel;
 
     [Header("Đường dẫn")]
     [Tooltip("Controller được Build ra (trống = tạo cạnh asset này, tên <Set>_Controller).")]

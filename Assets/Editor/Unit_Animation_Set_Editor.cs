@@ -1,5 +1,6 @@
 using System.Collections.Generic;
 using System.IO;
+using System.Linq;
 using UnityEditor;
 using UnityEditor.Animations;
 using UnityEngine;
@@ -33,8 +34,17 @@ public class Unit_Animation_Set_Editor : Editor
             if (GUILayout.Button(label)) SetupUnit(set, Selection.activeGameObject);
         }
 
+        using (new EditorGUI.DisabledScope(set.referenceModel == null))
+        {
+            if (GUILayout.Button("4. Fix Clip Avatars (chép T-pose của Reference Model)")) FixClipAvatars(set);
+            if (GUILayout.Button("5. Check Animation Set (báo cáo)")) Unit_Animation_Report_Window.Open(set);
+        }
+        if (set.referenceModel == null)
+            EditorGUILayout.HelpBox("Gán Reference Model (FBX model nhân vật) để dùng nút 4, 5.", MessageType.Warning);
+
         EditorGUILayout.HelpBox(
-            "Clip Mixamo: tải bản In Place, Rig = Humanoid (Avatar: Copy From Player_Model), bật Loop Time cho clip chạy/channel.\n" +
+            "Bộ animation mới (cùng rig): xuất FBX → Rig Humanoid → bấm 4 → bấm 5 xem cảnh báo → điền clip → bấm 2.\n" +
+            "Clip Mixamo: tải bản In Place, Rig = Humanoid, bật Loop Time cho clip chạy/channel.\n" +
             "Skill: chọn Animation Type trong Skill_Data (đòn đánh mặc định bật Use Weapon Animation). " +
             "Muốn sát thương khớp khung hình: thêm Animation Event 'Skill_Fire' vào clip + bật Fire On Animation Event.",
             MessageType.Info);
@@ -47,6 +57,32 @@ public class Unit_Animation_Set_Editor : Editor
         string path = AssetDatabase.GetAssetPath(set);
         string dir = Path.GetDirectoryName(path)?.Replace('\\', '/');
         return $"{dir}/{set.name}_{suffix}.{ext}";
+    }
+
+    private static void FixClipAvatars(Unit_Animation_Set set)
+    {
+        string reference = AssetDatabase.GetAssetPath(set.referenceModel);
+        var paths = Humanoid_TPose_Tool.ClipSourcePaths(set);
+        if (paths.Count == 0)
+        {
+            EditorUtility.DisplayDialog("Fix Clip Avatars", "Set chưa có clip nào nằm trong file FBX khác Reference Model.", "OK");
+            return;
+        }
+
+        var check = paths.Select(p => (p, d: Humanoid_TPose_Tool.CompareAvatars(p, reference, out _))).ToList();
+        var todo = check.Where(c => c.d > 1f || c.d < 0f).Select(c => c.p).ToList();
+        if (todo.Count == 0)
+        {
+            EditorUtility.DisplayDialog("Fix Clip Avatars",
+                "Avatar của mọi file animation đã khớp Reference Model:\n" + string.Join("\n", check.Select(c => $"{c.p}  ({c.d:F1}°)")), "OK");
+            return;
+        }
+        if (!EditorUtility.DisplayDialog("Fix Clip Avatars",
+                $"Chép T-pose của\n{reference}\nvào avatar của (chỉ sửa Import Settings, reimport):\n" +
+                string.Join("\n", check.Where(c => todo.Contains(c.p)).Select(c => $"{c.p}  (đang lệch {c.d:F1}°)")),
+                "Chép", "Huỷ")) return;
+
+        foreach (string p in todo) Debug.Log(Humanoid_TPose_Tool.CopyTPose(p, reference, false));
     }
 
     private static void CreateUpperBodyMask(Unit_Animation_Set set)
@@ -123,6 +159,7 @@ public class Unit_Animation_Set_Editor : Editor
         ctrl.AddParameter("MoveZ", AnimatorControllerParameterType.Float);
         ctrl.AddParameter("Move_Speed", AnimatorControllerParameterType.Float);
         ctrl.AddParameter(new AnimatorControllerParameter { name = "Move_Anim_Speed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
+        ctrl.AddParameter("Combat", AnimatorControllerParameterType.Float);
 
         ctrl.AddParameter("Skill_Anim_Type", AnimatorControllerParameterType.Int);
         ctrl.AddParameter(new AnimatorControllerParameter { name = "Skill_Anim_Speed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
@@ -162,7 +199,24 @@ public class Unit_Animation_Set_Editor : Editor
         };
         AssetDatabase.AddObjectToAsset(tree, ctrl);
 
-        if (set.idle != null) tree.AddChild(set.idle, Vector2.zero);
+        if (set.idle != null && set.combatIdle != null)
+        {
+            // Đứng yên = trộn Idle (Combat 0) và thế thủ (Combat 1). Unit_Locomotion_Animator đặt Combat.
+            var idleTree = new BlendTree
+            {
+                name = "Idle_Tree",
+                hideFlags = HideFlags.HideInHierarchy,
+                blendType = BlendTreeType.Simple1D,
+                blendParameter = "Combat",
+                useAutomaticThresholds = false
+            };
+            AssetDatabase.AddObjectToAsset(idleTree, ctrl);
+            idleTree.AddChild(set.idle, 0f);
+            idleTree.AddChild(set.combatIdle, 1f);
+            tree.AddChild(idleTree, Vector2.zero);
+        }
+        else if (set.idle != null || set.combatIdle != null)
+            tree.AddChild(set.idle != null ? set.idle : set.combatIdle, Vector2.zero);
         if (set.runForward != null) tree.AddChild(set.runForward, new Vector2(0f, 1f));
 
         AnimationClip back = set.runBackward != null ? set.runBackward : set.runForward;
@@ -240,6 +294,25 @@ public class Unit_Animation_Set_Editor : Editor
         Configure(exit, 0.12f, false, keepExitTime: true);
     }
 
+    /// <summary>Tên layer chân của đòn đánh (Unit_Locomotion_Animator chỉnh weight theo tốc độ di chuyển).</summary>
+    public const string ActionLegsLayer = "Action_Legs";
+
+    // Mask Humanoid lưu làm sub-asset của controller (Clear xoá, build lại tạo mới).
+    private static AvatarMask NewMask(AnimatorController ctrl, string name, bool legs)
+    {
+        var mask = new AvatarMask { name = name, hideFlags = HideFlags.HideInHierarchy };
+        for (int i = 0; i < (int)AvatarMaskBodyPart.LastBodyPart; i++)
+        {
+            var part = (AvatarMaskBodyPart)i;
+            bool isLeg = part == AvatarMaskBodyPart.LeftLeg || part == AvatarMaskBodyPart.RightLeg ||
+                         part == AvatarMaskBodyPart.LeftFootIK || part == AvatarMaskBodyPart.RightFootIK ||
+                         part == AvatarMaskBodyPart.Root;
+            mask.SetHumanoidBodyPartActive(part, legs ? isLeg : !isLeg);
+        }
+        AssetDatabase.AddObjectToAsset(mask, ctrl);
+        return mask;
+    }
+
     private static void BuildActionLayer(AnimatorController ctrl, Unit_Animation_Set set)
     {
         AnimatorStateMachine sm = NewStateMachine(ctrl, "Action");
@@ -248,10 +321,32 @@ public class Unit_Animation_Set_Editor : Editor
             name = "Action",
             defaultWeight = 1f,
             blendingMode = AnimatorLayerBlendingMode.Override,
-            avatarMask = set.useActionMask ? set.actionMask : null,
+            avatarMask = set.splitLegsWhileMoving ? NewMask(ctrl, "Action_Upper_Mask", false)
+                       : set.useActionMask ? set.actionMask : null,
             stateMachine = sm
         });
 
+        AddActionStates(sm, set, true);
+
+        if (!set.splitLegsWhileMoving) return;
+
+        // Chân của đòn đánh: bản sao y hệt layer Action, chỉ mask chân. Weight 1 = đứng yên (chân theo clip đánh),
+        // 0 = đang chạy (chân theo Locomotion). Unit_Locomotion_Animator chỉnh weight lúc chạy game.
+        // Không dùng Synced Layer: layer synced bỏ qua Foot IK trong mask nên chân đứng im.
+        AnimatorStateMachine legs = NewStateMachine(ctrl, ActionLegsLayer);
+        ctrl.AddLayer(new AnimatorControllerLayer
+        {
+            name = ActionLegsLayer,
+            defaultWeight = 1f,
+            blendingMode = AnimatorLayerBlendingMode.Override,
+            avatarMask = NewMask(ctrl, "Action_Legs_Mask", true),
+            stateMachine = legs
+        });
+        AddActionStates(legs, set, false);
+    }
+
+    private static void AddActionStates(AnimatorStateMachine sm, Unit_Animation_Set set, bool warn)
+    {
         // Empty (không motion) = layer không đè gì, Base chạy bình thường.
         AnimatorState empty = sm.AddState("Empty", new Vector3(300, 0, 0));
         sm.defaultState = empty;
@@ -272,7 +367,7 @@ public class Unit_Animation_Set_Editor : Editor
             action.Sanitize();
             if (!used.Add(action.type))
             {
-                Debug.LogWarning($"[Unit_Animation_Set] {action.type} bị khai báo hai lần, bỏ dòng sau.", set);
+                if (warn) Debug.LogWarning($"[Unit_Animation_Set] {action.type} bị khai báo hai lần, bỏ dòng sau.", set);
                 continue;
             }
 
@@ -316,7 +411,7 @@ public class Unit_Animation_Set_Editor : Editor
             Configure(endLoop, set.actionBlendOut, false);
         }
 
-        if (row == 0)
+        if (row == 0 && warn)
             Debug.LogWarning("[Unit_Animation_Set] Chưa có clip đòn đánh nào: layer Action chỉ có Empty.", set);
     }
 

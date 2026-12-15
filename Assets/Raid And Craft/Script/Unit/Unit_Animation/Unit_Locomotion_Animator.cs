@@ -45,7 +45,26 @@ public class Unit_Locomotion_Animator : MonoBehaviour
     private static readonly int MoveSpeedHash = Animator.StringToHash("Move_Speed");
     private static readonly int MoveAnimSpeedHash = Animator.StringToHash("Move_Anim_Speed");
 
-    private bool hasX, hasZ, hasSpeed, hasAnimSpeed;
+    [Tooltip("Thời gian (giây) chuyển chân giữa đòn đánh (đứng yên) và chạy (đang di chuyển), layer Action_Legs.")]
+    [Min(0.01f)] [SerializeField] private float actionLegsBlendTime = 0.12f;
+
+    [Header("Thế thủ (tham số Combat)")]
+    [Tooltip("Giữ thế thủ (giây) sau hành động cuối cùng rồi mới về Idle. Có Animation Set thì lấy theo Set.")]
+    [Min(0f)] [SerializeField] private float combatHoldTime = 3f;
+    [Tooltip("Thời gian (giây) chuyển từ thế thủ về Idle. Có Animation Set thì lấy theo Set.")]
+    [Min(0.01f)] [SerializeField] private float combatRelaxTime = 0.4f;
+    [Tooltip("Thời gian (giây) vào thế thủ khi bắt đầu hành động.")]
+    [Min(0.01f)] [SerializeField] private float combatEnterTime = 0.1f;
+
+    private const string ActionLegsLayerName = "Action_Legs";
+    private static readonly int CombatHash = Animator.StringToHash("Combat");
+    private static readonly int EmptyHash = Animator.StringToHash("Empty");
+    private static readonly int StunHash = Animator.StringToHash("Stun");
+
+    private bool hasX, hasZ, hasSpeed, hasAnimSpeed, hasCombat;
+    private int actionLegsLayer = -1, actionLayer = -1, hitLayer = -1;
+    private float actionLegsWeight = 1f;
+    private float combatValue, combatTimer;
     private Vector3 lastPosition;
     private Vector3 smoothedVelocity;
 
@@ -64,6 +83,8 @@ public class Unit_Locomotion_Animator : MonoBehaviour
         {
             referenceRunSpeed = animationSet.referenceRunSpeed;
             blendDirections = animationSet.blendDirections;
+            combatHoldTime = animationSet.combatHoldTime;
+            combatRelaxTime = animationSet.combatRelaxTime;
         }
         CacheParameters();
     }
@@ -76,8 +97,12 @@ public class Unit_Locomotion_Animator : MonoBehaviour
 
     private void CacheParameters()
     {
-        hasX = hasZ = hasSpeed = hasAnimSpeed = false;
+        hasX = hasZ = hasSpeed = hasAnimSpeed = hasCombat = false;
+        actionLegsLayer = actionLayer = hitLayer = -1;
         if (animator == null || animator.runtimeAnimatorController == null) return;
+        actionLegsLayer = animator.GetLayerIndex(ActionLegsLayerName);
+        actionLayer = animator.GetLayerIndex("Action");
+        hitLayer = animator.GetLayerIndex("Hit");
 
         foreach (AnimatorControllerParameter p in animator.parameters)
         {
@@ -86,7 +111,35 @@ public class Unit_Locomotion_Animator : MonoBehaviour
             else if (p.nameHash == MoveZHash) hasZ = true;
             else if (p.nameHash == MoveSpeedHash) hasSpeed = true;
             else if (p.nameHash == MoveAnimSpeedHash) hasAnimSpeed = true;
+            else if (p.nameHash == CombatHash) hasCombat = true;
         }
+    }
+
+    // Đang ra đòn / trúng đòn / bị khống chế (đọc trạng thái layer, không phụ thuộc script nào gửi sự kiện).
+    private bool IsActing()
+    {
+        if (LayerBusy(actionLayer) || LayerBusy(hitLayer)) return true;
+        return animator.GetCurrentAnimatorStateInfo(0).shortNameHash == StunHash;
+    }
+
+    private bool LayerBusy(int layer)
+    {
+        if (layer < 0) return false;
+        if (animator.IsInTransition(layer)) return true;
+        return animator.GetCurrentAnimatorStateInfo(layer).shortNameHash != EmptyHash;
+    }
+
+    // Combat 1 = đứng thế thủ (chân giống clip đòn đánh, đánh liên tục không trượt chân),
+    // 0 = Idle thả lỏng. Vào thế nhanh, hết Combat Hold Time mới từ từ thả lỏng.
+    private void UpdateCombat(float dt)
+    {
+        if (!hasCombat) return;
+        if (IsActing()) combatTimer = combatHoldTime;
+        else combatTimer -= dt;
+
+        bool combat = combatTimer > 0f;
+        combatValue = Mathf.MoveTowards(combatValue, combat ? 1f : 0f, dt / (combat ? combatEnterTime : combatRelaxTime));
+        animator.SetFloat(CombatHash, combatValue);
     }
 
     private void LateUpdate()
@@ -126,6 +179,17 @@ public class Unit_Locomotion_Animator : MonoBehaviour
         if (hasSpeed) animator.SetFloat(MoveSpeedHash, normalized.magnitude);
         if (hasAnimSpeed)
             animator.SetFloat(MoveAnimSpeedHash, Mathf.Clamp(speed / referenceRunSpeed, 1f, maxAnimSpeed));
+
+        // Đòn đánh tách thân: đứng yên thì chân theo clip đánh, đang di chuyển thì chân chạy theo Locomotion
+        // (không thì chân giữ tư thế đánh và bị kéo lê trên sàn).
+        if (actionLegsLayer >= 0)
+        {
+            float target = speed < idleThreshold ? 1f : 0f;
+            actionLegsWeight = Mathf.MoveTowards(actionLegsWeight, target, dt / actionLegsBlendTime);
+            animator.SetLayerWeight(actionLegsLayer, actionLegsWeight);
+        }
+
+        UpdateCombat(dt);
     }
 
     /// <summary>Gọi khi đổi Animator Controller lúc chạy (tool Setup gọi sẵn).</summary>
