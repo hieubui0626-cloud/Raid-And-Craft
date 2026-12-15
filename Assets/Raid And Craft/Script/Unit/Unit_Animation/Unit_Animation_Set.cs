@@ -42,6 +42,10 @@ public class Unit_Animation_Set : ScriptableObject
              "Tắt: đòn đánh phát cả người, đúng pose gốc. Cần Build lại Controller.")]
     public bool useActionMask = true;
 
+    [Tooltip("Chỉ Rig Humanoid: bật Foot IK cho mọi state, bàn chân đặt ĐÚNG vị trí như trong clip gốc " +
+             "(sửa chân xoè / duỗi thẳng do retarget). Rig Generic không cần. Cần Build lại Controller.")]
+    public bool humanoidFootIK = true;
+
     [Header("Phản ứng (Death / Hit / Stun)")]
     [Tooltip("Clip chết (không Loop). Trống = không có state Death.")]
     public AnimationClip death;
