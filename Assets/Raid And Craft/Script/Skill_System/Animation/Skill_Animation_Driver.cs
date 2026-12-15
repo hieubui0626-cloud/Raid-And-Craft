@@ -9,6 +9,8 @@ using UnityEngine;
 /// Animator Controller cần (tên đổi được ở Inspector; tham số nào không có thì Driver tự bỏ qua, không báo lỗi):
 ///   Int     Skill_Anim_Type      số của Skill_Animation_Type (dùng làm điều kiện chuyển trạng thái)
 ///   Float   Skill_Anim_Speed     tốc độ animation (tích "Multiplier -> Parameter" ở state)
+///   Trigger Skill_Start          MỘT lần ở đầu mỗi lần thi triển (Windup, hoặc Casting nếu không có Windup).
+///                                Controller do Unit_Animation_Set build ra chỉ dùng trigger này để vào state đòn đánh.
 ///   Trigger Skill_Windup         bắt đầu gồng
 ///   Trigger Skill_Cast           ra đòn
 ///   Bool    Skill_Channeling     true suốt giai đoạn kéo dài
@@ -31,13 +33,14 @@ public class Skill_Animation_Driver : MonoBehaviour
     [Header("Tên tham số Animator")]
     [SerializeField] private string animationTypeParam = "Skill_Anim_Type";
     [SerializeField] private string speedParam = "Skill_Anim_Speed";
+    [SerializeField] private string startTrigger = "Skill_Start";
     [SerializeField] private string windupTrigger = "Skill_Windup";
     [SerializeField] private string castTrigger = "Skill_Cast";
     [SerializeField] private string channelingBool = "Skill_Channeling";
     [SerializeField] private string recoveryTrigger = "Skill_Recovery";
     [SerializeField] private string interruptTrigger = "Skill_Interrupt";
 
-    private int typeHash, speedHash, windupHash, castHash, channelingHash, recoveryHash, interruptHash;
+    private int typeHash, speedHash, startHash, windupHash, castHash, channelingHash, recoveryHash, interruptHash;
     private HashSet<int> available;
     private Skill_State lastState = Skill_State.Idle;
 
@@ -48,6 +51,7 @@ public class Skill_Animation_Driver : MonoBehaviour
 
         typeHash = Animator.StringToHash(animationTypeParam);
         speedHash = Animator.StringToHash(speedParam);
+        startHash = Animator.StringToHash(startTrigger);
         windupHash = Animator.StringToHash(windupTrigger);
         castHash = Animator.StringToHash(castTrigger);
         channelingHash = Animator.StringToHash(channelingBool);
@@ -95,18 +99,21 @@ public class Skill_Animation_Driver : MonoBehaviour
         Skill_Animation_Type type = caster.ResolveAnimation(skill);
         if (type == Skill_Animation_Type.None) return;
 
-        // Đầu một phiên cast mới (Windup, hoặc Casting đi thẳng từ Idle): xoá trigger còn treo của phiên trước.
-        if (state == Skill_State.Windup || (state == Skill_State.Casting && previous == Skill_State.Idle)) ResetTriggers();
+        // Đầu một phiên cast mới (Windup, hoặc Casting không đi qua Windup): xoá trigger còn treo của phiên trước.
+        bool sessionStart = state == Skill_State.Windup || (state == Skill_State.Casting && previous != Skill_State.Windup);
+        if (sessionStart) ResetTriggers();
 
         switch (state)
         {
             case Skill_State.Windup:
                 Prepare(skill, type);
+                SetTrigger(startHash);
                 SetTrigger(windupHash);
                 break;
 
             case Skill_State.Casting:
                 Prepare(skill, type);
+                if (sessionStart) SetTrigger(startHash);
                 SetTrigger(castHash);
                 break;
 
@@ -142,6 +149,7 @@ public class Skill_Animation_Driver : MonoBehaviour
 
     private void ResetTriggers()
     {
+        ResetTrigger(startHash);
         ResetTrigger(windupHash);
         ResetTrigger(castHash);
         ResetTrigger(recoveryHash);
