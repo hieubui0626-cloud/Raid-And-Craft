@@ -21,6 +21,8 @@ public class Combat_Feedback : MonoBehaviour
     private readonly Dictionary<Animator, float> savedSpeed = new Dictionary<Animator, float>();
     private readonly Dictionary<Character_Stats, Coroutine> flashing = new Dictionary<Character_Stats, Coroutine>();
     private MaterialPropertyBlock block;
+    private Player_Health_Vignette vignette;
+    private GameObject sparkTemplate;
     private int colorId;
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.AfterSceneLoad)]
@@ -32,7 +34,10 @@ public class Combat_Feedback : MonoBehaviour
 
         var go = new GameObject(nameof(Combat_Feedback));
         DontDestroyOnLoad(go);
-        go.AddComponent<Combat_Feedback>().config = cfg;
+        var feedback = go.AddComponent<Combat_Feedback>();
+        feedback.config = cfg;
+        if (cfg.healthVignette) feedback.vignette = go.AddComponent<Player_Health_Vignette>();
+        if (feedback.vignette != null) feedback.vignette.Init(cfg);
     }
 
     /// <summary>Bật / tắt toàn bộ lúc chạy (ví dụ menu Settings).</summary>
@@ -115,6 +120,12 @@ public class Combat_Feedback : MonoBehaviour
 
         // Nháy màu
         if (config.hitFlash && result.damageDealt > 0f) Flash(target);
+
+        // VFX tại điểm trúng
+        SpawnHitVfx(attacker, target, killed ? config.killVfxPrefab : crit ? config.criticalVfxPrefab : null);
+
+        // Vignette: nháy khi Player bị trúng
+        if (playerHurt && vignette != null) vignette.Pulse();
 
         // Hit-stop
         if (config.hitStop)
@@ -213,6 +224,107 @@ public class Combat_Feedback : MonoBehaviour
                 r.SetPropertyBlock(null);
             }
         }
+    }
+
+    // ------------------------------------------------------------------
+    // VFX
+    // ------------------------------------------------------------------
+
+    // Điểm trúng = điểm trên Collider của mục tiêu gần bên đánh nhất (không có Collider thì ngang ngực).
+    private static Vector3 HitPoint(Character_Stats attacker, Character_Stats target)
+    {
+        Collider col = target.GetComponentInChildren<Collider>();
+        if (col == null) return target.transform.position + Vector3.up;
+        Vector3 center = col.bounds.center;
+        if (attacker == null || col is TerrainCollider) return center;
+
+        Vector3 from = attacker.transform.position;
+        from.y = center.y;
+        Vector3 p = col is MeshCollider mc && !mc.convex ? col.ClosestPointOnBounds(from) : col.ClosestPoint(from);
+        p.y = center.y;
+        return p;
+    }
+
+    private void SpawnHitVfx(Character_Stats attacker, Character_Stats target, GameObject special)
+    {
+        GameObject prefab = special != null ? special : config.hitVfxPrefab;
+        if (prefab == null && !config.builtInHitSpark) return;
+
+        Vector3 point = HitPoint(attacker, target);
+        Vector3 dir = attacker != null ? point - attacker.transform.position : -target.transform.forward;
+        dir.y = 0f;
+        Quaternion rot = dir.sqrMagnitude > 0.0001f ? Quaternion.LookRotation(dir) : Quaternion.identity;
+
+        GameObject fx;
+        if (prefab != null) fx = Instantiate(prefab, point, rot);
+        else
+        {
+            if (sparkTemplate == null) sparkTemplate = BuildSparkTemplate();
+            if (sparkTemplate == null) return;
+            fx = Instantiate(sparkTemplate, point, rot);
+            fx.SetActive(true);
+        }
+        Destroy(fx, config.vfxLifetime);
+    }
+
+    // Tia chớp nhỏ: Particle System dựng bằng code (một lần), bắn tung theo hình nón về phía sau mục tiêu.
+    private GameObject BuildSparkTemplate()
+    {
+        Material mat = config.sparkMaterial;
+        if (mat == null)
+        {
+            Shader shader = Shader.Find("Universal Render Pipeline/Particles/Unlit");
+            if (shader == null) return null;
+            mat = new Material(shader);
+            mat.SetColor("_BaseColor", Color.white);
+            // Additive cho sáng
+            mat.SetFloat("_Surface", 1f);
+            mat.SetFloat("_Blend", 2f);
+            mat.SetFloat("_SrcBlend", (float)UnityEngine.Rendering.BlendMode.SrcAlpha);
+            mat.SetFloat("_DstBlend", (float)UnityEngine.Rendering.BlendMode.One);
+            mat.SetFloat("_ZWrite", 0f);
+            mat.EnableKeyword("_SURFACE_TYPE_TRANSPARENT");
+            mat.renderQueue = (int)UnityEngine.Rendering.RenderQueue.Transparent;
+        }
+
+        var go = new GameObject("Hit_Spark_Template");
+        go.SetActive(false);
+        go.transform.SetParent(transform, false);
+
+        var ps = go.AddComponent<ParticleSystem>();
+        ps.Stop(true, ParticleSystemStopBehavior.StopEmittingAndClear);
+
+        var main = ps.main;
+        main.duration = 0.2f;
+        main.loop = false;
+        main.startLifetime = new ParticleSystem.MinMaxCurve(0.08f, 0.18f);
+        main.startSpeed = new ParticleSystem.MinMaxCurve(4f, 9f);
+        main.startSize = new ParticleSystem.MinMaxCurve(config.sparkSize * 0.5f, config.sparkSize);
+        main.startColor = config.sparkColor;
+        main.simulationSpace = ParticleSystemSimulationSpace.World;
+        main.useUnscaledTime = true; // vẫn chạy khi hit-stop
+        main.playOnAwake = true;
+
+        var emission = ps.emission;
+        emission.rateOverTime = 0f;
+        emission.SetBursts(new[] { new ParticleSystem.Burst(0f, (short)config.sparkCount) });
+
+        var shape = ps.shape;
+        shape.shapeType = ParticleSystemShapeType.Cone;
+        shape.angle = 35f;
+        shape.radius = 0.05f;
+
+        var size = ps.sizeOverLifetime;
+        size.enabled = true;
+        size.size = new ParticleSystem.MinMaxCurve(1f, AnimationCurve.Linear(0f, 1f, 1f, 0f));
+
+        var r = go.GetComponent<ParticleSystemRenderer>();
+        r.renderMode = ParticleSystemRenderMode.Stretch;
+        r.velocityScale = 0.04f;
+        r.lengthScale = 1.5f;
+        r.sharedMaterial = mat;
+
+        return go;
     }
 
     // ------------------------------------------------------------------
