@@ -71,6 +71,9 @@ public class Unit_Locomotion_Animator : MonoBehaviour
     /// <summary>Vận tốc thế giới đã làm mượt (m/s). Dùng cho lớp procedural sau này (nghiêng người, Foot IK).</summary>
     public Vector3 Velocity => smoothedVelocity;
 
+    /// <summary>Bộ animation đang dùng (Skill_Animation_Driver đọc để biết Alternate / hướng quét).</summary>
+    public Unit_Animation_Set AnimationSet => animationSet;
+
     private void Awake()
     {
         if (animator == null) animator = GetComponent<Animator>();

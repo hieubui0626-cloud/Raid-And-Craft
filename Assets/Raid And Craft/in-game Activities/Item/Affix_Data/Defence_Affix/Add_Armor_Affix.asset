@@ -20,20 +20,20 @@ MonoBehaviour:
     wholeNumber: 1
     ranges:
     - tier: 1
-      min: 15
-      max: 67
+      min: 6
+      max: 27
     - tier: 2
-      min: 73
-      max: 128
+      min: 29
+      max: 51
     - tier: 3
-      min: 130
-      max: 193
+      min: 52
+      max: 77
     - tier: 4
-      min: 200
-      max: 275
+      min: 80
+      max: 110
     - tier: 5
-      min: 283
-      max: 367
+      min: 113
+      max: 147
   sharedRoll: 0
   format: Add {0} to Armor
   weight: 100

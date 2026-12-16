@@ -235,20 +235,34 @@ MonoBehaviour:
     - tier: 5
       min: 0.14
       max: 0.19
-  weaponFamily: 0
   weaponKind: 1
   handType: 2
-  attackArchetype: 0
-  attackSources: 
-  damageTypes: 00000000
-  damageMultiplier: 1
+  attackMode: 0
+  weaponClass: 0
   attackDelivery:
     type: 0
     range: 3
     arcAngle: 90
-    maxTargets: 3
+    maxTargets: 7
+    sweepDuration: 0.25
+    sweepOrder: 0
     projectilePrefab: {fileID: 0}
     projectileSpeed: 15
     projectileLifetime: 1.5
+    projectileSpeedFalloff: 1.6
+    pierce: 0
+  rangedDelivery:
+    type: 1
+    range: 2
+    arcAngle: 90
+    maxTargets: 3
+    sweepDuration: 0
+    sweepOrder: 0
+    projectilePrefab: {fileID: 0}
+    projectileSpeed: 15
+    projectileLifetime: 1.5
+    projectileSpeedFalloff: 1.6
     pierce: 0
   attackAnimation: 1
+  damageMultiplier: 1
+  attackSources: 

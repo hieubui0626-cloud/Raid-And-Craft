@@ -19,9 +19,9 @@ MonoBehaviour:
   category: 0
   weaponRequirement:
     mode: 0
-    allowedFamilies: 
+    allowedClasses: 
     allowUnarmed: 1
-  attackMode: 3
+  attackMode: 0
   flatDamageDistribution: 0
   useSkillDamageConfiguration: 1
   damageEntries:
@@ -43,7 +43,7 @@ MonoBehaviour:
   - damageType: 5
     flatDamage: 0
     damageMultiplier: 0.4
-  manaCost: 5
+  manaCost: 0
   usesActionSpeed: 1
   cooldown: 1
   faceAimDirection: 1
@@ -60,6 +60,10 @@ MonoBehaviour:
     followCursorWhileChanneling: 1
     followDeadZone: 2.5
     followRampDistance: 1.5
+    followMode: 0
+    anchorDeadZonePixels: 15
+    anchorMaxRadiusPixels: 120
+    anchorRecenterSpeed: 0
     interruptible: 1
   animationConfig:
     animationType: 1

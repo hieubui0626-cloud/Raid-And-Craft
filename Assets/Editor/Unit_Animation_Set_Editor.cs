@@ -164,6 +164,7 @@ public class Unit_Animation_Set_Editor : Editor
         ctrl.AddParameter("Skill_Anim_Type", AnimatorControllerParameterType.Int);
         ctrl.AddParameter(new AnimatorControllerParameter { name = "Skill_Anim_Speed", type = AnimatorControllerParameterType.Float, defaultFloat = 1f });
         ctrl.AddParameter("Skill_Start", AnimatorControllerParameterType.Trigger);
+        ctrl.AddParameter("Skill_Variant", AnimatorControllerParameterType.Int);
         ctrl.AddParameter("Skill_Channeling", AnimatorControllerParameterType.Bool);
         ctrl.AddParameter("Skill_Interrupt", AnimatorControllerParameterType.Trigger);
 
@@ -383,14 +384,31 @@ public class Unit_Animation_Set_Editor : Editor
             enter.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Start");
             enter.AddCondition(AnimatorConditionMode.Equals, (int)action.type, "Skill_Anim_Type");
             enter.AddCondition(AnimatorConditionMode.IfNot, 0f, "Dead");
+            if (action.alternate) enter.AddCondition(AnimatorConditionMode.Equals, 0f, "Skill_Variant");
             Configure(enter, set.actionBlendIn, true);
 
             // Ra: hết clip (Exit Time) và không còn Channeling. Không có clip lặp thì giữ khung cuối tới khi hết kênh.
-            AnimatorStateTransition exit = st.AddTransition(empty);
-            exit.hasExitTime = true;
-            exit.exitTime = action.exitTime;
-            exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
-            Configure(exit, set.actionBlendOut, false, keepExitTime: true);
+            AddActionExit(st, empty, action, set);
+
+            // Alternate: state biến thể B (clip B, hoặc clip A lật gương nếu không có clip B).
+            AnimatorState stB = null;
+            if (action.alternate)
+            {
+                stB = sm.AddState(action.type + "_B", new Vector3(600, row * 70 + 35, 0));
+                stB.motion = action.alternateClip != null ? action.alternateClip : action.clip;
+                stB.mirror = action.alternateClip == null;
+                stB.speed = action.baseSpeed;
+                stB.speedParameter = "Skill_Anim_Speed";
+                stB.speedParameterActive = true;
+
+                AnimatorStateTransition enterB = sm.AddAnyStateTransition(stB);
+                enterB.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Start");
+                enterB.AddCondition(AnimatorConditionMode.Equals, (int)action.type, "Skill_Anim_Type");
+                enterB.AddCondition(AnimatorConditionMode.IfNot, 0f, "Dead");
+                enterB.AddCondition(AnimatorConditionMode.Equals, 1f, "Skill_Variant");
+                Configure(enterB, set.actionBlendIn, true);
+                AddActionExit(stB, empty, action, set);
+            }
 
             if (action.channelLoop == null) continue;
 
@@ -400,11 +418,9 @@ public class Unit_Animation_Set_Editor : Editor
             loop.speedParameterActive = true;
 
             // Chạy hết clip mở đầu rồi mới vào vòng lặp (skill Channel không có Windup vẫn thấy động tác mở đầu).
-            AnimatorStateTransition toLoop = st.AddTransition(loop);
-            toLoop.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Channeling");
-            toLoop.hasExitTime = true;
-            toLoop.exitTime = 0.9f;
-            Configure(toLoop, 0.1f, false, keepExitTime: true);
+            // Biến thể B (Alternate) cũng vào cùng vòng lặp.
+            AddChannelEntry(st, loop);
+            if (stB != null) AddChannelEntry(stB, loop);
 
             AnimatorStateTransition endLoop = loop.AddTransition(empty);
             endLoop.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
@@ -413,6 +429,24 @@ public class Unit_Animation_Set_Editor : Editor
 
         if (row == 0 && warn)
             Debug.LogWarning("[Unit_Animation_Set] Chưa có clip đòn đánh nào: layer Action chỉ có Empty.", set);
+    }
+
+    private static void AddChannelEntry(AnimatorState from, AnimatorState loop)
+    {
+        AnimatorStateTransition toLoop = from.AddTransition(loop);
+        toLoop.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Channeling");
+        toLoop.hasExitTime = true;
+        toLoop.exitTime = 0.9f;
+        Configure(toLoop, 0.1f, false, keepExitTime: true);
+    }
+
+    private static void AddActionExit(AnimatorState from, AnimatorState empty, Unit_Action_Clip action, Unit_Animation_Set set)
+    {
+        AnimatorStateTransition exit = from.AddTransition(empty);
+        exit.hasExitTime = true;
+        exit.exitTime = action.exitTime;
+        exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
+        Configure(exit, set.actionBlendOut, false, keepExitTime: true);
     }
 
     private static void Configure(AnimatorStateTransition t, float duration, bool toSelf, bool keepExitTime = false)
@@ -460,6 +494,7 @@ public class Unit_Animation_Set_Editor : Editor
         if (driver == null) driver = Undo.AddComponent<Skill_Animation_Driver>(host);
         var driverSo = new SerializedObject(driver);
         driverSo.FindProperty("animator").objectReferenceValue = animator;
+        driverSo.FindProperty("animationSet").objectReferenceValue = set;
         Skill_Caster caster = host.GetComponentInParent<Skill_Caster>();
         if (caster != null) driverSo.FindProperty("caster").objectReferenceValue = caster;
         driverSo.ApplyModifiedProperties();

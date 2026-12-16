@@ -342,8 +342,10 @@ public static class Craft_Catalog_Generator
         return new Skill_Delivery
         {
             type = d.type, range = d.range, arcAngle = d.arcAngle, maxTargets = d.maxTargets,
+            sweepDuration = d.sweepDuration, sweepOrder = d.sweepOrder,
             projectilePrefab = d.projectilePrefab, projectileSpeed = d.projectileSpeed,
-            projectileLifetime = d.projectileLifetime, pierce = d.pierce,
+            projectileLifetime = d.projectileLifetime, projectileSpeedFalloff = d.projectileSpeedFalloff,
+            pierce = d.pierce,
         };
     }
 

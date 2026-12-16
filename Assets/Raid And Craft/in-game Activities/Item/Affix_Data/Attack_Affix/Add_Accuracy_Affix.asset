@@ -20,20 +20,20 @@ MonoBehaviour:
     wholeNumber: 1
     ranges:
     - tier: 1
-      min: 90
-      max: 200
+      min: 36
+      max: 80
     - tier: 2
-      min: 220
-      max: 380
+      min: 88
+      max: 152
     - tier: 3
-      min: 390
-      max: 580
+      min: 156
+      max: 232
     - tier: 4
-      min: 600
-      max: 820
+      min: 240
+      max: 328
     - tier: 5
-      min: 850
-      max: 1100
+      min: 340
+      max: 440
   sharedRoll: 0
   format: Add {0} to Accuracy
   weight: 100

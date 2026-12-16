@@ -808,7 +808,7 @@ MonoBehaviour:
     - stat: 7
       modifierType: 1
       value: 0.25
-    summonCount: 16
+    summonCount: 3
     summonRadius: 5
     summonPrefabs:
     - {fileID: 3866577532073666601, guid: 8ee28243e3289784796c731594de05a2, type: 3}

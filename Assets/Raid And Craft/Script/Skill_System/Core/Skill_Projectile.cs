@@ -17,6 +17,10 @@ public class Skill_Projectile : MonoBehaviour
     private Damage_Info info;
     private Vector3 direction;
     private float speed;
+    private float speedStart;   // hệ số tốc độ lúc bắn
+    private float speedEnd;     // hệ số tốc độ lúc hết lifetime
+    private float lifetime;
+    private float elapsed;
     private int remainingHits;
     private LayerMask targetMask;
     private LayerMask obstacleMask;
@@ -71,6 +75,9 @@ public class Skill_Projectile : MonoBehaviour
         this.obstacleMask = obstacleMask;
 
         speed = delivery.projectileSpeed;
+        lifetime = delivery.projectileLifetime;
+        elapsed = 0f;
+        SpeedCurve(delivery.projectileSpeedFalloff, out speedStart, out speedEnd);
         remainingHits = Mathf.Max(0, delivery.pierce) + 1;
         launched = true;
 
@@ -81,7 +88,24 @@ public class Skill_Projectile : MonoBehaviour
     {
         if (!launched || finished) return;
 
-        transform.position += direction * (speed * Time.deltaTime);
+        float dt = Time.deltaTime;
+        elapsed += dt;
+        transform.position += direction * (speed * SpeedFactor(elapsed / lifetime) * dt);
+    }
+
+    // f(u) = end + (start - end) * (1 - u)^2, u = 0..1: parabol giảm dần, phẳng ở cuối (không về 0).
+    // Trung bình của (1-u)^2 trên [0,1] là 1/3 -> chọn end sao cho trung bình f = 1 (tầm bay không đổi).
+    private static void SpeedCurve(float ratio, out float start, out float end)
+    {
+        ratio = Mathf.Max(1f, ratio);
+        end = 1f / (1f + (ratio - 1f) / 3f);
+        start = end * ratio;
+    }
+
+    private float SpeedFactor(float u)
+    {
+        float k = 1f - Mathf.Clamp01(u);
+        return speedEnd + (speedStart - speedEnd) * k * k;
     }
 
     private void OnTriggerEnter(Collider other)

@@ -1,0 +1,66 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 1167d439c51042559be3ff876580491b, type: 3}
+  m_Name: Combat_Feedback_Config
+  m_EditorClassIdentifier: 
+  enabled: 1
+  onlyWhenPlayerInvolved: 1
+  hitStop: 0
+  hitStopNormal: 0.04
+  hitStopCritical: 0.08
+  hitStopKill: 0.1
+  hitStopSpeed: 0.05
+  hitStopMinDamagePercent: 1
+  cameraShake: 1
+  shakeOnHit:
+    amplitude: 0.05
+    duration: 0.05
+  shakeOnCritical:
+    amplitude: 0.1
+    duration: 0.15
+  shakeOnKill:
+    amplitude: 0.12
+    duration: 0.15
+  shakeOnPlayerHurt:
+    amplitude: 0.05
+    duration: 0.05
+  shakeFrequency: 1
+  hitFlash: 1
+  flashColor: {r: 1, g: 0.8537736, b: 0.8537736, a: 0}
+  flashDuration: 0.08
+  colorProperty: _BaseColor
+  builtInHitSpark: 1
+  sparkColor: {r: 1, g: 0.9, b: 0.6, a: 1}
+  sparkCount: 10
+  sparkSize: 0.12
+  sparkMaterial: {fileID: 0}
+  hitVfxPrefab: {fileID: 45945803700811486, guid: 2ffcd9b8832502f4ab0199c4d6481a5f, type: 3}
+  criticalVfxPrefab: {fileID: 5721478035948437837, guid: f947cb9dab358fa488e14260bf40c93c, type: 3}
+  killVfxPrefab: {fileID: 6226152730538293082, guid: db6c9e775a1056f4b80337c341d025b3, type: 3}
+  vfxLifetime: 2
+  healthVignette: 1
+  vignetteColor: {r: 0.55, g: 0, b: 0, a: 1}
+  vignetteStartHealth: 0.6
+  vignetteMaxIntensity: 0.55
+  vignetteHurtPulse: 0.15
+  vignettePulseFade: 0.4
+  deathFadeTime: 1.2
+  deathExposure: -1.5
+  hitClips: []
+  criticalClips: []
+  blockClips: []
+  missClips: []
+  killClips: []
+  playerHurtClips: []
+  volume: 0.8
+  pitchVariation: 0.08
+  spatialBlend: 0.3

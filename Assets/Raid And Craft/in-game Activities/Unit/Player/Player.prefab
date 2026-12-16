@@ -7257,11 +7257,11 @@ MonoBehaviour:
   - type: 13
     baseValue: 50
   - type: 8
-    baseValue: 5
+    baseValue: 15
   - type: 9
     baseValue: 5
   - type: 16
-    baseValue: 0
+    baseValue: 15
   - type: 17
     baseValue: 0
   - type: 18
@@ -9126,6 +9126,10 @@ MonoBehaviour:
   dampTime: 0.1
   idleThreshold: 0.15
   maxAnimSpeed: 2
+  actionLegsBlendTime: 0.12
+  combatHoldTime: 3
+  combatRelaxTime: 0.4
+  combatEnterTime: 0.1
 --- !u!114 &1596832339317271538
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -9165,6 +9169,8 @@ MonoBehaviour:
   channelingBool: Skill_Channeling
   recoveryTrigger: Skill_Recovery
   interruptTrigger: Skill_Interrupt
+  variantParam: Skill_Variant
+  animationSet: {fileID: 11400000, guid: ff51b72cdb926b14fad6d41b72372d30, type: 2}
 --- !u!4 &1067774888162723808 stripped
 Transform:
   m_CorrespondingSourceObject: {fileID: -8679921383154817045, guid: 4978acadef15d8249aebfdd7d4959a52, type: 3}

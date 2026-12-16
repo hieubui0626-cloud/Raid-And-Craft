@@ -39,6 +39,33 @@ public class Skill_Animation_Driver : MonoBehaviour
     [SerializeField] private string channelingBool = "Skill_Channeling";
     [SerializeField] private string recoveryTrigger = "Skill_Recovery";
     [SerializeField] private string interruptTrigger = "Skill_Interrupt";
+    [SerializeField] private string variantParam = "Skill_Variant";
+
+    [Tooltip("Bộ animation (Alternate, hướng quét XY). Trống = lấy từ Unit_Locomotion_Animator cùng GameObject.")]
+    [SerializeField] private Unit_Animation_Set animationSet;
+
+    public Unit_Animation_Set AnimationSet
+    {
+        get
+        {
+            if (animationSet == null)
+            {
+                var loco = GetComponent<Unit_Locomotion_Animator>();
+                if (loco != null) animationSet = loco.AnimationSet;
+            }
+            return animationSet;
+        }
+    }
+
+    /// <summary>Biến thể của lần thi triển hiện tại: 0 = A, 1 = B (Alternate trong dòng Action).</summary>
+    public int CurrentVariant { get; private set; }
+
+    /// <summary>Time.time lúc clip của phiên cast hiện tại bắt đầu (Windup, hoặc Casting nếu không có Windup). -1 = chưa có.</summary>
+    public float SessionStartTime { get; private set; } = -1f;
+
+    private Skill_Data lastVariantSkill;
+    private float variantChainUntil = -999f;
+    private int variantHash;
 
     private int typeHash, speedHash, startHash, windupHash, castHash, channelingHash, recoveryHash, interruptHash;
     private HashSet<int> available;
@@ -57,6 +84,7 @@ public class Skill_Animation_Driver : MonoBehaviour
         channelingHash = Animator.StringToHash(channelingBool);
         recoveryHash = Animator.StringToHash(recoveryTrigger);
         interruptHash = Animator.StringToHash(interruptTrigger);
+        variantHash = Animator.StringToHash(variantParam);
     }
 
     private void OnEnable()
@@ -101,7 +129,12 @@ public class Skill_Animation_Driver : MonoBehaviour
 
         // Đầu một phiên cast mới (Windup, hoặc Casting không đi qua Windup): xoá trigger còn treo của phiên trước.
         bool sessionStart = state == Skill_State.Windup || (state == Skill_State.Casting && previous != Skill_State.Windup);
-        if (sessionStart) ResetTriggers();
+        if (sessionStart)
+        {
+            ResetTriggers();
+            UpdateVariant(skill, type);
+            SessionStartTime = Time.time;
+        }
 
         switch (state)
         {
@@ -145,6 +178,30 @@ public class Skill_Animation_Driver : MonoBehaviour
     {
         SetInt(typeHash, (int)type);
         SetFloat(speedHash, skill.animationConfig.scaleSpeedWithActionSpeed ? caster.ActionSpeedMultiplier : 1f);
+    }
+
+    // Alternate: cùng skill, đánh lại kịp -> đổi A/B; khác skill hoặc nghỉ quá lâu -> về A.
+    // "Kịp" = trước khi hết hồi chiêu (nhịp đánh theo Action Speed) + Reset Time, nên vũ khí chậm / bị giảm tốc vẫn xen kẽ được.
+    private void UpdateVariant(Skill_Data skill, Skill_Animation_Type type)
+    {
+        Unit_Animation_Set set = AnimationSet;
+        Unit_Action_Clip action = set != null ? set.FindAction(type) : null;
+
+        if (action == null || !action.alternate)
+        {
+            CurrentVariant = 0;
+            variantChainUntil = -999f;
+        }
+        else
+        {
+            bool chain = skill == lastVariantSkill && Time.time <= variantChainUntil;
+            CurrentVariant = chain ? 1 - CurrentVariant : 0;
+            float interval = caster != null ? caster.GetCooldownDuration(skill) : 0f;
+            variantChainUntil = Time.time + Mathf.Max(0f, interval) + action.alternateResetTime;
+        }
+
+        lastVariantSkill = skill;
+        SetInt(variantHash, CurrentVariant);
     }
 
     private void ResetTriggers()
