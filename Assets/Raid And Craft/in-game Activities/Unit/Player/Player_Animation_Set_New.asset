@@ -28,51 +28,109 @@ MonoBehaviour:
   humanoidFootIK: 1
   death: {fileID: 2050364735767434335, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   hitReact: {fileID: -2990219151434346505, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
-  hitReactWeight: 0.6
+  hitReactWeight: 0
   stunLoop: {fileID: 1775836218260449968, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
   actionMask: {fileID: 0}
   actionBlendIn: 0.05
   actionBlendOut: 0.15
   actions:
   - type: 1
-    clip: {fileID: -1458191457074021894, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
+    clip: {fileID: -2235103721268580925, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
-  - type: 1
-    clip: {fileID: 7481954376189951617, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
-    channelLoop: {fileID: 0}
-    baseSpeed: 1
-    exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: 7481954376189951617, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
+    alternateResetTime: 1
+    useSweepPath: 0
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 1
+    sweepDelay: 0.3
+    sweepDuration: 0.17
   - type: 2
     clip: {fileID: 5129369981313442546, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: -1070875474213442367, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
+    alternateResetTime: 1
+    useSweepPath: 0
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 1
+    sweepDelay: 0.3
+    sweepDuration: 0.17
   - type: 5
     clip: {fileID: 6853805664059405901, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
   - type: 4
     clip: {fileID: -7554316528793486893, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
   - type: 6
     clip: {fileID: 6846770909313510406, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 1359858376780147772, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     baseSpeed: 1
     exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
   - type: 7
     clip: {fileID: -5427212715619549895, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: -5427212715619549895, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     baseSpeed: 1
     exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
   - type: 8
     clip: {fileID: -2518355119788785276, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
     channelLoop: {fileID: 0}
     baseSpeed: 1
     exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    useSweepPath: 1
+    sweepStart: {x: 0, y: 0}
+    sweepEnd: {x: 0, y: 1}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
   referenceModel: {fileID: 919132149155446097, guid: 4978acadef15d8249aebfdd7d4959a52, type: 3}
   builtController: {fileID: 9100000, guid: 6e6df2e4172c2684d98b2964080bd97a, type: 2}
