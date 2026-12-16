@@ -124,10 +124,31 @@ public class Unit_Action_Clip
     [Tooltip("Rời state khi clip chạy tới tỉ lệ này (0.85 = 85%), để chuyển mượt về di chuyển.")]
     [Range(0.3f, 1f)] public float exitTime = 0.85f;
 
+    [Header("Xen kẽ (2 đòn chéo tay)")]
+    [Tooltip("Bật: mỗi lần dùng lại skill này thì đổi sang biến thể kia (A, B, A...). Animator nhận Int Skill_Variant (0/1). " +
+             "Biến thể B lật hướng quét (đảo X).")]
+    public bool alternate;
+    [Tooltip("Clip của biến thể B. Trống = dùng Clip A lật gương (chỉ Rig Humanoid).")]
+    public AnimationClip alternateClip;
+    [Tooltip("Không đánh lại trong thời gian này (giây) thì quay về biến thể A.")]
+    [Min(0.1f)] public float alternateResetTime = 1f;
+
+    [Header("Hướng quét XY (Arc Sweep, thử nghiệm)")]
+    [Tooltip("Bật: hướng quét lấy từ Start → End bên dưới thay cho Sweep Order của Delivery.\n" +
+             "Toạ độ theo nhân vật: X = trái (-1) → phải (+1), Y = gần (0) → xa (1), tính theo tầm đánh.")]
+    public bool useSweepPath;
+    public Vector2 sweepStart = new Vector2(-1f, 0.5f);
+    public Vector2 sweepEnd = new Vector2(1f, 0.5f);
+    [Tooltip("Lật gương hướng quét (đảo X). Biến thể B của Alternate tự lật thêm một lần.")]
+    public bool mirror;
+    [Tooltip("Thời gian quét (giây) cho đòn này. 0 = lấy Sweep Duration của Delivery (vũ khí / skill).")]
+    [Min(0f)] public float sweepDuration;
+
     /// <summary>Đưa giá trị 0 / ngoài khoảng (phần tử list mới tạo) về mặc định.</summary>
     public void Sanitize()
     {
         if (baseSpeed < 0.05f) baseSpeed = 1f;
         if (exitTime < 0.3f || exitTime > 1f) exitTime = 0.85f;
+        if (alternateResetTime < 0.1f) alternateResetTime = 1f;
     }
 }

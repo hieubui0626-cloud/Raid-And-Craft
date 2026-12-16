@@ -541,9 +541,10 @@ public class Damage_Effect : Skill_Effect
             found
         );
 
-        if (d.sweepDuration > 0f && found.Count > 0)
+        Melee_Sweep_Path path = Melee_Sweep_Path.Resolve(context, d);
+        if (path.duration > 0f && found.Count > 0)
         {
-            StartSweep(context, d, info, found);
+            StartSweep(context, d, path, info, found);
             Skill_Targeting.Release(found);
             return;
         }
@@ -577,12 +578,14 @@ public class Damage_Effect : Skill_Effect
         public float at; // 0..1 tiến độ quét
     }
 
-    private static void StartSweep(Skill_Context context, Skill_Delivery d, Damage_Info info, List<Character_Stats> found)
+    private static void StartSweep(Skill_Context context, Skill_Delivery d, Melee_Sweep_Path path, Damage_Info info, List<Character_Stats> found)
     {
         Skill_Caster caster = context.Caster;
         Vector3 origin = caster.transform.position;
         Vector3 forward = context.Direction;
         float halfArc = Mathf.Min(d.arcAngle, 360f) * 0.5f;
+        Vector3 right = Vector3.Cross(Vector3.up, forward).normalized;
+        float range = Mathf.Max(0.01f, d.range);
 
         var hits = new List<Sweep_Hit>(found.Count);
         foreach (Character_Stats target in found)
@@ -591,7 +594,13 @@ public class Damage_Effect : Skill_Effect
             to.y = 0f;
 
             float at;
-            if (d.sweepOrder == Melee_Sweep_Order.Near_To_Far)
+            if (path.useLine)
+            {
+                // Toạ độ cục bộ: X trái/phải, Y gần/xa, chia tầm đánh.
+                var local = new Vector2(Vector3.Dot(to, right) / range, Vector3.Dot(to, forward) / range);
+                at = path.LineProgress(local);
+            }
+            else if (path.order == Melee_Sweep_Order.Near_To_Far)
             {
                 at = Mathf.Clamp01(to.magnitude / Mathf.Max(0.01f, d.range));
             }
@@ -600,7 +609,7 @@ public class Damage_Effect : Skill_Effect
                 // SignedAngle > 0 = bên phải (nhìn từ trên xuống).
                 float angle = to.sqrMagnitude > 0.0001f ? Vector3.SignedAngle(forward, to, Vector3.up) : 0f;
                 at = Mathf.Clamp01((angle + halfArc) / Mathf.Max(1f, halfArc * 2f));
-                if (d.sweepOrder == Melee_Sweep_Order.Right_To_Left) at = 1f - at;
+                if (path.order == Melee_Sweep_Order.Right_To_Left) at = 1f - at;
             }
 
             hits.Add(new Sweep_Hit { target = target, at = at });
@@ -609,7 +618,7 @@ public class Damage_Effect : Skill_Effect
         hits.Sort((a, b) => a.at.CompareTo(b.at));
 
         float speed = caster.ActionSpeedMultiplier;
-        float duration = d.sweepDuration / Mathf.Max(0.01f, speed);
+        float duration = path.duration / Mathf.Max(0.01f, speed);
         caster.StartCoroutine(SweepRoutine(context, info, hits, duration));
     }
 
