@@ -496,6 +496,46 @@ PrefabInstance:
     serializedVersion: 3
     m_TransformParent: {fileID: 0}
     m_Modifications:
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: mode
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: profile
+      value: 
+      objectReference: {fileID: 11400000, guid: 66dce327f1a248d9a91b72256a718ff5, type: 2}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: familiesPerRank
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: avoidRepeat
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: creepsAlwaysHunt
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: families.Array.size
+      value: 2
+      objectReference: {fileID: 0}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: families.Array.data[0].family
+      value: 
+      objectReference: {fileID: 11400000, guid: 7c9e216de520f0f4dbb1b45b11091313, type: 2}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: families.Array.data[0].weight
+      value: 1
+      objectReference: {fileID: 0}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: families.Array.data[1].family
+      value: 
+      objectReference: {fileID: 11400000, guid: d413b440258cafa458e40ced269eb00e, type: 2}
+    - target: {fileID: 380232990657082038, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
+      propertyPath: families.Array.data[1].weight
+      value: 1
+      objectReference: {fileID: 0}
     - target: {fileID: 768472534966084228, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
       propertyPath: m_SizeDelta.x
       value: 0
