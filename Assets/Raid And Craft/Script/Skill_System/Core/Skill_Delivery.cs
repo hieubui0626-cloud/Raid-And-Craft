@@ -56,6 +56,11 @@ public class Skill_Delivery
     [Tooltip("Số giây tối đa đạn tồn tại (quãng bay = tốc độ x thời gian).")]
     [Min(0.1f)] public float projectileLifetime = 1.5f;
 
+    [Tooltip("Đường cong tốc độ (parabol): đạn bay nhanh lúc đầu rồi chậm dần, không về 0.\n" +
+             "Số này = tốc độ đầu / tốc độ cuối. 1 = bay đều như cũ. 1.6 = đầu x1.33, cuối x0.83 so với Projectile Speed.\n" +
+             "Tốc độ TRUNG BÌNH vẫn bằng Projectile Speed nên tầm bay (Speed x Lifetime) không đổi.")]
+    [Range(1f, 3f)] public float projectileSpeedFalloff = 1.6f;
+
     [Tooltip("Số mục tiêu đạn xuyên qua thêm sau mục tiêu đầu. 0 = trúng ai đầu tiên là biến mất.")]
     [Min(0)] public int pierce;
 }
