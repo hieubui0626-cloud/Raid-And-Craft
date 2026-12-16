@@ -28,9 +28,9 @@ Material:
     - _Falloff: 2
     - _Intensity: 2.5
     - _RingRadius: 0.82
-    - _RingWidth: 0.1
+    - _RingWidth: 0.105
     - _Shape: 1
-    - _StarSharpness: 40
+    - _StarSharpness: 38.7
     m_Colors: []
   m_BuildTextureStacks: []
   m_AllowLocking: 1

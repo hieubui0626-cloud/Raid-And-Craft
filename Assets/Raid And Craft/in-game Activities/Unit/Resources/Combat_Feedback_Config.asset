@@ -14,7 +14,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   enabled: 1
   onlyWhenPlayerInvolved: 1
-  hitStop: 1
+  hitStop: 0
   hitStopNormal: 0.04
   hitStopCritical: 0.08
   hitStopKill: 0.1
@@ -22,22 +22,39 @@ MonoBehaviour:
   hitStopMinDamagePercent: 1
   cameraShake: 1
   shakeOnHit:
-    amplitude: 0.06
-    duration: 0.1
+    amplitude: 0.05
+    duration: 0.05
   shakeOnCritical:
-    amplitude: 0.15
+    amplitude: 0.1
     duration: 0.15
   shakeOnKill:
     amplitude: 0.12
     duration: 0.15
   shakeOnPlayerHurt:
-    amplitude: 0.2
-    duration: 0.2
-  shakeFrequency: 30
+    amplitude: 0.05
+    duration: 0.05
+  shakeFrequency: 1
   hitFlash: 1
-  flashColor: {r: 1, g: 0.55, b: 0.55, a: 1}
+  flashColor: {r: 1, g: 0.8537736, b: 0.8537736, a: 0}
   flashDuration: 0.08
   colorProperty: _BaseColor
+  builtInHitSpark: 1
+  sparkColor: {r: 1, g: 0.9, b: 0.6, a: 1}
+  sparkCount: 10
+  sparkSize: 0.12
+  sparkMaterial: {fileID: 0}
+  hitVfxPrefab: {fileID: 45945803700811486, guid: 2ffcd9b8832502f4ab0199c4d6481a5f, type: 3}
+  criticalVfxPrefab: {fileID: 5721478035948437837, guid: f947cb9dab358fa488e14260bf40c93c, type: 3}
+  killVfxPrefab: {fileID: 6226152730538293082, guid: db6c9e775a1056f4b80337c341d025b3, type: 3}
+  vfxLifetime: 2
+  healthVignette: 1
+  vignetteColor: {r: 0.55, g: 0, b: 0, a: 1}
+  vignetteStartHealth: 0.6
+  vignetteMaxIntensity: 0.55
+  vignetteHurtPulse: 0.15
+  vignettePulseFade: 0.4
+  deathFadeTime: 1.2
+  deathExposure: -1.5
   hitClips: []
   criticalClips: []
   blockClips: []
