@@ -43,7 +43,7 @@ MonoBehaviour:
   - damageType: 5
     flatDamage: 0
     damageMultiplier: 0.4
-  manaCost: 5
+  manaCost: 0
   usesActionSpeed: 1
   cooldown: 1
   faceAimDirection: 1

@@ -29,7 +29,10 @@ public class Encounter_Profile : ScriptableObject
     public float BossSpawnDelay => bossSpawnDelay;
     public int LevelsPerRank => levelsPerRank;
 
-    public int MaxAlive(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(maxAlive * (v != null ? v.MaxAliveMultiplier : 1f)));
-    public float SpawnInterval(Scene_Rule_Values v) => Mathf.Max(0.05f, spawnInterval * (v != null ? v.SpawnIntervalMultiplier : 1f));
-    public int KillQuota(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(killQuota * (v != null ? v.KillQuotaMultiplier : 1f)));
+    public int MaxAlive(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(Pick(maxAlive, v?.Base.MaxAliveOverride ?? 0) * (v != null ? v.MaxAliveMultiplier : 1f)));
+    public float SpawnInterval(Scene_Rule_Values v) => Mathf.Max(0.05f, Pick(spawnInterval, v?.Base.SpawnIntervalOverride ?? 0f) * (v != null ? v.SpawnIntervalMultiplier : 1f));
+    public int KillQuota(Scene_Rule_Values v) => Mathf.Max(1, Mathf.RoundToInt(Pick(killQuota, v?.Base.KillQuotaOverride ?? 0) * (v != null ? v.KillQuotaMultiplier : 1f)));
+
+    // Scene_Rules ghi đè riêng (> 0) thắng số chung của Profile.
+    private static float Pick(float profileValue, float sceneOverride) => sceneOverride > 0f ? sceneOverride : profileValue;
 }
