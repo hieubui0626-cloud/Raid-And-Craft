@@ -74,7 +74,7 @@ MonoBehaviour:
     sweepStart: {x: -1, y: 0.5}
     sweepEnd: {x: 1, y: 0.5}
     mirror: 0
-    sweepDelay: 0
+    sweepDelay: 0.43
     sweepDuration: 0
   - type: 4
     clip: {fileID: -7554316528793486893, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}
@@ -88,7 +88,7 @@ MonoBehaviour:
     sweepStart: {x: -1, y: 0.5}
     sweepEnd: {x: 1, y: 0.5}
     mirror: 0
-    sweepDelay: 0
+    sweepDelay: 0.42
     sweepDuration: 0
   - type: 6
     clip: {fileID: 6846770909313510406, guid: a2444aabb3c3bf347b77ee775d01e760, type: 3}

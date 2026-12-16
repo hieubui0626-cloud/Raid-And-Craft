@@ -60,6 +60,9 @@ public class Skill_Animation_Driver : MonoBehaviour
     /// <summary>Biến thể của lần thi triển hiện tại: 0 = A, 1 = B (Alternate trong dòng Action).</summary>
     public int CurrentVariant { get; private set; }
 
+    /// <summary>Time.time lúc clip của phiên cast hiện tại bắt đầu (Windup, hoặc Casting nếu không có Windup). -1 = chưa có.</summary>
+    public float SessionStartTime { get; private set; } = -1f;
+
     private Skill_Data lastVariantSkill;
     private float variantChainUntil = -999f;
     private int variantHash;
@@ -130,6 +133,7 @@ public class Skill_Animation_Driver : MonoBehaviour
         {
             ResetTriggers();
             UpdateVariant(skill, type);
+            SessionStartTime = Time.time;
         }
 
         switch (state)

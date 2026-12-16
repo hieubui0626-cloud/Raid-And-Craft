@@ -53,6 +53,32 @@ public struct Melee_Sweep_Path
         return path;
     }
 
+    /// <summary>
+    /// Giây (trước Action Speed) từ lúc ra đòn tới lúc đòn "thật sự" ra: lưỡi bắt đầu quét / đạn rời tay.
+    /// Lấy từ Sweep Delay của dòng Action đang dùng; 0 nếu không có Set / dòng Action / cast do Influ.
+    /// </summary>
+    public static float ActionDelay(Skill_Context context)
+    {
+        if (context.IsTriggered) return 0f;
+        Skill_Animation_Driver driver = context.Caster.GetComponentInChildren<Skill_Animation_Driver>();
+        Unit_Animation_Set set = driver != null ? driver.AnimationSet : null;
+        Unit_Action_Clip action = set != null ? set.FindAction(context.Caster.ResolveAnimation(context.Skill)) : null;
+        return action != null ? action.sweepDelay / Mathf.Max(0.05f, action.baseSpeed) : 0f;
+    }
+
+    /// <summary>
+    /// Đổi Delay theo clip (giây, trước Action Speed) ra số giây THỰC còn phải chờ tính từ bây giờ.
+    /// Clip bắt đầu từ đầu phiên cast (kể cả Windup), nên phần đã trôi qua trong Windup được trừ đi.
+    /// </summary>
+    public static float RemainingDelay(Skill_Context context, float clipDelay)
+    {
+        if (clipDelay <= 0f) return 0f;
+        float real = clipDelay / Mathf.Max(0.01f, context.Caster.ActionSpeedMultiplier);
+        Skill_Animation_Driver driver = context.Caster.GetComponentInChildren<Skill_Animation_Driver>();
+        if (driver != null && driver.SessionStartTime >= 0f) real -= Time.time - driver.SessionStartTime;
+        return Mathf.Max(0f, real);
+    }
+
     /// <summary>Tiến độ quét (0..1) lúc cạnh quét đi qua vị trí cục bộ (x trái/phải, y gần/xa, đã chia tầm đánh).</summary>
     public float LineProgress(Vector2 local)
     {

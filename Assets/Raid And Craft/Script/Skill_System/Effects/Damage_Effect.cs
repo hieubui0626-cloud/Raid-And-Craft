@@ -619,7 +619,7 @@ public class Damage_Effect : Skill_Effect
 
         float speed = caster.ActionSpeedMultiplier;
         float duration = path.duration / Mathf.Max(0.01f, speed);
-        float delay = path.delay / Mathf.Max(0.01f, speed);
+        float delay = Melee_Sweep_Path.RemainingDelay(context, path.delay);
         caster.StartCoroutine(SweepRoutine(context, info, hits, delay, duration));
     }
 
@@ -666,6 +666,39 @@ public class Damage_Effect : Skill_Effect
     }
 
     private static void FireProjectile(
+        Skill_Context context,
+        Skill_Delivery d,
+        Damage_Info info)
+    {
+        // Đạn rời tay đúng lúc clip đẩy tay ra (Sweep Delay của dòng Action), không bay ra trước động tác.
+        float delay = Melee_Sweep_Path.RemainingDelay(context, Melee_Sweep_Path.ActionDelay(context));
+        if (delay > 0f)
+        {
+            context.Caster.StartCoroutine(FireProjectileAfter(context, d, info, delay));
+            return;
+        }
+
+        SpawnProjectile(context, d, info);
+    }
+
+    private static System.Collections.IEnumerator FireProjectileAfter(
+        Skill_Context context, Skill_Delivery d, Damage_Info info, float delay)
+    {
+        Animator animator = context.Caster.GetComponentInChildren<Animator>();
+        float waited = 0f;
+        while (waited < delay)
+        {
+            // Đòn bị ngắt / bên đánh chết trước khi buông tay: không bắn.
+            if (!context.IsAlive) yield break;
+            yield return null;
+            waited += Time.deltaTime * (animator != null ? animator.speed : 1f);
+        }
+
+        if (!context.IsAlive) yield break;
+        SpawnProjectile(context, d, info);
+    }
+
+    private static void SpawnProjectile(
         Skill_Context context,
         Skill_Delivery d,
         Damage_Info info)
