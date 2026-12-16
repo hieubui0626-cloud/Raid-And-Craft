@@ -112,6 +112,7 @@ public class Sound_Library_Window : EditorWindow
         sort = (SortMode)EditorGUILayout.EnumPopup(sort, EditorStyles.toolbarPopup, GUILayout.Width(80));
         search = EditorGUILayout.TextField(search, EditorStyles.toolbarSearchField);
         autoPlay = GUILayout.Toggle(autoPlay, "Bấm tên = nghe", EditorStyles.toolbarButton, GUILayout.Width(100));
+        if (GUILayout.Button(new GUIContent("Forge", "Rèn lại bộ combat (Combat_SFX_Forge) rồi dựng lại thư viện"), EditorStyles.toolbarButton, GUILayout.Width(50))) { Combat_SFX_Forge.Forge(); Reload(); }
         if (GUILayout.Button("Rebuild", EditorStyles.toolbarButton, GUILayout.Width(60))) { Sound_Library_Builder.Build(); Reload(); }
         EditorGUILayout.EndHorizontal();
     }

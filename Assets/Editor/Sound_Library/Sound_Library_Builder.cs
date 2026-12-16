@@ -16,6 +16,7 @@ public static class Sound_Library_Builder
     public const string LibraryPath = Root + "/Sound_Library.asset";
     private const string OriginalDir = Root + "/Kenney_Impact/Original";
     private const string PitchedDir = Root + "/Kenney_Impact/Pitched";
+    private const string ForgedDir = Root + "/Forged"; // Combat_SFX_Forge (không nướng thêm cao độ)
 
     // Các mức cao độ nướng sẵn (bán cung). 0 = bản gốc, không nướng.
     private static readonly int[] Semitones = { -12, -7, -4, 3 };
@@ -52,6 +53,7 @@ public static class Sound_Library_Builder
         AssetDatabase.Refresh();
         ConfigureImport(PitchedDir);
         ConfigureImport(OriginalDir);
+        if (AssetDatabase.IsValidFolder(ForgedDir)) ConfigureImport(ForgedDir);
 
         var library = AssetDatabase.LoadAssetAtPath<Sound_Library>(LibraryPath);
         if (library == null)
@@ -61,7 +63,9 @@ public static class Sound_Library_Builder
         }
 
         library.entries.Clear();
-        foreach (AudioClip clip in LoadClips(OriginalDir).Concat(LoadClips(PitchedDir)))
+        IEnumerable<AudioClip> all = LoadClips(OriginalDir).Concat(LoadClips(PitchedDir));
+        if (AssetDatabase.IsValidFolder(ForgedDir)) all = all.Concat(LoadClips(ForgedDir));
+        foreach (AudioClip clip in all)
             library.entries.Add(Analyze(clip));
         library.entries = library.entries.OrderBy(e => e.group).ThenBy(e => e.semitones).ThenBy(e => e.clip.name).ToList();
 

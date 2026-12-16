@@ -188,6 +188,398 @@ MonoBehaviour:
     zeroCrossRate: 236.71498
     lowShare: 0.520497
     rms: 0.07735494
+  - clip: {fileID: 8300000, guid: bed87292e8030cd4aa7b676938aa8a49, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1500.9524
+    lowShare: 0.90331644
+    rms: 0.21877916
+  - clip: {fileID: 8300000, guid: 5322a6f05aedbe146a3f120761984e32, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1734.2858
+    lowShare: 0.89526194
+    rms: 0.21160474
+  - clip: {fileID: 8300000, guid: 6176a3fe3b87a7d40a3531f4fd5d2761, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1885.7144
+    lowShare: 0.87791187
+    rms: 0.21147843
+  - clip: {fileID: 8300000, guid: 24eb9443b7fa28643b90339f68289e6f, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1653.3334
+    lowShare: 0.88840204
+    rms: 0.21288642
+  - clip: {fileID: 8300000, guid: e05ec864311fe1642946e1a1b8934bc6, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 2040.0001
+    lowShare: 0.886545
+    rms: 0.21618809
+  - clip: {fileID: 8300000, guid: 610d16b1a950fe54e89a64459ba57d4f, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1696.1906
+    lowShare: 0.8838374
+    rms: 0.20336671
+  - clip: {fileID: 8300000, guid: b98e7d67fef63724597b07e5e44a4500, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1782.8572
+    lowShare: 0.8890236
+    rms: 0.20367606
+  - clip: {fileID: 8300000, guid: 17457de9fd3b7b24fb3049f57126828b, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1943.8096
+    lowShare: 0.873123
+    rms: 0.21471648
+  - clip: {fileID: 8300000, guid: 242aacf238221fd4ca8d268f7e858872, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 140
+    lowShare: 0.92061585
+    rms: 0.15297541
+  - clip: {fileID: 8300000, guid: d7965f9a2a822b145a63f62abafba6c9, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 123.33333
+    lowShare: 0.9234206
+    rms: 0.16469058
+  - clip: {fileID: 8300000, guid: d24022fae4ca8d54ca21845d6040fc91, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 153.33333
+    lowShare: 0.9225576
+    rms: 0.16070187
+  - clip: {fileID: 8300000, guid: 13c25298522c0a445b7a3b5cf4da338e, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 130
+    lowShare: 0.9182525
+    rms: 0.15646316
+  - clip: {fileID: 8300000, guid: d79da70011da8844da2d7694b1059c4d, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 119.99999
+    lowShare: 0.9273787
+    rms: 0.16700403
+  - clip: {fileID: 8300000, guid: 251f74b959b0eda43a37d3badf156cff, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 123.33333
+    lowShare: 0.9202134
+    rms: 0.16507976
+  - clip: {fileID: 8300000, guid: 0738938ebdf274148848a830a7c5e376, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 116.666664
+    lowShare: 0.9211098
+    rms: 0.16111615
+  - clip: {fileID: 8300000, guid: bfc6c21634a1d414a95fed1046a5013d, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 126.666664
+    lowShare: 0.91703373
+    rms: 0.15666594
+  - clip: {fileID: 8300000, guid: 2c8cadc74ca28c54195e5ed56fbff42c, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 485.33334
+    lowShare: 0.9435982
+    rms: 0.20071366
+  - clip: {fileID: 8300000, guid: 636b7194b70a7bd478ead632a3d000d9, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 466.66666
+    lowShare: 0.93792796
+    rms: 0.21360266
+  - clip: {fileID: 8300000, guid: 7ef07d339e207c94ba14cce846c64ab2, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 444
+    lowShare: 0.9437161
+    rms: 0.19290362
+  - clip: {fileID: 8300000, guid: ed62eb0d94c9c37458d0c8edea40ce0a, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 377.33334
+    lowShare: 0.9451709
+    rms: 0.20919754
+  - clip: {fileID: 8300000, guid: 8d04bb6ba84ae114baf2fc6858167115, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 332.66666
+    lowShare: 0.9507595
+    rms: 0.19801743
+  - clip: {fileID: 8300000, guid: a860b918e191a5a43a9691cb7b580ce5, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 357.33334
+    lowShare: 0.94050044
+    rms: 0.20106317
+  - clip: {fileID: 8300000, guid: ee0f4c2ec0299f9428a8fcf2bc970937, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 374.66666
+    lowShare: 0.94320464
+    rms: 0.2160825
+  - clip: {fileID: 8300000, guid: 2df5c3da2e6ad4b4a929e876c433a76f, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 430.66666
+    lowShare: 0.9438382
+    rms: 0.1989477
+  - clip: {fileID: 8300000, guid: bc99066969929b4419fab1baaa2c3a6b, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1676.8422
+    lowShare: 0.15056413
+    rms: 0.17656495
+  - clip: {fileID: 8300000, guid: bd633f34e2116b9449facf1f1be65ec7, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1485.2632
+    lowShare: 0.20314164
+    rms: 0.12865293
+  - clip: {fileID: 8300000, guid: c8735741b4dcf6e40aa632986d3fa08c, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1185.2632
+    lowShare: 0.23897696
+    rms: 0.1386865
+  - clip: {fileID: 8300000, guid: 706e9a835defabc4080f1e238418b973, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1774.7368
+    lowShare: 0.14946854
+    rms: 0.1544039
+  - clip: {fileID: 8300000, guid: 3123420f6b130b945945fb6ae348f38a, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1505.2632
+    lowShare: 0.16482316
+    rms: 0.17442933
+  - clip: {fileID: 8300000, guid: a0ba281d4a40ccd4e8a17b45f85a2e71, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1276.8422
+    lowShare: 0.21962245
+    rms: 0.17894083
+  - clip: {fileID: 8300000, guid: cd853ccf9b860e949bae22b979723e12, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1041.0526
+    lowShare: 0.29496303
+    rms: 0.14308459
+  - clip: {fileID: 8300000, guid: d0aa2d505b3f92840aea970b21bdb047, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1540
+    lowShare: 0.17538299
+    rms: 0.14071189
+  - clip: {fileID: 8300000, guid: cf567bb5aee0b7c4e97c688c30c79477, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1607.2727
+    lowShare: 0.60745925
+    rms: 0.17713204
+  - clip: {fileID: 8300000, guid: 47896a433a20c0742974ab49faf500cf, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1425.4545
+    lowShare: 0.6302141
+    rms: 0.16860567
+  - clip: {fileID: 8300000, guid: 70431928f119d6d4b96b7c320683f728, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1394.5454
+    lowShare: 0.6162532
+    rms: 0.18378232
+  - clip: {fileID: 8300000, guid: ba31c98f7c9a9f54aa3b69b61a036e3a, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1356.3636
+    lowShare: 0.65213215
+    rms: 0.18486325
+  - clip: {fileID: 8300000, guid: 770d8ce6f48c3fc4493e92c7ed7cab6e, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1636.3636
+    lowShare: 0.6590896
+    rms: 0.16489048
+  - clip: {fileID: 8300000, guid: c81d71ccd657f284e94cd204a06a138f, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1221.8181
+    lowShare: 0.667272
+    rms: 0.16053769
+  - clip: {fileID: 8300000, guid: 97a4824d216214f45a96e0927376c32f, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1532.7273
+    lowShare: 0.614733
+    rms: 0.16469684
+  - clip: {fileID: 8300000, guid: f530d90faf4d0ad498460965fab1033e, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1429.0908
+    lowShare: 0.5994327
+    rms: 0.1574198
+  - clip: {fileID: 8300000, guid: d50861757b14a8c488e13905191ef5fa, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 5290.588
+    lowShare: 0.39921674
+    rms: 0.15551208
+  - clip: {fileID: 8300000, guid: d685b3cbe77bbf744996780c3d2b0884, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 6043.5293
+    lowShare: 0.36109796
+    rms: 0.15630554
+  - clip: {fileID: 8300000, guid: 73c143326a4043446b37a38a11950aaf, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 6021.1763
+    lowShare: 0.39447516
+    rms: 0.1651576
+  - clip: {fileID: 8300000, guid: 2cdc80fd71c2c054d8038ee1922d2bd1, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 5877.647
+    lowShare: 0.36476922
+    rms: 0.15364444
+  - clip: {fileID: 8300000, guid: ade9cccf2189efe4096caebab2afe5ea, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 4005.8823
+    lowShare: 0.3964129
+    rms: 0.15569197
+  - clip: {fileID: 8300000, guid: 7c3645ed3d729cf40b5f7b2d99babf03, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 4285.8823
+    lowShare: 0.36207312
+    rms: 0.14221533
+  - clip: {fileID: 8300000, guid: b0067f8ce6937d64fb9f4d7b4f686814, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 3905.8823
+    lowShare: 0.39326698
+    rms: 0.14185841
+  - clip: {fileID: 8300000, guid: 0b595e7964d0a56469c2e33e24344d97, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 4483.5293
+    lowShare: 0.35763684
+    rms: 0.15035553
+  - clip: {fileID: 8300000, guid: 3953f2b9d5ead424b90af5485aca2af8, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.31882086
+    zeroCrossRate: 4855.391
+    lowShare: 0.028379714
+    rms: 0.09794903
+  - clip: {fileID: 8300000, guid: b69897dd8373af843b224c59bceab3aa, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.27106577
+    zeroCrossRate: 6415.417
+    lowShare: 0.0154739525
+    rms: 0.10245134
+  - clip: {fileID: 8300000, guid: 10c0ec515463081498c957c07142f7c0, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.32331064
+    zeroCrossRate: 6099.397
+    lowShare: 0.020924179
+    rms: 0.10736988
+  - clip: {fileID: 8300000, guid: ec0f666922f7b5b45aed9aed0f6f222f, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.27555555
+    zeroCrossRate: 4630.645
+    lowShare: 0.025107944
+    rms: 0.12785529
+  - clip: {fileID: 8300000, guid: db1544ebb938ee64f84668fa6ea2e98c, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.32780045
+    zeroCrossRate: 4411.22
+    lowShare: 0.03720401
+    rms: 0.10447993
+  - clip: {fileID: 8300000, guid: dbc4be402bb69d54ab4318a61571ec4d, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.28002268
+    zeroCrossRate: 5803.1016
+    lowShare: 0.018774081
+    rms: 0.10486242
+  - clip: {fileID: 8300000, guid: d1777d0272ac13943b1830e53c24a7f6, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.33226758
+    zeroCrossRate: 5907.889
+    lowShare: 0.023173202
+    rms: 0.094782874
+  - clip: {fileID: 8300000, guid: 5e738152d0094bb4b88c44129dd079c5, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.28451246
+    zeroCrossRate: 4716.841
+    lowShare: 0.03135278
+    rms: 0.09660292
   - clip: {fileID: 8300000, guid: 7338a0dda5947824680fc216ae1f95e0, type: 3}
     group: Generic light
     semitones: -12
