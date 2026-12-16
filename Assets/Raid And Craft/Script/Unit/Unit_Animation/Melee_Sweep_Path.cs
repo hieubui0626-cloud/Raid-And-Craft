@@ -9,6 +9,8 @@ using UnityEngine;
 public struct Melee_Sweep_Path
 {
     public float duration;
+    /// <summary>Chờ bao lâu (giây, trước Action Speed) từ lúc ra đòn tới lúc bắt đầu quét: khớp đoạn vung tay của clip.</summary>
+    public float delay;
     public bool useLine;
     public Vector2 start;
     public Vector2 end;
@@ -26,7 +28,10 @@ public struct Melee_Sweep_Path
         Unit_Action_Clip action = set.FindAction(context.Caster.ResolveAnimation(context.Skill));
         if (action == null) return path;
 
-        if (action.sweepDuration > 0f) path.duration = action.sweepDuration;
+        // Thời gian của dòn Action tính theo clip: chia Base Speed giống state trong Animator.
+        float clipSpeed = Mathf.Max(0.05f, action.baseSpeed);
+        if (action.sweepDuration > 0f) path.duration = action.sweepDuration / clipSpeed;
+        path.delay = action.sweepDelay / clipSpeed;
 
         bool flip = action.mirror ^ (action.alternate && driver.CurrentVariant == 1);
         if (action.useSweepPath)

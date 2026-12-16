@@ -542,7 +542,7 @@ public class Damage_Effect : Skill_Effect
         );
 
         Melee_Sweep_Path path = Melee_Sweep_Path.Resolve(context, d);
-        if (path.duration > 0f && found.Count > 0)
+        if ((path.duration > 0f || path.delay > 0f) && found.Count > 0)
         {
             StartSweep(context, d, path, info, found);
             Skill_Targeting.Release(found);
@@ -619,14 +619,26 @@ public class Damage_Effect : Skill_Effect
 
         float speed = caster.ActionSpeedMultiplier;
         float duration = path.duration / Mathf.Max(0.01f, speed);
-        caster.StartCoroutine(SweepRoutine(context, info, hits, duration));
+        float delay = path.delay / Mathf.Max(0.01f, speed);
+        caster.StartCoroutine(SweepRoutine(context, info, hits, delay, duration));
     }
 
     private static System.Collections.IEnumerator SweepRoutine(
-        Skill_Context context, Damage_Info info, List<Sweep_Hit> hits, float duration)
+        Skill_Context context, Damage_Info info, List<Sweep_Hit> hits, float delay, float duration)
     {
         Animator animator = context.Caster.GetComponentInChildren<Animator>();
-        float progress = 0f;
+
+        // Chờ tới đoạn vung tay của clip (theo tốc độ Animator như phần quét).
+        float waited = 0f;
+        while (waited < delay)
+        {
+            if (!context.IsAlive) yield break;
+            yield return null;
+            waited += Time.deltaTime * (animator != null ? animator.speed : 1f);
+        }
+
+        // Không có thời gian quét: mọi mục tiêu trúng cùng lúc ngay sau phần chờ.
+        float progress = duration > 0f ? 0f : 1f;
         int next = 0;
 
         while (next < hits.Count)

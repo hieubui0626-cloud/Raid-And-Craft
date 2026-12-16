@@ -142,7 +142,10 @@ public class Unit_Action_Clip
     public Vector2 sweepEnd = new Vector2(1f, 0.5f);
     [Tooltip("Lật gương hướng quét (đảo X). Biến thể B của Alternate tự lật thêm một lần.")]
     public bool mirror;
-    [Tooltip("Thời gian quét (giây) cho đòn này. 0 = lấy Sweep Duration của Delivery (vũ khí / skill).")]
+    [Tooltip("Giây (theo clip, tốc độ 1) từ lúc ra đòn tới lúc lưỡi bắt đầu quét: khớp với đoạn vung tay trong clip. " +
+             "0 = quét ngay lúc ra đòn. Chia theo Base Speed và Action Speed giống clip.")]
+    [Min(0f)] public float sweepDelay;
+    [Tooltip("Thời gian quét (giây, theo clip ở tốc độ 1) cho đòn này. 0 = lấy Sweep Duration của Delivery (vũ khí / skill).")]
     [Min(0f)] public float sweepDuration;
 
     /// <summary>Đưa giá trị 0 / ngoài khoảng (phần tử list mới tạo) về mặc định.</summary>
