@@ -391,9 +391,10 @@ public class Unit_Animation_Set_Editor : Editor
             AddActionExit(st, empty, action, set);
 
             // Alternate: state biến thể B (clip B, hoặc clip A lật gương nếu không có clip B).
+            AnimatorState stB = null;
             if (action.alternate)
             {
-                AnimatorState stB = sm.AddState(action.type + "_B", new Vector3(600, row * 70 + 35, 0));
+                stB = sm.AddState(action.type + "_B", new Vector3(600, row * 70 + 35, 0));
                 stB.motion = action.alternateClip != null ? action.alternateClip : action.clip;
                 stB.mirror = action.alternateClip == null;
                 stB.speed = action.baseSpeed;
@@ -417,11 +418,9 @@ public class Unit_Animation_Set_Editor : Editor
             loop.speedParameterActive = true;
 
             // Chạy hết clip mở đầu rồi mới vào vòng lặp (skill Channel không có Windup vẫn thấy động tác mở đầu).
-            AnimatorStateTransition toLoop = st.AddTransition(loop);
-            toLoop.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Channeling");
-            toLoop.hasExitTime = true;
-            toLoop.exitTime = 0.9f;
-            Configure(toLoop, 0.1f, false, keepExitTime: true);
+            // Biến thể B (Alternate) cũng vào cùng vòng lặp.
+            AddChannelEntry(st, loop);
+            if (stB != null) AddChannelEntry(stB, loop);
 
             AnimatorStateTransition endLoop = loop.AddTransition(empty);
             endLoop.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
@@ -430,6 +429,15 @@ public class Unit_Animation_Set_Editor : Editor
 
         if (row == 0 && warn)
             Debug.LogWarning("[Unit_Animation_Set] Chưa có clip đòn đánh nào: layer Action chỉ có Empty.", set);
+    }
+
+    private static void AddChannelEntry(AnimatorState from, AnimatorState loop)
+    {
+        AnimatorStateTransition toLoop = from.AddTransition(loop);
+        toLoop.AddCondition(AnimatorConditionMode.If, 0f, "Skill_Channeling");
+        toLoop.hasExitTime = true;
+        toLoop.exitTime = 0.9f;
+        Configure(toLoop, 0.1f, false, keepExitTime: true);
     }
 
     private static void AddActionExit(AnimatorState from, AnimatorState empty, Unit_Action_Clip action, Unit_Animation_Set set)

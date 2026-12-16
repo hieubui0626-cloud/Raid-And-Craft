@@ -61,7 +61,7 @@ public class Skill_Animation_Driver : MonoBehaviour
     public int CurrentVariant { get; private set; }
 
     private Skill_Data lastVariantSkill;
-    private float lastVariantTime = -999f;
+    private float variantChainUntil = -999f;
     private int variantHash;
 
     private int typeHash, speedHash, startHash, windupHash, castHash, channelingHash, recoveryHash, interruptHash;
@@ -176,7 +176,8 @@ public class Skill_Animation_Driver : MonoBehaviour
         SetFloat(speedHash, skill.animationConfig.scaleSpeedWithActionSpeed ? caster.ActionSpeedMultiplier : 1f);
     }
 
-    // Alternate: cùng skill, đánh lại trong Reset Time -> đổi A/B; khác skill hoặc quá lâu -> về A.
+    // Alternate: cùng skill, đánh lại kịp -> đổi A/B; khác skill hoặc nghỉ quá lâu -> về A.
+    // "Kịp" = trước khi hết hồi chiêu (nhịp đánh theo Action Speed) + Reset Time, nên vũ khí chậm / bị giảm tốc vẫn xen kẽ được.
     private void UpdateVariant(Skill_Data skill, Skill_Animation_Type type)
     {
         Unit_Animation_Set set = AnimationSet;
@@ -185,15 +186,17 @@ public class Skill_Animation_Driver : MonoBehaviour
         if (action == null || !action.alternate)
         {
             CurrentVariant = 0;
+            variantChainUntil = -999f;
         }
         else
         {
-            bool chain = skill == lastVariantSkill && Time.time - lastVariantTime <= action.alternateResetTime;
+            bool chain = skill == lastVariantSkill && Time.time <= variantChainUntil;
             CurrentVariant = chain ? 1 - CurrentVariant : 0;
+            float interval = caster != null ? caster.GetCooldownDuration(skill) : 0f;
+            variantChainUntil = Time.time + Mathf.Max(0f, interval) + action.alternateResetTime;
         }
 
         lastVariantSkill = skill;
-        lastVariantTime = Time.time;
         SetInt(variantHash, CurrentVariant);
     }
 

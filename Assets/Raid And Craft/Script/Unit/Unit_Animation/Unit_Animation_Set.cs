@@ -130,7 +130,8 @@ public class Unit_Action_Clip
     public bool alternate;
     [Tooltip("Clip của biến thể B. Trống = dùng Clip A lật gương (chỉ Rig Humanoid).")]
     public AnimationClip alternateClip;
-    [Tooltip("Không đánh lại trong thời gian này (giây) thì quay về biến thể A.")]
+    [Tooltip("Hết hồi chiêu (nhịp đánh) mà vẫn không đánh lại thêm số giây này thì quay về biến thể A. " +
+             "Tính từ lúc skill sẵn sàng lại, nên vũ khí chậm / bị giảm Action Speed vẫn xen kẽ được.")]
     [Min(0.1f)] public float alternateResetTime = 1f;
 
     [Header("Hướng quét XY (Arc Sweep, thử nghiệm)")]
