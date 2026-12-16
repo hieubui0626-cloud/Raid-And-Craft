@@ -10,6 +10,17 @@ public enum Skill_Delivery_Type
     Projectile = 1,
 }
 
+/// <summary>Thứ tự mục tiêu trúng đòn khi quét (Arc Sweep).</summary>
+public enum Melee_Sweep_Order
+{
+    /// <summary>Từ trái sang phải (theo hướng nhân vật nhìn).</summary>
+    Left_To_Right = 0,
+    /// <summary>Từ phải sang trái.</summary>
+    Right_To_Left = 1,
+    /// <summary>Từ gần ra xa (đâm, đập xuống).</summary>
+    Near_To_Far = 2,
+}
+
 /// <summary>
 /// Cấu hình cách ra đòn. Dùng chung cho vũ khí (đòn đánh mặc định) và kỹ năng riêng (Skill_Data).
 /// Chỉ các trường của kiểu đang chọn mới có tác dụng.
@@ -28,6 +39,13 @@ public class Skill_Delivery
 
     [Tooltip("Số mục tiêu tối đa nhận sát thương trong một đòn (lấy các mục tiêu gần nhất trước).")]
     [Min(1)] public int maxTargets = 3;
+
+    [Tooltip("Arc Sweep: thời gian (giây) lưỡi vũ khí quét hết quạt, tính từ lúc ra đòn (Skill_Fire / hết Windup). " +
+             "Mục tiêu trúng lần lượt khi cạnh quét đi qua. 0 = tất cả trúng cùng lúc như cũ. Rút ngắn theo Action Speed, dừng theo hit-stop.")]
+    [Min(0f)] public float sweepDuration = 0f;
+
+    [Tooltip("Chiều quét. Khớp với chiều vung trong clip (ví dụ chém từ phải qua trái = Right_To_Left).")]
+    public Melee_Sweep_Order sweepOrder = Melee_Sweep_Order.Left_To_Right;
 
     [Header("Projectile")]
     [Tooltip("Prefab đạn (cần script Skill_Projectile). Bỏ trống = tự tạo một quả cầu nhỏ để thử.")]

@@ -541,6 +541,13 @@ public class Damage_Effect : Skill_Effect
             found
         );
 
+        if (d.sweepDuration > 0f && found.Count > 0)
+        {
+            StartSweep(context, d, info, found);
+            Skill_Targeting.Release(found);
+            return;
+        }
+
         for (int i = 0; i < found.Count; i++)
         {
             Character_Stats target = found[i];
@@ -557,6 +564,84 @@ public class Damage_Effect : Skill_Effect
         }
 
         Skill_Targeting.Release(found);
+    }
+
+    // ------------------------------------------------------------------
+    // Arc Sweep: mục tiêu chọn NGAY lúc ra đòn (như cũ), sát thương tới lần lượt khi cạnh quét đi qua.
+    // HitTargets được ghi ngay để hiệu ứng sau trong cùng skill (Stat_Modifier...) vẫn thấy mục tiêu.
+    // ------------------------------------------------------------------
+
+    private struct Sweep_Hit
+    {
+        public Character_Stats target;
+        public float at; // 0..1 tiến độ quét
+    }
+
+    private static void StartSweep(Skill_Context context, Skill_Delivery d, Damage_Info info, List<Character_Stats> found)
+    {
+        Skill_Caster caster = context.Caster;
+        Vector3 origin = caster.transform.position;
+        Vector3 forward = context.Direction;
+        float halfArc = Mathf.Min(d.arcAngle, 360f) * 0.5f;
+
+        var hits = new List<Sweep_Hit>(found.Count);
+        foreach (Character_Stats target in found)
+        {
+            Vector3 to = target.transform.position - origin;
+            to.y = 0f;
+
+            float at;
+            if (d.sweepOrder == Melee_Sweep_Order.Near_To_Far)
+            {
+                at = Mathf.Clamp01(to.magnitude / Mathf.Max(0.01f, d.range));
+            }
+            else
+            {
+                // SignedAngle > 0 = bên phải (nhìn từ trên xuống).
+                float angle = to.sqrMagnitude > 0.0001f ? Vector3.SignedAngle(forward, to, Vector3.up) : 0f;
+                at = Mathf.Clamp01((angle + halfArc) / Mathf.Max(1f, halfArc * 2f));
+                if (d.sweepOrder == Melee_Sweep_Order.Right_To_Left) at = 1f - at;
+            }
+
+            hits.Add(new Sweep_Hit { target = target, at = at });
+            context.AddHit(target);
+        }
+        hits.Sort((a, b) => a.at.CompareTo(b.at));
+
+        float speed = caster.ActionSpeedMultiplier;
+        float duration = d.sweepDuration / Mathf.Max(0.01f, speed);
+        caster.StartCoroutine(SweepRoutine(context, info, hits, duration));
+    }
+
+    private static System.Collections.IEnumerator SweepRoutine(
+        Skill_Context context, Damage_Info info, List<Sweep_Hit> hits, float duration)
+    {
+        Animator animator = context.Caster.GetComponentInChildren<Animator>();
+        float progress = 0f;
+        int next = 0;
+
+        while (next < hits.Count)
+        {
+            // Đòn bị ngắt / bên đánh chết: phần quét còn lại huỷ.
+            if (!context.IsAlive) yield break;
+
+            while (next < hits.Count && hits[next].at <= progress)
+            {
+                Character_Stats target = hits[next].target;
+                next++;
+                if (target == null || target.IsDead) continue;
+
+                Damage_Result result = target.TakeDamage(info);
+                Combat_Events.Report(context.Stats, target, result);
+            }
+
+            if (next >= hits.Count) yield break;
+
+            yield return null;
+            // Theo tốc độ Animator: hit-stop làm chậm Animator thì lưỡi quét cũng chậm theo.
+            float animSpeed = animator != null ? animator.speed : 1f;
+            progress += Time.deltaTime * animSpeed / Mathf.Max(0.0001f, duration);
+        }
     }
 
     private static void FireProjectile(
