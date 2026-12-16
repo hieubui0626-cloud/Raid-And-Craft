@@ -231,10 +231,14 @@ public class Combat_Feedback : MonoBehaviour
     // ------------------------------------------------------------------
 
     // Điểm trúng = điểm trên Collider của mục tiêu gần bên đánh nhất (không có Collider thì ngang ngực).
+    // Đòn kết liễu: OnDeath (Enemy_AI) đã TẮT Collider trước khi Report tới đây. Collider tắt thì ClosestPoint(from)
+    // trả về nguyên 'from' (= vị trí bên đánh) nên VFX hiện ngay trên Player; vì vậy không gọi ClosestPoint với Collider tắt.
     private static Vector3 HitPoint(Character_Stats attacker, Character_Stats target)
     {
-        Collider col = target.GetComponentInChildren<Collider>();
+        Collider col = FindCollider(target);
         if (col == null) return target.transform.position + Vector3.up;
+        if (!col.enabled) return DisabledColliderPoint(col, attacker, target);
+
         Vector3 center = col.bounds.center;
         if (attacker == null || col is TerrainCollider) return center;
 
@@ -243,6 +247,58 @@ public class Combat_Feedback : MonoBehaviour
         Vector3 p = col is MeshCollider mc && !mc.convex ? col.ClosestPointOnBounds(from) : col.ClosestPoint(from);
         p.y = center.y;
         return p;
+    }
+
+    // Ưu tiên Collider đang bật; mục tiêu vừa chết thì mọi Collider đều tắt -> lấy cái đầu tiên.
+    private static Collider FindCollider(Character_Stats target)
+    {
+        Collider first = null;
+        foreach (Collider c in target.GetComponentsInChildren<Collider>())
+        {
+            if (c.enabled) return c;
+            if (first == null) first = c;
+        }
+        return first;
+    }
+
+    // Tâm + bán kính ngang tính từ hình dạng (không dùng bounds), rồi lùi ra mép phía bên đánh như đòn thường.
+    private static Vector3 DisabledColliderPoint(Collider col, Character_Stats attacker, Character_Stats target)
+    {
+        Transform t = col.transform;
+        Vector3 scale = t.lossyScale;
+        float horizontalScale = Mathf.Max(Mathf.Abs(scale.x), Mathf.Abs(scale.z));
+        Vector3 center;
+        float radius;
+
+        switch (col)
+        {
+            case CapsuleCollider cap:
+                center = t.TransformPoint(cap.center);
+                radius = cap.radius * horizontalScale;
+                break;
+            case SphereCollider sph:
+                center = t.TransformPoint(sph.center);
+                radius = sph.radius * horizontalScale;
+                break;
+            case BoxCollider box:
+                center = t.TransformPoint(box.center);
+                radius = Mathf.Min(box.size.x * Mathf.Abs(scale.x), box.size.z * Mathf.Abs(scale.z)) * 0.5f;
+                break;
+            case CharacterController cc:
+                center = t.TransformPoint(cc.center);
+                radius = cc.radius * horizontalScale;
+                break;
+            default:
+                center = target.transform.position + Vector3.up;
+                radius = 0f;
+                break;
+        }
+
+        if (attacker == null || radius <= 0f) return center;
+        Vector3 to = attacker.transform.position - center;
+        to.y = 0f;
+        float dist = to.magnitude;
+        return dist > 0.0001f ? center + to / dist * Mathf.Min(radius, dist) : center;
     }
 
     private void SpawnHitVfx(Character_Stats attacker, Character_Stats target, GameObject special)
