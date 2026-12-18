@@ -30,3 +30,11 @@ Menu: **RAC/Environment/Env Manager**
 - Rải có seed cố định nên Build lại cho cùng kết quả; đổi `seed` để ra bố cục khác.
 - `Env_Megascans_Importer` (cũ) vẫn dùng được để nhập thô Megascans; Env Manager dùng quy ước tên `SM_/M_/T_`.
 - Importer riêng của pack Tropical: `RAC/Env/Tropical Pack/*` (dựa trên manifest.json).
+
+## Ánh sáng / hậu kỳ (tab "Ánh sáng")
+- `Env_Look_Profile` (asset): nắng, ambient trilight, sương, khoảng cách bóng + 1 Volume Profile (tonemapping ACES, bloom, color, vignette...).
+- `Env_Look_Director` (component trong scene, object `Env_Look`): áp profile; chạy cả Edit Mode. Mỗi scene một tâm trạng cố định, không chuyển cảnh.
+- 3 preset mẫu trong `Assets/Raid And Craft/Visual/Environment/Look/`: Tropical_Day, Overcast_Wet, Ruins_Torch (menu RAC/Environment/Look/Tạo 3 preset mẫu).
+- Không dùng chung với preset Wolcen/Immortal của `Env_Global_Settings` trong cùng scene (để trống ô Sun/Volume ở đó).
+- Camera phải bật Post Processing. Khoảng cách bóng chỉ đổi khi Play (không làm bẩn URP asset ở Edit Mode).
+- Ruins_Torch cần thêm Point Light ấm (đuốc/phép) mới ra đúng chất; preset chỉ lo phần nền.

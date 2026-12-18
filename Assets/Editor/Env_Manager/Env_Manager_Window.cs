@@ -13,8 +13,12 @@ using UnityEngine;
 /// </summary>
 public class Env_Manager_Window : EditorWindow
 {
-    private enum Tab { Overview, Library, AddAsset, Build, Paint, Validate, Settings }
-    private static readonly string[] TabNames = { "Tổng quan", "Thư viện", "Thêm tài nguyên", "Dựng scene", "Vẽ tay", "Kiểm tra", "Cài đặt" };
+    private enum Tab { Overview, Library, AddAsset, Build, Look, Paint, Validate, Settings }
+    private static readonly string[] TabNames = { "Tổng quan", "Thư viện", "Thêm tài nguyên", "Dựng scene", "Ánh sáng", "Vẽ tay", "Kiểm tra", "Cài đặt" };
+    [SerializeField] private Env_Look_Profile lookProfile;
+    [SerializeField] private float dustSoftness = 3f;
+    [SerializeField] private float dustDensity = 0.35f;
+    private SerializedObject lookSO;
 
     [SerializeField] private Tab tab;
     [SerializeField] private Env_Build_Profile profile;
@@ -72,6 +76,7 @@ public class Env_Manager_Window : EditorWindow
             case Tab.Library: DrawLibrary(); break;
             case Tab.AddAsset: DrawAdd(); break;
             case Tab.Build: DrawBuild(); break;
+            case Tab.Look: DrawLook(); break;
             case Tab.Paint: DrawPaint(); break;
             case Tab.Validate: DrawValidate(); break;
             case Tab.Settings: DrawSettings(); break;
@@ -336,6 +341,74 @@ public class Env_Manager_Window : EditorWindow
         profile = p; Log("Đã tạo profile: " + path);
     }
 
+    // ================================================================== Ánh sáng
+    private void DrawLook()
+    {
+        EditorGUILayout.HelpBox("Mỗi scene một tâm trạng cố định: chọn preset rồi 'Áp vào scene'. Nắng, ambient, sương và hậu kỳ cập nhật ngay trong Scene/Game view. " +
+            "Camera cần bật Post Processing thì mới thấy hậu kỳ.", MessageType.Info);
+        var guids = AssetDatabase.FindAssets("t:Env_Look_Profile");
+        if (guids.Length == 0)
+        {
+            if (GUILayout.Button("Tạo 3 preset mẫu (Tropical_Day, Overcast_Wet, Ruins_Torch)", GUILayout.Height(28))) Env_Look_Builder.CreateDefaults();
+            return;
+        }
+        var inScene = FindFirstObjectByType<Env_Look_Director>(FindObjectsInactive.Include);
+        EditorGUILayout.LabelField("Đang áp trong scene", inScene != null && inScene.profile != null ? inScene.profile.name : "(chưa có)");
+
+        Header("Preset");
+        foreach (var g in guids)
+        {
+            var p = AssetDatabase.LoadAssetAtPath<Env_Look_Profile>(AssetDatabase.GUIDToAssetPath(g));
+            bool active = inScene != null && inScene.profile == p;
+            EditorGUILayout.BeginVertical(EditorStyles.helpBox);
+            EditorGUILayout.BeginHorizontal();
+            EditorGUILayout.LabelField((active ? "● " : "○ ") + p.name, EditorStyles.boldLabel);
+            if (GUILayout.Button("Áp vào scene", GUILayout.Width(100))) { Env_Look_Builder.ApplyToScene(p); lookProfile = p; Log("Đã áp " + p.name); }
+            if (GUILayout.Button("Sửa", GUILayout.Width(50))) { lookProfile = p; lookSO = null; }
+            EditorGUILayout.EndHorizontal();
+            if (!string.IsNullOrEmpty(p.description)) EditorGUILayout.LabelField(p.description, EditorStyles.wordWrappedMiniLabel);
+            EditorGUILayout.EndVertical();
+        }
+        EditorGUILayout.BeginHorizontal();
+        if (GUILayout.Button("Tạo lại 3 preset mẫu")) Env_Look_Builder.CreateDefaults();
+        using (new EditorGUI.DisabledScope(inScene == null))
+            if (GUILayout.Button("Gỡ khỏi scene")) { Undo.DestroyObjectImmediate(inScene.gameObject); Log("Đã gỡ Env_Look khỏi scene (ambient/sương giữ nguyên giá trị cuối)"); }
+        EditorGUILayout.EndHorizontal();
+
+        Header("Sương bụi (mảng bụi mỏng bốc trên lối đi)");
+        profile = (Env_Build_Profile)EditorGUILayout.ObjectField("Profile dựng (lối đi + vùng)", profile, typeof(Env_Build_Profile), false);
+        dustSoftness = EditorGUILayout.Slider(new GUIContent("Mép mềm (m)", "Bụi lan ra ngoài mép lối đi bao xa"), dustSoftness, 0.5f, 8f);
+        dustDensity = EditorGUILayout.Slider("Mật độ", dustDensity, 0.1f, 1.5f);
+        EditorGUILayout.BeginHorizontal();
+        using (new EditorGUI.DisabledScope(profile == null))
+            if (GUILayout.Button("Tạo / bake lại sương bụi")) Log(Env_Look_Extras.BuildDust(profile, dustSoftness, dustDensity));
+        if (GUILayout.Button("Gỡ sương bụi")) Log(Env_Look_Extras.RemoveDust() ? "Đã gỡ Env_Dust" : "Scene chưa có Env_Dust");
+        EditorGUILayout.EndHorizontal();
+        EditorGUILayout.LabelField("Màu, mật độ, độ trôi chỉnh trong material M_Dust_<scene> (đi theo màu nắng của preset).", EditorStyles.miniLabel);
+
+        Header("Đèn (đuốc)");
+        EditorGUILayout.BeginHorizontal();
+        if (GUILayout.Button("Tạo prefab đuốc + đăng ký Thư viện")) Log(Env_Look_Extras.CreateTorchPrefab(lib));
+        using (new EditorGUI.DisabledScope(profile == null))
+            if (GUILayout.Button("Thêm layer 'Duoc' vào profile dựng")) { Env_Look_Extras.AddTorchLayer(profile); Log("Đã thêm layer Duoc - sang tab Dựng scene để Build"); }
+        EditorGUILayout.EndHorizontal();
+        EditorGUILayout.HelpBox("Mỗi đuốc là 1 Point Light không đổ bóng. Giữ ≤ 6–8 đèn chồng nhau trong tầm nhìn (xem tab Kiểm tra). Đèn đổ bóng rất đắt, tránh dùng.", MessageType.None);
+
+        if (lookProfile != null)
+        {
+            Header("Chỉnh: " + lookProfile.name);
+            if (lookSO == null || lookSO.targetObject != lookProfile) lookSO = new SerializedObject(lookProfile);
+            lookSO.Update();
+            EditorGUI.BeginChangeCheck();
+            var it = lookSO.GetIterator(); it.NextVisible(true);
+            while (it.NextVisible(false)) EditorGUILayout.PropertyField(it, true);
+            bool changed = lookSO.ApplyModifiedProperties();
+            changed |= EditorGUI.EndChangeCheck();
+            if (changed && inScene != null && inScene.profile == lookProfile) inScene.Apply();
+            if (lookProfile.volume != null && GUILayout.Button("Mở Volume Profile (chỉnh hậu kỳ)")) Selection.activeObject = lookProfile.volume;
+        }
+    }
+
     // ================================================================== Vẽ tay
     private void DrawPaint()
     {
@@ -438,6 +511,9 @@ public class Env_Manager_Window : EditorWindow
             EditorGUILayout.LabelField("Instance từ thư viện", sceneStats.instances.ToString());
             foreach (var kv in sceneStats.count) EditorGUILayout.LabelField("  " + kv.Key, kv.Value.ToString());
             EditorGUILayout.LabelField("Renderer đang bật (toàn scene)", sceneStats.rendererCount.ToString());
+            EditorGUILayout.LabelField("Đèn Point/Spot đang bật", $"{sceneStats.pointLights} (đổ bóng: {sceneStats.shadowLights})");
+            if (sceneStats.shadowLights > 0) EditorGUILayout.HelpBox("Có đèn Point/Spot đổ bóng - rất tốn trên GTX 1660. Nên tắt Shadows.", MessageType.Warning);
+            else if (sceneStats.pointLights > 8) EditorGUILayout.HelpBox("Hơn 8 đèn: kiểm tra số đèn chồng nhau trong tầm nhìn (Additional Lights Per Object Limit của URP).", MessageType.Warning);
             string tris = $"{sceneStats.lod0Tris:N0} / {lib.maxSceneTris:N0}";
             EditorGUILayout.LabelField("Tris LOD0 (xấu nhất)", tris);
             if (sceneStats.lod0Tris > lib.maxSceneTris) EditorGUILayout.HelpBox("Vượt ngân sách tris xấu nhất. Thực tế thấp hơn nhờ LOD + culling, nhưng nên đo bằng Env_Perf_HUD.", MessageType.Warning);

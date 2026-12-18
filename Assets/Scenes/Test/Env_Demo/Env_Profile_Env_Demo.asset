@@ -103,3 +103,29 @@ MonoBehaviour:
     snapToGround: 0
     randomYaw: 1
     seed: 21
+  - name: Duoc
+    enabled: 1
+    category: 5
+    tags: torch
+    count: 10
+    scale: {x: 1, y: 1}
+    distanceFromPath: {x: 0.4, y: 1.6}
+    farDensity: 1
+    spacing: 12
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    yOffset: 0
+    snapToGround: 0
+    randomYaw: 0
+    seed: 31

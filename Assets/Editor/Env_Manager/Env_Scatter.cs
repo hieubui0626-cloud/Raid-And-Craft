@@ -180,7 +180,7 @@ public static class Env_Scatter
             }
             if (p.exclusions.Any(r => r.Contains(pos))) continue;
             bool blocked = false;
-            foreach (var o in others) if ((o.pos - pos).magnitude < Mathf.Max(layer.spacing, o.r)) { blocked = true; break; }
+            foreach (var o in others) if ((o.pos - pos).magnitude < Mathf.Min(layer.spacing, o.r)) { blocked = true; break; }
             if (!blocked) foreach (var o in mine) if ((o.pos - pos).magnitude < layer.spacing) { blocked = true; break; }
             if (blocked) continue;
 

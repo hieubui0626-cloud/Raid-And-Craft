@@ -18,7 +18,7 @@ public class Env_Layer
     public Vector2 distanceFromPath = new Vector2(0.6f, 20f);
     [Range(0f, 1f), Tooltip("Mật độ ở rìa xa so với sát lối đi (1 = đều, 0 = thưa dần hết).")]
     public float farDensity = 0.3f;
-    [Tooltip("Khoảng cách tối thiểu giữa 2 instance (m); cũng là vùng tránh với layer khác.")]
+    [Tooltip("Khoảng cách tối thiểu giữa 2 instance cùng layer (m). Với layer khác: dùng số nhỏ hơn trong spacing của hai layer (để layer thưa như đuốc không bị cây dày chặn hết).")]
     public float spacing = 1.5f;
     [Tooltip("Bật để layer dùng vùng riêng (thay vì Area của profile). Dùng cho vòng đá viền: Area Override = cả sàn, Hole = phần bên trong.")]
     public bool customArea = false;

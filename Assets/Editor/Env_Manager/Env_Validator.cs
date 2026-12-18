@@ -48,6 +48,7 @@ public static class Env_Validator
         public readonly Dictionary<string, int> perEntry = new Dictionary<string, int>();
         public long lod0Tris;
         public int instances, unregistered, rendererCount;
+        public int pointLights, shadowLights;     // đèn point/spot đang bật, trong đó bao nhiêu đèn đổ bóng
     }
 
     public static Scene_Stats SceneStats(Env_Library lib)
@@ -58,6 +59,11 @@ public static class Env_Validator
         {
             if (!root.activeInHierarchy) continue;
             s.rendererCount += root.GetComponentsInChildren<Renderer>(false).Length;
+            foreach (var l in root.GetComponentsInChildren<Light>(false))
+            {
+                if (l.type == LightType.Directional || !l.enabled) continue;
+                s.pointLights++; if (l.shadows != LightShadows.None) s.shadowLights++;
+            }
             foreach (var t in root.GetComponentsInChildren<Transform>(false))
             {
                 if (!PrefabUtility.IsOutermostPrefabInstanceRoot(t.gameObject)) continue;

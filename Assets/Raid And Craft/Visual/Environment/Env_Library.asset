@@ -603,6 +603,16 @@ MonoBehaviour:
     lod0Tris: 2500
     lodCount: 3
     size: {x: 0.85593426, y: 2.4408784, z: 0.94804746}
+  - id: Torch
+    category: 5
+    prefab: {fileID: 4924457810191992452, guid: d04581ae90e61f842a03980c5b2043d4, type: 3}
+    tags: torch,light
+    scaleRange: {x: 1, y: 1}
+    pack: Look
+    enabled: 1
+    lod0Tris: 80
+    lodCount: 1
+    size: {x: 1.0000001, y: 2, z: 1.0000002}
   packsFolder: Assets/Raid And Craft/Visual/Environment/Packs
   prefabFolder: Assets/Raid And Craft/Visual/Environment/Prefabs
   foliageShader: RAC/Env/Foliage_Wind
