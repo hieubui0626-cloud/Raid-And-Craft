@@ -3,3 +3,6 @@
 *.wav filter=lfs diff=lfs merge=lfs -text
 
 Assets/Raid[[:space:]]And[[:space:]]Craft/Visual/Environment/Tropical/Textures/*.png filter=lfs diff=lfs merge=lfs -text
+
+# W_0-1 kit: plain git (LFS upload is not available from the Claude session)
+Assets/Raid[[:space:]]And[[:space:]]Craft/Visual/Environment/Packs/W01_*/**/* -filter -diff -merge
