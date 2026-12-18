@@ -1,0 +1,3242 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b4209426a7213cb459a1867736ee42f2, type: 3}
+  m_Name: Sound_Library
+  m_EditorClassIdentifier: 
+  entries:
+  - clip: {fileID: 8300000, guid: 3b078f75c57e596479bdf3c1c6b607cb, type: 3}
+    group: Bell heavy
+    semitones: -12
+    length: 2.960363
+    zeroCrossRate: 442.5133
+    lowShare: 0.57983315
+    rms: 0.048295897
+  - clip: {fileID: 8300000, guid: f6cbabfce3fb44e4a8ad77906dfd107f, type: 3}
+    group: Bell heavy
+    semitones: -12
+    length: 3.4817233
+    zeroCrossRate: 349.25235
+    lowShare: 0.7192863
+    rms: 0.0591269
+  - clip: {fileID: 8300000, guid: 3d489dbef2b1f8a4a9897a58eafe4669, type: 3}
+    group: Bell heavy
+    semitones: -12
+    length: 1.3945578
+    zeroCrossRate: 273.92194
+    lowShare: 0.7313276
+    rms: 0.06446415
+  - clip: {fileID: 8300000, guid: 5985083a183839b4da2173d901f84c1a, type: 3}
+    group: Bell heavy
+    semitones: -12
+    length: 1.3072109
+    zeroCrossRate: 338.12448
+    lowShare: 0.65838015
+    rms: 0.059311043
+  - clip: {fileID: 8300000, guid: eaf4ea3e536ae0341b1f08063d16f082, type: 3}
+    group: Bell heavy
+    semitones: -12
+    length: 0.6029025
+    zeroCrossRate: 99.518585
+    lowShare: 0.81411546
+    rms: 0.0780163
+  - clip: {fileID: 8300000, guid: 3fbfded7ed721d746ad7990c69970b36, type: 3}
+    group: Bell heavy
+    semitones: -7
+    length: 2.217755
+    zeroCrossRate: 591.58923
+    lowShare: 0.4558532
+    rms: 0.04819216
+  - clip: {fileID: 8300000, guid: 4e4b1191588aa4743a4caccddeb739b3, type: 3}
+    group: Bell heavy
+    semitones: -7
+    length: 2.6083446
+    zeroCrossRate: 463.129
+    lowShare: 0.61264
+    rms: 0.059151627
+  - clip: {fileID: 8300000, guid: d8035ffa62f1e214c852c64233cce399, type: 3}
+    group: Bell heavy
+    semitones: -7
+    length: 1.0447166
+    zeroCrossRate: 369.47818
+    lowShare: 0.62901723
+    rms: 0.06437935
+  - clip: {fileID: 8300000, guid: 8ae419d4b6b52a344af485a4e72ff516, type: 3}
+    group: Bell heavy
+    semitones: -7
+    length: 0.97929704
+    zeroCrossRate: 443.17505
+    lowShare: 0.54915947
+    rms: 0.059071645
+  - clip: {fileID: 8300000, guid: b1fd73fa700583c40bee07727c4cac63, type: 3}
+    group: Bell heavy
+    semitones: -7
+    length: 0.45165533
+    zeroCrossRate: 130.63058
+    lowShare: 0.728786
+    rms: 0.07769607
+  - clip: {fileID: 8300000, guid: 9c2790509701ce5499c8a6ab0ccf59ef, type: 3}
+    group: Bell heavy
+    semitones: -4
+    length: 1.864898
+    zeroCrossRate: 703.52374
+    lowShare: 0.3867001
+    rms: 0.048224706
+  - clip: {fileID: 8300000, guid: b7f4003e2a96aed48aa818663266cbd5, type: 3}
+    group: Bell heavy
+    semitones: -4
+    length: 2.1933334
+    zeroCrossRate: 552.58356
+    lowShare: 0.54270077
+    rms: 0.05914534
+  - clip: {fileID: 8300000, guid: 2e21681f7e096c54fa59adf2e46847d1, type: 3}
+    group: Bell heavy
+    semitones: -4
+    length: 0.8785034
+    zeroCrossRate: 432.55383
+    lowShare: 0.5655326
+    rms: 0.06439218
+  - clip: {fileID: 8300000, guid: 11c040f631d7ba34d8a3cb4cc8151f8b, type: 3}
+    group: Bell heavy
+    semitones: -4
+    length: 0.8234694
+    zeroCrossRate: 527.0384
+    lowShare: 0.48396793
+    rms: 0.05932047
+  - clip: {fileID: 8300000, guid: 5b4399f3ff6aaf246bdbf3c0443132fb, type: 3}
+    group: Bell heavy
+    semitones: -4
+    length: 0.3797959
+    zeroCrossRate: 155.34659
+    lowShare: 0.6700873
+    rms: 0.07795725
+  - clip: {fileID: 8300000, guid: ae35ae1042e14034a9ec23aa5788ca09, type: 3}
+    group: Bell heavy
+    semitones: 0
+    length: 1.4801815
+    zeroCrossRate: 873.54156
+    lowShare: 0.3019391
+    rms: 0.055207413
+  - clip: {fileID: 8300000, guid: 66cc795b55df098478281e29088b88ed, type: 3}
+    group: Bell heavy
+    semitones: 0
+    length: 1.7408617
+    zeroCrossRate: 689.88824
+    lowShare: 0.44625473
+    rms: 0.0675629
+  - clip: {fileID: 8300000, guid: c8f5fa2572908c3488465e03462554b9, type: 3}
+    group: Bell heavy
+    semitones: 0
+    length: 0.6972789
+    zeroCrossRate: 532.0683
+    lowShare: 0.4794675
+    rms: 0.070727766
+  - clip: {fileID: 8300000, guid: b35f841a9cc669544b997d503863c055, type: 3}
+    group: Bell heavy
+    semitones: 0
+    length: 0.65360546
+    zeroCrossRate: 662.4792
+    lowShare: 0.3952879
+    rms: 0.066451974
+  - clip: {fileID: 8300000, guid: 011f476aab694c5479c90162824ee2e3, type: 3}
+    group: Bell heavy
+    semitones: 0
+    length: 0.30145124
+    zeroCrossRate: 189.08531
+    lowShare: 0.584821
+    rms: 0.08790592
+  - clip: {fileID: 8300000, guid: b0f1ceb5ea34ec74c8a0ee67fbec7a78, type: 3}
+    group: Bell heavy
+    semitones: 3
+    length: 1.2446712
+    zeroCrossRate: 1058.9142
+    lowShare: 0.24916507
+    rms: 0.048067577
+  - clip: {fileID: 8300000, guid: bcbe126bdc552de4ebc247b6d3e70faf, type: 3}
+    group: Bell heavy
+    semitones: 3
+    length: 1.4638776
+    zeroCrossRate: 821.10693
+    lowShare: 0.37871757
+    rms: 0.05905266
+  - clip: {fileID: 8300000, guid: 43416e9c038304e49bf021062b264f98, type: 3}
+    group: Bell heavy
+    semitones: 3
+    length: 0.58632654
+    zeroCrossRate: 641.2809
+    lowShare: 0.41156957
+    rms: 0.064580776
+  - clip: {fileID: 8300000, guid: 85b4e71723803294d8a1debabfa5bc03, type: 3}
+    group: Bell heavy
+    semitones: 3
+    length: 0.5496145
+    zeroCrossRate: 793.2833
+    lowShare: 0.33821318
+    rms: 0.059163325
+  - clip: {fileID: 8300000, guid: d1b2140fb985fb54c9cad2b8a7d4599e, type: 3}
+    group: Bell heavy
+    semitones: 3
+    length: 0.25346938
+    zeroCrossRate: 236.71498
+    lowShare: 0.520497
+    rms: 0.07735494
+  - clip: {fileID: 8300000, guid: bed87292e8030cd4aa7b676938aa8a49, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1500.9524
+    lowShare: 0.90331644
+    rms: 0.21877916
+  - clip: {fileID: 8300000, guid: 5322a6f05aedbe146a3f120761984e32, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1734.2858
+    lowShare: 0.89526194
+    rms: 0.21160474
+  - clip: {fileID: 8300000, guid: 6176a3fe3b87a7d40a3531f4fd5d2761, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1885.7144
+    lowShare: 0.87791187
+    rms: 0.21147843
+  - clip: {fileID: 8300000, guid: 24eb9443b7fa28643b90339f68289e6f, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1653.3334
+    lowShare: 0.88840204
+    rms: 0.21288642
+  - clip: {fileID: 8300000, guid: e05ec864311fe1642946e1a1b8934bc6, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 2040.0001
+    lowShare: 0.886545
+    rms: 0.21618809
+  - clip: {fileID: 8300000, guid: 610d16b1a950fe54e89a64459ba57d4f, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1696.1906
+    lowShare: 0.8838374
+    rms: 0.20336671
+  - clip: {fileID: 8300000, guid: b98e7d67fef63724597b07e5e44a4500, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1782.8572
+    lowShare: 0.8890236
+    rms: 0.20367606
+  - clip: {fileID: 8300000, guid: 17457de9fd3b7b24fb3049f57126828b, type: 3}
+    group: Forge Crit
+    semitones: 0
+    length: 1.05
+    zeroCrossRate: 1943.8096
+    lowShare: 0.873123
+    rms: 0.21471648
+  - clip: {fileID: 8300000, guid: 242aacf238221fd4ca8d268f7e858872, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 140
+    lowShare: 0.92061585
+    rms: 0.15297541
+  - clip: {fileID: 8300000, guid: d7965f9a2a822b145a63f62abafba6c9, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 123.33333
+    lowShare: 0.9234206
+    rms: 0.16469058
+  - clip: {fileID: 8300000, guid: d24022fae4ca8d54ca21845d6040fc91, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 153.33333
+    lowShare: 0.9225576
+    rms: 0.16070187
+  - clip: {fileID: 8300000, guid: 13c25298522c0a445b7a3b5cf4da338e, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 130
+    lowShare: 0.9182525
+    rms: 0.15646316
+  - clip: {fileID: 8300000, guid: d79da70011da8844da2d7694b1059c4d, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 119.99999
+    lowShare: 0.9273787
+    rms: 0.16700403
+  - clip: {fileID: 8300000, guid: 251f74b959b0eda43a37d3badf156cff, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 123.33333
+    lowShare: 0.9202134
+    rms: 0.16507976
+  - clip: {fileID: 8300000, guid: 0738938ebdf274148848a830a7c5e376, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 116.666664
+    lowShare: 0.9211098
+    rms: 0.16111615
+  - clip: {fileID: 8300000, guid: bfc6c21634a1d414a95fed1046a5013d, type: 3}
+    group: Forge Hurt
+    semitones: 0
+    length: 0.6
+    zeroCrossRate: 126.666664
+    lowShare: 0.91703373
+    rms: 0.15666594
+  - clip: {fileID: 8300000, guid: 2c8cadc74ca28c54195e5ed56fbff42c, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 485.33334
+    lowShare: 0.9435982
+    rms: 0.20071366
+  - clip: {fileID: 8300000, guid: 636b7194b70a7bd478ead632a3d000d9, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 466.66666
+    lowShare: 0.93792796
+    rms: 0.21360266
+  - clip: {fileID: 8300000, guid: 7ef07d339e207c94ba14cce846c64ab2, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 444
+    lowShare: 0.9437161
+    rms: 0.19290362
+  - clip: {fileID: 8300000, guid: ed62eb0d94c9c37458d0c8edea40ce0a, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 377.33334
+    lowShare: 0.9451709
+    rms: 0.20919754
+  - clip: {fileID: 8300000, guid: 8d04bb6ba84ae114baf2fc6858167115, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 332.66666
+    lowShare: 0.9507595
+    rms: 0.19801743
+  - clip: {fileID: 8300000, guid: a860b918e191a5a43a9691cb7b580ce5, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 357.33334
+    lowShare: 0.94050044
+    rms: 0.20106317
+  - clip: {fileID: 8300000, guid: ee0f4c2ec0299f9428a8fcf2bc970937, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 374.66666
+    lowShare: 0.94320464
+    rms: 0.2160825
+  - clip: {fileID: 8300000, guid: 2df5c3da2e6ad4b4a929e876c433a76f, type: 3}
+    group: Forge Kill
+    semitones: 0
+    length: 1.5
+    zeroCrossRate: 430.66666
+    lowShare: 0.9438382
+    rms: 0.1989477
+  - clip: {fileID: 8300000, guid: bc99066969929b4419fab1baaa2c3a6b, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1676.8422
+    lowShare: 0.15056413
+    rms: 0.17656495
+  - clip: {fileID: 8300000, guid: bd633f34e2116b9449facf1f1be65ec7, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1485.2632
+    lowShare: 0.20314164
+    rms: 0.12865293
+  - clip: {fileID: 8300000, guid: c8735741b4dcf6e40aa632986d3fa08c, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1185.2632
+    lowShare: 0.23897696
+    rms: 0.1386865
+  - clip: {fileID: 8300000, guid: 706e9a835defabc4080f1e238418b973, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1774.7368
+    lowShare: 0.14946854
+    rms: 0.1544039
+  - clip: {fileID: 8300000, guid: 3123420f6b130b945945fb6ae348f38a, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1505.2632
+    lowShare: 0.16482316
+    rms: 0.17442933
+  - clip: {fileID: 8300000, guid: a0ba281d4a40ccd4e8a17b45f85a2e71, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1276.8422
+    lowShare: 0.21962245
+    rms: 0.17894083
+  - clip: {fileID: 8300000, guid: cd853ccf9b860e949bae22b979723e12, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1041.0526
+    lowShare: 0.29496303
+    rms: 0.14308459
+  - clip: {fileID: 8300000, guid: d0aa2d505b3f92840aea970b21bdb047, type: 3}
+    group: Forge Parry
+    semitones: 0
+    length: 0.95
+    zeroCrossRate: 1540
+    lowShare: 0.17538299
+    rms: 0.14071189
+  - clip: {fileID: 8300000, guid: cf567bb5aee0b7c4e97c688c30c79477, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1607.2727
+    lowShare: 0.60745925
+    rms: 0.17713204
+  - clip: {fileID: 8300000, guid: 47896a433a20c0742974ab49faf500cf, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1425.4545
+    lowShare: 0.6302141
+    rms: 0.16860567
+  - clip: {fileID: 8300000, guid: 70431928f119d6d4b96b7c320683f728, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1394.5454
+    lowShare: 0.6162532
+    rms: 0.18378232
+  - clip: {fileID: 8300000, guid: ba31c98f7c9a9f54aa3b69b61a036e3a, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1356.3636
+    lowShare: 0.65213215
+    rms: 0.18486325
+  - clip: {fileID: 8300000, guid: 770d8ce6f48c3fc4493e92c7ed7cab6e, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1636.3636
+    lowShare: 0.6590896
+    rms: 0.16489048
+  - clip: {fileID: 8300000, guid: c81d71ccd657f284e94cd204a06a138f, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1221.8181
+    lowShare: 0.667272
+    rms: 0.16053769
+  - clip: {fileID: 8300000, guid: 97a4824d216214f45a96e0927376c32f, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1532.7273
+    lowShare: 0.614733
+    rms: 0.16469684
+  - clip: {fileID: 8300000, guid: f530d90faf4d0ad498460965fab1033e, type: 3}
+    group: Forge Slash
+    semitones: 0
+    length: 0.55
+    zeroCrossRate: 1429.0908
+    lowShare: 0.5994327
+    rms: 0.1574198
+  - clip: {fileID: 8300000, guid: d50861757b14a8c488e13905191ef5fa, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 5290.588
+    lowShare: 0.39921674
+    rms: 0.15551208
+  - clip: {fileID: 8300000, guid: d685b3cbe77bbf744996780c3d2b0884, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 6043.5293
+    lowShare: 0.36109796
+    rms: 0.15630554
+  - clip: {fileID: 8300000, guid: 73c143326a4043446b37a38a11950aaf, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 6021.1763
+    lowShare: 0.39447516
+    rms: 0.1651576
+  - clip: {fileID: 8300000, guid: 2cdc80fd71c2c054d8038ee1922d2bd1, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 5877.647
+    lowShare: 0.36476922
+    rms: 0.15364444
+  - clip: {fileID: 8300000, guid: ade9cccf2189efe4096caebab2afe5ea, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 4005.8823
+    lowShare: 0.3964129
+    rms: 0.15569197
+  - clip: {fileID: 8300000, guid: 7c3645ed3d729cf40b5f7b2d99babf03, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 4285.8823
+    lowShare: 0.36207312
+    rms: 0.14221533
+  - clip: {fileID: 8300000, guid: b0067f8ce6937d64fb9f4d7b4f686814, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 3905.8823
+    lowShare: 0.39326698
+    rms: 0.14185841
+  - clip: {fileID: 8300000, guid: 0b595e7964d0a56469c2e33e24344d97, type: 3}
+    group: Forge Spell
+    semitones: 0
+    length: 0.85
+    zeroCrossRate: 4483.5293
+    lowShare: 0.35763684
+    rms: 0.15035553
+  - clip: {fileID: 8300000, guid: 3953f2b9d5ead424b90af5485aca2af8, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.31882086
+    zeroCrossRate: 4855.391
+    lowShare: 0.028379714
+    rms: 0.09794903
+  - clip: {fileID: 8300000, guid: b69897dd8373af843b224c59bceab3aa, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.27106577
+    zeroCrossRate: 6415.417
+    lowShare: 0.0154739525
+    rms: 0.10245134
+  - clip: {fileID: 8300000, guid: 10c0ec515463081498c957c07142f7c0, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.32331064
+    zeroCrossRate: 6099.397
+    lowShare: 0.020924179
+    rms: 0.10736988
+  - clip: {fileID: 8300000, guid: ec0f666922f7b5b45aed9aed0f6f222f, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.27555555
+    zeroCrossRate: 4630.645
+    lowShare: 0.025107944
+    rms: 0.12785529
+  - clip: {fileID: 8300000, guid: db1544ebb938ee64f84668fa6ea2e98c, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.32780045
+    zeroCrossRate: 4411.22
+    lowShare: 0.03720401
+    rms: 0.10447993
+  - clip: {fileID: 8300000, guid: dbc4be402bb69d54ab4318a61571ec4d, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.28002268
+    zeroCrossRate: 5803.1016
+    lowShare: 0.018774081
+    rms: 0.10486242
+  - clip: {fileID: 8300000, guid: d1777d0272ac13943b1830e53c24a7f6, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.33226758
+    zeroCrossRate: 5907.889
+    lowShare: 0.023173202
+    rms: 0.094782874
+  - clip: {fileID: 8300000, guid: 5e738152d0094bb4b88c44129dd079c5, type: 3}
+    group: Forge Swing
+    semitones: 0
+    length: 0.28451246
+    zeroCrossRate: 4716.841
+    lowShare: 0.03135278
+    rms: 0.09660292
+  - clip: {fileID: 8300000, guid: 7338a0dda5947824680fc216ae1f95e0, type: 3}
+    group: Generic light
+    semitones: -12
+    length: 0.27736962
+    zeroCrossRate: 302.845
+    lowShare: 0.61940837
+    rms: 0.09673863
+  - clip: {fileID: 8300000, guid: 6ec3fe7cce497e44a8ef96423bc9049f, type: 3}
+    group: Generic light
+    semitones: -12
+    length: 0.23501134
+    zeroCrossRate: 280.83752
+    lowShare: 0.75565547
+    rms: 0.1003039
+  - clip: {fileID: 8300000, guid: 22a06eaa9bb122c459e85a4989bfb5fd, type: 3}
+    group: Generic light
+    semitones: -12
+    length: 0.2791837
+    zeroCrossRate: 304.45905
+    lowShare: 0.65707254
+    rms: 0.0942023
+  - clip: {fileID: 8300000, guid: 19750f578196e464b858bc2b4ec2027e, type: 3}
+    group: Generic light
+    semitones: -12
+    length: 0.27596372
+    zeroCrossRate: 293.51685
+    lowShare: 0.7386731
+    rms: 0.09275556
+  - clip: {fileID: 8300000, guid: 2aac11f09cf7bc640b5f059cb5122fb2, type: 3}
+    group: Generic light
+    semitones: -12
+    length: 0.28068027
+    zeroCrossRate: 338.4634
+    lowShare: 0.7315826
+    rms: 0.09484416
+  - clip: {fileID: 8300000, guid: 3d36a85c9cb66c444addee1fd6de5263, type: 3}
+    group: Generic light
+    semitones: -7
+    length: 0.20777778
+    zeroCrossRate: 413.90375
+    lowShare: 0.5227206
+    rms: 0.097079806
+  - clip: {fileID: 8300000, guid: a942b22d45aab9b4b81880623c2c1754, type: 3}
+    group: Generic light
+    semitones: -7
+    length: 0.17605442
+    zeroCrossRate: 369.20404
+    lowShare: 0.7036424
+    rms: 0.10012176
+  - clip: {fileID: 8300000, guid: 3a7f0b88054232146b0d5fe561e3b420, type: 3}
+    group: Generic light
+    semitones: -7
+    length: 0.20913832
+    zeroCrossRate: 401.64807
+    lowShare: 0.5877793
+    rms: 0.094534285
+  - clip: {fileID: 8300000, guid: 0dead3a38259a9345926ec8dc720f0e7, type: 3}
+    group: Generic light
+    semitones: -7
+    length: 0.20673469
+    zeroCrossRate: 391.80652
+    lowShare: 0.68561006
+    rms: 0.09240645
+  - clip: {fileID: 8300000, guid: 6e9db2eef1517b4468bfa272a7ec0070, type: 3}
+    group: Generic light
+    semitones: -7
+    length: 0.2102721
+    zeroCrossRate: 466.06277
+    lowShare: 0.6800936
+    rms: 0.09444529
+  - clip: {fileID: 8300000, guid: c97e11d3cccb26d458d6cfd23f2accf3, type: 3}
+    group: Generic light
+    semitones: -4
+    length: 0.17471655
+    zeroCrossRate: 475.05518
+    lowShare: 0.46376
+    rms: 0.09638416
+  - clip: {fileID: 8300000, guid: 5c7bbfb2ab668634691ddf49a3296c06, type: 3}
+    group: Generic light
+    semitones: -4
+    length: 0.14802721
+    zeroCrossRate: 459.375
+    lowShare: 0.67411083
+    rms: 0.0998032
+  - clip: {fileID: 8300000, guid: 28a0982f765571f40a683d9703fdedbd, type: 3}
+    group: Generic light
+    semitones: -4
+    length: 0.17587301
+    zeroCrossRate: 488.9892
+    lowShare: 0.54742223
+    rms: 0.09456615
+  - clip: {fileID: 8300000, guid: cd825dbc8f8f9b44a8bc49639d6cd8f5, type: 3}
+    group: Generic light
+    semitones: -4
+    length: 0.1738322
+    zeroCrossRate: 465.9666
+    lowShare: 0.65389603
+    rms: 0.09272076
+  - clip: {fileID: 8300000, guid: 38471fce4e88b2042b76e8dc77e1ff5b, type: 3}
+    group: Generic light
+    semitones: -4
+    length: 0.17680272
+    zeroCrossRate: 537.322
+    lowShare: 0.6525804
+    rms: 0.09415214
+  - clip: {fileID: 8300000, guid: 23e9d40dad855db41bf72e9bf86235a3, type: 3}
+    group: Generic light
+    semitones: 0
+    length: 0.13868481
+    zeroCrossRate: 612.9006
+    lowShare: 0.39599967
+    rms: 0.11195947
+  - clip: {fileID: 8300000, guid: 86a582f773e725249a1a30568f55cf45, type: 3}
+    group: Generic light
+    semitones: 0
+    length: 0.11750567
+    zeroCrossRate: 553.1648
+    lowShare: 0.6313029
+    rms: 0.11162121
+  - clip: {fileID: 8300000, guid: a6980a46abfdc424c83adc634432c8c1, type: 3}
+    group: Generic light
+    semitones: 0
+    length: 0.13959184
+    zeroCrossRate: 608.9181
+    lowShare: 0.5019342
+    rms: 0.104426056
+  - clip: {fileID: 8300000, guid: e2ed814bc57a62540b1c9b22a5e54051, type: 3}
+    group: Generic light
+    semitones: 0
+    length: 0.13798186
+    zeroCrossRate: 587.0337
+    lowShare: 0.6133629
+    rms: 0.10521236
+  - clip: {fileID: 8300000, guid: 45ea36c0f1ee7c44ca08b2409873f33e, type: 3}
+    group: Generic light
+    semitones: 0
+    length: 0.14034013
+    zeroCrossRate: 676.9268
+    lowShare: 0.60950065
+    rms: 0.105330266
+  - clip: {fileID: 8300000, guid: 1c74271dba73b984ebd15fbc005ba8f8, type: 3}
+    group: Generic light
+    semitones: 3
+    length: 0.116598636
+    zeroCrossRate: 728.9965
+    lowShare: 0.35292
+    rms: 0.09730398
+  - clip: {fileID: 8300000, guid: cd5109500ccf1f14fa69ca9844a21a93, type: 3}
+    group: Generic light
+    semitones: 3
+    length: 0.098798186
+    zeroCrossRate: 749.0016
+    lowShare: 0.5994622
+    rms: 0.100095905
+  - clip: {fileID: 8300000, guid: e3b787103e76462409662a450be27eda, type: 3}
+    group: Generic light
+    semitones: 3
+    length: 0.117369615
+    zeroCrossRate: 707.1677
+    lowShare: 0.46929032
+    rms: 0.09386368
+  - clip: {fileID: 8300000, guid: d064a0cd88e574d44abf68428c8312b5, type: 3}
+    group: Generic light
+    semitones: 3
+    length: 0.11600907
+    zeroCrossRate: 680.9812
+    lowShare: 0.58001035
+    rms: 0.09247721
+  - clip: {fileID: 8300000, guid: 99554a2f379d9dd4bbc9ae6fa32f9d8f, type: 3}
+    group: Generic light
+    semitones: 3
+    length: 0.11800454
+    zeroCrossRate: 822.00226
+    lowShare: 0.5786978
+    rms: 0.09461383
+  - clip: {fileID: 8300000, guid: 5dc49867e0bfc4946bb0648677ac8b26, type: 3}
+    group: Glass heavy
+    semitones: 0
+    length: 0.24122448
+    zeroCrossRate: 1148.308
+    lowShare: 0.6788524
+    rms: 0.08575049
+  - clip: {fileID: 8300000, guid: 0f7ed1e4af0df424c88d5aaf415637e4, type: 3}
+    group: Glass heavy
+    semitones: 0
+    length: 0.42900226
+    zeroCrossRate: 678.3181
+    lowShare: 0.70172095
+    rms: 0.061555237
+  - clip: {fileID: 8300000, guid: 2910a4c2e7387304c93b71771310335a, type: 3}
+    group: Glass heavy
+    semitones: 0
+    length: 0.24716553
+    zeroCrossRate: 1120.7064
+    lowShare: 0.7127139
+    rms: 0.077534296
+  - clip: {fileID: 8300000, guid: 4c1ccbe9352ddef47a333f3179a49312, type: 3}
+    group: Glass heavy
+    semitones: 0
+    length: 0.17154194
+    zeroCrossRate: 1218.361
+    lowShare: 0.5510061
+    rms: 0.11605408
+  - clip: {fileID: 8300000, guid: 4c8f87c7018173f4e988ad7468abf201, type: 3}
+    group: Glass heavy
+    semitones: 0
+    length: 0.39918366
+    zeroCrossRate: 553.6299
+    lowShare: 0.69797087
+    rms: 0.07226274
+  - clip: {fileID: 8300000, guid: 90c739b9d963a094e8f8d7fe2422e81d, type: 3}
+    group: Glass light
+    semitones: 0
+    length: 0.20959184
+    zeroCrossRate: 1922.7848
+    lowShare: 0.04771894
+    rms: 0.10205338
+  - clip: {fileID: 8300000, guid: 3e871102cdde4e84bbcd8ec297a7b91f, type: 3}
+    group: Glass light
+    semitones: 0
+    length: 0.20959184
+    zeroCrossRate: 2094.547
+    lowShare: 0.05717428
+    rms: 0.09436455
+  - clip: {fileID: 8300000, guid: 3ecd93d6d1b2e464ca7da1171422c029, type: 3}
+    group: Glass light
+    semitones: 0
+    length: 0.20959184
+    zeroCrossRate: 1903.7001
+    lowShare: 0.058940835
+    rms: 0.114934504
+  - clip: {fileID: 8300000, guid: 398efe2c6ef43a941860f15e59b549f2, type: 3}
+    group: Glass light
+    semitones: 0
+    length: 0.20959184
+    zeroCrossRate: 1731.9377
+    lowShare: 0.06723299
+    rms: 0.10024975
+  - clip: {fileID: 8300000, guid: ed9b2f48cc77be54b8cababc15d2f9d8, type: 3}
+    group: Glass light
+    semitones: 0
+    length: 0.20959184
+    zeroCrossRate: 1703.3107
+    lowShare: 0.059352003
+    rms: 0.103424445
+  - clip: {fileID: 8300000, guid: a05fe28c81d82144cbd5c7c92ecf0b67, type: 3}
+    group: Glass medium
+    semitones: 0
+    length: 0.543356
+    zeroCrossRate: 969.8982
+    lowShare: 0.4901829
+    rms: 0.061266024
+  - clip: {fileID: 8300000, guid: c2f28a20127a8d04aa15589e878f47d7, type: 3}
+    group: Glass medium
+    semitones: 0
+    length: 0.543356
+    zeroCrossRate: 1190.7479
+    lowShare: 0.49500734
+    rms: 0.0609154
+  - clip: {fileID: 8300000, guid: ddc4ea89ced2cbc458f6fb175b122611, type: 3}
+    group: Glass medium
+    semitones: 0
+    length: 0.543356
+    zeroCrossRate: 991.98315
+    lowShare: 0.61816645
+    rms: 0.058934122
+  - clip: {fileID: 8300000, guid: f32cf7a29f4aa6247bd2ed749b0cca8c, type: 3}
+    group: Glass medium
+    semitones: 0
+    length: 0.543356
+    zeroCrossRate: 1176.0245
+    lowShare: 0.45118228
+    rms: 0.060658645
+  - clip: {fileID: 8300000, guid: 93ad1f753515c0544a280a9bdc8e7bf6, type: 3}
+    group: Glass medium
+    semitones: 0
+    length: 0.543356
+    zeroCrossRate: 1128.1738
+    lowShare: 0.2066682
+    rms: 0.069634095
+  - clip: {fileID: 8300000, guid: f7c35561c95894748a288263d40ea41a, type: 3}
+    group: Metal heavy
+    semitones: -12
+    length: 0.3353288
+    zeroCrossRate: 539.76874
+    lowShare: 0.854045
+    rms: 0.09512938
+  - clip: {fileID: 8300000, guid: ac47f9a4f47e0d043a38cf78c16b0f69, type: 3}
+    group: Metal heavy
+    semitones: -12
+    length: 0.7185488
+    zeroCrossRate: 789.09045
+    lowShare: 0.84704465
+    rms: 0.06626241
+  - clip: {fileID: 8300000, guid: b9109881763437745941126be02bd98e, type: 3}
+    group: Metal heavy
+    semitones: -12
+    length: 0.23460318
+    zeroCrossRate: 464.61432
+    lowShare: 0.8246926
+    rms: 0.11672413
+  - clip: {fileID: 8300000, guid: 3f6be58a548f9264380198297cf11bde, type: 3}
+    group: Metal heavy
+    semitones: -12
+    length: 0.4138322
+    zeroCrossRate: 490.537
+    lowShare: 0.80527043
+    rms: 0.0866853
+  - clip: {fileID: 8300000, guid: 8440e914e9ad95844a401a7eaba31e19, type: 3}
+    group: Metal heavy
+    semitones: -12
+    length: 0.26761904
+    zeroCrossRate: 362.45554
+    lowShare: 0.83842874
+    rms: 0.10703138
+  - clip: {fileID: 8300000, guid: 722230dcf6a9afb4cb468c385658b3f4, type: 3}
+    group: Metal heavy
+    semitones: -7
+    length: 0.2512018
+    zeroCrossRate: 732.4788
+    lowShare: 0.8265408
+    rms: 0.095125884
+  - clip: {fileID: 8300000, guid: fc3c43515aa8ed44db4073ac2e35f928, type: 3}
+    group: Metal heavy
+    semitones: -7
+    length: 0.5382993
+    zeroCrossRate: 1042.1711
+    lowShare: 0.8215738
+    rms: 0.06623855
+  - clip: {fileID: 8300000, guid: 364dde9e147cdfc478f917cbd75c6c05, type: 3}
+    group: Metal heavy
+    semitones: -7
+    length: 0.17573696
+    zeroCrossRate: 580.4129
+    lowShare: 0.7993338
+    rms: 0.1167603
+  - clip: {fileID: 8300000, guid: d4285f64e31c5c84594a159e3ac868cb, type: 3}
+    group: Metal heavy
+    semitones: -7
+    length: 0.31002268
+    zeroCrossRate: 661.24194
+    lowShare: 0.7762987
+    rms: 0.08653693
+  - clip: {fileID: 8300000, guid: 98d4dcc694022f041a5e931eeeb08767, type: 3}
+    group: Metal heavy
+    semitones: -7
+    length: 0.20047618
+    zeroCrossRate: 473.87173
+    lowShare: 0.8081217
+    rms: 0.10669487
+  - clip: {fileID: 8300000, guid: 8ac02ea946687224f8fb4bbcf24f1608, type: 3}
+    group: Metal heavy
+    semitones: -4
+    length: 0.2112245
+    zeroCrossRate: 833.2367
+    lowShare: 0.80599004
+    rms: 0.09525113
+  - clip: {fileID: 8300000, guid: 9520b8723724aa542897ac981977662c, type: 3}
+    group: Metal heavy
+    semitones: -4
+    length: 0.45265305
+    zeroCrossRate: 1237.1506
+    lowShare: 0.8002934
+    rms: 0.065671176
+  - clip: {fileID: 8300000, guid: 93403e33bc7718342b250b864c4c9e0d, type: 3}
+    group: Metal heavy
+    semitones: -4
+    length: 0.14777778
+    zeroCrossRate: 710.5263
+    lowShare: 0.77796394
+    rms: 0.11716739
+  - clip: {fileID: 8300000, guid: d00da3f8ad64465428b5c138c0da84f2, type: 3}
+    group: Metal heavy
+    semitones: -4
+    length: 0.26068026
+    zeroCrossRate: 786.404
+    lowShare: 0.7527503
+    rms: 0.08668511
+  - clip: {fileID: 8300000, guid: a782c7f3e4a037146ade2d122ca7eb33, type: 3}
+    group: Metal heavy
+    semitones: -4
+    length: 0.16857143
+    zeroCrossRate: 563.5593
+    lowShare: 0.7888543
+    rms: 0.10635755
+  - clip: {fileID: 8300000, guid: a3b9e766bd49fcd4bb0c7f1d1df28a11, type: 3}
+    group: Metal heavy
+    semitones: 0
+    length: 0.1676644
+    zeroCrossRate: 1091.4661
+    lowShare: 0.77367973
+    rms: 0.1057504
+  - clip: {fileID: 8300000, guid: 525e956eb7e8a2344ba5a32862c9defc, type: 3}
+    group: Metal heavy
+    semitones: 0
+    length: 0.3592744
+    zeroCrossRate: 1611.5817
+    lowShare: 0.76865774
+    rms: 0.07472229
+  - clip: {fileID: 8300000, guid: 8e3fb91d8c2e8464d9f6b7810286f86c, type: 3}
+    group: Metal heavy
+    semitones: 0
+    length: 0.11730159
+    zeroCrossRate: 878.0784
+    lowShare: 0.7462106
+    rms: 0.13294566
+  - clip: {fileID: 8300000, guid: 28ce77cbd78ff414483b675de3596e46, type: 3}
+    group: Metal heavy
+    semitones: 0
+    length: 0.2069161
+    zeroCrossRate: 981.074
+    lowShare: 0.72278666
+    rms: 0.097231425
+  - clip: {fileID: 8300000, guid: c03ddddd9f128394d82274dc98dbee2c, type: 3}
+    group: Metal heavy
+    semitones: 0
+    length: 0.13380952
+    zeroCrossRate: 739.85767
+    lowShare: 0.7543094
+    rms: 0.12308893
+  - clip: {fileID: 8300000, guid: 9246a2f69f85878428c5e2d05002117f, type: 3}
+    group: Metal heavy
+    semitones: 3
+    length: 0.14097506
+    zeroCrossRate: 1269.7281
+    lowShare: 0.74579096
+    rms: 0.09446494
+  - clip: {fileID: 8300000, guid: d1e32b7b6c7e5534abc3803bf7f8d5b4, type: 3}
+    group: Metal heavy
+    semitones: 3
+    length: 0.30210885
+    zeroCrossRate: 1833.7761
+    lowShare: 0.74585426
+    rms: 0.065696865
+  - clip: {fileID: 8300000, guid: e7c871ed94e26484497fe9c42f7cd68c, type: 3}
+    group: Metal heavy
+    semitones: 3
+    length: 0.09861678
+    zeroCrossRate: 1024.1665
+    lowShare: 0.7164322
+    rms: 0.11622913
+  - clip: {fileID: 8300000, guid: 86f3ffd6b4170454fb8ff652898e2e06, type: 3}
+    group: Metal heavy
+    semitones: 3
+    length: 0.17399094
+    zeroCrossRate: 1178.2223
+    lowShare: 0.6980883
+    rms: 0.08640458
+  - clip: {fileID: 8300000, guid: 722fd37f020f8ae4e902cf4fb512f7ff, type: 3}
+    group: Metal heavy
+    semitones: 3
+    length: 0.11251701
+    zeroCrossRate: 773.21643
+    lowShare: 0.73356533
+    rms: 0.10661182
+  - clip: {fileID: 8300000, guid: 8b3892cd626e40f45b968f314ec3838b, type: 3}
+    group: Metal light
+    semitones: -12
+    length: 0.70294785
+    zeroCrossRate: 1886.3419
+    lowShare: 0.09631313
+    rms: 0.08981073
+  - clip: {fileID: 8300000, guid: 0e048821092cee748b69a5fe4542319e, type: 3}
+    group: Metal light
+    semitones: -12
+    length: 0.5036735
+    zeroCrossRate: 1493.0308
+    lowShare: 0.11272814
+    rms: 0.09867345
+  - clip: {fileID: 8300000, guid: 7f0b5f290b838fb489600450256949ad, type: 3}
+    group: Metal light
+    semitones: -12
+    length: 0.47156462
+    zeroCrossRate: 1946.7109
+    lowShare: 0.0983434
+    rms: 0.092201784
+  - clip: {fileID: 8300000, guid: 305d8e2110c59d74b8587d28d2d0db2f, type: 3}
+    group: Metal light
+    semitones: -12
+    length: 0.96408165
+    zeroCrossRate: 2213.5054
+    lowShare: 0.08549347
+    rms: 0.089702815
+  - clip: {fileID: 8300000, guid: 27c181ec8d3bf8545858d5dcb306cdf3, type: 3}
+    group: Metal light
+    semitones: -12
+    length: 0.42680272
+    zeroCrossRate: 1555.7539
+    lowShare: 0.11778017
+    rms: 0.092016116
+  - clip: {fileID: 8300000, guid: 7be7d120972b6a145a8c275fde2eb267, type: 3}
+    group: Metal light
+    semitones: -7
+    length: 0.52659863
+    zeroCrossRate: 2480.0671
+    lowShare: 0.06716508
+    rms: 0.08955414
+  - clip: {fileID: 8300000, guid: b6032254f5e3aa5438d8927385a9f1ae, type: 3}
+    group: Metal light
+    semitones: -7
+    length: 0.37732425
+    zeroCrossRate: 1992.9808
+    lowShare: 0.08143959
+    rms: 0.09843139
+  - clip: {fileID: 8300000, guid: fd2ee672cf2e66042b29d53283109f47, type: 3}
+    group: Metal light
+    semitones: -7
+    length: 0.35326532
+    zeroCrossRate: 2581.6292
+    lowShare: 0.07080247
+    rms: 0.091986105
+  - clip: {fileID: 8300000, guid: f269b501faa6936418c96eeadbe13814, type: 3}
+    group: Metal light
+    semitones: -7
+    length: 0.7222449
+    zeroCrossRate: 2913.1392
+    lowShare: 0.057090804
+    rms: 0.08957229
+  - clip: {fileID: 8300000, guid: 33fcddec37973114992c21644015d0ac, type: 3}
+    group: Metal light
+    semitones: -7
+    length: 0.3197279
+    zeroCrossRate: 2058
+    lowShare: 0.0854109
+    rms: 0.09210063
+  - clip: {fileID: 8300000, guid: eb474a2c53706c540bf2acae811684e5, type: 3}
+    group: Metal light
+    semitones: -4
+    length: 0.4428118
+    zeroCrossRate: 2967.4006
+    lowShare: 0.0540063
+    rms: 0.089167446
+  - clip: {fileID: 8300000, guid: 8d76ea1a2187e1e458a960e3680a3c71, type: 3}
+    group: Metal light
+    semitones: -4
+    length: 0.31727892
+    zeroCrossRate: 2363.8506
+    lowShare: 0.06836837
+    rms: 0.098286435
+  - clip: {fileID: 8300000, guid: 6b59995815cd6a547a904337ca07259b, type: 3}
+    group: Metal light
+    semitones: -4
+    length: 0.29705215
+    zeroCrossRate: 3049.9695
+    lowShare: 0.057832353
+    rms: 0.091951795
+  - clip: {fileID: 8300000, guid: 9ad0d1d7116a60c46aab6bd19b916826, type: 3}
+    group: Metal light
+    semitones: -4
+    length: 0.60732424
+    zeroCrossRate: 3447.9111
+    lowShare: 0.045063946
+    rms: 0.08966415
+  - clip: {fileID: 8300000, guid: 2d0fb5bd9496b85469107639b39fdf73, type: 3}
+    group: Metal light
+    semitones: -4
+    length: 0.2688662
+    zeroCrossRate: 2477.0684
+    lowShare: 0.07271067
+    rms: 0.0913538
+  - clip: {fileID: 8300000, guid: 3cdb9feb88dbee5479e8da4bd7d44513, type: 3}
+    group: Metal light
+    semitones: 0
+    length: 0.35147393
+    zeroCrossRate: 3775.529
+    lowShare: 0.039127424
+    rms: 0.101492375
+  - clip: {fileID: 8300000, guid: 95470fd5a7e4d67408622a335f6c234d, type: 3}
+    group: Metal light
+    semitones: 0
+    length: 0.25183675
+    zeroCrossRate: 3029.7405
+    lowShare: 0.053423084
+    rms: 0.1111222
+  - clip: {fileID: 8300000, guid: 4f9dffb0f8f33f140af1011f45cdfbae, type: 3}
+    group: Metal light
+    semitones: 0
+    length: 0.23578231
+    zeroCrossRate: 3889.1807
+    lowShare: 0.0448258
+    rms: 0.10843328
+  - clip: {fileID: 8300000, guid: a5883d0070b8c0749977cbf33fa6c664, type: 3}
+    group: Metal light
+    semitones: 0
+    length: 0.48204082
+    zeroCrossRate: 4433.2344
+    lowShare: 0.032231014
+    rms: 0.10855138
+  - clip: {fileID: 8300000, guid: 97adc0a1eb76d8045b8f484015473c95, type: 3}
+    group: Metal light
+    semitones: 0
+    length: 0.21340136
+    zeroCrossRate: 3125.566
+    lowShare: 0.056457102
+    rms: 0.10714829
+  - clip: {fileID: 8300000, guid: cd14848c49c0ce844b616058725959a2, type: 3}
+    group: Metal light
+    semitones: 3
+    length: 0.29553288
+    zeroCrossRate: 4412.3687
+    lowShare: 0.03428957
+    rms: 0.08926264
+  - clip: {fileID: 8300000, guid: d58fe6fb6ba1f514dbc672eaf52c96a8, type: 3}
+    group: Metal light
+    semitones: 3
+    length: 0.21174604
+    zeroCrossRate: 3551.4243
+    lowShare: 0.047387104
+    rms: 0.09754583
+  - clip: {fileID: 8300000, guid: e43bdc834eaba45488016fa3dfdff260, type: 3}
+    group: Metal light
+    semitones: 3
+    length: 0.19825397
+    zeroCrossRate: 4559.8076
+    lowShare: 0.038231626
+    rms: 0.09127107
+  - clip: {fileID: 8300000, guid: 902fc31c9e6460a4da8b407df9135c6a, type: 3}
+    group: Metal light
+    semitones: 3
+    length: 0.4053288
+    zeroCrossRate: 5190.847
+    lowShare: 0.026264546
+    rms: 0.08966805
+  - clip: {fileID: 8300000, guid: aea4ebb0bb00b614aab6f2baed0cf283, type: 3}
+    group: Metal light
+    semitones: 3
+    length: 0.1794331
+    zeroCrossRate: 3667.1047
+    lowShare: 0.0490726
+    rms: 0.09091315
+  - clip: {fileID: 8300000, guid: 765ea8d39a4869846a1dc1a6e88602b6, type: 3}
+    group: Metal medium
+    semitones: -12
+    length: 0.54353744
+    zeroCrossRate: 654.9687
+    lowShare: 0.287222
+    rms: 0.08328036
+  - clip: {fileID: 8300000, guid: c4d6b0a9e844d9744acc58691567af6d, type: 3}
+    group: Metal medium
+    semitones: -12
+    length: 0.28689343
+    zeroCrossRate: 515.87103
+    lowShare: 0.32428962
+    rms: 0.10572118
+  - clip: {fileID: 8300000, guid: 62e8a92326630de40808a837a3214b7a, type: 3}
+    group: Metal medium
+    semitones: -12
+    length: 0.23827665
+    zeroCrossRate: 436.46744
+    lowShare: 0.40799785
+    rms: 0.08844906
+  - clip: {fileID: 8300000, guid: 6573db8ddcf23104e9c88060ca0cc63c, type: 3}
+    group: Metal medium
+    semitones: -12
+    length: 0.50793654
+    zeroCrossRate: 763.87494
+    lowShare: 0.28583366
+    rms: 0.08189821
+  - clip: {fileID: 8300000, guid: e67b50304f57639438f9875a780adc87, type: 3}
+    group: Metal medium
+    semitones: -12
+    length: 0.21886621
+    zeroCrossRate: 539.14215
+    lowShare: 0.3855381
+    rms: 0.09480511
+  - clip: {fileID: 8300000, guid: d99274937ebf3664699c20c36bc79281, type: 3}
+    group: Metal medium
+    semitones: -7
+    length: 0.4071882
+    zeroCrossRate: 864.4651
+    lowShare: 0.21450278
+    rms: 0.08264701
+  - clip: {fileID: 8300000, guid: 13b7019aa17a54d4e83e3b098e66719c, type: 3}
+    group: Metal medium
+    semitones: -7
+    length: 0.21492064
+    zeroCrossRate: 683.9734
+    lowShare: 0.25307643
+    rms: 0.10552469
+  - clip: {fileID: 8300000, guid: 43360c0d3f011c647947045abf0c8e21, type: 3}
+    group: Metal medium
+    semitones: -7
+    length: 0.1785034
+    zeroCrossRate: 577.01984
+    lowShare: 0.33578363
+    rms: 0.08825433
+  - clip: {fileID: 8300000, guid: e033d2eb6d78f5949b7a00d8a946b9da, type: 3}
+    group: Metal medium
+    semitones: -7
+    length: 0.38052154
+    zeroCrossRate: 1014.3973
+    lowShare: 0.21847588
+    rms: 0.08144814
+  - clip: {fileID: 8300000, guid: 21dee180ddcf8cd478af8de5c7d503c7, type: 3}
+    group: Metal medium
+    semitones: -7
+    length: 0.16394559
+    zeroCrossRate: 707.5518
+    lowShare: 0.3171142
+    rms: 0.095048524
+  - clip: {fileID: 8300000, guid: ad4946c8be517be4280e612a98388ff0, type: 3}
+    group: Metal medium
+    semitones: -4
+    length: 0.34240362
+    zeroCrossRate: 1022.1854
+    lowShare: 0.18288429
+    rms: 0.0828925
+  - clip: {fileID: 8300000, guid: 46da2f12f29a3644da24aaf568058a8b, type: 3}
+    group: Metal medium
+    semitones: -4
+    length: 0.18072562
+    zeroCrossRate: 818.92096
+    lowShare: 0.21947794
+    rms: 0.10551639
+  - clip: {fileID: 8300000, guid: 6448123a002d2354c94115c15b2dae17, type: 3}
+    group: Metal medium
+    semitones: -4
+    length: 0.15009071
+    zeroCrossRate: 672.9264
+    lowShare: 0.2963633
+    rms: 0.08763537
+  - clip: {fileID: 8300000, guid: 52d4969a6910c424c85277ef4e7a9530, type: 3}
+    group: Metal medium
+    semitones: -4
+    length: 0.3199773
+    zeroCrossRate: 1181.3337
+    lowShare: 0.18935017
+    rms: 0.081611335
+  - clip: {fileID: 8300000, guid: 7cf391491854b654eb226e4f6dc54db8, type: 3}
+    group: Metal medium
+    semitones: -4
+    length: 0.13786848
+    zeroCrossRate: 863.1415
+    lowShare: 0.2758419
+    rms: 0.09481294
+  - clip: {fileID: 8300000, guid: ce9c23142e23ec244b173c20765682bc, type: 3}
+    group: Metal medium
+    semitones: 0
+    length: 0.27176872
+    zeroCrossRate: 1343.0537
+    lowShare: 0.15085442
+    rms: 0.09487245
+  - clip: {fileID: 8300000, guid: 624004ce7970d24429b612002265bfd6, type: 3}
+    group: Metal medium
+    semitones: 0
+    length: 0.14344671
+    zeroCrossRate: 1024.7708
+    lowShare: 0.18692519
+    rms: 0.12031457
+  - clip: {fileID: 8300000, guid: a23b3de88d2a40b4c83129f5068813f7, type: 3}
+    group: Metal medium
+    semitones: 0
+    length: 0.11913832
+    zeroCrossRate: 898.1157
+    lowShare: 0.25840408
+    rms: 0.099455975
+  - clip: {fileID: 8300000, guid: ca166f1ebead69f4c91876c1b5b560c3, type: 3}
+    group: Metal medium
+    semitones: 0
+    length: 0.25396827
+    zeroCrossRate: 1539.5624
+    lowShare: 0.1533524
+    rms: 0.09636175
+  - clip: {fileID: 8300000, guid: bac1e65dcd298b74c83f321f0d3f990d, type: 3}
+    group: Metal medium
+    semitones: 0
+    length: 0.10943311
+    zeroCrossRate: 1050.8702
+    lowShare: 0.23845379
+    rms: 0.10596396
+  - clip: {fileID: 8300000, guid: 7bde36a7fb92d4248be2221383c1a174, type: 3}
+    group: Metal medium
+    semitones: 3
+    length: 0.22852607
+    zeroCrossRate: 1531.554
+    lowShare: 0.12714829
+    rms: 0.083216116
+  - clip: {fileID: 8300000, guid: d056a70780d591c4791e29d78c2b7f79, type: 3}
+    group: Metal medium
+    semitones: 3
+    length: 0.12061224
+    zeroCrossRate: 1227.0728
+    lowShare: 0.16672733
+    rms: 0.10589452
+  - clip: {fileID: 8300000, guid: a3290d4878bd73442a947f9401972731, type: 3}
+    group: Metal medium
+    semitones: 3
+    length: 0.10018141
+    zeroCrossRate: 1018.153
+    lowShare: 0.23170789
+    rms: 0.087840274
+  - clip: {fileID: 8300000, guid: a17c580b69ea459428b02b0148c7f3bc, type: 3}
+    group: Metal medium
+    semitones: 3
+    length: 0.21356009
+    zeroCrossRate: 1826.184
+    lowShare: 0.13955921
+    rms: 0.08186927
+  - clip: {fileID: 8300000, guid: 2af46202df9eb364bb847b09631d7524, type: 3}
+    group: Metal medium
+    semitones: 3
+    length: 0.09201814
+    zeroCrossRate: 1206.2838
+    lowShare: 0.21470787
+    rms: 0.09402337
+  - clip: {fileID: 8300000, guid: 6d36465e4a556764d803678f1db431a6, type: 3}
+    group: Mining
+    semitones: -12
+    length: 1.8748753
+    zeroCrossRate: 901.39325
+    lowShare: 0.95350486
+    rms: 0.09419297
+  - clip: {fileID: 8300000, guid: 71f5b3b93a380ab4ca9e80f5e2ae98b6, type: 3}
+    group: Mining
+    semitones: -12
+    length: 1.7388209
+    zeroCrossRate: 1366.4432
+    lowShare: 0.930639
+    rms: 0.089129984
+  - clip: {fileID: 8300000, guid: 4643a41ed0612ea49b250ff0b8ec11a4, type: 3}
+    group: Mining
+    semitones: -12
+    length: 1.6093425
+    zeroCrossRate: 453.6014
+    lowShare: 0.9465623
+    rms: 0.07190021
+  - clip: {fileID: 8300000, guid: dff3049a86277ea49b2a68abecb38ebe, type: 3}
+    group: Mining
+    semitones: -12
+    length: 1.9834467
+    zeroCrossRate: 1120.2721
+    lowShare: 0.93264836
+    rms: 0.067847595
+  - clip: {fileID: 8300000, guid: 083accef920f67649ac6502c25420fca, type: 3}
+    group: Mining
+    semitones: -12
+    length: 1.6605896
+    zeroCrossRate: 528.7279
+    lowShare: 0.96762866
+    rms: 0.10352862
+  - clip: {fileID: 8300000, guid: e4b9609157e3c344697c319db809fd5c, type: 3}
+    group: Mining
+    semitones: -7
+    length: 1.4045578
+    zeroCrossRate: 1143.4204
+    lowShare: 0.9319875
+    rms: 0.09447537
+  - clip: {fileID: 8300000, guid: 1ba6a987d1098da4a8037dc7528b23ca, type: 3}
+    group: Mining
+    semitones: -7
+    length: 1.3026304
+    zeroCrossRate: 1734.951
+    lowShare: 0.90194696
+    rms: 0.089204505
+  - clip: {fileID: 8300000, guid: 9a57326dc4b246846b2af47fcd122059, type: 3}
+    group: Mining
+    semitones: -7
+    length: 1.2056236
+    zeroCrossRate: 580.61237
+    lowShare: 0.933272
+    rms: 0.072018966
+  - clip: {fileID: 8300000, guid: ce7dc0756210e834ebefc306dd5f919e, type: 3}
+    group: Mining
+    semitones: -7
+    length: 1.4858956
+    zeroCrossRate: 1407.905
+    lowShare: 0.90771997
+    rms: 0.0678401
+  - clip: {fileID: 8300000, guid: 11fd7e945ee636b449c10a1c4612c9fb, type: 3}
+    group: Mining
+    semitones: -7
+    length: 1.2440363
+    zeroCrossRate: 702.5518
+    lowShare: 0.9553576
+    rms: 0.10350865
+  - clip: {fileID: 8300000, guid: b32a72d769ddc54428a81618c5e805d6, type: 3}
+    group: Mining
+    semitones: -4
+    length: 1.1810884
+    zeroCrossRate: 1341.1357
+    lowShare: 0.91368854
+    rms: 0.09442229
+  - clip: {fileID: 8300000, guid: ebc773983d07f2142b3dbb6a6939f26c, type: 3}
+    group: Mining
+    semitones: -4
+    length: 1.0953741
+    zeroCrossRate: 2068.6997
+    lowShare: 0.8775905
+    rms: 0.088938
+  - clip: {fileID: 8300000, guid: ebeb33322c37f73419b8c87c00033cee, type: 3}
+    group: Mining
+    semitones: -4
+    length: 1.0138096
+    zeroCrossRate: 674.6829
+    lowShare: 0.9219036
+    rms: 0.07198873
+  - clip: {fileID: 8300000, guid: 6350c897248d6fe48bff22268cf3f6ba, type: 3}
+    group: Mining
+    semitones: -4
+    length: 1.2494785
+    zeroCrossRate: 1661.4933
+    lowShare: 0.88593805
+    rms: 0.06761877
+  - clip: {fileID: 8300000, guid: 27700591220aba844afd3db9f0643291, type: 3}
+    group: Mining
+    semitones: -4
+    length: 1.0460998
+    zeroCrossRate: 837.39624
+    lowShare: 0.94382805
+    rms: 0.10322302
+  - clip: {fileID: 8300000, guid: 2796320e3210bda4a88b4e14d6f85561, type: 3}
+    group: Mining
+    semitones: 0
+    length: 0.93743765
+    zeroCrossRate: 1805.9868
+    lowShare: 0.8778898
+    rms: 0.10565555
+  - clip: {fileID: 8300000, guid: 4ded2abbf22182a41b9570f55a8d75ad, type: 3}
+    group: Mining
+    semitones: 0
+    length: 0.86941046
+    zeroCrossRate: 2778.8945
+    lowShare: 0.83418506
+    rms: 0.09976636
+  - clip: {fileID: 8300000, guid: ada4adfc3b586274d8370e9b8e012260, type: 3}
+    group: Mining
+    semitones: 0
+    length: 0.8046712
+    zeroCrossRate: 920.873
+    lowShare: 0.8998643
+    rms: 0.08209174
+  - clip: {fileID: 8300000, guid: d4c6bb6afbb44424199fda2b37c047c4, type: 3}
+    group: Mining
+    semitones: 0
+    length: 0.99172336
+    zeroCrossRate: 2245.586
+    lowShare: 0.84735537
+    rms: 0.076043166
+  - clip: {fileID: 8300000, guid: 8c68d9a619b2e3e468776a7d09ca4217, type: 3}
+    group: Mining
+    semitones: 0
+    length: 0.8302948
+    zeroCrossRate: 1036.9811
+    lowShare: 0.92260885
+    rms: 0.11430358
+  - clip: {fileID: 8300000, guid: fc52a0deb56611344ae56cbe87f91abd, type: 3}
+    group: Mining
+    semitones: 3
+    length: 0.7882767
+    zeroCrossRate: 1984.075
+    lowShare: 0.8439957
+    rms: 0.09423978
+  - clip: {fileID: 8300000, guid: 29408555b3d39c248bfd620e52e488ed, type: 3}
+    group: Mining
+    semitones: 3
+    length: 0.73106575
+    zeroCrossRate: 2962.7979
+    lowShare: 0.794875
+    rms: 0.089020774
+  - clip: {fileID: 8300000, guid: 48744377ffd84a14db980c6a83799213, type: 3}
+    group: Mining
+    semitones: 3
+    length: 0.67664397
+    zeroCrossRate: 1010.87134
+    lowShare: 0.8799268
+    rms: 0.07200665
+  - clip: {fileID: 8300000, guid: 9b395637e1e9d164c87484debb2fbf0d, type: 3}
+    group: Mining
+    semitones: 3
+    length: 0.8339229
+    zeroCrossRate: 2431.8794
+    lowShare: 0.81373405
+    rms: 0.067758985
+  - clip: {fileID: 8300000, guid: 334d8eaffcf886d408038902813b17b8, type: 3}
+    group: Mining
+    semitones: 3
+    length: 0.6981859
+    zeroCrossRate: 1211.7117
+    lowShare: 0.9018401
+    rms: 0.10296911
+  - clip: {fileID: 8300000, guid: 9bd4ac678af38f94b8725eb803951ca1, type: 3}
+    group: Plank medium
+    semitones: -12
+    length: 1.5580045
+    zeroCrossRate: 247.7528
+    lowShare: 0.87901413
+    rms: 0.064186394
+  - clip: {fileID: 8300000, guid: 570ffe70a2000334f95efcb467db8b74, type: 3}
+    group: Plank medium
+    semitones: -12
+    length: 1.5580045
+    zeroCrossRate: 386.3917
+    lowShare: 0.90897566
+    rms: 0.092193484
+  - clip: {fileID: 8300000, guid: 19613ad2a31c78a41813af873ee95170, type: 3}
+    group: Plank medium
+    semitones: -12
+    length: 1.5580045
+    zeroCrossRate: 292.68207
+    lowShare: 0.9046335
+    rms: 0.08988027
+  - clip: {fileID: 8300000, guid: e71d414f25bb9bc4e84189e29e1656ca, type: 3}
+    group: Plank medium
+    semitones: -12
+    length: 1.5580045
+    zeroCrossRate: 184.85184
+    lowShare: 0.8942642
+    rms: 0.082519814
+  - clip: {fileID: 8300000, guid: 711138e5fea583143b1adab5bfaecf40, type: 3}
+    group: Plank medium
+    semitones: -12
+    length: 1.5580045
+    zeroCrossRate: 224.64633
+    lowShare: 0.83797103
+    rms: 0.054937728
+  - clip: {fileID: 8300000, guid: 00a01f2eb90344248a98efca3b0151a4, type: 3}
+    group: Plank medium
+    semitones: -7
+    length: 1.1671655
+    zeroCrossRate: 293.01758
+    lowShare: 0.81588787
+    rms: 0.064455636
+  - clip: {fileID: 8300000, guid: e931e394a724d9b4f81cc7c9f5de402c, type: 3}
+    group: Plank medium
+    semitones: -7
+    length: 1.1671655
+    zeroCrossRate: 496.9304
+    lowShare: 0.8586089
+    rms: 0.091772705
+  - clip: {fileID: 8300000, guid: 7f63e94448922b542a8580a7616dc27b, type: 3}
+    group: Plank medium
+    semitones: -7
+    length: 1.1671655
+    zeroCrossRate: 352.9919
+    lowShare: 0.8538265
+    rms: 0.08940581
+  - clip: {fileID: 8300000, guid: 7b7564186836c874e9eb5c6f8484885c, type: 3}
+    group: Plank medium
+    semitones: -7
+    length: 1.1671655
+    zeroCrossRate: 243.32452
+    lowShare: 0.8355579
+    rms: 0.08264975
+  - clip: {fileID: 8300000, guid: 434afc9a648109d4a8d5c78a0fa0bba4, type: 3}
+    group: Plank medium
+    semitones: -7
+    length: 1.1671655
+    zeroCrossRate: 315.29376
+    lowShare: 0.77597636
+    rms: 0.05483319
+  - clip: {fileID: 8300000, guid: 394e4aa54925cec41b2f038b0620f9cc, type: 3}
+    group: Plank medium
+    semitones: -4
+    length: 0.9814739
+    zeroCrossRate: 319.927
+    lowShare: 0.7652594
+    rms: 0.06399857
+  - clip: {fileID: 8300000, guid: 966c05245543b624cb34afc9213ec926, type: 3}
+    group: Plank medium
+    semitones: -4
+    length: 0.9814739
+    zeroCrossRate: 523.70215
+    lowShare: 0.8198668
+    rms: 0.09153986
+  - clip: {fileID: 8300000, guid: 3627e64397a590243b7f0bdbadd06af1, type: 3}
+    group: Plank medium
+    semitones: -4
+    length: 0.9814739
+    zeroCrossRate: 391.2483
+    lowShare: 0.81631356
+    rms: 0.0898971
+  - clip: {fileID: 8300000, guid: 9bc84c79f8c6cbf4e93b3e5c99c561d1, type: 3}
+    group: Plank medium
+    semitones: -4
+    length: 0.9814739
+    zeroCrossRate: 293.43622
+    lowShare: 0.7911997
+    rms: 0.08247722
+  - clip: {fileID: 8300000, guid: 88a64233ed8b96a48a4eaca118ded255, type: 3}
+    group: Plank medium
+    semitones: -4
+    length: 0.9814739
+    zeroCrossRate: 372.90854
+    lowShare: 0.7297929
+    rms: 0.054692075
+  - clip: {fileID: 8300000, guid: 68fdd598bfd92bb4fb4bc00ac716e022, type: 3}
+    group: Plank medium
+    semitones: 0
+    length: 0.77900225
+    zeroCrossRate: 363.28522
+    lowShare: 0.68611467
+    rms: 0.07350642
+  - clip: {fileID: 8300000, guid: e813b7ac0552d63409e8a4452f8f389c, type: 3}
+    group: Plank medium
+    semitones: 0
+    length: 0.77900225
+    zeroCrossRate: 608.47064
+    lowShare: 0.758042
+    rms: 0.10515765
+  - clip: {fileID: 8300000, guid: 4398bd6b63929e34fa4567b985dab005, type: 3}
+    group: Plank medium
+    semitones: 0
+    length: 0.77900225
+    zeroCrossRate: 472.39914
+    lowShare: 0.75403583
+    rms: 0.099897765
+  - clip: {fileID: 8300000, guid: 6d3359d2db8191c4b88d098f1ca3e1db, type: 3}
+    group: Plank medium
+    semitones: 0
+    length: 0.77900225
+    zeroCrossRate: 336.32767
+    lowShare: 0.71884346
+    rms: 0.092724755
+  - clip: {fileID: 8300000, guid: d4443819068f28049b48ff01a76f88ed, type: 3}
+    group: Plank medium
+    semitones: 0
+    length: 0.77900225
+    zeroCrossRate: 395.37756
+    lowShare: 0.66437316
+    rms: 0.06045645
+  - clip: {fileID: 8300000, guid: d17dd9243fcc2ba419f8330f21e638d3, type: 3}
+    group: Plank medium
+    semitones: 3
+    length: 0.6550567
+    zeroCrossRate: 421.33755
+    lowShare: 0.62140536
+    rms: 0.064557806
+  - clip: {fileID: 8300000, guid: 407d350245c3c5849b4e843d8727ab52, type: 3}
+    group: Plank medium
+    semitones: 3
+    length: 0.6550567
+    zeroCrossRate: 686.96344
+    lowShare: 0.70102054
+    rms: 0.09197139
+  - clip: {fileID: 8300000, guid: 7d64a43e8137f914d9a6b03c043dc2fb, type: 3}
+    group: Plank medium
+    semitones: 3
+    length: 0.6550567
+    zeroCrossRate: 506.82635
+    lowShare: 0.6998515
+    rms: 0.089902446
+  - clip: {fileID: 8300000, guid: 5fe269f8801012046ae767077deb7d1f, type: 3}
+    group: Plank medium
+    semitones: 3
+    length: 0.6550567
+    zeroCrossRate: 412.17804
+    lowShare: 0.65583503
+    rms: 0.082419865
+  - clip: {fileID: 8300000, guid: 5f10c141589d259449c3652aef70b8ba, type: 3}
+    group: Plank medium
+    semitones: 3
+    length: 0.6550567
+    zeroCrossRate: 436.60342
+    lowShare: 0.6034004
+    rms: 0.054968562
+  - clip: {fileID: 8300000, guid: 2ca2520763b230b43bb67cf0ba71e4e6, type: 3}
+    group: Plate heavy
+    semitones: -12
+    length: 0.97732425
+    zeroCrossRate: 272.1717
+    lowShare: 0.8075097
+    rms: 0.07426634
+  - clip: {fileID: 8300000, guid: 31d9c3cbca2f2b9488279809a1f1f839, type: 3}
+    group: Plate heavy
+    semitones: -12
+    length: 0.7046712
+    zeroCrossRate: 127.71914
+    lowShare: 0.9335157
+    rms: 0.13574009
+  - clip: {fileID: 8300000, guid: e2c30fbc53d3d7c499aa336c63fd680a, type: 3}
+    group: Plate heavy
+    semitones: -12
+    length: 0.98839
+    zeroCrossRate: 220.5607
+    lowShare: 0.85341245
+    rms: 0.08141501
+  - clip: {fileID: 8300000, guid: 1db2b8e61a54da6418d7d6dd29762a4a, type: 3}
+    group: Plate heavy
+    semitones: -12
+    length: 0.6931066
+    zeroCrossRate: 158.70575
+    lowShare: 0.9285303
+    rms: 0.12767494
+  - clip: {fileID: 8300000, guid: 44c32a8c130f9ee4d949d22f220564a5, type: 3}
+    group: Plate heavy
+    semitones: -12
+    length: 1.1181406
+    zeroCrossRate: 182.44576
+    lowShare: 0.8898878
+    rms: 0.082822025
+  - clip: {fileID: 8300000, guid: 7d588f1aa67e63d499530213da11bf09, type: 3}
+    group: Plate heavy
+    semitones: -7
+    length: 0.7321542
+    zeroCrossRate: 360.57977
+    lowShare: 0.7637798
+    rms: 0.07414875
+  - clip: {fileID: 8300000, guid: a7a75d7043011c84ea676c57784f03ef, type: 3}
+    group: Plate heavy
+    semitones: -7
+    length: 0.52789116
+    zeroCrossRate: 181.85567
+    lowShare: 0.91734827
+    rms: 0.13511899
+  - clip: {fileID: 8300000, guid: 476bccc690b968d44aa9b39568c05610, type: 3}
+    group: Plate heavy
+    semitones: -7
+    length: 0.74045354
+    zeroCrossRate: 313.32147
+    lowShare: 0.83048546
+    rms: 0.08142591
+  - clip: {fileID: 8300000, guid: 654894c500dbf6e408dcce65dd980631, type: 3}
+    group: Plate heavy
+    semitones: -7
+    length: 0.51922905
+    zeroCrossRate: 200.29695
+    lowShare: 0.9087413
+    rms: 0.12758082
+  - clip: {fileID: 8300000, guid: 715e07795fc36cc489f077824d2cbd4b, type: 3}
+    group: Plate heavy
+    semitones: -7
+    length: 0.8376417
+    zeroCrossRate: 226.82729
+    lowShare: 0.8638284
+    rms: 0.082201794
+  - clip: {fileID: 8300000, guid: ef09ddf4e8ad1c342abe0c33739e2d24, type: 3}
+    group: Plate heavy
+    semitones: -4
+    length: 0.61566895
+    zeroCrossRate: 461.28687
+    lowShare: 0.7333897
+    rms: 0.07434482
+  - clip: {fileID: 8300000, guid: e441dd5cd4f029b41a253897cda10331, type: 3}
+    group: Plate heavy
+    semitones: -4
+    length: 0.44390023
+    zeroCrossRate: 207.25378
+    lowShare: 0.9057426
+    rms: 0.13528903
+  - clip: {fileID: 8300000, guid: 94f7ee42ebae61345abff38962e22d31, type: 3}
+    group: Plate heavy
+    semitones: -4
+    length: 0.62263036
+    zeroCrossRate: 327.64224
+    lowShare: 0.8118655
+    rms: 0.08114346
+  - clip: {fileID: 8300000, guid: f39395c4b7e53424985efcec9150a7ec, type: 3}
+    group: Plate heavy
+    semitones: -4
+    length: 0.4366213
+    zeroCrossRate: 256.5152
+    lowShare: 0.89674664
+    rms: 0.12808798
+  - clip: {fileID: 8300000, guid: 99405a81910d1eb40a3ea68659cb5bcf, type: 3}
+    group: Plate heavy
+    semitones: -4
+    length: 0.7043764
+    zeroCrossRate: 278.2603
+    lowShare: 0.848325
+    rms: 0.08230654
+  - clip: {fileID: 8300000, guid: de66b4f6df0fcc24a995929dfa7d2101, type: 3}
+    group: Plate heavy
+    semitones: 0
+    length: 0.48866212
+    zeroCrossRate: 540.2506
+    lowShare: 0.6844423
+    rms: 0.08340558
+  - clip: {fileID: 8300000, guid: 7daadf3f13cdeda498fcbe3af68f430e, type: 3}
+    group: Plate heavy
+    semitones: 0
+    length: 0.3523356
+    zeroCrossRate: 272.4675
+    lowShare: 0.8870605
+    rms: 0.15020889
+  - clip: {fileID: 8300000, guid: 35aafcf57a24598439cd9c8460eddf8d, type: 3}
+    group: Plate heavy
+    semitones: 0
+    length: 0.494195
+    zeroCrossRate: 457.30936
+    lowShare: 0.7787161
+    rms: 0.09609589
+  - clip: {fileID: 8300000, guid: 2201389d90439314883a1cfd351f450e, type: 3}
+    group: Plate heavy
+    semitones: 0
+    length: 0.3465533
+    zeroCrossRate: 323.18262
+    lowShare: 0.8710391
+    rms: 0.14522727
+  - clip: {fileID: 8300000, guid: bba04d1cfce08b04ca84f7d6c5850e06, type: 3}
+    group: Plate heavy
+    semitones: 0
+    length: 0.5590703
+    zeroCrossRate: 354.1594
+    lowShare: 0.8137574
+    rms: 0.0887214
+  - clip: {fileID: 8300000, guid: 8a7d5540856c22846b6a31476437bd54, type: 3}
+    group: Plate heavy
+    semitones: 3
+    length: 0.41090703
+    zeroCrossRate: 603.54285
+    lowShare: 0.65957934
+    rms: 0.07441088
+  - clip: {fileID: 8300000, guid: 8a3d9c38f8b5bd64c8db9961728f559e, type: 3}
+    group: Plate heavy
+    semitones: 3
+    length: 0.2962585
+    zeroCrossRate: 317.29047
+    lowShare: 0.87134874
+    rms: 0.1357652
+  - clip: {fileID: 8300000, guid: 532ea34791b65df438fb620f29d30ae2, type: 3}
+    group: Plate heavy
+    semitones: 3
+    length: 0.41555557
+    zeroCrossRate: 476.47058
+    lowShare: 0.76717544
+    rms: 0.080922194
+  - clip: {fileID: 8300000, guid: 12627c0043d51664a8649cb3b2905eec, type: 3}
+    group: Plate heavy
+    semitones: 3
+    length: 0.2914059
+    zeroCrossRate: 398.0702
+    lowShare: 0.8555662
+    rms: 0.12795123
+  - clip: {fileID: 8300000, guid: 72bcceba08861ed458a297c33f808587, type: 3}
+    group: Plate heavy
+    semitones: 3
+    length: 0.47011337
+    zeroCrossRate: 380.75922
+    lowShare: 0.7980135
+    rms: 0.082187474
+  - clip: {fileID: 8300000, guid: 37da4a8756becc840b254f2aa6f841b4, type: 3}
+    group: Plate light
+    semitones: -12
+    length: 1.0848526
+    zeroCrossRate: 353.96515
+    lowShare: 0.632184
+    rms: 0.053085625
+  - clip: {fileID: 8300000, guid: a255816622d5bc54e82c6fd10b0846dd, type: 3}
+    group: Plate light
+    semitones: -12
+    length: 1.3093424
+    zeroCrossRate: 446.02542
+    lowShare: 0.5105744
+    rms: 0.04160679
+  - clip: {fileID: 8300000, guid: a93e0547f7d37f7488c890a5942f447b, type: 3}
+    group: Plate light
+    semitones: -12
+    length: 0.9776417
+    zeroCrossRate: 509.38907
+    lowShare: 0.53505945
+    rms: 0.054196194
+  - clip: {fileID: 8300000, guid: 34bf532b92a12414382a57efa242169a, type: 3}
+    group: Plate light
+    semitones: -12
+    length: 1.0551927
+    zeroCrossRate: 477.63788
+    lowShare: 0.5442899
+    rms: 0.059281413
+  - clip: {fileID: 8300000, guid: 12f88d344d0c75a4484e36d1f805d70e, type: 3}
+    group: Plate light
+    semitones: -12
+    length: 1.3131973
+    zeroCrossRate: 437.10114
+    lowShare: 0.5466532
+    rms: 0.047195297
+  - clip: {fileID: 8300000, guid: 274a792683f735f47aeef0c3293ac8eb, type: 3}
+    group: Plate light
+    semitones: -7
+    length: 0.8127211
+    zeroCrossRate: 425.73032
+    lowShare: 0.5834074
+    rms: 0.053255808
+  - clip: {fileID: 8300000, guid: 2d439e5ddc042404dabc3c352f341b58, type: 3}
+    group: Plate light
+    semitones: -7
+    length: 0.9808844
+    zeroCrossRate: 530.13385
+    lowShare: 0.45057008
+    rms: 0.041460637
+  - clip: {fileID: 8300000, guid: 5af6e9b8eb285a24b827b20534d88017, type: 3}
+    group: Plate light
+    semitones: -7
+    length: 0.73240364
+    zeroCrossRate: 638.9919
+    lowShare: 0.47791222
+    rms: 0.05424619
+  - clip: {fileID: 8300000, guid: 8c61faf1437022e44b84393ebef001a9, type: 3}
+    group: Plate light
+    semitones: -7
+    length: 0.79049885
+    zeroCrossRate: 597.0913
+    lowShare: 0.475394
+    rms: 0.059006047
+  - clip: {fileID: 8300000, guid: 6fa6fe0b4e2a87e4db92223e8c26b82d, type: 3}
+    group: Plate light
+    semitones: -7
+    length: 0.9837642
+    zeroCrossRate: 559.0771
+    lowShare: 0.49007303
+    rms: 0.04696951
+  - clip: {fileID: 8300000, guid: b3bac487bc39d884da71cafa8cb1b199, type: 3}
+    group: Plate light
+    semitones: -4
+    length: 0.68340135
+    zeroCrossRate: 544.33606
+    lowShare: 0.55805874
+    rms: 0.053171225
+  - clip: {fileID: 8300000, guid: 205732138bc7d444484d9359ab7aeb71, type: 3}
+    group: Plate light
+    semitones: -4
+    length: 0.82482994
+    zeroCrossRate: 649.83093
+    lowShare: 0.41248974
+    rms: 0.041681502
+  - clip: {fileID: 8300000, guid: 137785c38d5e05d4e810ee9ed22b694a, type: 3}
+    group: Plate light
+    semitones: -4
+    length: 0.61587304
+    zeroCrossRate: 776.134
+    lowShare: 0.4386214
+    rms: 0.053769447
+  - clip: {fileID: 8300000, guid: 36a842ab3e967ec41a0bc2ef08d55035, type: 3}
+    group: Plate light
+    semitones: -4
+    length: 0.66471654
+    zeroCrossRate: 652.9099
+    lowShare: 0.43705243
+    rms: 0.058830854
+  - clip: {fileID: 8300000, guid: 25c428eb0a0932442b980ed9498bf2f9, type: 3}
+    group: Plate light
+    semitones: -4
+    length: 0.82725626
+    zeroCrossRate: 650.3426
+    lowShare: 0.44804093
+    rms: 0.047323465
+  - clip: {fileID: 8300000, guid: 84a86ea6d72053243a6b556a55417307, type: 3}
+    group: Plate light
+    semitones: 0
+    length: 0.5424263
+    zeroCrossRate: 752.17596
+    lowShare: 0.5065731
+    rms: 0.060101595
+  - clip: {fileID: 8300000, guid: 84352e160aef0c8438e57a6a70981537, type: 3}
+    group: Plate light
+    semitones: 0
+    length: 0.6546712
+    zeroCrossRate: 911.90814
+    lowShare: 0.34927362
+    rms: 0.049581867
+  - clip: {fileID: 8300000, guid: af7968b8dc9ebe3469f3be9d1be417e6, type: 3}
+    group: Plate light
+    semitones: 0
+    length: 0.48882085
+    zeroCrossRate: 1026.961
+    lowShare: 0.37502578
+    rms: 0.06141291
+  - clip: {fileID: 8300000, guid: 6cadefe5f3e1a094497dfe6dfbec3768, type: 3}
+    group: Plate light
+    semitones: 0
+    length: 0.52759635
+    zeroCrossRate: 978.0204
+    lowShare: 0.38147414
+    rms: 0.06823665
+  - clip: {fileID: 8300000, guid: 13a56e7f725b3fa4eb9f837d993cddc9, type: 3}
+    group: Plate light
+    semitones: 0
+    length: 0.6565986
+    zeroCrossRate: 860.49524
+    lowShare: 0.3759726
+    rms: 0.055825245
+  - clip: {fileID: 8300000, guid: 6a5534d9595e1614190cb6aa68025d8d, type: 3}
+    group: Plate light
+    semitones: 3
+    length: 0.45612246
+    zeroCrossRate: 828.7248
+    lowShare: 0.4806432
+    rms: 0.053088438
+  - clip: {fileID: 8300000, guid: 8d46993eb82ed944a9c313a05a20a2c5, type: 3}
+    group: Plate light
+    semitones: 3
+    length: 0.55049884
+    zeroCrossRate: 984.5616
+    lowShare: 0.33102432
+    rms: 0.041552983
+  - clip: {fileID: 8300000, guid: 9594acba482099948a0c910988f0fdc8, type: 3}
+    group: Plate light
+    semitones: 3
+    length: 0.41104308
+    zeroCrossRate: 1099.6415
+    lowShare: 0.35378113
+    rms: 0.053806696
+  - clip: {fileID: 8300000, guid: b7acc40d9acb3bb4c8ebeddb9cf0831e, type: 3}
+    group: Plate light
+    semitones: 3
+    length: 0.44365078
+    zeroCrossRate: 1032.3435
+    lowShare: 0.35214376
+    rms: 0.058595214
+  - clip: {fileID: 8300000, guid: d15de08b016e3b341a3f3d649f94b0ac, type: 3}
+    group: Plate light
+    semitones: 3
+    length: 0.5521088
+    zeroCrossRate: 956.3332
+    lowShare: 0.35948226
+    rms: 0.04704817
+  - clip: {fileID: 8300000, guid: d7ff89f676f69c0458e883b4689ab0d2, type: 3}
+    group: Plate medium
+    semitones: -12
+    length: 1.2185488
+    zeroCrossRate: 218.29245
+    lowShare: 0.7011681
+    rms: 0.05224513
+  - clip: {fileID: 8300000, guid: 9cb32589dc735414bb915f4e2a7b066d, type: 3}
+    group: Plate medium
+    semitones: -12
+    length: 1.2324263
+    zeroCrossRate: 311.5805
+    lowShare: 0.6845424
+    rms: 0.05958173
+  - clip: {fileID: 8300000, guid: a6ebf9aab80da7b4b81d57408733ec66, type: 3}
+    group: Plate medium
+    semitones: -12
+    length: 1.0304762
+    zeroCrossRate: 306.65433
+    lowShare: 0.72159797
+    rms: 0.06155396
+  - clip: {fileID: 8300000, guid: 0775115785986c44fac31118d75c236a, type: 3}
+    group: Plate medium
+    semitones: -12
+    length: 1.3073469
+    zeroCrossRate: 175.92882
+    lowShare: 0.8255667
+    rms: 0.07715221
+  - clip: {fileID: 8300000, guid: b4e8702d8752bf54588d7718f66acf95, type: 3}
+    group: Plate medium
+    semitones: -12
+    length: 1.0686167
+    zeroCrossRate: 262.02097
+    lowShare: 0.8237363
+    rms: 0.081969485
+  - clip: {fileID: 8300000, guid: 7e63459e0ab463c449b79bb22f871d07, type: 3}
+    group: Plate medium
+    semitones: -7
+    length: 0.9128798
+    zeroCrossRate: 276.04947
+    lowShare: 0.64182085
+    rms: 0.05201973
+  - clip: {fileID: 8300000, guid: 2bcd3b296aa3e7f44ae171083e4a5f2b, type: 3}
+    group: Plate medium
+    semitones: -7
+    length: 0.9232653
+    zeroCrossRate: 352.0115
+    lowShare: 0.6406496
+    rms: 0.05927686
+  - clip: {fileID: 8300000, guid: fe053e49e2e78cc43a2b3380812c1775, type: 3}
+    group: Plate medium
+    semitones: -7
+    length: 0.7719728
+    zeroCrossRate: 364.00247
+    lowShare: 0.67708457
+    rms: 0.06176998
+  - clip: {fileID: 8300000, guid: f2013714f36b8a24ab970ceeddfc7cd3, type: 3}
+    group: Plate medium
+    semitones: -7
+    length: 0.97938776
+    zeroCrossRate: 240.96687
+    lowShare: 0.782983
+    rms: 0.07697253
+  - clip: {fileID: 8300000, guid: d14743f5c7f68d1409de65a9b31ef2fc, type: 3}
+    group: Plate medium
+    semitones: -7
+    length: 0.8005442
+    zeroCrossRate: 349.7621
+    lowShare: 0.79397696
+    rms: 0.08186854
+  - clip: {fileID: 8300000, guid: b2469e243baeb934cb1d428632301a9c, type: 3}
+    group: Plate medium
+    semitones: -4
+    length: 0.7676191
+    zeroCrossRate: 325.68237
+    lowShare: 0.6050725
+    rms: 0.051957365
+  - clip: {fileID: 8300000, guid: 9338af1847b08a0439532750e4e282e3, type: 3}
+    group: Plate medium
+    semitones: -4
+    length: 0.7763719
+    zeroCrossRate: 448.2388
+    lowShare: 0.6123533
+    rms: 0.059274998
+  - clip: {fileID: 8300000, guid: 93ff4d2987c4e804382faa711f9437ca, type: 3}
+    group: Plate medium
+    semitones: -4
+    length: 0.64913833
+    zeroCrossRate: 417.4765
+    lowShare: 0.6505602
+    rms: 0.061459497
+  - clip: {fileID: 8300000, guid: dc067dbc2749ecc4e93352109721fa88, type: 3}
+    group: Plate medium
+    semitones: -4
+    length: 0.8235601
+    zeroCrossRate: 284.13226
+    lowShare: 0.7570653
+    rms: 0.07673603
+  - clip: {fileID: 8300000, guid: a041818a50b6ee540931ca20bfbb7f8e, type: 3}
+    group: Plate medium
+    semitones: -4
+    length: 0.6731746
+    zeroCrossRate: 415.93964
+    lowShare: 0.77323264
+    rms: 0.08207793
+  - clip: {fileID: 8300000, guid: c90a52434db891241b0371655b279b82, type: 3}
+    group: Plate medium
+    semitones: 0
+    length: 0.6092744
+    zeroCrossRate: 446.43268
+    lowShare: 0.5412332
+    rms: 0.060738403
+  - clip: {fileID: 8300000, guid: 3ab1dcd4a41b56540b21a0a1bf22ec31, type: 3}
+    group: Plate medium
+    semitones: 0
+    length: 0.61621314
+    zeroCrossRate: 576.09937
+    lowShare: 0.5603116
+    rms: 0.0679633
+  - clip: {fileID: 8300000, guid: 7ea37cfd9506d7a4887535febdf9ae2b, type: 3}
+    group: Plate medium
+    semitones: 0
+    length: 0.5152381
+    zeroCrossRate: 597.78186
+    lowShare: 0.5939557
+    rms: 0.06972355
+  - clip: {fileID: 8300000, guid: 434002dff1626234284e473f2ab7ed5d, type: 3}
+    group: Plate medium
+    semitones: 0
+    length: 0.65367347
+    zeroCrossRate: 357.9769
+    lowShare: 0.70944875
+    rms: 0.088378176
+  - clip: {fileID: 8300000, guid: 5762dc5c723af0840ba8d9d3c2a2f6e5, type: 3}
+    group: Plate medium
+    semitones: 0
+    length: 0.5343084
+    zeroCrossRate: 531.52826
+    lowShare: 0.7422234
+    rms: 0.0928648
+  - clip: {fileID: 8300000, guid: e3614d09f97ca8448a56988cef1d45e1, type: 3}
+    group: Plate medium
+    semitones: 3
+    length: 0.5123356
+    zeroCrossRate: 480.15402
+    lowShare: 0.5097406
+    rms: 0.05203397
+  - clip: {fileID: 8300000, guid: 5db858e6d6681dc4cbbdedc36c9725c3, type: 3}
+    group: Plate medium
+    semitones: 3
+    length: 0.51816326
+    zeroCrossRate: 625.2855
+    lowShare: 0.5474245
+    rms: 0.059492465
+  - clip: {fileID: 8300000, guid: 93ec141dd13408e49a1b3c56216d7e9f, type: 3}
+    group: Plate medium
+    semitones: 3
+    length: 0.43324262
+    zeroCrossRate: 655.52185
+    lowShare: 0.5651803
+    rms: 0.06182919
+  - clip: {fileID: 8300000, guid: da9584da2a26f814ba6a209aa0551c7a, type: 3}
+    group: Plate medium
+    semitones: 3
+    length: 0.54965985
+    zeroCrossRate: 382.05447
+    lowShare: 0.68626344
+    rms: 0.07689864
+  - clip: {fileID: 8300000, guid: e3e3b2724fdc63f4092ab0ce1b1739bd, type: 3}
+    group: Plate medium
+    semitones: 3
+    length: 0.44929704
+    zeroCrossRate: 580.9075
+    lowShare: 0.7157559
+    rms: 0.08202601
+  - clip: {fileID: 8300000, guid: 8b5c87daffe2c9d49a6a802b5cb8b728, type: 3}
+    group: Punch heavy
+    semitones: -12
+    length: 1.2980499
+    zeroCrossRate: 97.06869
+    lowShare: 0.9282096
+    rms: 0.12643439
+  - clip: {fileID: 8300000, guid: 0cd81fca3785aa24c8e77d20c7caee99, type: 3}
+    group: Punch heavy
+    semitones: -12
+    length: 1.0718821
+    zeroCrossRate: 113.81848
+    lowShare: 0.913699
+    rms: 0.13536358
+  - clip: {fileID: 8300000, guid: 7eb807f3a3043c941a53f73a7875eff7, type: 3}
+    group: Punch heavy
+    semitones: -12
+    length: 0.914966
+    zeroCrossRate: 111.47955
+    lowShare: 0.93045
+    rms: 0.1478541
+  - clip: {fileID: 8300000, guid: 9ffdfa89e283a4d4c969c80d38ec4753, type: 3}
+    group: Punch heavy
+    semitones: -12
+    length: 0.947619
+    zeroCrossRate: 120.30151
+    lowShare: 0.90963304
+    rms: 0.13943683
+  - clip: {fileID: 8300000, guid: c4665be92c34af44bb9b6f7fcba68b8e, type: 3}
+    group: Punch heavy
+    semitones: -12
+    length: 1.0726984
+    zeroCrossRate: 100.68068
+    lowShare: 0.91904134
+    rms: 0.13637328
+  - clip: {fileID: 8300000, guid: 46ff3a6e273dcf34d905d9475c5859ba, type: 3}
+    group: Punch heavy
+    semitones: -7
+    length: 0.9724263
+    zeroCrossRate: 119.289246
+    lowShare: 0.8884346
+    rms: 0.12638383
+  - clip: {fileID: 8300000, guid: f9f668c07aeb3b54ea1fe1df7aeb33eb, type: 3}
+    group: Punch heavy
+    semitones: -7
+    length: 0.8029932
+    zeroCrossRate: 161.89427
+    lowShare: 0.8689212
+    rms: 0.13564254
+  - clip: {fileID: 8300000, guid: 6a6d2b207c944b24e8efa2a7c148a7bd, type: 3}
+    group: Punch heavy
+    semitones: -7
+    length: 0.68544215
+    zeroCrossRate: 142.9734
+    lowShare: 0.8921997
+    rms: 0.14886953
+  - clip: {fileID: 8300000, guid: 61b0da97286a81647af506b77bd0623a, type: 3}
+    group: Punch heavy
+    semitones: -7
+    length: 0.7099093
+    zeroCrossRate: 166.21841
+    lowShare: 0.8641531
+    rms: 0.13919637
+  - clip: {fileID: 8300000, guid: 07866a822ff56f445bb7727d56b9001d, type: 3}
+    group: Punch heavy
+    semitones: -7
+    length: 0.80360544
+    zeroCrossRate: 146.83823
+    lowShare: 0.8763986
+    rms: 0.13649125
+  - clip: {fileID: 8300000, guid: 869ccde393e8e5f42a360ec057f5df09, type: 3}
+    group: Punch heavy
+    semitones: -4
+    length: 0.81770974
+    zeroCrossRate: 141.85963
+    lowShare: 0.85779697
+    rms: 0.12671052
+  - clip: {fileID: 8300000, guid: 3c78c4993e65e5540b620fbf188a81ab, type: 3}
+    group: Punch heavy
+    semitones: -4
+    length: 0.6752381
+    zeroCrossRate: 183.63893
+    lowShare: 0.8367077
+    rms: 0.13572928
+  - clip: {fileID: 8300000, guid: 0e5d838ebda446644938238dc99600a5, type: 3}
+    group: Punch heavy
+    semitones: -4
+    length: 0.5763719
+    zeroCrossRate: 166.55913
+    lowShare: 0.86158824
+    rms: 0.14783575
+  - clip: {fileID: 8300000, guid: ed0d37cd04e8816448cd38f36f4cf12f, type: 3}
+    group: Punch heavy
+    semitones: -4
+    length: 0.59696144
+    zeroCrossRate: 207.71861
+    lowShare: 0.8304193
+    rms: 0.13938126
+  - clip: {fileID: 8300000, guid: 0ffcad37ab9db3d4eb105b15dd429b31, type: 3}
+    group: Punch heavy
+    semitones: -4
+    length: 0.67573696
+    zeroCrossRate: 159.8255
+    lowShare: 0.84374917
+    rms: 0.13609947
+  - clip: {fileID: 8300000, guid: e617add9bb0ce0344afa2dc306b90731, type: 3}
+    group: Punch heavy
+    semitones: 0
+    length: 0.64902496
+    zeroCrossRate: 184.89273
+    lowShare: 0.80872566
+    rms: 0.14176388
+  - clip: {fileID: 8300000, guid: 4f0103e60fe23a7489b907824cdbe362, type: 3}
+    group: Punch heavy
+    semitones: 0
+    length: 0.53594106
+    zeroCrossRate: 231.36873
+    lowShare: 0.7834692
+    rms: 0.15351787
+  - clip: {fileID: 8300000, guid: 1bcceede6b0d77a4fb75fd7319620ad4, type: 3}
+    group: Punch heavy
+    semitones: 0
+    length: 0.457483
+    zeroCrossRate: 209.84387
+    lowShare: 0.8142849
+    rms: 0.16713668
+  - clip: {fileID: 8300000, guid: b5102a58e3aecc545a5db1c005808314, type: 3}
+    group: Punch heavy
+    semitones: 0
+    length: 0.4738095
+    zeroCrossRate: 240.60303
+    lowShare: 0.77645785
+    rms: 0.15415865
+  - clip: {fileID: 8300000, guid: 0ccf3f7f83e07cd4faa321c81246703d, type: 3}
+    group: Punch heavy
+    semitones: 0
+    length: 0.5363492
+    zeroCrossRate: 193.90353
+    lowShare: 0.7930493
+    rms: 0.15111534
+  - clip: {fileID: 8300000, guid: 6fa4668ebbe141c4aa45a3f8db045c09, type: 3}
+    group: Punch heavy
+    semitones: 3
+    length: 0.5457596
+    zeroCrossRate: 197.88933
+    lowShare: 0.76659447
+    rms: 0.12631938
+  - clip: {fileID: 8300000, guid: c93f7753304d95144b1dc9f84ae95f3d, type: 3}
+    group: Punch heavy
+    semitones: 3
+    length: 0.4506576
+    zeroCrossRate: 261.83957
+    lowShare: 0.74120176
+    rms: 0.13548234
+  - clip: {fileID: 8300000, guid: 2459681760cd0ed439d0513e22226276, type: 3}
+    group: Punch heavy
+    semitones: 3
+    length: 0.3846939
+    zeroCrossRate: 244.35013
+    lowShare: 0.7667305
+    rms: 0.14771914
+  - clip: {fileID: 8300000, guid: 404a2801d1f1ca24ab6df8dd21cff54e, type: 3}
+    group: Punch heavy
+    semitones: 3
+    length: 0.3984127
+    zeroCrossRate: 271.07568
+    lowShare: 0.72918826
+    rms: 0.13966782
+  - clip: {fileID: 8300000, guid: ecfcfc51d6b04c84595587e335a6f130, type: 3}
+    group: Punch heavy
+    semitones: 3
+    length: 0.45099774
+    zeroCrossRate: 226.1652
+    lowShare: 0.7487209
+    rms: 0.13649125
+  - clip: {fileID: 8300000, guid: bd68dd6812a9f2a43b5d6cc07cc7ed53, type: 3}
+    group: Punch medium
+    semitones: -12
+    length: 0.86108845
+    zeroCrossRate: 236.90945
+    lowShare: 0.86431974
+    rms: 0.13970001
+  - clip: {fileID: 8300000, guid: c3eb919ac27a6b1479b90051960d6b2e, type: 3}
+    group: Punch medium
+    semitones: -12
+    length: 0.80920637
+    zeroCrossRate: 150.765
+    lowShare: 0.8439351
+    rms: 0.14264445
+  - clip: {fileID: 8300000, guid: cafd149324c5d874b8f69ea79a149674, type: 3}
+    group: Punch medium
+    semitones: -12
+    length: 1.0828118
+    zeroCrossRate: 323.2325
+    lowShare: 0.84259623
+    rms: 0.11512207
+  - clip: {fileID: 8300000, guid: 41dd0f38047ba5a44836d8f1f63f17ea, type: 3}
+    group: Punch medium
+    semitones: -12
+    length: 0.91052157
+    zeroCrossRate: 270.1748
+    lowShare: 0.8350876
+    rms: 0.12334608
+  - clip: {fileID: 8300000, guid: fec5e902fdac86847b0f5c6133210877, type: 3}
+    group: Punch medium
+    semitones: -12
+    length: 1.0858504
+    zeroCrossRate: 219.18306
+    lowShare: 0.85819376
+    rms: 0.11811283
+  - clip: {fileID: 8300000, guid: 531788c338778fd418cccf2e70148df1, type: 3}
+    group: Punch medium
+    semitones: -7
+    length: 0.6450794
+    zeroCrossRate: 248.0315
+    lowShare: 0.8016672
+    rms: 0.14066678
+  - clip: {fileID: 8300000, guid: 0b9f8f2d3f751e542b5293450041724a, type: 3}
+    group: Punch medium
+    semitones: -7
+    length: 0.60621315
+    zeroCrossRate: 197.95018
+    lowShare: 0.77010554
+    rms: 0.14215119
+  - clip: {fileID: 8300000, guid: d9bec97173d7e284f8c8bc4e2b6eabd7, type: 3}
+    group: Punch medium
+    semitones: -7
+    length: 0.81117916
+    zeroCrossRate: 364.90088
+    lowShare: 0.7606696
+    rms: 0.114946306
+  - clip: {fileID: 8300000, guid: 30d2f5e1f9fb083408fc74dce3e7c880, type: 3}
+    group: Punch medium
+    semitones: -7
+    length: 0.6821088
+    zeroCrossRate: 290.27628
+    lowShare: 0.75600046
+    rms: 0.12306961
+  - clip: {fileID: 8300000, guid: da4ad9ab5cc5a784280f8e1ad039419e, type: 3}
+    group: Punch medium
+    semitones: -7
+    length: 0.8134467
+    zeroCrossRate: 361.42502
+    lowShare: 0.78362566
+    rms: 0.11831228
+  - clip: {fileID: 8300000, guid: 9ebad9e3338b8764289669d766c25e6b, type: 3}
+    group: Punch medium
+    semitones: -4
+    length: 0.542449
+    zeroCrossRate: 372.38525
+    lowShare: 0.75508904
+    rms: 0.13942966
+  - clip: {fileID: 8300000, guid: 6d37d3c26bed8ed4fbc9a8157c28f885, type: 3}
+    group: Punch medium
+    semitones: -4
+    length: 0.50975055
+    zeroCrossRate: 215.79182
+    lowShare: 0.72453827
+    rms: 0.14274916
+  - clip: {fileID: 8300000, guid: a3717c0a7f990564dbe729197898540a, type: 3}
+    group: Punch medium
+    semitones: -4
+    length: 0.6821088
+    zeroCrossRate: 413.42377
+    lowShare: 0.70315814
+    rms: 0.11479174
+  - clip: {fileID: 8300000, guid: 07ba5fc1f1c7b2144947754554321e76, type: 3}
+    group: Punch medium
+    semitones: -4
+    length: 0.57358277
+    zeroCrossRate: 397.5015
+    lowShare: 0.70375556
+    rms: 0.123635426
+  - clip: {fileID: 8300000, guid: cebcc01f561e8a242ac917287164dcca, type: 3}
+    group: Punch medium
+    semitones: -4
+    length: 0.68403625
+    zeroCrossRate: 345.01096
+    lowShare: 0.73151606
+    rms: 0.11817213
+  - clip: {fileID: 8300000, guid: 1459a3bd162586d49aec39d63ecb8a66, type: 3}
+    group: Punch medium
+    semitones: 0
+    length: 0.43054423
+    zeroCrossRate: 357.68683
+    lowShare: 0.69176143
+    rms: 0.15798692
+  - clip: {fileID: 8300000, guid: ad5f1da41d23a7c41826aeff1122033c, type: 3}
+    group: Punch medium
+    semitones: 0
+    length: 0.40460318
+    zeroCrossRate: 318.8309
+    lowShare: 0.6643447
+    rms: 0.16384858
+  - clip: {fileID: 8300000, guid: 798ac39ffb5daba418cec9b96dafa86e, type: 3}
+    group: Punch medium
+    semitones: 0
+    length: 0.5414059
+    zeroCrossRate: 502.3957
+    lowShare: 0.6218682
+    rms: 0.12714636
+  - clip: {fileID: 8300000, guid: 1774c6c8ce2913542be115c3e2b3b2d8, type: 3}
+    group: Punch medium
+    semitones: 0
+    length: 0.45526078
+    zeroCrossRate: 456.88098
+    lowShare: 0.6209123
+    rms: 0.13658515
+  - clip: {fileID: 8300000, guid: fe2faf9f64ca7a94882e396873041bf3, type: 3}
+    group: Punch medium
+    semitones: 0
+    length: 0.5429252
+    zeroCrossRate: 349.95615
+    lowShare: 0.64452213
+    rms: 0.13045733
+  - clip: {fileID: 8300000, guid: 251506624e0bb1f4c973e99ca47304b6, type: 3}
+    group: Punch medium
+    semitones: 3
+    length: 0.36204082
+    zeroCrossRate: 452.9876
+    lowShare: 0.64279395
+    rms: 0.13935919
+  - clip: {fileID: 8300000, guid: 938066bb5df9d3243b39564feeadfb5b, type: 3}
+    group: Punch medium
+    semitones: 3
+    length: 0.34022677
+    zeroCrossRate: 329.1922
+    lowShare: 0.6069937
+    rms: 0.14307217
+  - clip: {fileID: 8300000, guid: 6ccb2deca1f834e4db59f90bc93959fd, type: 3}
+    group: Punch medium
+    semitones: 3
+    length: 0.45526078
+    zeroCrossRate: 571.10126
+    lowShare: 0.5519962
+    rms: 0.115073904
+  - clip: {fileID: 8300000, guid: f112018fc3a992b48a69b88c197be011, type: 3}
+    group: Punch medium
+    semitones: 3
+    length: 0.38281178
+    zeroCrossRate: 501.55197
+    lowShare: 0.5660917
+    rms: 0.123586155
+  - clip: {fileID: 8300000, guid: 40acd8a26d2b9d646b7e94b52d3a4073, type: 3}
+    group: Punch medium
+    semitones: 3
+    length: 0.4565306
+    zeroCrossRate: 499.41888
+    lowShare: 0.58596456
+    rms: 0.118157014
+  - clip: {fileID: 8300000, guid: a6335ce5817f3b443975963749fcf4bf, type: 3}
+    group: Soft heavy
+    semitones: -12
+    length: 1.0102041
+    zeroCrossRate: 65.333336
+    lowShare: 0.96971947
+    rms: 0.13887191
+  - clip: {fileID: 8300000, guid: 57d672b2fcffc1549adca3bd14c9478a, type: 3}
+    group: Soft heavy
+    semitones: -12
+    length: 1.1440816
+    zeroCrossRate: 62.05851
+    lowShare: 0.97380096
+    rms: 0.13502909
+  - clip: {fileID: 8300000, guid: 32fbdc374f77d474eac9f6f411129a11, type: 3}
+    group: Soft heavy
+    semitones: -12
+    length: 1.1446259
+    zeroCrossRate: 64.64994
+    lowShare: 0.9742758
+    rms: 0.13916802
+  - clip: {fileID: 8300000, guid: 23d38adb460dcac448e6f0614117b7a7, type: 3}
+    group: Soft heavy
+    semitones: -12
+    length: 1.0883447
+    zeroCrossRate: 52.37311
+    lowShare: 0.98360497
+    rms: 0.14945383
+  - clip: {fileID: 8300000, guid: 58fa22b2633975146ac106fe623e92bf, type: 3}
+    group: Soft heavy
+    semitones: -12
+    length: 1.0019047
+    zeroCrossRate: 61.88213
+    lowShare: 0.9759666
+    rms: 0.14579575
+  - clip: {fileID: 8300000, guid: e30e89181435a8340bd5fc279dd92888, type: 3}
+    group: Soft heavy
+    semitones: -7
+    length: 0.75678
+    zeroCrossRate: 87.2116
+    lowShare: 0.9478076
+    rms: 0.13905556
+  - clip: {fileID: 8300000, guid: d5cc2e6d1af784348bd291c44749b79c, type: 3}
+    group: Soft heavy
+    semitones: -7
+    length: 0.85707486
+    zeroCrossRate: 85.17342
+    lowShare: 0.9547351
+    rms: 0.13554586
+  - clip: {fileID: 8300000, guid: 1215c5a7c5c16794c8b6ade29c75972d, type: 3}
+    group: Soft heavy
+    semitones: -7
+    length: 0.85748297
+    zeroCrossRate: 85.13289
+    lowShare: 0.95551074
+    rms: 0.13940603
+  - clip: {fileID: 8300000, guid: 8a8b644be70ece54eaa89a40dee1e343, type: 3}
+    group: Soft heavy
+    semitones: -7
+    length: 0.8153288
+    zeroCrossRate: 66.23095
+    lowShare: 0.97137386
+    rms: 0.14938556
+  - clip: {fileID: 8300000, guid: 011b537f0d4b1414881dd4f81737c12a, type: 3}
+    group: Soft heavy
+    semitones: -7
+    length: 0.7505669
+    zeroCrossRate: 82.604225
+    lowShare: 0.9583613
+    rms: 0.14591429
+  - clip: {fileID: 8300000, guid: 19c0eee35ecbd5b4eba2c326c18ae0b9, type: 3}
+    group: Soft heavy
+    semitones: -4
+    length: 0.6363719
+    zeroCrossRate: 106.85575
+    lowShare: 0.9281989
+    rms: 0.13896222
+  - clip: {fileID: 8300000, guid: 600c29c3b3b458942a1b5b8e97d89ac1, type: 3}
+    group: Soft heavy
+    semitones: -4
+    length: 0.7207256
+    zeroCrossRate: 101.28681
+    lowShare: 0.9376216
+    rms: 0.13560602
+  - clip: {fileID: 8300000, guid: 49c729502aa71cc468c52e95ca35797a, type: 3}
+    group: Soft heavy
+    semitones: -4
+    length: 0.72106576
+    zeroCrossRate: 101.23903
+    lowShare: 0.9387065
+    rms: 0.1394592
+  - clip: {fileID: 8300000, guid: 4338cc3f82f630b48b80a301c826b5be, type: 3}
+    group: Soft heavy
+    semitones: -4
+    length: 0.68560094
+    zeroCrossRate: 78.76302
+    lowShare: 0.9601476
+    rms: 0.1495626
+  - clip: {fileID: 8300000, guid: 1f8cead4efaa9e644822fffd5389246e, type: 3}
+    group: Soft heavy
+    semitones: -4
+    length: 0.63115644
+    zeroCrossRate: 98.23238
+    lowShare: 0.9424626
+    rms: 0.14587405
+  - clip: {fileID: 8300000, guid: 07214bcbd2b85bc428cea1863c9f6583, type: 3}
+    group: Soft heavy
+    semitones: 0
+    length: 0.50510204
+    zeroCrossRate: 136.60606
+    lowShare: 0.89207715
+    rms: 0.15349145
+  - clip: {fileID: 8300000, guid: fba092904134c2841972d35c234ed067, type: 3}
+    group: Soft heavy
+    semitones: 0
+    length: 0.5720408
+    zeroCrossRate: 127.61327
+    lowShare: 0.90548044
+    rms: 0.15000753
+  - clip: {fileID: 8300000, guid: 805264589442b754d8fd0d7c2a648822, type: 3}
+    group: Soft heavy
+    semitones: 0
+    length: 0.57231295
+    zeroCrossRate: 127.55259
+    lowShare: 0.90655935
+    rms: 0.1539187
+  - clip: {fileID: 8300000, guid: 55c75d0b408084445a79f3f7b409e3d0, type: 3}
+    group: Soft heavy
+    semitones: 0
+    length: 0.54417235
+    zeroCrossRate: 108.42153
+    lowShare: 0.9387911
+    rms: 0.16608857
+  - clip: {fileID: 8300000, guid: 753683f86f3e11e4ea4d4c29812abeca, type: 3}
+    group: Soft heavy
+    semitones: 0
+    length: 0.50095236
+    zeroCrossRate: 117.77567
+    lowShare: 0.9129138
+    rms: 0.1613777
+  - clip: {fileID: 8300000, guid: 114eba0a575c729478fdcdd869e933d0, type: 3}
+    group: Soft heavy
+    semitones: 3
+    length: 0.42471656
+    zeroCrossRate: 153.04324
+    lowShare: 0.8554032
+    rms: 0.13910975
+  - clip: {fileID: 8300000, guid: 7327db3c8eeab9546b47ee4214f72660, type: 3}
+    group: Soft heavy
+    semitones: 3
+    length: 0.48102042
+    zeroCrossRate: 153.83963
+    lowShare: 0.87322235
+    rms: 0.13485791
+  - clip: {fileID: 8300000, guid: 01bfe857654373840a349b95db20d82f, type: 3}
+    group: Soft heavy
+    semitones: 3
+    length: 0.48124716
+    zeroCrossRate: 153.76714
+    lowShare: 0.8745078
+    rms: 0.13955462
+  - clip: {fileID: 8300000, guid: e5b246afa7051e449a0e17b471e5453e, type: 3}
+    group: Soft heavy
+    semitones: 3
+    length: 0.45757368
+    zeroCrossRate: 115.82834
+    lowShare: 0.9164019
+    rms: 0.14935328
+  - clip: {fileID: 8300000, guid: 155728e0b53b1ef41885e216422e2f1a, type: 3}
+    group: Soft heavy
+    semitones: 3
+    length: 0.42124715
+    zeroCrossRate: 147.182
+    lowShare: 0.8822587
+    rms: 0.14577785
+  - clip: {fileID: 8300000, guid: 6541bfc5ad7f58a4ab14dc187b661495, type: 3}
+    group: Soft medium
+    semitones: -12
+    length: 0.23600908
+    zeroCrossRate: 67.79401
+    lowShare: 0.9667916
+    rms: 0.1930655
+  - clip: {fileID: 8300000, guid: e02b4bbb97131124fb53fa1bf70d203a, type: 3}
+    group: Soft medium
+    semitones: -12
+    length: 0.36657596
+    zeroCrossRate: 51.831005
+    lowShare: 0.97665393
+    rms: 0.18087542
+  - clip: {fileID: 8300000, guid: 506420702c1b1f94a865ec5a8030e89c, type: 3}
+    group: Soft medium
+    semitones: -12
+    length: 0.27038547
+    zeroCrossRate: 51.77793
+    lowShare: 0.9764279
+    rms: 0.19667189
+  - clip: {fileID: 8300000, guid: 09f25079e25d0724aa963f0b94809305, type: 3}
+    group: Soft medium
+    semitones: -12
+    length: 0.2804535
+    zeroCrossRate: 60.616108
+    lowShare: 0.97539634
+    rms: 0.19320112
+  - clip: {fileID: 8300000, guid: df1104f81b2ea2d448d86b06fee9e99a, type: 3}
+    group: Soft medium
+    semitones: -12
+    length: 0.2942857
+    zeroCrossRate: 67.96117
+    lowShare: 0.9730723
+    rms: 0.19114427
+  - clip: {fileID: 8300000, guid: 59b71560118220443b49a2acff8eff60, type: 3}
+    group: Soft medium
+    semitones: -7
+    length: 0.17680272
+    zeroCrossRate: 84.840324
+    lowShare: 0.94306433
+    rms: 0.19371131
+  - clip: {fileID: 8300000, guid: 397fd0ce0e44a864bb82c99fb852558d, type: 3}
+    group: Soft medium
+    semitones: -7
+    length: 0.2746032
+    zeroCrossRate: 72.83237
+    lowShare: 0.9597698
+    rms: 0.18045902
+  - clip: {fileID: 8300000, guid: 64b7d8c7619e9fb489af333367932fea, type: 3}
+    group: Soft medium
+    semitones: -7
+    length: 0.20253968
+    zeroCrossRate: 64.18495
+    lowShare: 0.9593429
+    rms: 0.19767575
+  - clip: {fileID: 8300000, guid: 55b52b0484318a5498a437848d409950, type: 3}
+    group: Soft medium
+    semitones: -7
+    length: 0.2100907
+    zeroCrossRate: 80.917435
+    lowShare: 0.9577329
+    rms: 0.19440962
+  - clip: {fileID: 8300000, guid: 9e37f5d2f4f96c046a2cf18fd35d7e4b, type: 3}
+    group: Soft medium
+    semitones: -7
+    length: 0.22045352
+    zeroCrossRate: 86.18597
+    lowShare: 0.95368266
+    rms: 0.19166878
+  - clip: {fileID: 8300000, guid: dbe85c9075b4b4f4ba92a3252aa0d8e2, type: 3}
+    group: Soft medium
+    semitones: -4
+    length: 0.14866214
+    zeroCrossRate: 100.89993
+    lowShare: 0.92261064
+    rms: 0.19316073
+  - clip: {fileID: 8300000, guid: 52fa2d16944476444996ca798f2f1a7f, type: 3}
+    group: Soft medium
+    semitones: -4
+    length: 0.23090702
+    zeroCrossRate: 82.2842
+    lowShare: 0.9447864
+    rms: 0.18148631
+  - clip: {fileID: 8300000, guid: 48dee93107c289f488c803cce8292572, type: 3}
+    group: Soft medium
+    semitones: -4
+    length: 0.17031746
+    zeroCrossRate: 82.19944
+    lowShare: 0.9438426
+    rms: 0.19770177
+  - clip: {fileID: 8300000, guid: 512a6cd9021dc2f47ad6c03099249415, type: 3}
+    group: Soft medium
+    semitones: -4
+    length: 0.17666666
+    zeroCrossRate: 101.886795
+    lowShare: 0.94227684
+    rms: 0.19402288
+  - clip: {fileID: 8300000, guid: caf0adda3980db7468bb15c31acb0c27, type: 3}
+    group: Soft medium
+    semitones: -4
+    length: 0.18537416
+    zeroCrossRate: 107.88991
+    lowShare: 0.93633324
+    rms: 0.19052112
+  - clip: {fileID: 8300000, guid: b2a82e72e02754945a1966e8e76b81bc, type: 3}
+    group: Soft medium
+    semitones: 0
+    length: 0.11800454
+    zeroCrossRate: 110.16525
+    lowShare: 0.8836095
+    rms: 0.21644314
+  - clip: {fileID: 8300000, guid: ce1ec9fb9bb746949a0d5b507878feb8, type: 3}
+    group: Soft medium
+    semitones: 0
+    length: 0.18328798
+    zeroCrossRate: 114.5738
+    lowShare: 0.91588664
+    rms: 0.20052336
+  - clip: {fileID: 8300000, guid: 2b5f1b299dde03040b2f9ad87ea0b5e7, type: 3}
+    group: Soft medium
+    semitones: 0
+    length: 0.13519274
+    zeroCrossRate: 81.36532
+    lowShare: 0.91550577
+    rms: 0.21995932
+  - clip: {fileID: 8300000, guid: eae5bdc0a2ec8bb49afaa8c309eee9bc, type: 3}
+    group: Soft medium
+    semitones: 0
+    length: 0.14022675
+    zeroCrossRate: 121.232216
+    lowShare: 0.9129155
+    rms: 0.2145207
+  - clip: {fileID: 8300000, guid: 81d05d7cd86854c4aabdec8448853dd6, type: 3}
+    group: Soft medium
+    semitones: 0
+    length: 0.14714286
+    zeroCrossRate: 129.12622
+    lowShare: 0.9041497
+    rms: 0.21248996
+  - clip: {fileID: 8300000, guid: 084e405e087dac445a0eec5f76562f59, type: 3}
+    group: Soft medium
+    semitones: 3
+    length: 0.09922902
+    zeroCrossRate: 141.08775
+    lowShare: 0.84711087
+    rms: 0.19314273
+  - clip: {fileID: 8300000, guid: a46e9d433376c6f489cacf236d67f673, type: 3}
+    group: Soft medium
+    semitones: 3
+    length: 0.1541043
+    zeroCrossRate: 123.29311
+    lowShare: 0.8872508
+    rms: 0.18195185
+  - clip: {fileID: 8300000, guid: 1b4824fbe7f43f345bb789d9784024e0, type: 3}
+    group: Soft medium
+    semitones: 3
+    length: 0.11367347
+    zeroCrossRate: 114.362656
+    lowShare: 0.8857769
+    rms: 0.1979823
+  - clip: {fileID: 8300000, guid: 751a1b3787a76e343a98f434d09a6283, type: 3}
+    group: Soft medium
+    semitones: 3
+    length: 0.117913835
+    zeroCrossRate: 152.65384
+    lowShare: 0.8827557
+    rms: 0.19456929
+  - clip: {fileID: 8300000, guid: 048c975d009aa2649b02dbfcb08c65bd, type: 3}
+    group: Soft medium
+    semitones: 3
+    length: 0.12371882
+    zeroCrossRate: 153.57405
+    lowShare: 0.87228316
+    rms: 0.19134773
+  - clip: {fileID: 8300000, guid: 0cc452d9457ee8e4a9f40a2fcffd85e0, type: 3}
+    group: Tin medium
+    semitones: 0
+    length: 0.15870748
+    zeroCrossRate: 850.6215
+    lowShare: 0.4862727
+    rms: 0.10073643
+  - clip: {fileID: 8300000, guid: 0c316559e57ef454abaee567cc6f4a9b, type: 3}
+    group: Tin medium
+    semitones: 0
+    length: 0.17430839
+    zeroCrossRate: 567.9589
+    lowShare: 0.48112088
+    rms: 0.088115096
+  - clip: {fileID: 8300000, guid: d34ff5e65e3f7594f812425e808250a8, type: 3}
+    group: Tin medium
+    semitones: 0
+    length: 0.13378684
+    zeroCrossRate: 710.0848
+    lowShare: 0.49651268
+    rms: 0.09428408
+  - clip: {fileID: 8300000, guid: 86b70f5172852134ab759e54a0970efa, type: 3}
+    group: Tin medium
+    semitones: 0
+    length: 0.21455783
+    zeroCrossRate: 554.629
+    lowShare: 0.47082382
+    rms: 0.078123696
+  - clip: {fileID: 8300000, guid: 8f19e35c787d1cc418368955867874a9, type: 3}
+    group: Tin medium
+    semitones: 0
+    length: 0.17854875
+    zeroCrossRate: 744.8946
+    lowShare: 0.43470925
+    rms: 0.08607122
+  - clip: {fileID: 8300000, guid: 5d6a7e2ddf42132498cf11d24b7cefe6, type: 3}
+    group: Wood heavy
+    semitones: -12
+    length: 0.6260771
+    zeroCrossRate: 59.098152
+    lowShare: 0.96229535
+    rms: 0.10525516
+  - clip: {fileID: 8300000, guid: a4df80f99d010a847ab400720f28fa71, type: 3}
+    group: Wood heavy
+    semitones: -12
+    length: 0.6260771
+    zeroCrossRate: 57.500904
+    lowShare: 0.95719236
+    rms: 0.10405007
+  - clip: {fileID: 8300000, guid: 3018da91c9962054bab73dbf772a435a, type: 3}
+    group: Wood heavy
+    semitones: -12
+    length: 0.6260771
+    zeroCrossRate: 36.736687
+    lowShare: 0.9755714
+    rms: 0.114102915
+  - clip: {fileID: 8300000, guid: 336ff0e212faba54a901cbbbdab8e817, type: 3}
+    group: Wood heavy
+    semitones: -12
+    length: 0.6260771
+    zeroCrossRate: 70.278885
+    lowShare: 0.9422068
+    rms: 0.09627152
+  - clip: {fileID: 8300000, guid: 137f5ca7c742b4f41a2c1443ae835c8c, type: 3}
+    group: Wood heavy
+    semitones: -12
+    length: 0.6260771
+    zeroCrossRate: 67.08439
+    lowShare: 0.94884926
+    rms: 0.09968843
+  - clip: {fileID: 8300000, guid: 644405b52b40c4744bbcee595d0847ca, type: 3}
+    group: Wood heavy
+    semitones: -7
+    length: 0.46902496
+    zeroCrossRate: 81.01914
+    lowShare: 0.93628716
+    rms: 0.10504918
+  - clip: {fileID: 8300000, guid: 4b5f4087f411f6a44b2422fe0c337eeb, type: 3}
+    group: Wood heavy
+    semitones: -7
+    length: 0.46902496
+    zeroCrossRate: 78.88706
+    lowShare: 0.9280108
+    rms: 0.104232796
+  - clip: {fileID: 8300000, guid: 0b2388017b2d06442a31c13b4adf80eb, type: 3}
+    group: Wood heavy
+    semitones: -7
+    length: 0.46902496
+    zeroCrossRate: 51.169987
+    lowShare: 0.95847934
+    rms: 0.11430872
+  - clip: {fileID: 8300000, guid: 55f5e87d15e70a2428ade5223030eced, type: 3}
+    group: Wood heavy
+    semitones: -7
+    length: 0.46902496
+    zeroCrossRate: 98.075806
+    lowShare: 0.9052001
+    rms: 0.09603837
+  - clip: {fileID: 8300000, guid: 3ff15a136ae05d344b49820c3f0a00e8, type: 3}
+    group: Wood heavy
+    semitones: -7
+    length: 0.46902496
+    zeroCrossRate: 89.54747
+    lowShare: 0.9161296
+    rms: 0.099480666
+  - clip: {fileID: 8300000, guid: 745ce10bb241f4e408073f31d0f7cf74, type: 3}
+    group: Wood heavy
+    semitones: -4
+    length: 0.3943991
+    zeroCrossRate: 88.74259
+    lowShare: 0.91488224
+    rms: 0.10493351
+  - clip: {fileID: 8300000, guid: 69243653174e1504499889fb1d44ca4a, type: 3}
+    group: Wood heavy
+    semitones: -4
+    length: 0.3943991
+    zeroCrossRate: 93.8136
+    lowShare: 0.90389234
+    rms: 0.10399028
+  - clip: {fileID: 8300000, guid: 1564d2025331dc947babd787e43869c7, type: 3}
+    group: Wood heavy
+    semitones: -4
+    length: 0.3943991
+    zeroCrossRate: 63.38757
+    lowShare: 0.9433744
+    rms: 0.11366938
+  - clip: {fileID: 8300000, guid: c8b18aecdbb4d764493eda088c2cfc7a, type: 3}
+    group: Wood heavy
+    semitones: -4
+    length: 0.3943991
+    zeroCrossRate: 116.633125
+    lowShare: 0.8742134
+    rms: 0.095750555
+  - clip: {fileID: 8300000, guid: 030f2f5ecafbef3488c91468fe02bebe, type: 3}
+    group: Wood heavy
+    semitones: -4
+    length: 0.3943991
+    zeroCrossRate: 109.02662
+    lowShare: 0.88757175
+    rms: 0.09934762
+  - clip: {fileID: 8300000, guid: 55fce1d56e0fe934a97d9ecaf9d71281, type: 3}
+    group: Wood heavy
+    semitones: 0
+    length: 0.31303856
+    zeroCrossRate: 118.196304
+    lowShare: 0.87368846
+    rms: 0.11726038
+  - clip: {fileID: 8300000, guid: 4cee30fcecc79b14d875e4d943c90ea0, type: 3}
+    group: Wood heavy
+    semitones: 0
+    length: 0.31303856
+    zeroCrossRate: 124.58529
+    lowShare: 0.85998124
+    rms: 0.11561129
+  - clip: {fileID: 8300000, guid: 28d4827ed6080844fa6f275921c33a52, type: 3}
+    group: Wood heavy
+    semitones: 0
+    length: 0.31303856
+    zeroCrossRate: 73.47337
+    lowShare: 0.91525894
+    rms: 0.12673412
+  - clip: {fileID: 8300000, guid: a6b6ef8db0b4f8747a4051a765364f24, type: 3}
+    group: Wood heavy
+    semitones: 0
+    length: 0.31303856
+    zeroCrossRate: 130.97427
+    lowShare: 0.8213722
+    rms: 0.10621832
+  - clip: {fileID: 8300000, guid: c94c6301af594c84481d43702007bbcf, type: 3}
+    group: Wood heavy
+    semitones: 0
+    length: 0.31303856
+    zeroCrossRate: 137.36327
+    lowShare: 0.8383833
+    rms: 0.11058623
+  - clip: {fileID: 8300000, guid: f82a15fe9b221e04384007def2a765d5, type: 3}
+    group: Wood heavy
+    semitones: 3
+    length: 0.26321995
+    zeroCrossRate: 144.36595
+    lowShare: 0.83580816
+    rms: 0.105400346
+  - clip: {fileID: 8300000, guid: 923c8715248d9cc428431927cd655afc, type: 3}
+    group: Wood heavy
+    semitones: 3
+    length: 0.26321995
+    zeroCrossRate: 140.56685
+    lowShare: 0.81939906
+    rms: 0.10416888
+  - clip: {fileID: 8300000, guid: ec25702ecb3352b4fab3e7f63d8cae83, type: 3}
+    group: Wood heavy
+    semitones: 3
+    length: 0.26321995
+    zeroCrossRate: 87.379395
+    lowShare: 0.88788235
+    rms: 0.11416282
+  - clip: {fileID: 8300000, guid: a908bf0a1747ea74ba8f727e24a8340b, type: 3}
+    group: Wood heavy
+    semitones: 3
+    length: 0.26321995
+    zeroCrossRate: 174.75879
+    lowShare: 0.7731798
+    rms: 0.09614792
+  - clip: {fileID: 8300000, guid: 19a8e87df576f8f47bd10bba9aacd8b4, type: 3}
+    group: Wood heavy
+    semitones: 3
+    length: 0.26321995
+    zeroCrossRate: 151.96416
+    lowShare: 0.79311615
+    rms: 0.09924645
+  - clip: {fileID: 8300000, guid: 1a866e25583d4964d998a368f07aad29, type: 3}
+    group: Wood light
+    semitones: 0
+    length: 0.26560092
+    zeroCrossRate: 331.32416
+    lowShare: 0.43076396
+    rms: 0.08737841
+  - clip: {fileID: 8300000, guid: 094fa7894685ef943bd0089323363fe2, type: 3}
+    group: Wood light
+    semitones: 0
+    length: 0.26560092
+    zeroCrossRate: 169.42712
+    lowShare: 0.5222553
+    rms: 0.07005454
+  - clip: {fileID: 8300000, guid: 81305dbbd77989c4e9778169b687e9bf, type: 3}
+    group: Wood light
+    semitones: 0
+    length: 0.26560092
+    zeroCrossRate: 301.20377
+    lowShare: 0.4667765
+    rms: 0.090041555
+  - clip: {fileID: 8300000, guid: 676cdf92bdc52af418891cbdc08830ee, type: 3}
+    group: Wood light
+    semitones: 0
+    length: 0.26560092
+    zeroCrossRate: 154.36693
+    lowShare: 0.56372553
+    rms: 0.07263647
+  - clip: {fileID: 8300000, guid: 4adebe460aba67640b86eb5d68811c8b, type: 3}
+    group: Wood light
+    semitones: 0
+    length: 0.26560092
+    zeroCrossRate: 207.07759
+    lowShare: 0.4356786
+    rms: 0.066685766
+  - clip: {fileID: 8300000, guid: 8027cc3c78f8b2a4a9a9509d02982c34, type: 3}
+    group: Wood medium
+    semitones: 0
+    length: 0.33267573
+    zeroCrossRate: 243.48035
+    lowShare: 0.6565465
+    rms: 0.08373366
+  - clip: {fileID: 8300000, guid: ba7d58be0abb32346a1c1a99fc7fd2ff, type: 3}
+    group: Wood medium
+    semitones: 0
+    length: 0.33267573
+    zeroCrossRate: 219.4329
+    lowShare: 0.6747633
+    rms: 0.084280096
+  - clip: {fileID: 8300000, guid: ee4fb5e0ab51c5d4dbf5e7b1e8922747, type: 3}
+    group: Wood medium
+    semitones: 0
+    length: 0.33267573
+    zeroCrossRate: 285.56335
+    lowShare: 0.5738504
+    rms: 0.08399974
+  - clip: {fileID: 8300000, guid: 3e184da6827c1994683bdc4be7130e6d, type: 3}
+    group: Wood medium
+    semitones: 0
+    length: 0.33267573
+    zeroCrossRate: 219.4329
+    lowShare: 0.61665577
+    rms: 0.08225407
+  - clip: {fileID: 8300000, guid: d7fb7fe0c4a996f4c8cf960cbc3c9615, type: 3}
+    group: Wood medium
+    semitones: 0
+    length: 0.33267573
+    zeroCrossRate: 267.52777
+    lowShare: 0.6438803
+    rms: 0.08943798
