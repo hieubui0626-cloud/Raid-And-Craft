@@ -31,6 +31,8 @@ public class Player_Experience : MonoBehaviour
     [Tooltip("Image dạng Filled: độ đầy = tiến độ lên cấp.")]
     [SerializeField] private Image expFill;
 
+    [SerializeField] private Slider expSlider;
+
     private int currentExp;
     private bool adding; // đang trong AddExp: bỏ qua việc kẹp EXP khi cấp đổi
 
@@ -118,6 +120,34 @@ public class Player_Experience : MonoBehaviour
         OnExpChanged?.Invoke();
     }
 
+    /// <summary>Gán Image hiển thị EXP và cập nhật tiến độ hiện tại.</summary>
+    public void SetExpSlice(Image slice)
+    {
+        expFill = slice;
+
+        if (expFill != null)
+        {
+            expFill.type = Image.Type.Filled;
+        }
+
+        RefreshView();
+    }
+
+    /// <summary>Gán Slider hiển thị EXP và cập nhật tiến độ hiện tại.</summary>
+    public void SetExpSlider(Slider slider)
+    {
+        expSlider = slider;
+
+        if (expSlider == null) return;
+
+        expSlider.minValue = 0f;
+        expSlider.maxValue = 1f;
+        expSlider.interactable = false;
+        expSlider.SetValueWithoutNotify(Progress);
+
+        RefreshView();
+    }
+
     private void ClampExp()
     {
         int toNext = ExpToNext;
@@ -133,6 +163,7 @@ public class Player_Experience : MonoBehaviour
         }
 
         if (expFill != null) expFill.fillAmount = Progress;
+        if (expSlider != null) expSlider.SetValueWithoutNotify(Progress);
     }
 
     [ContextMenu("Debug: Thêm EXP bằng đúng số cần để lên 1 cấp")]

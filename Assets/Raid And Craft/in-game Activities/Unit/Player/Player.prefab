@@ -7575,6 +7575,7 @@ MonoBehaviour:
   expText: {fileID: 4496890474428876894}
   expTextFormat: Lv {0}   EXP {1} / {2}
   expFill: {fileID: 4953141997044384552}
+  expSlider: {fileID: 2498814693688532507}
 --- !u!114 &5637358514875878801
 MonoBehaviour:
   m_ObjectHideFlags: 0
@@ -10247,6 +10248,10 @@ PrefabInstance:
       propertyPath: m_AnchoredPosition.y
       value: 0
       objectReference: {fileID: 0}
+    - target: {fileID: 8052181271760510831, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
+      propertyPath: m_Value
+      value: 0.651
+      objectReference: {fileID: 0}
     - target: {fileID: 8091853035714199857, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
       propertyPath: m_IsActive
       value: 1
@@ -10447,6 +10452,17 @@ GameObject:
   m_CorrespondingSourceObject: {fileID: 6540292602556052169, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
   m_PrefabInstance: {fileID: 5553653632228016500}
   m_PrefabAsset: {fileID: 0}
+--- !u!114 &2498814693688532507 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 8052181271760510831, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
+  m_PrefabInstance: {fileID: 5553653632228016500}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 67db9e8f0e2ae9c40bc1e2b64352a6b4, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: 
 --- !u!1 &3903527795124911333 stripped
 GameObject:
   m_CorrespondingSourceObject: {fileID: 8880701905975311761, guid: 0ac4242e4de9bb1409e73412fce00f97, type: 3}
