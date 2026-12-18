@@ -1,0 +1,627 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: abfa763f73c56ab4698fb8428ac2f03e, type: 3}
+  m_Name: Env_Library
+  m_EditorClassIdentifier: 
+  entries:
+  - id: AlexandraPalm_VarA
+    category: 1
+    prefab: {fileID: 7052229170239238464, guid: 1deb4fcb2e5df2c49b5e7491bb1e7028, type: 3}
+    tags: alexandrapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2499
+    lodCount: 4
+    size: {x: 1.7357131, y: 1.4644524, z: 1.1561642}
+  - id: AlexandraPalm_VarB
+    category: 1
+    prefab: {fileID: 5103213573697168726, guid: 618694f0bade14a408fd702fcdee2fdd, type: 3}
+    tags: alexandrapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 4
+    size: {x: 0.96142095, y: 1.7275269, z: 1.3715606}
+  - id: AlexandraPalm_VarC
+    category: 1
+    prefab: {fileID: 3412450861881992133, guid: f9dd4fe0636ed42468af6c720832445e, type: 3}
+    tags: alexandrapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2498
+    lodCount: 4
+    size: {x: 1.312261, y: 1.6018041, z: 1.1183022}
+  - id: AlexandraPalm_VarD
+    category: 1
+    prefab: {fileID: 2056894684554392057, guid: 782be544adf720149b628855eb46cc8d, type: 3}
+    tags: alexandrapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 4
+    size: {x: 0.91368884, y: 1.080759, z: 0.74236023}
+  - id: BeachBoulder
+    category: 2
+    prefab: {fileID: 2557913402444622586, guid: e39a932623ebb674888ed20719ce526f, type: 3}
+    tags: beachboulder
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 1.9637728, y: 1.1919793, z: 1.6863848}
+  - id: BroadleafLadyPalm_VarA
+    category: 1
+    prefab: {fileID: 5061323801555782448, guid: 4ed4dca73365bc84bb9f50bad9c86774, type: 3}
+    tags: broadleafladypalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1229
+    lodCount: 3
+    size: {x: 1.07071, y: 0.96564716, z: 1.0522087}
+  - id: BroadleafLadyPalm_VarB
+    category: 1
+    prefab: {fileID: 8127553731033727520, guid: e49cc53878bc6c3468150cb21550b392, type: 3}
+    tags: broadleafladypalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1060
+    lodCount: 3
+    size: {x: 0.87269825, y: 1.1998388, z: 0.93054855}
+  - id: BroadleafLadyPalm_VarC
+    category: 1
+    prefab: {fileID: 6750341357605794776, guid: 04427ad8896ea804497d2c2ebbe0b633, type: 3}
+    tags: broadleafladypalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 680
+    lodCount: 3
+    size: {x: 1.1217216, y: 0.89225274, z: 1.0259335}
+  - id: BroadleafLadyPalm_VarD
+    category: 1
+    prefab: {fileID: 1865653401278711021, guid: e2429aacd61e8924daa3a2807b7f4d9d, type: 3}
+    tags: broadleafladypalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1006
+    lodCount: 3
+    size: {x: 0.7042987, y: 0.7600169, z: 0.7825976}
+  - id: CatPalm_VarA
+    category: 1
+    prefab: {fileID: 5640538316320947858, guid: 60dbec67241e8b142a8c6c63143ec3d9, type: 3}
+    tags: catpalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 966
+    lodCount: 4
+    size: {x: 1.7352186, y: 1.9873581, z: 1.893792}
+  - id: CatPalm_VarB
+    category: 1
+    prefab: {fileID: 4066842069069648817, guid: ef886d299c257e94fb517613cc5b62b4, type: 3}
+    tags: catpalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 892
+    lodCount: 4
+    size: {x: 1.2484138, y: 1.4179991, z: 1.0991561}
+  - id: CatPalm_VarC
+    category: 1
+    prefab: {fileID: 5779242793462588831, guid: 2884c2276dd253046804d14f58a55c69, type: 3}
+    tags: catpalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 356
+    lodCount: 4
+    size: {x: 0.98371214, y: 1.036167, z: 0.79646736}
+  - id: CatPalm_VarD
+    category: 1
+    prefab: {fileID: 6857712014990849423, guid: 9ac6655d9862d3041b9b3649e2ae1a0a, type: 3}
+    tags: catpalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 468
+    lodCount: 4
+    size: {x: 0.80614763, y: 0.86433727, z: 0.69170123}
+  - id: CommonFern_VarA
+    category: 1
+    prefab: {fileID: 2199577468036609977, guid: 083d6e2fa7fbe884b9f72037bdaabb9a, type: 3}
+    tags: commonfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 360
+    lodCount: 4
+    size: {x: 1.3518428, y: 0.66736835, z: 1.4188871}
+  - id: CommonFern_VarB
+    category: 1
+    prefab: {fileID: 402579757748633176, guid: 15faaeeed70c2d347b3ea0afdbfed289, type: 3}
+    tags: commonfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 516
+    lodCount: 4
+    size: {x: 1.7255512, y: 0.68545896, z: 1.4893539}
+  - id: CommonFern_VarC
+    category: 1
+    prefab: {fileID: 7708224398807536300, guid: dad5714fc8ee20b408d06fe0d9f1fe8b, type: 3}
+    tags: commonfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 384
+    lodCount: 4
+    size: {x: 1.6471876, y: 0.7479091, z: 1.6989173}
+  - id: Fern_VarA
+    category: 1
+    prefab: {fileID: 602926216787028618, guid: a2ac5666bfbc3424881fef6a42df1acb, type: 3}
+    tags: fern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 671
+    lodCount: 3
+    size: {x: 1.3643444, y: 1.0887765, z: 1.4902711}
+  - id: Fern_VarB
+    category: 1
+    prefab: {fileID: 8099412042542640077, guid: 4f2885ca82bb13d44a5e2b9454c7efd2, type: 3}
+    tags: fern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 655
+    lodCount: 3
+    size: {x: 1.22557, y: 0.7581977, z: 1.2192135}
+  - id: Fern_VarC
+    category: 1
+    prefab: {fileID: 8284220628729894004, guid: 96a2668b6edf7e045a55354e9bb0634d, type: 3}
+    tags: fern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 886
+    lodCount: 3
+    size: {x: 1.636384, y: 0.8626124, z: 1.3672605}
+  - id: Fern_VarD
+    category: 1
+    prefab: {fileID: 2659083894583411839, guid: 36f0e76623217d74ca3a13c52518f97b, type: 3}
+    tags: fern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 469
+    lodCount: 3
+    size: {x: 1.118706, y: 0.6810577, z: 0.892509}
+  - id: FicusTrunkA
+    category: 3
+    prefab: {fileID: 900228407004256420, guid: 250cd43184e12cf4a98008121199acbb, type: 3}
+    tags: ficustrunka
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2499
+    lodCount: 3
+    size: {x: 1.490564, y: 0.81776893, z: 2.313003}
+  - id: FicusTrunkB
+    category: 3
+    prefab: {fileID: 8367758443637998891, guid: 7998b2f5b0bfe144fa590da221f62d0f, type: 3}
+    tags: ficustrunkb
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2499
+    lodCount: 3
+    size: {x: 1.2598231, y: 0.9775899, z: 1.8832737}
+  - id: ForestBoulder
+    category: 2
+    prefab: {fileID: 3535379715932416884, guid: 1314fda392221d642abd1de37af99633, type: 3}
+    tags: forestboulder
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 1.2370888, y: 0.87869096, z: 0.9114752}
+  - id: JapaneseMossyBoulder
+    category: 2
+    prefab: {fileID: 1824530302001195441, guid: 087e25c7ac654ab4787feee0707772f0, type: 3}
+    tags: japanesemossyboulder
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2480
+    lodCount: 3
+    size: {x: 1.1662667, y: 1.0002283, z: 1.0096939}
+  - id: LeatherFern_VarA
+    category: 1
+    prefab: {fileID: 7242666847803724830, guid: ed348003ba600a5458dad100bbf40247, type: 3}
+    tags: leatherfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 656
+    lodCount: 4
+    size: {x: 1.4535334, y: 0.49960482, z: 1.2744255}
+  - id: LeatherFern_VarB
+    category: 1
+    prefab: {fileID: 8067971876321071000, guid: 53510560aa1cc7042b482abb2f54044e, type: 3}
+    tags: leatherfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 755
+    lodCount: 4
+    size: {x: 1.4876711, y: 0.46236694, z: 1.4535336}
+  - id: LeatherFern_VarC
+    category: 1
+    prefab: {fileID: 3491080367356528584, guid: ec34030c22b296447b35fff4512ad883, type: 3}
+    tags: leatherfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 615
+    lodCount: 4
+    size: {x: 1.0686353, y: 0.3361959, z: 1.2498486}
+  - id: LeatherFern_VarD
+    category: 1
+    prefab: {fileID: 4099906871701472026, guid: 9bfc2ccc005385648baab3fb4ea535b8, type: 3}
+    tags: leatherfern
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 603
+    lodCount: 4
+    size: {x: 0.79159063, y: 0.18029113, z: 0.7868394}
+  - id: MoneyPlant_VarA
+    category: 1
+    prefab: {fileID: 1452354053520605498, guid: 42ea33c1ca364204ebad4af45d965488, type: 3}
+    tags: moneyplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1644
+    lodCount: 3
+    size: {x: 0.18799703, y: 0.5251922, z: 0.2239429}
+  - id: MoneyPlant_VarB
+    category: 1
+    prefab: {fileID: 8757705602875966190, guid: 4eb6acc95c1ffd34b8f91f86b00d572f, type: 3}
+    tags: moneyplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1875
+    lodCount: 3
+    size: {x: 0.16884041, y: 0.40758768, z: 0.32787445}
+  - id: MoneyPlant_VarC
+    category: 1
+    prefab: {fileID: 1416714019757001397, guid: 6348acd56cdc2ac40a829d2733f75f40, type: 3}
+    tags: moneyplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1968
+    lodCount: 3
+    size: {x: 0.20140271, y: 0.33007336, z: 0.1739642}
+  - id: MoneyPlant_VarD
+    category: 1
+    prefab: {fileID: 1678475538038157209, guid: 6300722ae1d7acf4ab16cc6e886b7e05, type: 3}
+    tags: moneyplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2014
+    lodCount: 3
+    size: {x: 0.38125908, y: 0.111943245, z: 0.29951978}
+  - id: MossyForestBoulderB
+    category: 2
+    prefab: {fileID: 3018635696528063875, guid: e3ff07d4ca56047498e84574f06ed151, type: 3}
+    tags: mossyforestboulderb
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 2.3524342, y: 1.5474384, z: 2.1048906}
+  - id: MossyForestRockA
+    category: 2
+    prefab: {fileID: 5008953700568228289, guid: 2aa59d3c2de8fa94885dd8588126e280, type: 3}
+    tags: mossyforestrocka
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 0.8075377, y: 0.3253051, z: 0.658869}
+  - id: MossyRockFormation
+    category: 2
+    prefab: {fileID: 5722340136351805464, guid: 10fe4053cf8be4d41a76baf36d433838, type: 3}
+    tags: mossyrockformation
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2499
+    lodCount: 3
+    size: {x: 3.280006, y: 1.4157861, z: 1.628605}
+  - id: MossyRocks
+    category: 2
+    prefab: {fileID: 597778236725219836, guid: 575d76c38e0e179439f292b97732bd58, type: 3}
+    tags: mossyrocks
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 3499
+    lodCount: 3
+    size: {x: 3.028421, y: 0.27726886, z: 1.6055238}
+  - id: RibbonPlant_VarA
+    category: 1
+    prefab: {fileID: 7722619674965349891, guid: 7090f265801147d4e8b5b5bc77ae0b7b, type: 3}
+    tags: ribbonplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1642
+    lodCount: 4
+    size: {x: 0.59283537, y: 0.2717842, z: 0.5559504}
+  - id: RibbonPlant_VarB
+    category: 1
+    prefab: {fileID: 354163429493391257, guid: e03159e7003349246b768efda4a4f1f3, type: 3}
+    tags: ribbonplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1758
+    lodCount: 4
+    size: {x: 0.5244856, y: 0.26366153, z: 0.4647796}
+  - id: RibbonPlant_VarC
+    category: 1
+    prefab: {fileID: 4875533053312744937, guid: 40d222a253240484a978b213d6914ad7, type: 3}
+    tags: ribbonplant
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1254
+    lodCount: 4
+    size: {x: 0.6004944, y: 0.28580517, z: 0.5230052}
+  - id: TaroA_VarA
+    category: 1
+    prefab: {fileID: 9059687970021508274, guid: e68eeaa58b923794f88f5530c2b11469, type: 3}
+    tags: taroa
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 352
+    lodCount: 4
+    size: {x: 1.091026, y: 0.8614764, z: 1.07249}
+  - id: TaroA_VarB
+    category: 1
+    prefab: {fileID: 6259503797685398574, guid: 8b2e2f3c3058da2448979b50fee4926b, type: 3}
+    tags: taroa
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 472
+    lodCount: 4
+    size: {x: 1.4077709, y: 1.1212993, z: 1.1455076}
+  - id: TaroA_VarC
+    category: 1
+    prefab: {fileID: 7832117698155677485, guid: 2383605c5fbaebf44b05206f8a7bb3cc, type: 3}
+    tags: taroa
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 948
+    lodCount: 4
+    size: {x: 1.2943252, y: 1.3470453, z: 1.2715951}
+  - id: TaroA_VarD
+    category: 1
+    prefab: {fileID: 4323422946593292013, guid: 759dbb5e3a1154144a68e4c59bd7af91, type: 3}
+    tags: taroa
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1296
+    lodCount: 4
+    size: {x: 1.3145827, y: 1.1566283, z: 1.3360538}
+  - id: TaroB_VarA
+    category: 1
+    prefab: {fileID: 9178973900801513256, guid: f1a58ef6210746f49819a83b798fa8b2, type: 3}
+    tags: tarob
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 362
+    lodCount: 4
+    size: {x: 1.0279957, y: 0.8912971, z: 1.1336132}
+  - id: TaroB_VarB
+    category: 1
+    prefab: {fileID: 764939940666862086, guid: b7ce64d51d088e443b18219de7869d54, type: 3}
+    tags: tarob
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 725
+    lodCount: 4
+    size: {x: 1.3828353, y: 0.8944347, z: 1.3015399}
+  - id: TaroB_VarC
+    category: 1
+    prefab: {fileID: 3599049044544021192, guid: 9d639e872d6db9649b6ea210452ab07f, type: 3}
+    tags: tarob
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 716
+    lodCount: 4
+    size: {x: 1.0995079, y: 1.164506, z: 1.353682}
+  - id: TaroB_VarD
+    category: 1
+    prefab: {fileID: 2474722399110270990, guid: 06ad60a6193e47f4c9b52cde056c7d60, type: 3}
+    tags: tarob
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1245
+    lodCount: 4
+    size: {x: 1.142412, y: 0.98340195, z: 1.1629996}
+  - id: Xanadu_VarA
+    category: 1
+    prefab: {fileID: 4481685454607161315, guid: dff1eea2033d82244acbcca52c37ee77, type: 3}
+    tags: xanadu
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1791
+    lodCount: 3
+    size: {x: 0.9930206, y: 0.59583575, z: 0.9853671}
+  - id: Xanadu_VarB
+    category: 1
+    prefab: {fileID: 1750090163207657877, guid: 7012544d68e4f0946a71c9d6b27c9f7b, type: 3}
+    tags: xanadu
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1158
+    lodCount: 3
+    size: {x: 0.96793014, y: 0.6518481, z: 0.975705}
+  - id: Xanadu_VarC
+    category: 1
+    prefab: {fileID: 704756472763593589, guid: 25ee4ea5878210147bae33619290242d, type: 3}
+    tags: xanadu
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1029
+    lodCount: 3
+    size: {x: 0.73406714, y: 0.4212301, z: 0.721867}
+  - id: Xanadu_VarD
+    category: 1
+    prefab: {fileID: 1741800160885122571, guid: ddb2e4e93ad298d4b82fc0b1e477f9e1, type: 3}
+    tags: xanadu
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 1799
+    lodCount: 3
+    size: {x: 1.0318438, y: 0.5682129, z: 1.0901934}
+  - id: ZamiaPalm_VarA
+    category: 1
+    prefab: {fileID: 2991831737389098659, guid: 466ddb826fec75649806a09fcea71d56, type: 3}
+    tags: zamiapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 4
+    size: {x: 0.38059276, y: 0.4307482, z: 0.5893054}
+  - id: ZamiaPalm_VarB
+    category: 1
+    prefab: {fileID: 1480984057295712776, guid: da9a0084fbd060e46a9c20cb7757a1a0, type: 3}
+    tags: zamiapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2497
+    lodCount: 4
+    size: {x: 0.958301, y: 0.40943208, z: 0.91398865}
+  - id: ZamiaPalm_VarC
+    category: 1
+    prefab: {fileID: 5762209336102132838, guid: e5961b942dab79e42ae1ddf701a93e9f, type: 3}
+    tags: zamiapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 4
+    size: {x: 1.3407799, y: 0.52493745, z: 1.4007984}
+  - id: ZamiaPalm_VarD
+    category: 1
+    prefab: {fileID: 1992586783834497133, guid: bead2745c2d89ee49a7ccab9c96b954d, type: 3}
+    tags: zamiapalm
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2499
+    lodCount: 4
+    size: {x: 0.8295283, y: 0.61632645, z: 0.8879437}
+  - id: Tree_Palm_A
+    category: 0
+    prefab: {fileID: 4052182185994548672, guid: 346bf06b2b47c9e4b968135fcddd085e, type: 3}
+    tags: tree_palm_a
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 0.8493532, y: 2.283355, z: 0.8073466}
+  - id: Tree_Palm_B
+    category: 0
+    prefab: {fileID: 3087517609510283622, guid: 64972c03c80223f4590b4f804bdd275e, type: 3}
+    tags: tree_palm_b
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 0.85593426, y: 2.4408784, z: 0.94804746}
+  - id: Tree_Palm_C
+    category: 0
+    prefab: {fileID: 6725053022020124420, guid: 87b023967ae68524ab6e8814f181cf50, type: 3}
+    tags: tree_palm_c
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 0.8493532, y: 2.283355, z: 0.8073466}
+  - id: Tree_Palm_D
+    category: 0
+    prefab: {fileID: 8536600628834252749, guid: 950a1019a93e6304b98d1162911e16b8, type: 3}
+    tags: tree_palm_d
+    scaleRange: {x: 1, y: 1}
+    pack: 
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 0.85593426, y: 2.4408784, z: 0.94804746}
+  - id: Torch
+    category: 5
+    prefab: {fileID: 4924457810191992452, guid: d04581ae90e61f842a03980c5b2043d4, type: 3}
+    tags: torch,light
+    scaleRange: {x: 1, y: 1}
+    pack: Look
+    enabled: 1
+    lod0Tris: 80
+    lodCount: 1
+    size: {x: 1.0000001, y: 2, z: 1.0000002}
+  packsFolder: Assets/Raid And Craft/Visual/Environment/Packs
+  prefabFolder: Assets/Raid And Craft/Visual/Environment/Prefabs
+  foliageShader: RAC/Env/Foliage_Wind
+  solidShader: RAC/Env/Lit_Moss
+  maxTrisTree: 8000
+  maxTrisPlant: 3000
+  maxTrisRock: 4000
+  maxTrisLog: 4000
+  maxTrisOther: 4000
+  maxTextureSize: 1024
+  maskTextureSize: 512
+  maxSceneTris: 1500000

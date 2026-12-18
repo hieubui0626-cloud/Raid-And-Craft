@@ -55,12 +55,34 @@ MonoBehaviour:
   vignettePulseFade: 0.4
   deathFadeTime: 1.2
   deathExposure: -1.5
-  hitClips: []
-  criticalClips: []
-  blockClips: []
+  hitClips:
+  - {fileID: 8300000, guid: de66b4f6df0fcc24a995929dfa7d2101, type: 3}
+  - {fileID: 8300000, guid: ef09ddf4e8ad1c342abe0c33739e2d24, type: 3}
+  - {fileID: 8300000, guid: 7d588f1aa67e63d499530213da11bf09, type: 3}
+  - {fileID: 8300000, guid: 84a86ea6d72053243a6b556a55417307, type: 3}
+  - {fileID: 8300000, guid: 34bf532b92a12414382a57efa242169a, type: 3}
+  - {fileID: 8300000, guid: d7ff89f676f69c0458e883b4689ab0d2, type: 3}
+  - {fileID: 8300000, guid: b2469e243baeb934cb1d428632301a9c, type: 3}
+  criticalClips:
+  - {fileID: 8300000, guid: 44c32a8c130f9ee4d949d22f220564a5, type: 3}
+  - {fileID: 8300000, guid: bba04d1cfce08b04ca84f7d6c5850e06, type: 3}
+  - {fileID: 8300000, guid: 99405a81910d1eb40a3ea68659cb5bcf, type: 3}
+  - {fileID: 8300000, guid: 715e07795fc36cc489f077824d2cbd4b, type: 3}
+  - {fileID: 8300000, guid: 72bcceba08861ed458a297c33f808587, type: 3}
+  blockClips:
+  - {fileID: 8300000, guid: 0cc452d9457ee8e4a9f40a2fcffd85e0, type: 3}
+  - {fileID: 8300000, guid: 0c316559e57ef454abaee567cc6f4a9b, type: 3}
+  - {fileID: 8300000, guid: d34ff5e65e3f7594f812425e808250a8, type: 3}
+  - {fileID: 8300000, guid: 5fe269f8801012046ae767077deb7d1f, type: 3}
+  - {fileID: 8300000, guid: d4443819068f28049b48ff01a76f88ed, type: 3}
   missClips: []
   killClips: []
-  playerHurtClips: []
+  playerHurtClips:
+  - {fileID: 8300000, guid: 07214bcbd2b85bc428cea1863c9f6583, type: 3}
+  - {fileID: 8300000, guid: fba092904134c2841972d35c234ed067, type: 3}
+  - {fileID: 8300000, guid: 805264589442b754d8fd0d7c2a648822, type: 3}
+  - {fileID: 8300000, guid: 55c75d0b408084445a79f3f7b409e3d0, type: 3}
+  - {fileID: 8300000, guid: 753683f86f3e11e4ea4d4c29812abeca, type: 3}
   volume: 0.8
   pitchVariation: 0.08
   spatialBlend: 0.3

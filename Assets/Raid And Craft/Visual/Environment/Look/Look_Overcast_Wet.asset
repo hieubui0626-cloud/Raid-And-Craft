@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cb60779dd52121549b7b8bf99bf4569e, type: 3}
+  m_Name: Look_Overcast_Wet
+  m_EditorClassIdentifier: 
+  description: "Tr\u1EDDi \xE2m u, n\u1EC1n t\u1ED1i x\xE1m, b\xF3ng m\u1EC1m, \u0111i\u1EC3m
+    nh\u1EA5n \u1EA5m tr\xEAn l\xE1 cam. G\u1EA7n \u1EA3nh r\u1EEBng thu \u1EA9m
+    \u01B0\u1EDBt."
+  sunColor: {r: 0.78, g: 0.84, b: 0.95, a: 1}
+  sunIntensity: 1.8
+  sunAngle: {x: 60, y: 20}
+  shadowStrength: 0.6
+  shadowDistance: 40
+  ambientSky: {r: 0.55, g: 0.6, b: 0.68, a: 1}
+  ambientEquator: {r: 0.38, g: 0.4, b: 0.42, a: 1}
+  ambientGround: {r: 0.16, g: 0.15, b: 0.14, a: 1}
+  fog: 1
+  fogColor: {r: 0.3, g: 0.33, b: 0.36, a: 1}
+  fogStart: 30
+  fogEnd: 90
+  volume: {fileID: 11400000, guid: c7270082ad682df449ecc55949065800, type: 2}
