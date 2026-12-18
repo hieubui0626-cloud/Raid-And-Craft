@@ -1,0 +1,105 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 846114431b72cd34d95c0d10552e6356, type: 3}
+  m_Name: Env_Profile_Env_Demo
+  m_EditorClassIdentifier: 
+  rootName: Env_Generated
+  pathObject: Layout/Walkable
+  area:
+    serializedVersion: 2
+    x: -30
+    y: -30
+    width: 60
+    height: 60
+  groundY: 0
+  exclusions: []
+  avoidPaths: []
+  avoidRadius: 2
+  layers:
+  - name: Cay thap tren co
+    enabled: 1
+    category: 1
+    tags: fern,commonfern,leatherfern,xanadu
+    count: 120
+    scale: {x: 1.4, y: 2.2}
+    distanceFromPath: {x: 2.5, y: 20}
+    farDensity: 0.7
+    spacing: 2.5
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    yOffset: 0
+    snapToGround: 0
+    randomYaw: 1
+    seed: 4
+  - name: Cay sat mep loi
+    enabled: 1
+    category: 1
+    tags: taroa,tarob,broadleafladypalm,ribbonplant,moneyplant
+    count: 90
+    scale: {x: 1.2, y: 2}
+    distanceFromPath: {x: 0.6, y: 3}
+    farDensity: 1
+    spacing: 1.8
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    yOffset: 0
+    snapToGround: 0
+    randomYaw: 1
+    seed: 7
+  - name: Da vien
+    enabled: 1
+    category: 2
+    tags: mossyforestboulderb,mossyrockformation,forestboulder,japanesemossyboulder
+    count: 70
+    scale: {x: 2.2, y: 3.6}
+    distanceFromPath: {x: 0, y: 999}
+    farDensity: 1
+    spacing: 4
+    customArea: 1
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: -31
+      y: -31
+      width: 62
+      height: 62
+    yOffset: -0.3
+    snapToGround: 0
+    randomYaw: 1
+    seed: 21

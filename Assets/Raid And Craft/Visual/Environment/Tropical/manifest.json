@@ -1,0 +1,1855 @@
+{
+  "entries": [
+    {
+      "fbx": "Plants/SM_AlexandraPalm_VarA.fbx",
+      "kind": "Plants",
+      "asset": "AlexandraPalm",
+      "variant": "VarA",
+      "tris_lod": [
+        2499,
+        1200,
+        500,
+        5
+      ],
+      "size_m": [
+        1.736,
+        1.156,
+        1.464
+      ],
+      "materials": [
+        "M_AlexandraPalm",
+        "M_AlexandraPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_AlexandraPalm_VarB.fbx",
+      "kind": "Plants",
+      "asset": "AlexandraPalm",
+      "variant": "VarB",
+      "tris_lod": [
+        2500,
+        1200,
+        500,
+        7
+      ],
+      "size_m": [
+        0.961,
+        1.372,
+        1.728
+      ],
+      "materials": [
+        "M_AlexandraPalm",
+        "M_AlexandraPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_AlexandraPalm_VarC.fbx",
+      "kind": "Plants",
+      "asset": "AlexandraPalm",
+      "variant": "VarC",
+      "tris_lod": [
+        2499,
+        1200,
+        500,
+        7
+      ],
+      "size_m": [
+        1.312,
+        1.118,
+        1.602
+      ],
+      "materials": [
+        "M_AlexandraPalm",
+        "M_AlexandraPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_AlexandraPalm_VarD.fbx",
+      "kind": "Plants",
+      "asset": "AlexandraPalm",
+      "variant": "VarD",
+      "tris_lod": [
+        2500,
+        1200,
+        500,
+        7
+      ],
+      "size_m": [
+        0.914,
+        0.742,
+        1.081
+      ],
+      "materials": [
+        "M_AlexandraPalm",
+        "M_AlexandraPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_BroadleafLadyPalm_VarA.fbx",
+      "kind": "Plants",
+      "asset": "BroadleafLadyPalm",
+      "variant": "VarA",
+      "tris_lod": [
+        1229,
+        550,
+        7
+      ],
+      "size_m": [
+        1.071,
+        1.052,
+        0.966
+      ],
+      "materials": [
+        "M_BroadleafLadyPalm",
+        "M_BroadleafLadyPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_BroadleafLadyPalm_VarB.fbx",
+      "kind": "Plants",
+      "asset": "BroadleafLadyPalm",
+      "variant": "VarB",
+      "tris_lod": [
+        1060,
+        490,
+        7
+      ],
+      "size_m": [
+        0.873,
+        0.931,
+        1.2
+      ],
+      "materials": [
+        "M_BroadleafLadyPalm",
+        "M_BroadleafLadyPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_BroadleafLadyPalm_VarC.fbx",
+      "kind": "Plants",
+      "asset": "BroadleafLadyPalm",
+      "variant": "VarC",
+      "tris_lod": [
+        680,
+        308,
+        5
+      ],
+      "size_m": [
+        1.122,
+        1.026,
+        0.892
+      ],
+      "materials": [
+        "M_BroadleafLadyPalm",
+        "M_BroadleafLadyPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_BroadleafLadyPalm_VarD.fbx",
+      "kind": "Plants",
+      "asset": "BroadleafLadyPalm",
+      "variant": "VarD",
+      "tris_lod": [
+        1006,
+        542,
+        7
+      ],
+      "size_m": [
+        0.704,
+        0.783,
+        0.76
+      ],
+      "materials": [
+        "M_BroadleafLadyPalm",
+        "M_BroadleafLadyPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_BroadleafLadyPalm_VarE.fbx",
+      "kind": "Plants",
+      "asset": "BroadleafLadyPalm",
+      "variant": "VarE",
+      "tris_lod": [
+        914,
+        512,
+        7
+      ],
+      "size_m": [
+        0.689,
+        0.724,
+        1.36
+      ],
+      "materials": [
+        "M_BroadleafLadyPalm",
+        "M_BroadleafLadyPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_BroadleafLadyPalm_VarF.fbx",
+      "kind": "Plants",
+      "asset": "BroadleafLadyPalm",
+      "variant": "VarF",
+      "tris_lod": [
+        1392,
+        544,
+        5
+      ],
+      "size_m": [
+        0.962,
+        0.551,
+        0.713
+      ],
+      "materials": [
+        "M_BroadleafLadyPalm",
+        "M_BroadleafLadyPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CastIronPlant_VarG.fbx",
+      "kind": "Plants",
+      "asset": "CastIronPlant",
+      "variant": "VarG",
+      "tris_lod": [
+        438,
+        220,
+        6
+      ],
+      "size_m": [
+        0.682,
+        0.624,
+        0.773
+      ],
+      "materials": [
+        "M_CastIronPlant",
+        "M_CastIronPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CastIronPlant_VarH.fbx",
+      "kind": "Plants",
+      "asset": "CastIronPlant",
+      "variant": "VarH",
+      "tris_lod": [
+        418,
+        214,
+        4
+      ],
+      "size_m": [
+        0.615,
+        0.578,
+        0.523
+      ],
+      "materials": [
+        "M_CastIronPlant",
+        "M_CastIronPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CastIronPlant_VarI.fbx",
+      "kind": "Plants",
+      "asset": "CastIronPlant",
+      "variant": "VarI",
+      "tris_lod": [
+        474,
+        242,
+        5
+      ],
+      "size_m": [
+        0.733,
+        0.824,
+        0.869
+      ],
+      "materials": [
+        "M_CastIronPlant",
+        "M_CastIronPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CastIronPlant_VarJ.fbx",
+      "kind": "Plants",
+      "asset": "CastIronPlant",
+      "variant": "VarJ",
+      "tris_lod": [
+        596,
+        298,
+        6
+      ],
+      "size_m": [
+        0.556,
+        0.572,
+        0.599
+      ],
+      "materials": [
+        "M_CastIronPlant",
+        "M_CastIronPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CastIronPlant_VarK.fbx",
+      "kind": "Plants",
+      "asset": "CastIronPlant",
+      "variant": "VarK",
+      "tris_lod": [
+        240,
+        120,
+        3
+      ],
+      "size_m": [
+        0.276,
+        0.242,
+        0.279
+      ],
+      "materials": [
+        "M_CastIronPlant",
+        "M_CastIronPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CastIronPlant_VarL.fbx",
+      "kind": "Plants",
+      "asset": "CastIronPlant",
+      "variant": "VarL",
+      "tris_lod": [
+        332,
+        167,
+        7
+      ],
+      "size_m": [
+        0.583,
+        0.582,
+        0.468
+      ],
+      "materials": [
+        "M_CastIronPlant",
+        "M_CastIronPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CatPalm_VarA.fbx",
+      "kind": "Plants",
+      "asset": "CatPalm",
+      "variant": "VarA",
+      "tris_lod": [
+        966,
+        376,
+        151,
+        7
+      ],
+      "size_m": [
+        1.735,
+        1.894,
+        1.987
+      ],
+      "materials": [
+        "M_CatPalm",
+        "M_CatPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CatPalm_VarB.fbx",
+      "kind": "Plants",
+      "asset": "CatPalm",
+      "variant": "VarB",
+      "tris_lod": [
+        892,
+        321,
+        154,
+        7
+      ],
+      "size_m": [
+        1.248,
+        1.099,
+        1.418
+      ],
+      "materials": [
+        "M_CatPalm",
+        "M_CatPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CatPalm_VarC.fbx",
+      "kind": "Plants",
+      "asset": "CatPalm",
+      "variant": "VarC",
+      "tris_lod": [
+        356,
+        192,
+        132,
+        4
+      ],
+      "size_m": [
+        0.984,
+        0.796,
+        1.036
+      ],
+      "materials": [
+        "M_CatPalm",
+        "M_CatPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CatPalm_VarD.fbx",
+      "kind": "Plants",
+      "asset": "CatPalm",
+      "variant": "VarD",
+      "tris_lod": [
+        468,
+        179,
+        132,
+        6
+      ],
+      "size_m": [
+        0.806,
+        0.692,
+        0.864
+      ],
+      "materials": [
+        "M_CatPalm",
+        "M_CatPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CommonFern_VarA.fbx",
+      "kind": "Plants",
+      "asset": "CommonFern",
+      "variant": "VarA",
+      "tris_lod": [
+        360,
+        180,
+        128,
+        4
+      ],
+      "size_m": [
+        1.352,
+        1.419,
+        0.667
+      ],
+      "materials": [
+        "M_CommonFern",
+        "M_CommonFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CommonFern_VarB.fbx",
+      "kind": "Plants",
+      "asset": "CommonFern",
+      "variant": "VarB",
+      "tris_lod": [
+        516,
+        258,
+        172,
+        4
+      ],
+      "size_m": [
+        1.726,
+        1.489,
+        0.685
+      ],
+      "materials": [
+        "M_CommonFern",
+        "M_CommonFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_CommonFern_VarC.fbx",
+      "kind": "Plants",
+      "asset": "CommonFern",
+      "variant": "VarC",
+      "tris_lod": [
+        384,
+        192,
+        130,
+        4
+      ],
+      "size_m": [
+        1.647,
+        1.699,
+        0.748
+      ],
+      "materials": [
+        "M_CommonFern",
+        "M_CommonFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarA.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarA",
+      "tris_lod": [
+        671,
+        369,
+        6
+      ],
+      "size_m": [
+        1.364,
+        1.49,
+        1.089
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarB.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarB",
+      "tris_lod": [
+        655,
+        349,
+        6
+      ],
+      "size_m": [
+        1.226,
+        1.219,
+        0.758
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarC.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarC",
+      "tris_lod": [
+        886,
+        480,
+        6
+      ],
+      "size_m": [
+        1.636,
+        1.367,
+        0.863
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarD.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarD",
+      "tris_lod": [
+        469,
+        322,
+        6
+      ],
+      "size_m": [
+        1.119,
+        0.893,
+        0.681
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarE.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarE",
+      "tris_lod": [
+        693,
+        414,
+        4
+      ],
+      "size_m": [
+        1.408,
+        1.379,
+        0.986
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarF.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarF",
+      "tris_lod": [
+        589,
+        324,
+        7
+      ],
+      "size_m": [
+        1.001,
+        1.11,
+        0.971
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarG.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarG",
+      "tris_lod": [
+        316,
+        196,
+        4
+      ],
+      "size_m": [
+        0.632,
+        0.789,
+        0.54
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Fern_VarH.fbx",
+      "kind": "Plants",
+      "asset": "Fern",
+      "variant": "VarH",
+      "tris_lod": [
+        135,
+        85,
+        5
+      ],
+      "size_m": [
+        0.344,
+        0.403,
+        0.477
+      ],
+      "materials": [
+        "M_Fern",
+        "M_Fern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_LeatherFern_VarA.fbx",
+      "kind": "Plants",
+      "asset": "LeatherFern",
+      "variant": "VarA",
+      "tris_lod": [
+        656,
+        202,
+        151,
+        6
+      ],
+      "size_m": [
+        1.454,
+        1.274,
+        0.5
+      ],
+      "materials": [
+        "M_LeatherFern",
+        "M_LeatherFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_LeatherFern_VarB.fbx",
+      "kind": "Plants",
+      "asset": "LeatherFern",
+      "variant": "VarB",
+      "tris_lod": [
+        755,
+        225,
+        161,
+        6
+      ],
+      "size_m": [
+        1.488,
+        1.454,
+        0.462
+      ],
+      "materials": [
+        "M_LeatherFern",
+        "M_LeatherFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_LeatherFern_VarC.fbx",
+      "kind": "Plants",
+      "asset": "LeatherFern",
+      "variant": "VarC",
+      "tris_lod": [
+        615,
+        171,
+        125,
+        4
+      ],
+      "size_m": [
+        1.069,
+        1.25,
+        0.336
+      ],
+      "materials": [
+        "M_LeatherFern",
+        "M_LeatherFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_LeatherFern_VarD.fbx",
+      "kind": "Plants",
+      "asset": "LeatherFern",
+      "variant": "VarD",
+      "tris_lod": [
+        603,
+        168,
+        110,
+        4
+      ],
+      "size_m": [
+        0.792,
+        0.787,
+        0.18
+      ],
+      "materials": [
+        "M_LeatherFern",
+        "M_LeatherFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_LeatherFern_VarE.fbx",
+      "kind": "Plants",
+      "asset": "LeatherFern",
+      "variant": "VarE",
+      "tris_lod": [
+        465,
+        124,
+        74,
+        5
+      ],
+      "size_m": [
+        0.533,
+        0.644,
+        0.106
+      ],
+      "materials": [
+        "M_LeatherFern",
+        "M_LeatherFern_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_MoneyPlant_VarA.fbx",
+      "kind": "Plants",
+      "asset": "MoneyPlant",
+      "variant": "VarA",
+      "tris_lod": [
+        1644,
+        484,
+        5
+      ],
+      "size_m": [
+        0.188,
+        0.224,
+        0.525
+      ],
+      "materials": [
+        "M_MoneyPlant",
+        "M_MoneyPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_MoneyPlant_VarB.fbx",
+      "kind": "Plants",
+      "asset": "MoneyPlant",
+      "variant": "VarB",
+      "tris_lod": [
+        1875,
+        595,
+        5
+      ],
+      "size_m": [
+        0.169,
+        0.328,
+        0.408
+      ],
+      "materials": [
+        "M_MoneyPlant",
+        "M_MoneyPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_MoneyPlant_VarC.fbx",
+      "kind": "Plants",
+      "asset": "MoneyPlant",
+      "variant": "VarC",
+      "tris_lod": [
+        1968,
+        583,
+        5
+      ],
+      "size_m": [
+        0.201,
+        0.174,
+        0.33
+      ],
+      "materials": [
+        "M_MoneyPlant",
+        "M_MoneyPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_MoneyPlant_VarD.fbx",
+      "kind": "Plants",
+      "asset": "MoneyPlant",
+      "variant": "VarD",
+      "tris_lod": [
+        2014,
+        594,
+        4
+      ],
+      "size_m": [
+        0.381,
+        0.3,
+        0.112
+      ],
+      "materials": [
+        "M_MoneyPlant",
+        "M_MoneyPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_MoneyPlant_VarE.fbx",
+      "kind": "Plants",
+      "asset": "MoneyPlant",
+      "variant": "VarE",
+      "tris_lod": [
+        1135,
+        350,
+        3
+      ],
+      "size_m": [
+        0.244,
+        0.236,
+        0.104
+      ],
+      "materials": [
+        "M_MoneyPlant",
+        "M_MoneyPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_MoneyPlant_VarF.fbx",
+      "kind": "Plants",
+      "asset": "MoneyPlant",
+      "variant": "VarF",
+      "tris_lod": [
+        1604,
+        509,
+        4
+      ],
+      "size_m": [
+        0.186,
+        0.182,
+        0.114
+      ],
+      "materials": [
+        "M_MoneyPlant",
+        "M_MoneyPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_RibbonPlant_VarA.fbx",
+      "kind": "Plants",
+      "asset": "RibbonPlant",
+      "variant": "VarA",
+      "tris_lod": [
+        1642,
+        746,
+        248,
+        3
+      ],
+      "size_m": [
+        0.593,
+        0.556,
+        0.272
+      ],
+      "materials": [
+        "M_RibbonPlant",
+        "M_RibbonPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_RibbonPlant_VarB.fbx",
+      "kind": "Plants",
+      "asset": "RibbonPlant",
+      "variant": "VarB",
+      "tris_lod": [
+        1758,
+        814,
+        272,
+        7
+      ],
+      "size_m": [
+        0.524,
+        0.465,
+        0.264
+      ],
+      "materials": [
+        "M_RibbonPlant",
+        "M_RibbonPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_RibbonPlant_VarC.fbx",
+      "kind": "Plants",
+      "asset": "RibbonPlant",
+      "variant": "VarC",
+      "tris_lod": [
+        1254,
+        598,
+        189,
+        4
+      ],
+      "size_m": [
+        0.6,
+        0.523,
+        0.286
+      ],
+      "materials": [
+        "M_RibbonPlant",
+        "M_RibbonPlant_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroA_VarA.fbx",
+      "kind": "Plants",
+      "asset": "TaroA",
+      "variant": "VarA",
+      "tris_lod": [
+        352,
+        180,
+        90,
+        4
+      ],
+      "size_m": [
+        1.091,
+        1.072,
+        0.861
+      ],
+      "materials": [
+        "M_TaroA",
+        "M_TaroA_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroA_VarB.fbx",
+      "kind": "Plants",
+      "asset": "TaroA",
+      "variant": "VarB",
+      "tris_lod": [
+        472,
+        242,
+        122,
+        4
+      ],
+      "size_m": [
+        1.408,
+        1.146,
+        1.121
+      ],
+      "materials": [
+        "M_TaroA",
+        "M_TaroA_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroA_VarC.fbx",
+      "kind": "Plants",
+      "asset": "TaroA",
+      "variant": "VarC",
+      "tris_lod": [
+        948,
+        486,
+        246,
+        9
+      ],
+      "size_m": [
+        1.294,
+        1.272,
+        1.347
+      ],
+      "materials": [
+        "M_TaroA",
+        "M_TaroA_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroA_VarD.fbx",
+      "kind": "Plants",
+      "asset": "TaroA",
+      "variant": "VarD",
+      "tris_lod": [
+        1297,
+        658,
+        332,
+        9
+      ],
+      "size_m": [
+        1.315,
+        1.336,
+        1.157
+      ],
+      "materials": [
+        "M_TaroA",
+        "M_TaroA_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroA_VarE.fbx",
+      "kind": "Plants",
+      "asset": "TaroA",
+      "variant": "VarE",
+      "tris_lod": [
+        595,
+        302,
+        152,
+        10
+      ],
+      "size_m": [
+        1.638,
+        1.24,
+        1.068
+      ],
+      "materials": [
+        "M_TaroA",
+        "M_TaroA_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroA_VarF.fbx",
+      "kind": "Plants",
+      "asset": "TaroA",
+      "variant": "VarF",
+      "tris_lod": [
+        588,
+        291,
+        152,
+        10
+      ],
+      "size_m": [
+        1.236,
+        1.115,
+        1.058
+      ],
+      "materials": [
+        "M_TaroA",
+        "M_TaroA_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroB_VarA.fbx",
+      "kind": "Plants",
+      "asset": "TaroB",
+      "variant": "VarA",
+      "tris_lod": [
+        362,
+        183,
+        97,
+        8
+      ],
+      "size_m": [
+        1.028,
+        1.134,
+        0.891
+      ],
+      "materials": [
+        "M_TaroB",
+        "M_TaroB_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroB_VarB.fbx",
+      "kind": "Plants",
+      "asset": "TaroB",
+      "variant": "VarB",
+      "tris_lod": [
+        725,
+        367,
+        193,
+        5
+      ],
+      "size_m": [
+        1.383,
+        1.302,
+        0.894
+      ],
+      "materials": [
+        "M_TaroB",
+        "M_TaroB_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroB_VarC.fbx",
+      "kind": "Plants",
+      "asset": "TaroB",
+      "variant": "VarC",
+      "tris_lod": [
+        716,
+        363,
+        181,
+        7
+      ],
+      "size_m": [
+        1.1,
+        1.354,
+        1.165
+      ],
+      "materials": [
+        "M_TaroB",
+        "M_TaroB_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroB_VarD.fbx",
+      "kind": "Plants",
+      "asset": "TaroB",
+      "variant": "VarD",
+      "tris_lod": [
+        1245,
+        633,
+        338,
+        6
+      ],
+      "size_m": [
+        1.142,
+        1.163,
+        0.983
+      ],
+      "materials": [
+        "M_TaroB",
+        "M_TaroB_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroB_VarE.fbx",
+      "kind": "Plants",
+      "asset": "TaroB",
+      "variant": "VarE",
+      "tris_lod": [
+        562,
+        287,
+        151,
+        9
+      ],
+      "size_m": [
+        1.264,
+        1.313,
+        0.968
+      ],
+      "materials": [
+        "M_TaroB",
+        "M_TaroB_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TaroB_VarF.fbx",
+      "kind": "Plants",
+      "asset": "TaroB",
+      "variant": "VarF",
+      "tris_lod": [
+        434,
+        223,
+        119,
+        9
+      ],
+      "size_m": [
+        1.051,
+        1.029,
+        1.01
+      ],
+      "materials": [
+        "M_TaroB",
+        "M_TaroB_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TropicalPalm_VarA.fbx",
+      "kind": "Plants",
+      "asset": "TropicalPalm",
+      "variant": "VarA",
+      "tris_lod": [
+        2420,
+        1254,
+        530,
+        14
+      ],
+      "size_m": [
+        3.307,
+        3.55,
+        1.796
+      ],
+      "materials": [
+        "M_TropicalPalm",
+        "M_TropicalPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TropicalPalm_VarB.fbx",
+      "kind": "Plants",
+      "asset": "TropicalPalm",
+      "variant": "VarB",
+      "tris_lod": [
+        2406,
+        1255,
+        530,
+        19
+      ],
+      "size_m": [
+        2.514,
+        2.328,
+        1.108
+      ],
+      "materials": [
+        "M_TropicalPalm",
+        "M_TropicalPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_TropicalPalm_VarC.fbx",
+      "kind": "Plants",
+      "asset": "TropicalPalm",
+      "variant": "VarC",
+      "tris_lod": [
+        1896,
+        988,
+        424,
+        18
+      ],
+      "size_m": [
+        3.3,
+        3.314,
+        1.564
+      ],
+      "materials": [
+        "M_TropicalPalm",
+        "M_TropicalPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarA.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarA",
+      "tris_lod": [
+        1791,
+        699,
+        7
+      ],
+      "size_m": [
+        0.993,
+        0.985,
+        0.596
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarB.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarB",
+      "tris_lod": [
+        1158,
+        700,
+        5
+      ],
+      "size_m": [
+        0.968,
+        0.976,
+        0.652
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarC.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarC",
+      "tris_lod": [
+        1029,
+        699,
+        7
+      ],
+      "size_m": [
+        0.734,
+        0.722,
+        0.421
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarD.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarD",
+      "tris_lod": [
+        1799,
+        699,
+        8
+      ],
+      "size_m": [
+        1.032,
+        1.09,
+        0.568
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarE.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarE",
+      "tris_lod": [
+        1800,
+        700,
+        8
+      ],
+      "size_m": [
+        1.017,
+        1.04,
+        0.552
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarF.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarF",
+      "tris_lod": [
+        1519,
+        700,
+        7
+      ],
+      "size_m": [
+        1.065,
+        0.961,
+        0.545
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_Xanadu_VarG.fbx",
+      "kind": "Plants",
+      "asset": "Xanadu",
+      "variant": "VarG",
+      "tris_lod": [
+        126,
+        116,
+        4
+      ],
+      "size_m": [
+        0.588,
+        0.723,
+        0.054
+      ],
+      "materials": [
+        "M_Xanadu",
+        "M_Xanadu_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_ZamiaPalm_VarA.fbx",
+      "kind": "Plants",
+      "asset": "ZamiaPalm",
+      "variant": "VarA",
+      "tris_lod": [
+        2500,
+        1199,
+        499,
+        4
+      ],
+      "size_m": [
+        0.381,
+        0.589,
+        0.431
+      ],
+      "materials": [
+        "M_ZamiaPalm",
+        "M_ZamiaPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_ZamiaPalm_VarB.fbx",
+      "kind": "Plants",
+      "asset": "ZamiaPalm",
+      "variant": "VarB",
+      "tris_lod": [
+        2497,
+        1199,
+        500,
+        4
+      ],
+      "size_m": [
+        0.958,
+        0.914,
+        0.409
+      ],
+      "materials": [
+        "M_ZamiaPalm",
+        "M_ZamiaPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_ZamiaPalm_VarC.fbx",
+      "kind": "Plants",
+      "asset": "ZamiaPalm",
+      "variant": "VarC",
+      "tris_lod": [
+        2500,
+        1200,
+        500,
+        7
+      ],
+      "size_m": [
+        1.341,
+        1.401,
+        0.525
+      ],
+      "materials": [
+        "M_ZamiaPalm",
+        "M_ZamiaPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_ZamiaPalm_VarD.fbx",
+      "kind": "Plants",
+      "asset": "ZamiaPalm",
+      "variant": "VarD",
+      "tris_lod": [
+        2499,
+        1200,
+        500,
+        6
+      ],
+      "size_m": [
+        0.83,
+        0.888,
+        0.616
+      ],
+      "materials": [
+        "M_ZamiaPalm",
+        "M_ZamiaPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Plants/SM_ZamiaPalm_VarE.fbx",
+      "kind": "Plants",
+      "asset": "ZamiaPalm",
+      "variant": "VarE",
+      "tris_lod": [
+        2500,
+        1200,
+        500,
+        9
+      ],
+      "size_m": [
+        1.582,
+        1.458,
+        0.701
+      ],
+      "materials": [
+        "M_ZamiaPalm",
+        "M_ZamiaPalm_BB"
+      ],
+      "shader": "RAC/Env/Foliage_Wind"
+    },
+    {
+      "fbx": "Rocks/SM_BeachBoulder.fbx",
+      "kind": "Rocks",
+      "asset": "BeachBoulder",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        1000,
+        374
+      ],
+      "size_m": [
+        1.964,
+        1.686,
+        1.192
+      ],
+      "materials": [
+        "M_BeachBoulder"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_ForestBoulder.fbx",
+      "kind": "Rocks",
+      "asset": "ForestBoulder",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        1000,
+        374
+      ],
+      "size_m": [
+        1.237,
+        0.911,
+        0.879
+      ],
+      "materials": [
+        "M_ForestBoulder"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_JapaneseMossyBoulder.fbx",
+      "kind": "Rocks",
+      "asset": "JapaneseMossyBoulder",
+      "variant": "",
+      "tris_lod": [
+        2480,
+        992,
+        372
+      ],
+      "size_m": [
+        1.166,
+        1.01,
+        1.0
+      ],
+      "materials": [
+        "M_JapaneseMossyBoulder"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_MossyForestBoulderA.fbx",
+      "kind": "Rocks",
+      "asset": "MossyForestBoulderA",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        999,
+        374
+      ],
+      "size_m": [
+        1.684,
+        0.752,
+        0.439
+      ],
+      "materials": [
+        "M_MossyForestBoulderA"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_MossyForestBoulderB.fbx",
+      "kind": "Rocks",
+      "asset": "MossyForestBoulderB",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        1000,
+        374
+      ],
+      "size_m": [
+        2.352,
+        2.105,
+        1.547
+      ],
+      "materials": [
+        "M_MossyForestBoulderB"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_MossyForestRockA.fbx",
+      "kind": "Rocks",
+      "asset": "MossyForestRockA",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        1000,
+        374
+      ],
+      "size_m": [
+        0.808,
+        0.659,
+        0.325
+      ],
+      "materials": [
+        "M_MossyForestRockA"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_MossyForestRockB.fbx",
+      "kind": "Rocks",
+      "asset": "MossyForestRockB",
+      "variant": "",
+      "tris_lod": [
+        1300,
+        520,
+        194
+      ],
+      "size_m": [
+        0.112,
+        0.118,
+        0.058
+      ],
+      "materials": [
+        "M_MossyForestRockB"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_MossyRockFormation.fbx",
+      "kind": "Rocks",
+      "asset": "MossyRockFormation",
+      "variant": "",
+      "tris_lod": [
+        2499,
+        999,
+        373
+      ],
+      "size_m": [
+        3.28,
+        1.629,
+        1.416
+      ],
+      "materials": [
+        "M_MossyRockFormation"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_MossyRocks.fbx",
+      "kind": "Rocks",
+      "asset": "MossyRocks",
+      "variant": "",
+      "tris_lod": [
+        3499,
+        1399,
+        525
+      ],
+      "size_m": [
+        3.028,
+        1.606,
+        0.277
+      ],
+      "materials": [
+        "M_MossyRocks"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_SmallBeachRock.fbx",
+      "kind": "Rocks",
+      "asset": "SmallBeachRock",
+      "variant": "",
+      "tris_lod": [
+        1268,
+        506,
+        190
+      ],
+      "size_m": [
+        0.236,
+        0.207,
+        0.098
+      ],
+      "materials": [
+        "M_SmallBeachRock"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Rocks/SM_SmallForestRock.fbx",
+      "kind": "Rocks",
+      "asset": "SmallForestRock",
+      "variant": "",
+      "tris_lod": [
+        1592,
+        636,
+        238
+      ],
+      "size_m": [
+        0.203,
+        0.155,
+        0.156
+      ],
+      "materials": [
+        "M_SmallForestRock"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Trunks/SM_FicusTrunkA.fbx",
+      "kind": "Trunks",
+      "asset": "FicusTrunkA",
+      "variant": "",
+      "tris_lod": [
+        2499,
+        1000,
+        839
+      ],
+      "size_m": [
+        1.491,
+        0.818,
+        2.313
+      ],
+      "materials": [
+        "M_FicusTrunkA"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Trunks/SM_FicusTrunkB.fbx",
+      "kind": "Trunks",
+      "asset": "FicusTrunkB",
+      "variant": "",
+      "tris_lod": [
+        2499,
+        1000,
+        443
+      ],
+      "size_m": [
+        1.26,
+        0.978,
+        1.883
+      ],
+      "materials": [
+        "M_FicusTrunkB"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Trunks/SM_PalmTrunkA.fbx",
+      "kind": "Trunks",
+      "asset": "PalmTrunkA",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        999,
+        375
+      ],
+      "size_m": [
+        0.849,
+        0.807,
+        2.283
+      ],
+      "materials": [
+        "M_PalmTrunkA"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    },
+    {
+      "fbx": "Trunks/SM_PalmTrunkB.fbx",
+      "kind": "Trunks",
+      "asset": "PalmTrunkB",
+      "variant": "",
+      "tris_lod": [
+        2500,
+        999,
+        375
+      ],
+      "size_m": [
+        0.856,
+        0.948,
+        2.441
+      ],
+      "materials": [
+        "M_PalmTrunkB"
+      ],
+      "shader": "RAC/Env/Lit_Moss"
+    }
+  ]
+}
