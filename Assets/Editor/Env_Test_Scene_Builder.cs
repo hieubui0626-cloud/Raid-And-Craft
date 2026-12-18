@@ -10,7 +10,7 @@ using UnityEngine.Rendering.Universal;
 /// Dựng scene thử môi trường (mặc định 24×24 m) để đo hiệu năng trên GTX 1660 trước khi làm map thật.
 ///  - Có prefab thật (Megascans, pack Unity) thì kéo vào các danh sách; để trống = dùng placeholder tự sinh
 ///    (đá méo, dương xỉ, bụi cỏ, cọ nhiệt đới) với shader RAC/Env/*.
-///  - 2 preset: Wolcen (nắng + bóng tán lá loang, cỏ dày) và Immortal (tối, đuốc, cỏ thưa). F9 đổi khi Play.
+///  - 2 preset: Wolcen (nắng + bóng tán lá loang, cỏ dày) và Immortal (tối, đuốc, cỏ thưa). F10 đổi khi Play.
 ///  - HUD: FPS, 1% low, Batches, Tris so với ngân sách. T = camera tự chạy, WASD, cuộn = zoom.
 /// Menu: RAC/Environment/Env Test Scene Builder và RAC/Environment/Apply GTX 1660 Render Settings.
 /// </summary>
@@ -162,7 +162,7 @@ public class Env_Test_Scene_Builder : EditorWindow
         env.ApplyPreset();
 
         EditorSceneManager.SaveScene(scene, ScenePath);
-        Debug.Log("[Env Test] Đã dựng " + ScenePath + ". Bấm Play: HUD góc trái, F9 đổi preset Wolcen/Immortal, T camera tự chạy.");
+        Debug.Log("[Env Test] Đã dựng " + ScenePath + ". Bấm Play: HUD góc trái, F10 đổi preset Wolcen/Immortal, T camera tự chạy.");
     }
 
     private static float PathX(float z) => Mathf.Sin(z * 0.18f) * 3f;

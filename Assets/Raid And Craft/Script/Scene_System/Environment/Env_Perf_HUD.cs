@@ -61,17 +61,26 @@ public class Env_Perf_HUD : MonoBehaviour
         string lowCol = lowFps >= fpsMin ? "lime" : "red";
 
         string text = $"<b>FPS</b> <color={fpsCol}>{avgFps:0}</color>   1% low <color={lowCol}>{lowFps:0}</color>   ({1000f * (frameCount > 0 ? sum / frameCount : 0f):0.0} ms)\n";
-        if (batches.Valid)
+        long b = batches.Valid ? batches.LastValue : 0, t = tris.Valid ? tris.LastValue : 0;
+        long sp = setPass.Valid ? setPass.LastValue : 0, vt = verts.Valid ? verts.LastValue : 0;
+#if UNITY_EDITOR
+        // ProfilerRecorder trả 0 trong Editor khi Profiler không chạy -> lấy số của cửa sổ Stats
+        if (b == 0 && t == 0)
         {
-            long b = batches.LastValue, t = tris.LastValue;
-            text += $"<b>Batches</b> <color={Col(b, batchesBudget)}>{b}</color> / {batchesBudget}   SetPass {setPass.LastValue}\n";
-            text += $"<b>Tris</b> <color={Col(t, trisBudget)}>{t / 1000f:0}k</color> / {trisBudget / 1000}k   Verts {verts.LastValue / 1000f:0}k\n";
+            b = UnityEditor.UnityStats.batches; t = UnityEditor.UnityStats.triangles;
+            sp = UnityEditor.UnityStats.setPassCalls; vt = UnityEditor.UnityStats.vertices;
+        }
+#endif
+        if (b > 0 || t > 0)
+        {
+            text += $"<b>Batches</b> <color={Col(b, batchesBudget)}>{b}</color> / {batchesBudget}   SetPass {sp}\n";
+            text += $"<b>Tris</b> <color={Col(t, trisBudget)}>{t / 1000f:0}k</color> / {trisBudget / 1000}k   Verts {vt / 1000f:0}k\n";
         }
         else
         {
             text += "Batches/Tris: chỉ có trong Editor hoặc Development Build\n";
         }
-        if (env != null) text += $"Preset: <b>{env.preset}</b> (F9 đổi)   WASD di chuyển, cuộn = zoom, T = tự chạy";
+        if (env != null) text += $"Preset: <b>{env.preset}</b> (F10 đổi)   WASD di chuyển, cuộn = zoom, T = tự chạy";
 
         GUI.color = new Color(0, 0, 0, 0.6f);
         GUI.DrawTexture(new Rect(8, 8, 560, 96), Texture2D.whiteTexture);

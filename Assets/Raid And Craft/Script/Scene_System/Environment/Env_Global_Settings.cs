@@ -7,7 +7,7 @@ using UnityEngine.InputSystem;
 /// Thông số môi trường dùng chung cho shader RAC/Env/* (gió, rêu, ánh xuyên lá) + bóng nắng loang (light cookie)
 /// + 2 preset nhìn: Wolcen (nắng, cỏ dày) và Immortal (tối, đuốc, cỏ thưa - nhẹ hơn).
 /// Đặt 1 cái trong mỗi scene. Chạy cả trong Edit Mode để xem trước.
-/// F9 (Play Mode): đổi preset để so FPS.
+/// F10 (Play Mode): đổi preset để so FPS.
 /// </summary>
 [ExecuteAlways]
 public class Env_Global_Settings : MonoBehaviour
@@ -17,7 +17,7 @@ public class Env_Global_Settings : MonoBehaviour
     [Header("Preset")]
     public Look_Preset preset = Look_Preset.Wolcen;
     [Tooltip("Phím đổi preset khi Play")]
-    public Key togglePresetKey = Key.F9;
+    public Key togglePresetKey = Key.F10; // F9 đã dùng cho Combat FX Debug
 
     [Header("Gió (Foliage_Wind)")]
     public Vector2 windDirection = new Vector2(1f, 0.3f);
