@@ -10,6 +10,8 @@ using UnityEngine.UI;
 /// Character Overview: hiện chỉ số của Player. Mỗi Layer (Complex / Offence / Defence / Misc) có thể hiện ở một
 /// TextMeshPro riêng (một canvas/panel riêng): điền danh sách Layer Views, mỗi phần tử = một Layer + một text.
 /// Danh sách Layer Views trống thì dùng ô Stats Text cũ (tất cả Layer gộp chung một text) để scene cũ không hỏng.
+/// Tab (giống Stash): gán Tab Bar thì tự dựng một hàng tab, mỗi phần tử Layer Views = một tab; chỉ panel của tab đang chọn hiện.
+/// Nhiều phần tử dùng chung một text cũng được: text đó hiện Layer của tab đang chọn.
 /// </summary>
 public class Player_Stats_UI : MonoBehaviour
 {
@@ -18,6 +20,10 @@ public class Player_Stats_UI : MonoBehaviour
     {
         public Player_Stat_Layer layer;
         public TextMeshProUGUI text;
+        [Tooltip("Tên tab (trống = tên Layer).")]
+        public string tabName;
+        [Tooltip("Object bật/tắt khi chọn tab (trống = chính text).")]
+        public GameObject panel;
     }
 
     [Header("References")]
@@ -32,6 +38,17 @@ public class Player_Stats_UI : MonoBehaviour
 
     [Tooltip("Bật: mỗi text có dòng tiêu đề tên Layer (ví dụ OFFENCE). Tắt nếu panel đã có tiêu đề riêng.")]
     [SerializeField] private bool showLayerTitle = true;
+
+    [Header("Tab (giống Stash) - để trống Tab Bar = hiện mọi Layer cùng lúc như cũ")]
+    [Tooltip("RectTransform chứa hàng tab (tự dựng nút, mỗi phần tử Layer Views một tab).")]
+    [SerializeField] private RectTransform tabBar;
+    [SerializeField, Min(40f)] private float tabMinWidth = 110f;
+    [SerializeField, Min(8f)] private float tabFontSize = 18f;
+    [SerializeField, Min(0f)] private float tabSpacing = 4f;
+    [Tooltip("Sprite nút tab (trống = màu phẳng).")]
+    [SerializeField] private Sprite tabSprite;
+    [SerializeField] private Color tabOnColor = new Color(0.45f, 0.45f, 0.45f, 1f);
+    [SerializeField] private Color tabOffColor = new Color(0.08f, 0.08f, 0.08f, 1f);
 
     [Tooltip("Cách cũ: một text chứa mọi Layer. Chỉ dùng khi Layer Views trống.")]
     [SerializeField] private TextMeshProUGUI stats_Text;
@@ -59,8 +76,16 @@ public class Player_Stats_UI : MonoBehaviour
 
     private readonly StringBuilder sb = new StringBuilder();
 
+    private readonly List<Image> tabImages = new List<Image>();
+    private int currentTab;
+    private bool tabsBuilt;
+
+    private bool UseTabs => tabBar != null && layerViews != null && layerViews.Count > 0;
+
     private void OnEnable()
     {
+        if (UseTabs && !tabsBuilt) BuildTabs();
+
         if (player_Stats == null)
             return;
 
@@ -141,6 +166,31 @@ public class Player_Stats_UI : MonoBehaviour
 
         if (layerViews != null && layerViews.Count > 0)
         {
+            if (UseTabs)
+            {
+                // Chỉ tab đang chọn: bật panel của nó, tắt panel các tab khác (panel dùng chung thì giữ bật).
+                currentTab = Mathf.Clamp(currentTab, 0, layerViews.Count - 1);
+                Layer_View active = layerViews[currentTab];
+                GameObject activePanel = PanelOf(active);
+                foreach (Layer_View view in layerViews)
+                {
+                    GameObject p = PanelOf(view);
+                    if (p != null && p != activePanel) p.SetActive(false);
+                }
+                if (activePanel != null) activePanel.SetActive(true);
+
+                for (int i = 0; i < tabImages.Count; i++)
+                    tabImages[i].color = i == currentTab ? tabOnColor : tabOffColor;
+
+                if (active.text != null)
+                {
+                    sb.Clear();
+                    AppendLayer(active.layer, showLayerTitle);
+                    active.text.text = sb.ToString();
+                }
+                return;
+            }
+
             // Mỗi Layer một text riêng.
             foreach (Layer_View view in layerViews)
             {
@@ -163,6 +213,61 @@ public class Player_Stats_UI : MonoBehaviour
         }
         
         stats_Text.text = sb.ToString();
+    }
+
+    // ------------------------------------------------------------------
+    // TAB
+    // ------------------------------------------------------------------
+
+    /// <summary>Chọn tab theo thứ tự trong Layer Views (có thể gắn vào OnClick của nút tự làm).</summary>
+    public void SelectTab(int index)
+    {
+        if (layerViews == null || layerViews.Count == 0) return;
+        currentTab = Mathf.Clamp(index, 0, layerViews.Count - 1);
+        Update_Overview_UI();
+    }
+
+    private static GameObject PanelOf(Layer_View view)
+    {
+        if (view.panel != null) return view.panel;
+        return view.text != null ? view.text.gameObject : null;
+    }
+
+    private void BuildTabs()
+    {
+        tabsBuilt = true;
+
+        HorizontalLayoutGroup h = tabBar.GetComponent<HorizontalLayoutGroup>();
+        if (h == null) h = tabBar.gameObject.AddComponent<HorizontalLayoutGroup>();
+        h.spacing = tabSpacing;
+        h.childControlWidth = true;
+        h.childControlHeight = true;
+        h.childForceExpandWidth = false;
+        h.childForceExpandHeight = true;
+
+        for (int i = 0; i < layerViews.Count; i++)
+        {
+            int index = i;
+            string label = string.IsNullOrEmpty(layerViews[i].tabName)
+                ? layerViews[i].layer.ToString().ToUpper()
+                : layerViews[i].tabName;
+
+            var go = new GameObject("Tab_" + label, typeof(RectTransform));
+            go.transform.SetParent(tabBar, false);
+            var img = go.AddComponent<Image>();
+            img.sprite = tabSprite;
+            img.color = tabOffColor;
+            go.AddComponent<Button>().onClick.AddListener(() => SelectTab(index));
+
+            TextMeshProUGUI text = UI_Builder.CreateText("Label", go.transform, tabFontSize, TextAlignmentOptions.Center);
+            UI_Builder.Stretch(text.rectTransform, 2f);
+            text.text = label;
+
+            var le = go.AddComponent<LayoutElement>();
+            le.minWidth = tabMinWidth;
+            le.preferredWidth = Mathf.Max(tabMinWidth, text.GetPreferredValues(label).x + 24f);
+            tabImages.Add(img);
+        }
     }
 
     // Thêm các dòng chỉ số của một Layer vào sb.
