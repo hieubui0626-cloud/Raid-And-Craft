@@ -23,6 +23,21 @@ public class Player_Controller : MonoBehaviour
     /// <summary>true nếu người chơi đã từng chọn (khi đó bỏ qua ô Move Style trên component).</summary>
     public static bool HasMoveStyleSetting => PlayerPrefs.HasKey(CursorAnchorMoveKey);
 
+    private const string AnchorOnSkillHoldKey = "Setting_Move_AnchorOnSkillHold";
+
+    /// <summary>
+    /// Người chơi chọn: giữ phím ô skill (skill có Allow Movement) quá Skill Hold Delay thì tạm đi kiểu Cursor Anchor, thả phím thì về như cũ.
+    /// Menu Settings: Player_Controller.AnchorOnSkillHold = toggle.isOn;
+    /// </summary>
+    public static bool AnchorOnSkillHold
+    {
+        get => PlayerPrefs.GetInt(AnchorOnSkillHoldKey, -1) == 1;
+        set => PlayerPrefs.SetInt(AnchorOnSkillHoldKey, value ? 1 : 0);
+    }
+
+    /// <summary>true nếu người chơi đã từng chọn (khi đó bỏ qua ô Anchor On Skill Hold trên component).</summary>
+    public static bool HasAnchorOnSkillHoldSetting => PlayerPrefs.HasKey(AnchorOnSkillHoldKey);
+
     [Header("Player")]
     [FormerlySerializedAs("Player")] // Giữ tham chiếu đã gán trong Scene/Prefab
     [SerializeField] private GameObject player;
@@ -49,6 +64,22 @@ public class Player_Controller : MonoBehaviour
     [Tooltip("Cursor Anchor: Player luôn quay mặt về con trỏ khi đi (tắt = quay theo hướng đi).")]
     [SerializeField] private bool anchorFaceCursor = true;
 
+    [Header("Tự Cursor Anchor khi giữ phím skill")]
+    [Tooltip("Bật: giữ phím một ô skill có Allow Movement lâu hơn Skill Hold Delay thì di chuyển tự chuyển sang Cursor Anchor " +
+             "(neo = vị trí chuột lúc vừa qua ngưỡng, không cần giữ chuột; kéo chuột lệch khỏi neo = đi, mặt nhìn con trỏ). " +
+             "Thả phím thì quay lại kiểu di chuyển trước đó. Nhấn nhanh = cast bình thường. Skill không có Allow Movement thì bỏ qua.\n" +
+             "Đây là giá trị MẶC ĐỊNH; người chơi chọn trong Settings (Player_Controller.AnchorOnSkillHold) thì theo lựa chọn đó.")]
+    [SerializeField] private bool anchorOnSkillHold = false;
+
+    [Tooltip("Giữ phím skill lâu hơn mức này (giây) mới chuyển sang Cursor Anchor.")]
+    [Range(0.05f, 0.5f)] [SerializeField] private float skillHoldDelay = 0.18f;
+
+    private bool UseAnchorOnSkillHold => HasAnchorOnSkillHoldSetting ? AnchorOnSkillHold : anchorOnSkillHold;
+
+    private float skillHoldTime;       // đã giữ phím skill (có Allow Movement) bao lâu
+    private bool skillAnchorActive;    // đang đi kiểu Cursor Anchor do giữ phím skill
+    private Vector2 skillAnchor;
+
     private enum Move_Style { Click_To_Move, Cursor_Anchor }
 
     private bool anchorActive;     // đang giữ chuột ở chế độ Cursor Anchor
@@ -68,6 +99,7 @@ public class Player_Controller : MonoBehaviour
 
     private NavMeshAgent agent;
     private Skill_Caster caster;
+    private Player_Skill_Slots skillSlots;
     private Camera mainCamera;
     private World_Item_Picker picker;
 
@@ -105,6 +137,7 @@ public class Player_Controller : MonoBehaviour
 
         // Skill cho phép vừa đi vừa thi triển thì giảm tốc độ: áp lại tốc độ mỗi khi skill đổi giai đoạn.
         caster = player.GetComponent<Skill_Caster>();
+        skillSlots = player.GetComponent<Player_Skill_Slots>();
         if (caster != null) caster.OnStateChanged += HandleSkillStateChanged;
 
         if (stats == null) stats = player.GetComponent<Character_Stats>();
@@ -150,14 +183,30 @@ public class Player_Controller : MonoBehaviour
     private void Update()
     {
         if (player == null) return; // Player đã bị huỷ (đổi Scene): không làm gì nữa
-        if (stats != null && stats.IsDead) return;
-        if (caster != null && caster.IsControlled) return; // Freeze...: bỏ qua click di chuyển
-
         Input_Manager input = Input_Manager.Instance;
+        UpdateSkillHoldTimer(input);
+
+        if (stats != null && stats.IsDead) { skillAnchorActive = false; return; }
+        if (caster != null && caster.IsControlled) { skillAnchorActive = false; return; } // Freeze...: bỏ qua click di chuyển
         if (input == null) return;
 
         // Đang kênh skill tự đi theo chuột (Player_Combat lo di chuyển): bỏ qua click để không có hai lệnh đi cùng lúc.
-        if (caster != null && caster.IsFollowingCursor) return;
+        if (caster != null && caster.IsFollowingCursor) { skillAnchorActive = false; return; }
+
+        // Giữ phím skill có Allow Movement quá ngưỡng: tạm đi kiểu Cursor Anchor (không cần chuột), thả phím thì về như cũ.
+        if (skillHoldTime >= skillHoldDelay)
+        {
+            if (!skillAnchorActive)
+            {
+                skillAnchorActive = true;
+                skillAnchor = input.MousePosition;
+                anchorActive = false; // bỏ neo của chuột (nếu đang giữ chuột ở chế độ Cursor Anchor)
+                return;
+            }
+            if (MoveByAnchor(input.MousePosition, ref skillAnchor) && picker != null) picker.CancelTarget();
+            return;
+        }
+        skillAnchorActive = false;
 
         if (UseCursorAnchor && !IsChannelingWithMovement())
         {
@@ -222,28 +271,45 @@ public class Player_Controller : MonoBehaviour
             return;
         }
 
-        float pixelScale = Screen.height / 1080f;
-        float maxRadius = anchorMaxRadiusPixels * pixelScale;
-        Vector2 offset = mouse - cursorAnchor;
-        float length = offset.magnitude;
-        if (length > maxRadius)
-        {
-            cursorAnchor = mouse - offset / length * maxRadius;
-            offset = mouse - cursorAnchor;
-            length = maxRadius;
-        }
-
-        if (length <= anchorDeadZonePixels * pixelScale || length < 0.0001f) return;
-
-        if (!anchorMoved)
+        if (MoveByAnchor(mouse, ref cursorAnchor) && !anchorMoved)
         {
             anchorMoved = true;
             if (picker != null) picker.CancelTarget();
         }
+    }
 
-        if (!agent.enabled || !agent.isOnNavMesh) return;
+    /// <summary>
+    /// Đếm thời gian giữ phím skill. Chỉ tính khi bật Anchor On Skill Hold và ô đang giữ có skill Allow Movement;
+    /// thả phím (hoặc skill không cho di chuyển) thì về 0.
+    /// </summary>
+    private void UpdateSkillHoldTimer(Input_Manager input)
+    {
+        bool holding = input != null && skillSlots != null && UseAnchorOnSkillHold && skillSlots.IsHoldingMovableSkill(input);
+        skillHoldTime = holding ? skillHoldTime + Time.deltaTime : 0f;
+    }
+
+    /// <summary>
+    /// Một bước đi kiểu Cursor Anchor: hướng = chuột lệch khỏi neo (neo bị kéo theo nếu lệch quá Max Radius), tốc độ = agent.speed,
+    /// mặt nhìn con trỏ. Trả về true nếu đã ra khỏi Dead Zone (có ý định đi).
+    /// </summary>
+    private bool MoveByAnchor(Vector2 mouse, ref Vector2 anchor)
+    {
+        float pixelScale = Screen.height / 1080f;
+        float maxRadius = anchorMaxRadiusPixels * pixelScale;
+        Vector2 offset = mouse - anchor;
+        float length = offset.magnitude;
+        if (length > maxRadius)
+        {
+            anchor = mouse - offset / length * maxRadius;
+            offset = mouse - anchor;
+            length = maxRadius;
+        }
+
+        if (length <= anchorDeadZonePixels * pixelScale || length < 0.0001f) return false;
+
+        if (!agent.enabled || !agent.isOnNavMesh) return true;
         if (agent.hasPath) agent.ResetPath();
-        if (caster != null && caster.IsMovementLocked) return;
+        if (caster != null && caster.IsMovementLocked) return true;
 
         Transform cam = mainCamera.transform;
         Vector3 right = cam.right; right.y = 0f; right.Normalize();
@@ -251,11 +317,11 @@ public class Player_Controller : MonoBehaviour
         if (forward.sqrMagnitude < 0.0001f) forward = Vector3.ProjectOnPlane(cam.forward, Vector3.up);
         forward.Normalize();
         Vector3 direction = (right * offset.x + forward * offset.y).normalized;
-        if (direction.sqrMagnitude < 0.0001f) return;
+        if (direction.sqrMagnitude < 0.0001f) return true;
 
         agent.Move(direction * (agent.speed * Time.deltaTime));
 
-        if (caster != null && caster.IsRotationLocked) return;
+        if (caster != null && caster.IsRotationLocked) return true;
         Vector3 look = direction;
         if (anchorFaceCursor)
         {
@@ -268,6 +334,7 @@ public class Player_Controller : MonoBehaviour
             }
         }
         if (look.sqrMagnitude > 0.0001f) player.transform.rotation = Quaternion.LookRotation(look);
+        return true;
     }
 
     private bool IsChannelingWithMovement()
