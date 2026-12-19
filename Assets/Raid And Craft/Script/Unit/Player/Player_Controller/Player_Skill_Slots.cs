@@ -100,6 +100,18 @@ public class Player_Skill_Slots : MonoBehaviour
         return false;
     }
 
+    /// <summary>Đang giữ phím của một ô có skill bật Timing > Allow Movement (Player_Controller dùng để tự đổi sang Cursor Anchor).</summary>
+    public bool IsHoldingMovableSkill(Input_Manager input)
+    {
+        if (input == null) return false;
+        for (int i = 0; i < SlotCount; i++)
+        {
+            Skill_Data skill = slots[i];
+            if (skill != null && skill.timing.allowMovement && input.IsSkillSlotHeld(i)) return true;
+        }
+        return false;
+    }
+
     public Skill_Data GetSlot(int index)
     {
         return IsValidSlot(index) ? slots[index] : null;
