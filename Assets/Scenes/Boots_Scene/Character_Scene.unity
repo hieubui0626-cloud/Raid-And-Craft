@@ -935,7 +935,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &671163191
 RectTransform:
   m_ObjectHideFlags: 0
@@ -2418,6 +2418,10 @@ MonoBehaviour:
   nameInput: {fileID: 963983042}
   createConfirmButton: {fileID: 1714051688}
   createCancelButton: {fileID: 4850721664732846969}
+  deletePanel: {fileID: 0}
+  deleteMessageText: {fileID: 0}
+  deleteConfirmButton: {fileID: 0}
+  deleteCancelButton: {fileID: 0}
   statusText: {fileID: 0}
 --- !u!1 &2051723519
 GameObject:

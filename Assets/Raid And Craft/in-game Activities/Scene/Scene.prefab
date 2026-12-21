@@ -829,11 +829,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventory: {fileID: 0}
   useRelicGrid: 1
+  useStash: 0
   equipment: {fileID: 0}
   gridContainer: {fileID: 6776323504543614133}
   cellSize: 60
   gridOffset: {x: 0, y: 0}
   cellGap: 0
+  fitContainerToGrid: 0
+  fitCellsToContainer: 0
   cellSprite: {fileID: -1353571417266762301, guid: f850bc6b1d192ab479e4032e51632572, type: 3}
   itemBackSprite: {fileID: 0}
   hoverSprite: {fileID: 0}
@@ -1418,11 +1421,14 @@ MonoBehaviour:
   m_EditorClassIdentifier: 
   inventory: {fileID: 0}
   useRelicGrid: 0
+  useStash: 0
   equipment: {fileID: 0}
   gridContainer: {fileID: 655446765242114833}
   cellSize: 60
   gridOffset: {x: 0, y: 0}
   cellGap: 0
+  fitContainerToGrid: 0
+  fitCellsToContainer: 0
   cellSprite: {fileID: -1353571417266762301, guid: f850bc6b1d192ab479e4032e51632572, type: 3}
   itemBackSprite: {fileID: 0}
   hoverSprite: {fileID: 0}
@@ -4748,7 +4754,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &7848097316802138208
 RectTransform:
   m_ObjectHideFlags: 0
@@ -6137,7 +6143,6 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: 
   text: {fileID: 3640031943196643326}
-  holdKey: 3
   showTotals: 1
 --- !u!1 &7655750695273475695
 GameObject:
