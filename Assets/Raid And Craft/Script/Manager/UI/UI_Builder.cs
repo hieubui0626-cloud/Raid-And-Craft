@@ -33,6 +33,7 @@ public static class UI_Builder
         }
 
         if (withRaycaster) canvasObject.AddComponent<GraphicRaycaster>();
+        canvasObject.AddComponent<UI_Skin_Auto>(); // áp UI_Skin (Resources/UI_Skin) nếu có
         return canvas;
     }
 

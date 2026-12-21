@@ -28,12 +28,12 @@ public class Craft_UI : MonoBehaviour
     private static readonly Color HoverColor = new Color(1f, 1f, 1f, 0.2f);
     private static readonly Color DropOkColor = new Color(0.3f, 0.9f, 0.4f, 0.35f);
     private static readonly Color DropBadColor = new Color(0.95f, 0.2f, 0.2f, 0.35f);
-    private static readonly Color TabOnColor = new Color(0.25f, 0.4f, 0.65f, 1f);
-    private static readonly Color TabOffColor = new Color(0.14f, 0.17f, 0.24f, 1f);
-    private static readonly Color RowColor = new Color(0.14f, 0.17f, 0.24f, 1f);
-    private static readonly Color RowChosenColor = new Color(0.3f, 0.5f, 0.35f, 1f);
-    private static readonly Color ButtonColor = new Color(0.2f, 0.55f, 0.3f, 1f);
-    private static readonly Color ButtonOffColor = new Color(0.25f, 0.25f, 0.28f, 1f);
+    private static readonly Color TabOnColor = new Color(1f, 1f, 1f, 1f);
+    private static readonly Color TabOffColor = new Color(0.55f, 0.58f, 0.68f, 1f);
+    private static readonly Color RowColor = new Color(0.8f, 0.84f, 0.95f, 1f);
+    private static readonly Color RowChosenColor = new Color(1f, 0.9f, 0.6f, 1f);
+    private static readonly Color ButtonColor = new Color(1f, 1f, 1f, 1f);
+    private static readonly Color ButtonOffColor = new Color(0.5f, 0.5f, 0.55f, 1f);
 
     private static Craft_UI instance;
 
