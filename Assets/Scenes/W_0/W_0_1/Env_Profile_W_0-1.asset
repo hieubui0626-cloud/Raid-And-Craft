@@ -13,30 +13,23 @@ MonoBehaviour:
   m_Name: Env_Profile_W_0-1
   m_EditorClassIdentifier: 
   rootName: Env_Generated
-  pathObject: Layout/Walkable
+  pathObject: W01_Built/Walkable
   area:
     serializedVersion: 2
-    x: -33
-    y: -20
-    width: 66
-    height: 128
+    x: -68
+    y: -43
+    width: 136
+    height: 86
   groundY: 0
-  exclusions:
-  - serializedVersion: 2
-    x: -19.5
-    y: 43.2
-    width: 38.7
-    height: 5.6
-  - serializedVersion: 2
-    x: -4
-    y: 90
-    width: 8
-    height: 20
+  exclusions: []
   avoidPaths:
-  - Layout/Props_Tropical/Trees
-  - Layout/Props_Tropical/Rocks
-  - Layout/Props_Tropical/Logs
-  avoidRadius: 2
+  - W01_Built/Cliffs
+  - W01_Built/Props
+  - W01_Built/Islands
+  - W01_Built/Camp
+  - W01_Built/Deadwood
+  - W01_Gameplay
+  avoidRadius: 1.6
   layers:
   - name: "C\xE2y th\u1EA5p - s\xE1t l\u1ED1i \u0111i"
     enabled: 1
@@ -47,8 +40,21 @@ MonoBehaviour:
     distanceFromPath: {x: 0.6, y: 6}
     farDensity: 0.8
     spacing: 1.2
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     yOffset: 0
-    snapToGround: 0
+    snapToGround: 1
     randomYaw: 1
     seed: 11
   - name: "C\xE2y th\u1EA5p - xa"
@@ -60,8 +66,21 @@ MonoBehaviour:
     distanceFromPath: {x: 6, y: 40}
     farDensity: 0.3
     spacing: 1.5
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     yOffset: 0
-    snapToGround: 0
+    snapToGround: 1
     randomYaw: 1
     seed: 12
   - name: "\u0110\xE1 vi\u1EC1n"
@@ -73,7 +92,20 @@ MonoBehaviour:
     distanceFromPath: {x: 1, y: 9}
     farDensity: 1
     spacing: 2.5
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
     yOffset: 0
-    snapToGround: 0
+    snapToGround: 1
     randomYaw: 1
     seed: 13
