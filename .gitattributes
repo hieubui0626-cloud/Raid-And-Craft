@@ -6,3 +6,4 @@ Assets/Raid[[:space:]]And[[:space:]]Craft/Visual/Environment/Tropical/Textures/*
 
 # W_0-1 kit: plain git (LFS upload is not available from the Claude session)
 Assets/Raid[[:space:]]And[[:space:]]Craft/Visual/Environment/Packs/W01_*/**/* -filter -diff -merge
+Assets/Scenes/W_0/W_0_1/W01v61_Data/* -filter -diff -merge
