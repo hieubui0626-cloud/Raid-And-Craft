@@ -357,7 +357,7 @@ public static class Craft_Catalog_Generator
             case Weapon_Kind.Axe:
             case Weapon_Kind.Spear: return "Axe";
             case Weapon_Kind.Bow:
-            case Weapon_Kind.Crossbow:
+            case Weapon_Kind.Arquebus:
             case Weapon_Kind.Wrist_Bow: return "Bow";
             case Weapon_Kind.Staff:
             case Weapon_Kind.Wand:
