@@ -57,7 +57,7 @@ public static class UI_Skin_Styler
             else if (btn != null && n.StartsWith("Tab")) Put(im, skin.tabOn);
             else if (btn != null)
             {
-                Put(im, skin.buttonNormal);
+                Put(im, skin.buttonNormal, n != "Row"); // "Row" (Craft) tự tô màu trạng thái chọn nên giữ màu
                 foreach (var t in im.GetComponentsInChildren<TMP_Text>(true)) t.color = skin.textPrimary;
             }
             else if (n == "Cell") { Put(im, skin.cell); im.color = Color.white; }

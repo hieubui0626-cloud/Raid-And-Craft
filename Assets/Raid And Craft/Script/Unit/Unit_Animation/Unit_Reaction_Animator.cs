@@ -67,6 +67,7 @@ public class Unit_Reaction_Animator : MonoBehaviour
             else if (p.nameHash == HitHash) hasHit = true;
             else if (p.nameHash == StunnedHash) hasStunned = true;
         }
+        if (hasDead && stats != null && stats.IsDead) animator.SetBool(DeadHash, true);
     }
 
     private void HandleDeath()

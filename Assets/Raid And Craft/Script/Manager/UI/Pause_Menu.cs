@@ -18,6 +18,7 @@ public class Pause_Menu : MonoBehaviour
 
     private Canvas canvas;
     private TextMeshProUGUI messageText;
+    private int closedFrame = -1;
 
     public bool IsOpen => canvas != null && canvas.gameObject.activeSelf;
 
@@ -60,7 +61,8 @@ public class Pause_Menu : MonoBehaviour
     {
         if (!IsOpen || !UI_Escape.Pressed) return;
 
-        UI_Escape.MarkUsedByPause();
+        // Pause Menu là một panel bình thường: Esc đóng nó cùng mọi panel khác đang mở (không chặn panel khác).
+        closedFrame = Time.frameCount;
         Close();
     }
 
@@ -68,6 +70,7 @@ public class Pause_Menu : MonoBehaviour
     private void LateUpdate()
     {
         if (IsOpen || !UI_Escape.Pressed) return;
+        if (closedFrame == Time.frameCount) return; // vừa đóng bằng Esc trong frame này: không mở lại ngay
         if (UI_Escape.UsedByPanelThisFrame || World_Map_UI.IsOpenOrJustClosed) return;
 
         Open();

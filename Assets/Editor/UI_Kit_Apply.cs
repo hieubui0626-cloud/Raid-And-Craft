@@ -94,7 +94,7 @@ public static class UI_Kit_Apply
                 }
                 else if (tn == "Special_Stash_UI")
                 {
-                    SetObj(so, "cellSprite", skin.cell); SetCol(so, "cellColor", white);
+                    SetObj(so, "cellSprite", skin.cell); SetCol(so, "cellColor", white); SetObj(so, "tabSprite", skin.tabOn);
                     SetCol(so, "tabOnColor", white); SetCol(so, "tabOffColor", tabOff); SetCol(so, "subTabOnColor", white); SetCol(so, "subTabOffColor", tabOff);
                 }
                 else
@@ -107,6 +107,66 @@ public static class UI_Kit_Apply
             PrefabUtility.SaveAsPrefabAsset(player, Targets[0]);
         }
         finally { PrefabUtility.UnloadPrefabContents(player); }
+        AssetDatabase.SaveAssets();
+        return sb.ToString();
+    }
+
+    // Character Overview dang 4 cot canh nhau -> 4 the (Complex/Offence/Defence/Misc) trong mot o, chi hien the dang chon.
+    [MenuItem("Tools/UI/Character Overview - bat che do 4 the")]
+    public static void OverviewTabsMenu() { Debug.Log(ApplyOverviewTabs()); }
+
+    public static string ApplyOverviewTabs()
+    {
+        var skin = AssetDatabase.LoadAssetAtPath<UI_Skin>(SkinPath);
+        var root = PrefabUtility.LoadPrefabContents(Targets[0]);
+        var sb = new StringBuilder();
+        try
+        {
+            MonoBehaviour stats = null;
+            foreach (var mb in root.GetComponentsInChildren<MonoBehaviour>(true)) if (mb != null && mb.GetType().Name == "Player_Stats_UI") { stats = mb; break; }
+            if (stats == null) return "Khong thay Player_Stats_UI";
+            var so = new SerializedObject(stats);
+            var lv = so.FindProperty("layerViews");
+            if (lv.arraySize == 0) return "layerViews trong";
+            Transform firstCol = (lv.GetArrayElementAtIndex(0).FindPropertyRelative("text").objectReferenceValue as Component).transform.parent;
+            Transform overview = firstCol.parent;
+
+            var tabBarT = overview.Find("Overview_TabBar") as RectTransform;
+            if (tabBarT == null)
+            {
+                var go = new GameObject("Overview_TabBar", typeof(RectTransform)); go.transform.SetParent(overview, false);
+                tabBarT = (RectTransform)go.transform;
+            }
+            tabBarT.anchorMin = tabBarT.anchorMax = new Vector2(0.5f, 0.5f); tabBarT.pivot = new Vector2(0.5f, 0.5f);
+            tabBarT.sizeDelta = new Vector2(700f, 50f); tabBarT.anchoredPosition = new Vector2(-200f, 295f);
+
+            const float ColW = 700f, ColH = 700f, ColX = -200f; // rong hon hang 4 the (4x160+khoang cach ~ 652) mot chut, can trai nhu cu
+            for (int i = 0; i < lv.arraySize; i++)
+            {
+                var e = lv.GetArrayElementAtIndex(i);
+                var text = (e.FindPropertyRelative("text").objectReferenceValue as Component);
+                var detail = (RectTransform)text.transform; var col = (RectTransform)detail.parent;
+                e.FindPropertyRelative("panel").objectReferenceValue = col.gameObject;
+                string[] names = { "Complex", "Offence", "Defence", "Misc" };
+                e.FindPropertyRelative("tabName").stringValue = names[Mathf.Min(i, 3)];
+
+                col.sizeDelta = new Vector2(ColW, ColH); col.anchoredPosition = new Vector2(ColX, -88.13f);
+                detail.anchorMin = new Vector2(0f, 1f); detail.anchorMax = new Vector2(1f, 1f); detail.pivot = new Vector2(0.5f, 1f);
+                detail.sizeDelta = new Vector2(-44f, 1500f); detail.anchoredPosition = new Vector2(-12f, 0f);
+                var tmpText = text as TMPro.TMP_Text;
+                if (tmpText != null) { tmpText.margin = new Vector4(10f, 6f, 10f, 0f); EditorUtility.SetDirty(tmpText); } // margin cu am (-43) de cot hep
+                var sbar = col.Find("Scrollbar") as RectTransform;
+                if (sbar != null) { sbar.anchoredPosition = new Vector2(ColW * 0.5f - 12f, 0f); sbar.sizeDelta = new Vector2(20f, ColH); }
+                EditorUtility.SetDirty(col);
+            }
+            so.FindProperty("tabBar").objectReferenceValue = tabBarT;
+            var tmin = so.FindProperty("tabMinWidth"); if (tmin != null) tmin.floatValue = 160f;
+            if (skin != null) { var ts = so.FindProperty("tabSprite"); if (ts != null) ts.objectReferenceValue = skin.tabOn; }
+            so.ApplyModifiedPropertiesWithoutUndo();
+            PrefabUtility.SaveAsPrefabAsset(root, Targets[0]);
+            sb.AppendLine("Overview tab mode: " + lv.arraySize + " the, tabBar=" + tabBarT.name);
+        }
+        finally { PrefabUtility.UnloadPrefabContents(root); }
         AssetDatabase.SaveAssets();
         return sb.ToString();
     }

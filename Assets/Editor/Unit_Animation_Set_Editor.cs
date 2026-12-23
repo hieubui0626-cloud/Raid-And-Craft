@@ -167,6 +167,11 @@ public class Unit_Animation_Set_Editor : Editor
         ctrl.AddParameter("Skill_Variant", AnimatorControllerParameterType.Int);
         ctrl.AddParameter("Skill_Channeling", AnimatorControllerParameterType.Bool);
         ctrl.AddParameter("Skill_Interrupt", AnimatorControllerParameterType.Trigger);
+        ctrl.AddParameter("Skill_Chain_Hold", AnimatorControllerParameterType.Bool);
+        ctrl.AddParameter(Weapon_Animation_Switcher.SlideParameter, AnimatorControllerParameterType.Float); // curve trong clip vũ khí cán dài
+        ctrl.AddParameter(Bow_Visual.HoldParameter, AnimatorControllerParameterType.Float);  // curve trong clip Bow
+        ctrl.AddParameter(Bow_Visual.ArrowParameter, AnimatorControllerParameterType.Float);
+        ctrl.AddParameter(Bow_Visual.AimParameter, AnimatorControllerParameterType.Float);
 
         ctrl.AddParameter("Dead", AnimatorControllerParameterType.Bool);
         ctrl.AddParameter("Hit_React", AnimatorControllerParameterType.Trigger);
@@ -443,6 +448,16 @@ public class Unit_Animation_Set_Editor : Editor
     private static void AddActionExit(AnimatorState from, AnimatorState empty, Unit_Action_Clip action, Unit_Animation_Set set)
     {
         AnimatorStateTransition exit = from.AddTransition(empty);
+        if (action.chainHold)
+        {
+            // Nối đòn: giữ khung cuối tới khi Skill_Animation_Driver tắt Skill_Chain_Hold (không dùng Exit Time).
+            exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Chain_Hold");
+            exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
+            Configure(exit, action.chainBlendOut, false);
+            // Đang thả về thế thủ mà ra đòn tiếp: vào đòn ngay, không chờ hết đoạn chuyển (AnyState được chen ngang).
+            exit.interruptionSource = TransitionInterruptionSource.Source;
+            return;
+        }
         exit.hasExitTime = true;
         exit.exitTime = action.exitTime;
         exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");

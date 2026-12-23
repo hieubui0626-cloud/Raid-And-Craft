@@ -82,13 +82,24 @@ public class Unit_Locomotion_Animator : MonoBehaviour
             var agent = GetComponentInParent<UnityEngine.AI.NavMeshAgent>();
             root = agent != null ? agent.transform : transform.root;
         }
-        if (animationSet != null)
-        {
-            referenceRunSpeed = animationSet.referenceRunSpeed;
-            blendDirections = animationSet.blendDirections;
-            combatHoldTime = animationSet.combatHoldTime;
-            combatRelaxTime = animationSet.combatRelaxTime;
-        }
+        ApplySetValues();
+        CacheParameters();
+    }
+
+    private void ApplySetValues()
+    {
+        if (animationSet == null) return;
+        referenceRunSpeed = animationSet.referenceRunSpeed;
+        blendDirections = animationSet.blendDirections;
+        combatHoldTime = animationSet.combatHoldTime;
+        combatRelaxTime = animationSet.combatRelaxTime;
+    }
+
+    /// <summary>Đổi bộ animation lúc chạy (Weapon_Animation_Switcher gọi SAU khi đã đổi Animator Controller).</summary>
+    public void SetAnimationSet(Unit_Animation_Set set)
+    {
+        animationSet = set;
+        ApplySetValues();
         CacheParameters();
     }
 

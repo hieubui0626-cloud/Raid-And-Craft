@@ -107,6 +107,46 @@ public static partial class UI_PSD_Exporter
             }
     }
 
+    // Chup khung hinh UI dung nhu dang hien thi (khong ep bat layer): ve cac canvas bang camera tam, hai nen den/trang de tach alpha.
+    public static string CaptureFrame(string pngRel, Func<Canvas, bool> filter = null)
+    {
+        var canvases = new List<Canvas>();
+        foreach (var c in UnityEngine.Object.FindObjectsByType<Canvas>(FindObjectsInactive.Exclude, FindObjectsSortMode.None))
+            if (c.isRootCanvas && c.gameObject.activeInHierarchy && (filter == null || filter(c))) canvases.Add(c);
+        var snap = new Dictionary<Canvas, (RenderMode, Camera, float)>();
+        foreach (var c in canvases) snap[c] = (c.renderMode, c.worldCamera, c.planeDistance);
+        var camGo = new GameObject("__UIPSD_Cap") { hideFlags = HideFlags.HideAndDontSave };
+        camGo.transform.position = new Vector3(0, -50000, 0);
+        var cam = camGo.AddComponent<Camera>();
+        cam.orthographic = true; cam.clearFlags = CameraClearFlags.SolidColor; cam.nearClipPlane = 0.01f; cam.farClipPlane = 10; cam.cullingMask = ~0;
+        var rt = new RenderTexture(W, H, 24, RenderTextureFormat.ARGB32, RenderTextureReadWrite.sRGB); cam.targetTexture = rt;
+        var tex = new Texture2D(W, H, TextureFormat.RGBA32, false);
+        Color32[] black, white;
+        try
+        {
+            foreach (var c in canvases) { c.renderMode = RenderMode.ScreenSpaceCamera; c.worldCamera = cam; c.planeDistance = 1; }
+            Canvas.ForceUpdateCanvases();
+            black = Render(cam, rt, tex, Color.black); white = Render(cam, rt, tex, Color.white);
+        }
+        finally
+        {
+            foreach (var kv in snap) if (kv.Key) { kv.Key.renderMode = kv.Value.Item1; kv.Key.worldCamera = kv.Value.Item2; kv.Key.planeDistance = kv.Value.Item3; }
+            cam.targetTexture = null; UnityEngine.Object.DestroyImmediate(camGo); UnityEngine.Object.DestroyImmediate(rt);
+        }
+        var px = new Color32[W * H];
+        for (int i = 0; i < px.Length; i++)
+        {
+            int d = ((white[i].r - black[i].r) + (white[i].g - black[i].g) + (white[i].b - black[i].b)) / 3;
+            float a = Mathf.Clamp01((255 - d) / 255f);
+            // black[i] = mau * a (tren nen den) -> composite len nen xam 60: bk + 60*(1-a)
+            px[i] = new Color32((byte)Mathf.Min(255, black[i].r + 60 * (1 - a)), (byte)Mathf.Min(255, black[i].g + 60 * (1 - a)), (byte)Mathf.Min(255, black[i].b + 60 * (1 - a)), 255);
+        }
+        tex.SetPixels32(px);
+        File.WriteAllBytes(Path.GetFullPath(Path.Combine(Application.dataPath, "..", pngRel)), tex.EncodeToPNG());
+        UnityEngine.Object.DestroyImmediate(tex);
+        return canvases.Count + " canvas";
+    }
+
     // Ve gop PSD (bat moi layer) ra PNG tren nen xam, theo kich thuoc canvas cw x ch.
     public static string PreviewPsd(string psdRel, string pngRel, int cw, int ch)
     {

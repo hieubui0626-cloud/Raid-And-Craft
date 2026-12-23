@@ -265,7 +265,8 @@ public class Player_Stats_UI : MonoBehaviour
 
             var le = go.AddComponent<LayoutElement>();
             le.minWidth = tabMinWidth;
-            le.preferredWidth = Mathf.Max(tabMinWidth, text.GetPreferredValues(label).x + 24f);
+            // Không gọi text.GetPreferredValues: TMP chưa khởi tạo font khi panel còn tắt lúc Instantiate (gây NullReference).
+            le.preferredWidth = Mathf.Max(tabMinWidth, label.Length * tabFontSize * 0.62f + 28f);
             tabImages.Add(img);
         }
     }

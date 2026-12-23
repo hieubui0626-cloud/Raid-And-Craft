@@ -864,6 +864,8 @@ MonoBehaviour:
   headerHeight: 0
   clampToScreen: 1
   bringToFront: 1
+  floatAboveCanvases: 0
+  closeOnEscape: 0
 --- !u!1 &1061185352684041537
 GameObject:
   m_ObjectHideFlags: 0
@@ -1456,6 +1458,8 @@ MonoBehaviour:
   headerHeight: 0
   clampToScreen: 1
   bringToFront: 1
+  floatAboveCanvases: 0
+  closeOnEscape: 0
 --- !u!1 &1962942167130491498
 GameObject:
   m_ObjectHideFlags: 0
@@ -3824,6 +3828,8 @@ MonoBehaviour:
   headerHeight: 0
   clampToScreen: 1
   bringToFront: 1
+  floatAboveCanvases: 0
+  closeOnEscape: 0
 --- !u!1 &4454064018059817999
 GameObject:
   m_ObjectHideFlags: 0
@@ -4832,6 +4838,8 @@ MonoBehaviour:
   headerHeight: 0
   clampToScreen: 1
   bringToFront: 1
+  floatAboveCanvases: 0
+  closeOnEscape: 0
 --- !u!114 &1724427645687358359
 MonoBehaviour:
   m_ObjectHideFlags: 0
