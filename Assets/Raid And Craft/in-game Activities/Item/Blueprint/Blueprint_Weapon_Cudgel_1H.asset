@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 67cb6b608c369ff46acee7d87701fd1c, type: 3}
-  m_Name: Blueprint_Weapon_Scepter_2H
+  m_Name: Blueprint_Weapon_Cudgel_1H
   m_EditorClassIdentifier: 
-  itemId: Blueprint_Weapon_Scepter_2H
-  displayName: 'Blueprint: Scepter'
+  itemId: Blueprint_Weapon_Cudgel_1H
+  displayName: 'Blueprint: Cudgel (1H)'
   description: 
   icon: {fileID: 0}
   worldModel: {fileID: 0}
@@ -21,4 +21,4 @@ MonoBehaviour:
   maxStack: 20
   gridSize: {x: 1, y: 1}
   allowedUsage: -1
-  craftedBase: {fileID: 11400000, guid: 16793a25b9c6e144ab1ca06dabe1ea72, type: 2}
+  craftedBase: {fileID: 11400000, guid: ece0f3fe01d7f3c4fb23d5efbf0a7525, type: 2}

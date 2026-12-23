@@ -356,7 +356,7 @@ public class Balance_Standard : ScriptableObject
                 "Physical cao nhất nhánh Melee Physical, chậm.",
                 new Signature_Stat(Player_Stat_Type.PhysicDamageMin, P, 0.5f),
                 new Signature_Stat(Player_Stat_Type.PhysicDamageMin, M, 0.5f)),
-            new Weapon_Map_Entry("scepter", "Scepter", 1f, -0.65f, Hand_Options.Both, Auto, 0f,
+            new Weapon_Map_Entry("cudgel", "Cudgel", 1f, -0.65f, Hand_Options.Both, Auto, 0f,
                 "Magic cao nhất nhánh Attack Magic, chậm.",
                 new Signature_Stat(Player_Stat_Type.MagicDamageMin, P, 0.5f),
                 new Signature_Stat(Player_Stat_Type.MagicDamageMin, M, 0.5f)),

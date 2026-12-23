@@ -29,7 +29,7 @@ public static class Balance_Weapon_Writer
             { "blade", (Weapon_Kind.Blade, "saber") },
             { "mace", (Weapon_Kind.Mace, "mace") },
             { "axe", (Weapon_Kind.Axe, "axe") },
-            { "scepter", (Weapon_Kind.Scepter, "mace") },
+            { "cudgel", (Weapon_Kind.Cudgel, "mace") },
         };
 
     private static readonly HashSet<Player_Stat_Type> WholeNumberStats = new HashSet<Player_Stat_Type>

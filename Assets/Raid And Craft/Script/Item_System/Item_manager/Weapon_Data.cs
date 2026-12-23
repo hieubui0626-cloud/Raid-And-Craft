@@ -26,7 +26,7 @@ public enum Weapon_Kind
     Gauntlet = 14,
     Darts = 15,
     Blade = 16,
-    Scepter = 17
+    Cudgel = 17
 }
 
 /// <summary>
