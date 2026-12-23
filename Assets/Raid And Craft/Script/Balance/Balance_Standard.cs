@@ -309,7 +309,7 @@ public class Balance_Standard : ScriptableObject
         // Bản 4 của người dùng (13/12). % sát thương chỉ cần khai báo dòng Min: dòng Max tự đi kèm.
         return new List<Weapon_Map_Entry>
         {
-            new Weapon_Map_Entry("crossbow", "Crossbow", -1f, 1f, Hand_Options.TwoHand, Auto, 0f,
+            new Weapon_Map_Entry("arquebus", "Arquebus", -1f, 1f, Hand_Options.TwoHand, Auto, 0f,
                 "Đòn đơn mạnh nhất nhánh Range Physical, hướng build 'shotgun'. Cân nhắc xuyên giáp.",
                 new Signature_Stat(Player_Stat_Type.PhysicDamageMin, P, 0.5f),
                 new Signature_Stat(Player_Stat_Type.PhysicDamageMin, M, 0.5f)),

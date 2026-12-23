@@ -262,8 +262,8 @@ MonoBehaviour:
     modifierType: 0
     share: 1
   weapons:
-  - key: crossbow
-    displayName: Crossbow
+  - key: arquebus
+    displayName: Arquebus
     x: -1
     y: 1
     hands: 2

@@ -21,7 +21,7 @@ public enum Weapon_Kind
     Mace = 9,   // Chuỳ
     Spear = 10, // Giáo
     Wand = 11,
-    Crossbow = 12,
+    Arquebus = 12,
     Wrist_Bow = 13,
     Gauntlet = 14,
     Darts = 15,
