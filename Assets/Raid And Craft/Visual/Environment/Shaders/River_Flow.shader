@@ -26,6 +26,7 @@ Shader "RAC/River Flow"
         _Glint ("Glint", Range(0, 8)) = 1.5
         _RainRipples ("Rain ripples", Range(0, 2)) = 0.7
         _Reflect ("Still-water reflection", Range(0, 1)) = 0
+        [Toggle] _EdgeMask ("Fade edge by UV2 (puddles only)", Float) = 0
     }
 
     SubShader
@@ -57,7 +58,7 @@ Shader "RAC/River Flow"
                 float4 _ShallowColor, _DeepColor, _SkyColor, _FoamColor;
                 float _DepthRange, _Clarity, _FlowSpeed, _WaveStrength, _Refraction;
                 float _FoamAmount, _ShoreWidth, _Glint, _RainRipples;
-                float _Reflect;
+                float _Reflect, _EdgeMask;
             CBUFFER_END
 
             struct Attributes { float4 positionOS : POSITION; float2 uv : TEXCOORD0; float2 mask : TEXCOORD1; };
@@ -67,7 +68,7 @@ Shader "RAC/River Flow"
                 float3 positionWS : TEXCOORD0;
                 float2 uv : TEXCOORD1;
                 float fog : TEXCOORD2;
-                float2 mask : TEXCOORD3;   // chỉ vũng nước dùng (-1..1); mesh suối không có nên bằng 0
+                float2 mask : TEXCOORD3;   // UV2 của vũng nước (-1..1), chỉ dùng khi bật _EdgeMask
             };
 
             Varyings Vert(Attributes input)
@@ -176,7 +177,9 @@ Shader "RAC/River Flow"
                 color += _FoamColor.rgb * ring.z * 0.2;
 
                 color = MixFog(color, i.fog);
-                return float4(color, saturate(depth * 12.0) * saturate((1.0 - length(i.mask)) * 5.0)); // mép nước tan dần vào bờ
+                // Mesh suối không có UV2 (Unity có thể lấy UV0 thế vào) nên chỉ đọc mask khi material bật _EdgeMask.
+                float edge = _EdgeMask > 0.5 ? saturate((1.0 - length(i.mask)) * 5.0) : 1.0;
+                return float4(color, saturate(depth * 12.0) * edge); // mép nước tan dần vào bờ
             }
             ENDHLSL
         }

@@ -31,6 +31,7 @@ Material:
     m_Floats:
     - _Clarity: 0.7
     - _DepthRange: 0.12
+    - _EdgeMask: 1
     - _FlowSpeed: 0.04
     - _FoamAmount: 0
     - _Glint: 1.6
