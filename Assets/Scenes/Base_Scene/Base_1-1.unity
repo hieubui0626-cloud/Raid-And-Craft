@@ -37017,10 +37017,7 @@ PrefabInstance:
     m_RemovedComponents: []
     m_RemovedGameObjects: []
     m_AddedGameObjects: []
-    m_AddedComponents:
-    - targetCorrespondingSourceObject: {fileID: 8383307798536982864, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
-      insertIndex: -1
-      addedObject: {fileID: 1652212470}
+    m_AddedComponents: []
   m_SourcePrefab: {fileID: 100100000, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
 --- !u!1001 &770690366
 PrefabInstance:
@@ -87079,8 +87076,8 @@ MonoBehaviour:
   displayName: "B\u1EA3n \u0111\u1ED3 th\u1EBF gi\u1EDBi"
   interactRange: 2.5
   showLabel: 1
-  labelHeight: 2.4
-  labelSize: 5
+  labelHeight: 2.49
+  labelSize: 3.5
 --- !u!1001 &1358203288
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -94775,23 +94772,6 @@ Transform:
   m_CorrespondingSourceObject: {fileID: 5432245504860635478, guid: 41c789053b6073a42a3fc81528b6cfea, type: 3}
   m_PrefabInstance: {fileID: 1643423241}
   m_PrefabAsset: {fileID: 0}
---- !u!1 &1652212463 stripped
-GameObject:
-  m_CorrespondingSourceObject: {fileID: 8383307798536982864, guid: df49c34906237ba478d777e6ab3b56eb, type: 3}
-  m_PrefabInstance: {fileID: 769465256}
-  m_PrefabAsset: {fileID: 0}
---- !u!114 &1652212470
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1652212463}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 49d4c64e22b66df40a819c92236b85ad, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: 
 --- !u!1001 &1657116259
 PrefabInstance:
   m_ObjectHideFlags: 0
@@ -110008,8 +109988,8 @@ MonoBehaviour:
   displayName: "B\u1EA3n \u0111\u1ED3 th\u1EBF gi\u1EDBi"
   interactRange: 2.5
   showLabel: 1
-  labelHeight: 2.4
-  labelSize: 5
+  labelHeight: 2.9
+  labelSize: 3.5
 --- !u!1001 &2065637437
 PrefabInstance:
   m_ObjectHideFlags: 0

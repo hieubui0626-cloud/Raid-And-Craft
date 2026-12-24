@@ -74,7 +74,8 @@ Shader "GapperGames/Volumetric_Water"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/Shadows.hlsl"
         #include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/ShaderGraphFunctions.hlsl"
         //#include "Packages/com.unity.render-pipelines.universal/ShaderLibrary/DBuffer.hlsl"
-        //#include "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/ShaderPass.hlsl"
+        // Phải có các hằng SHADERPASS_*: thiếu thì mọi hằng đều bằng 0 và Varyings.hlsl tưởng đây là pass motion vector / shadow caster
+        #include "Packages/com.unity.render-pipelines.universal/Editor/ShaderGraph/Includes/ShaderPass.hlsl"
 
     struct Attributes
     {

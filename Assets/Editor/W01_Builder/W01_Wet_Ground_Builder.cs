@@ -340,7 +340,7 @@ public static class W01_Wet_Ground_Builder
         m = new Material(W01_River_Builder.GetOrCreateMaterial());
         m.SetFloat("_FlowSpeed", 0.04f); m.SetFloat("_WaveStrength", 0.07f); m.SetFloat("_Refraction", 0.012f);
         m.SetFloat("_FoamAmount", 0f); m.SetFloat("_ShoreWidth", 0.001f); m.SetFloat("_Glint", 1.6f);
-        m.SetFloat("_Reflect", 0.55f); m.SetFloat("_RainRipples", 1.2f); m.SetFloat("_DepthRange", 0.12f); m.SetFloat("_Clarity", 0.7f);
+        m.SetFloat("_EdgeMask", 1f); m.SetFloat("_Reflect", 0.55f); m.SetFloat("_RainRipples", 1.2f); m.SetFloat("_DepthRange", 0.12f); m.SetFloat("_Clarity", 0.7f);
         m.SetColor("_ShallowColor", new Color(0.05f, 0.07f, 0.08f, 1f));
         m.SetColor("_DeepColor", new Color(0.022f, 0.045f, 0.075f, 1f));
         m.SetColor("_SkyColor", new Color(0.15f, 0.27f, 0.45f, 1f));

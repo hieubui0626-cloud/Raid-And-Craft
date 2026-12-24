@@ -198,7 +198,7 @@ Shader "RAC/Env/Foliage_Wind"
             Varyings Env_DepthOnlyVertex_Wind(Attributes input)
             {
                 UNITY_SETUP_INSTANCE_ID(input);
-                input.positionOS.xyz = RAC_ApplyWind(input.positionOS.xyz);
+                input.position.xyz = RAC_ApplyWind(input.position.xyz);   // DepthOnlyPass của URP đặt tên là position
                 return DepthOnlyVertex(input);
             }
             ENDHLSL

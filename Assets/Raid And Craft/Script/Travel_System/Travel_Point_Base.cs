@@ -67,8 +67,8 @@ public abstract class Travel_Point_Base : MonoBehaviour, IWorld_Interactable
         if (!showLabel) return;
 
         var labelObject = new GameObject("Label", typeof(RectTransform));
-        labelObject.transform.SetParent(transform, false);
-        labelObject.transform.localPosition = new Vector3(0f, labelHeight, 0f);
+        // Không làm con của cổng: cổng bị phóng (scale lệch trục) sẽ làm chữ to và méo. labelHeight tính bằng mét.
+        labelObject.transform.position = transform.position + Vector3.up * labelHeight;
         ((RectTransform)labelObject.transform).sizeDelta = new Vector2(8f, 1f);
 
         label = labelObject.AddComponent<TextMeshPro>();
@@ -80,6 +80,11 @@ public abstract class Travel_Point_Base : MonoBehaviour, IWorld_Interactable
         label.outlineWidth = 0.25f;
         label.outlineColor = new Color32(0, 0, 0, 255);
     }
+
+    // Thẻ tên nằm ngoài cổng nên phải tự bật/tắt/huỷ theo cổng.
+    private void OnEnable() { if (label != null) label.gameObject.SetActive(true); }
+    private void OnDisable() { if (label != null) label.gameObject.SetActive(false); }
+    private void OnDestroy() { if (label != null) Destroy(label.gameObject); }
 
     // Thẻ tên luôn quay mặt về camera.
     private void LateUpdate()

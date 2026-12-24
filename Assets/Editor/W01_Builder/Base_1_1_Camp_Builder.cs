@@ -673,7 +673,10 @@ public static class Base_1_1_Camp_Builder
         if (mesh != null) mesh.enabled = false;                       // đã có cổng gỗ, chỉ giữ vùng bấm
         var so = new SerializedObject(gate);
         var label = so.FindProperty("displayName");
-        if (label != null) { label.stringValue = "Bản đồ thế giới"; so.ApplyModifiedPropertiesWithoutUndo(); }
+        if (label != null) label.stringValue = "Bản đồ thế giới";
+        so.FindProperty("labelHeight").floatValue = 4.9f;   // trên xà cổng gỗ
+        so.FindProperty("labelSize").floatValue = 3.5f;
+        so.ApplyModifiedPropertiesWithoutUndo();
     }
 
     /// <summary>Cập nhật tại chỗ scene đang mở (không dựng lại, giữ chỉnh sửa tay): cắt vùng đi ngoài hai cổng, bake lại, đặt hai Map_Gate.</summary>
