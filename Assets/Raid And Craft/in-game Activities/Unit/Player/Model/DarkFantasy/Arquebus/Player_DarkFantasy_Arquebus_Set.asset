@@ -1,0 +1,190 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4185c9ce9b364732820cbafd9e2b4154, type: 3}
+  m_Name: Player_DarkFantasy_Arquebus_Set
+  m_EditorClassIdentifier: 
+  idle: {fileID: 582449196594839125, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  combatIdle: {fileID: -5795953332609848999, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  combatHoldTime: 3
+  combatRelaxTime: 0.4
+  runForward: {fileID: -5318709442932195483, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  runBackward: {fileID: -7342036439742432359, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  strafeLeft: {fileID: -5443236249668653201, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  strafeRight: {fileID: -978590897106045325, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  referenceRunSpeed: 4
+  blendDirections: 1
+  hitReactLayer: 1
+  useActionMask: 1
+  splitLegsWhileMoving: 1
+  humanoidFootIK: 1
+  death: {fileID: 3588219932841325950, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  hitReact: {fileID: 5791958752622452788, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  hitReactWeight: 0
+  stunLoop: {fileID: 4464098311714647200, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+  actionMask: {fileID: 0}
+  actionBlendIn: 0.05
+  actionBlendOut: 0.15
+  actions:
+  - type: 1
+    clip: {fileID: 1706561215142623132, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: 6602211793741766788, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    alternateResetTime: 0.35
+    chainHold: 1
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.26666668
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0.3
+    alternateSweepDuration: 0.15
+  - type: 2
+    clip: {fileID: 1706561215142623132, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: 6602211793741766788, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    alternateResetTime: 0.35
+    chainHold: 1
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.26666668
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0.4
+    alternateSweepDuration: 0.14
+  - type: 5
+    clip: {fileID: 5251963714938688101, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.43
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 4
+    clip: {fileID: -5214640049427939406, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.42
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 6
+    clip: {fileID: -9035699232059805572, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 3910444312609575493, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 7
+    clip: {fileID: -8262938782056790487, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: -8262938782056790487, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 8
+    clip: {fileID: 499574766878716502, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 1
+    sweepStart: {x: 0, y: 0}
+    sweepEnd: {x: 0, y: 1}
+    mirror: 0
+    sweepDelay: 0.73333335
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 3
+    clip: {fileID: 1706561215142623132, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: 6602211793741766788, guid: 51860dc5911ccc547bd2fe50df153928, type: 3}
+    alternateResetTime: 0.35
+    chainHold: 1
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.26666668
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0.3
+    alternateSweepDuration: 0.15
+  referenceModel: {fileID: 919132149155446097, guid: 36ad95a0465f05e44ba32b6c7f42bc36, type: 3}
+  builtController: {fileID: 9100000, guid: aaca373e621e0f343bf7b116d65d658e, type: 2}

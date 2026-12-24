@@ -172,6 +172,10 @@ public class Unit_Animation_Set_Editor : Editor
         ctrl.AddParameter(Bow_Visual.HoldParameter, AnimatorControllerParameterType.Float);  // curve trong clip Bow
         ctrl.AddParameter(Bow_Visual.ArrowParameter, AnimatorControllerParameterType.Float);
         ctrl.AddParameter(Bow_Visual.AimParameter, AnimatorControllerParameterType.Float);
+        ctrl.AddParameter(Arquebus_Visual.FireParameter, AnimatorControllerParameterType.Float); // curve trong clip Arquebus
+        ctrl.AddParameter(Arquebus_Visual.BallParameter, AnimatorControllerParameterType.Float);
+        ctrl.AddParameter(Arquebus_Visual.AimParameter, AnimatorControllerParameterType.Float);
+        ctrl.AddParameter(Arquebus_Visual.PitchParameter, AnimatorControllerParameterType.Float);
 
         ctrl.AddParameter("Dead", AnimatorControllerParameterType.Bool);
         ctrl.AddParameter("Hit_React", AnimatorControllerParameterType.Trigger);
