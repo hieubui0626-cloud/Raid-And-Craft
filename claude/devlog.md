@@ -2,6 +2,61 @@
 
 Ghi chú tiến độ theo ngày. Mới nhất ở trên.
 
+## 2026-12-17 -> 2026-12-24 - Môi trường, scene W_0-1 đêm mưa, trại Base_1-1, model nhân vật, đổi tên vũ khí
+
+PR: #34, #36, #37, #38, #39, #40, #41, #42, #43, #44 (đã merge). Thêm các commit user tự đẩy lên main (animation, UI kit, model Player mới, Base_1-1).
+
+### Đã xong
+**M3 - Dữ liệu W_1-1 Farming (PR 34)**
+- `Map_Profile_W_1-1_Farming` (10 quái / 1.2s / 25 kill), Director Farming Beast + Golem, rơi đồ theo Rules, thưởng Rank x1 -> x3. Phần hình ảnh map chưa làm.
+
+**Bộ công cụ môi trường (PR 36, 37)**
+- Shader `RAC/Env/Lit_Moss` (rêu phủ mặt hướng lên) và `RAC/Env/Foliage_Wind` (lá có gió, ánh xuyên lá), chạy được với SRP Batcher và GPU Resident Drawer.
+- `Env_Global_Settings` (preset Wolcen / Immortal, phím F10), `Env_Perf_HUD`, `Env_Test_Camera`, Megascans Importer, Env Test Scene Builder, menu Apply GTX 1660 Render Settings.
+- Env Manager (user): hệ Look (preset ánh sáng + post), bụi mù, đuốc, gói môi trường nhiệt đới, scene Env_Demo.
+- User test: placeholder preset Immortal đạt 284 FPS, 112 batches, 18k tris.
+
+**Scene W_0-1 (PR 39, 43, 44)**
+- v5 "Forest Outskirts -> Encampment" (PR 39): kit môi trường tự dựng trong Blender (vách đá, cầu, rào, cổng trại, tháp canh, lều, miếu, bia mộ...), terrain 5 lớp texture, tool `RAC/Environment/W_0-1 Builder`.
+- v6.1 "đường rừng đêm mưa" (PR 43, thay v5): terrain 140×90 m, suối 11 m chỉ qua được bằng cầu ghép thân gỗ, đồi + dốc lên, vết bánh xe. Model tự nhiên CC0, mưa, ma trơi, đom đóm, preset `Look_Night_Rain_Cold`. Tool `RAC/Environment/W_0-1 v6.1 (đêm mưa)` tạo 2 scene: `W_0-1_v61_Full` và `W_0-1_v61_Terrain`. `W_0-1.unity` gốc không đổi.
+- User (commit 1806c54): mặt đất ướt, vũng nước, shader `River_Flow`, tia mưa bắn; Base_1-1 = trại trên đồi với 3 NPC.
+- PR 44: sửa sông bị trong suốt, nhãn Gate bị to theo scale, chữ EXP (trắng đậm trên nền hổ phách), lỗi compile `Volumetric_Water` và `Env_Foliage_Wind`.
+
+**UI và điều khiển (PR 38, 40)**
+- `Player_Stats_UI` có chế độ tab giống Stash (mỗi Layer View một tab).
+- Tuỳ chọn Anchor On Skill Hold (mặc định tắt): giữ phím skill có Allow Movement quá 0.18 s thì tạm đi kiểu Cursor Anchor, thả phím về như cũ.
+
+**Vũ khí (PR 41, 42)**
+- Crossbow -> Arquebus (súng hoả mai), Scepter -> Cudgel (1H và 2H). Chỉ đổi tên, giữ chỉ số; asset giữ GUID, itemId đổi theo tên mới.
+- User thêm animation pack One_Hand / Two_Hand / Bow, animation súng, và thay model Player mới.
+
+**Model nhân vật (Blender, ngoài repo)**
+- Player: retopo sạch v3 -> v5 (~7k tris, toàn quad), texture làm lại; rig có control (52 xương `mixamorig:*`, khớp Avatar Humanoid).
+- Boss Tiger Ghoul: bỏ chân thừa bằng mirror, low-poly v2 ~11.8k tris, rig Generic 78 xương.
+- Enemy SkullCat: bỏ chân thừa, decimate 11.6k tris, bake lại normal, rig Generic. User test: dùng được.
+- Texture hướng realist dark fantasy cho SkullCat, Player, Tiger Ghoul.
+
+**Khác**
+- PSD wireframe toàn bộ UI để gửi gia công (22 màn hình), chờ user gửi ảnh để chỉnh vị trí.
+- Pitch deck 16 slide.
+
+### Quyết định đã chốt
+- GPU tối thiểu GTX 1660: tối đa 600k tris, 1000 batches, 30 FPS (nhắm 60). Hướng hình ảnh giống Wolcen, tham khảo Diablo Immortal để tiết kiệm.
+- Làm scene: Claude lo terrain + layout + điểm gameplay; user tự đặt môi trường/props. Vẫn giữ bước kiểm kê có / thiếu.
+- Camera game nghiêng 45°, nhìn về phía bắc, nên không đặt vách hay cây to ngay phía nam đường đi.
+- Chỉ giữ model tự nhiên từ gói CC0; đồ nhân tạo và nhận diện vũ khí theo phong cách Á Đông.
+- Enemy thường / elite: sửa lỗi generator, decimate, bake lại normal, rig Generic tự động, texture 2K. Player và boss showcase thì retopo quad sạch.
+
+### Đang cân nhắc (chưa chốt)
+- Demo sớm khoảng 5 scene trong 4-6 tháng, hay đi thẳng Early Access. Claude khuyên: 3 scene hoàn chỉnh + 2 biến thể, demo trước, EA sau (mốc Steam Next Fest 06/2027).
+- Không chuyển save demo sang bản chính.
+
+### Việc tiếp theo
+- W_0-1: chọn vũ khí khởi đầu (NPC trinh sát cho chọn), dựng đoàn xe bị tấn công, NPC, prefab Tiger Ghoul (đang dùng tạm Boss_Beast), thêm scene mới vào Build Settings / World Map.
+- Animation cho Tiger Ghoul, đưa Player mới vào Unity (Scale Factor ~1.6).
+- Model / icon / âm thanh cho Arquebus và Cudgel.
+- M3 hình ảnh W_1-1, M4 NPC Base, M5 boss showcase, M6 tutorial / Settings / build / video.
+
 ## 2026-12-08 -> 2026-12-17 - Atlas, Material_Family, Magic Circuit, QoL, dọn dẹp, cân bằng, vertical slice M2-M3
 
 PR: #16, #18, #19, #20, #21, #22, #23, #24, #25, #26, #27, #28, #30, #31, #32, #33 (đã merge). #34 đang mở. #17, #29 đóng không merge.
