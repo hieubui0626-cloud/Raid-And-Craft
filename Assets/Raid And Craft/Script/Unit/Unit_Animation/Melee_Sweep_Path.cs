@@ -30,8 +30,9 @@ public struct Melee_Sweep_Path
 
         // Thời gian của dòn Action tính theo clip: chia Base Speed giống state trong Animator.
         float clipSpeed = Mathf.Max(0.05f, action.baseSpeed);
-        if (action.sweepDuration > 0f) path.duration = action.sweepDuration / clipSpeed;
-        path.delay = action.sweepDelay / clipSpeed;
+        float sweepDuration = action.GetSweepDuration(driver.CurrentVariant);
+        if (sweepDuration > 0f) path.duration = sweepDuration / clipSpeed;
+        path.delay = action.GetSweepDelay(driver.CurrentVariant) / clipSpeed;
 
         bool flip = action.mirror ^ (action.alternate && driver.CurrentVariant == 1);
         if (action.useSweepPath)
@@ -63,7 +64,7 @@ public struct Melee_Sweep_Path
         Skill_Animation_Driver driver = context.Caster.GetComponentInChildren<Skill_Animation_Driver>();
         Unit_Animation_Set set = driver != null ? driver.AnimationSet : null;
         Unit_Action_Clip action = set != null ? set.FindAction(context.Caster.ResolveAnimation(context.Skill)) : null;
-        return action != null ? action.sweepDelay / Mathf.Max(0.05f, action.baseSpeed) : 0f;
+        return action != null ? action.GetSweepDelay(driver.CurrentVariant) / Mathf.Max(0.05f, action.baseSpeed) : 0f;
     }
 
     /// <summary>

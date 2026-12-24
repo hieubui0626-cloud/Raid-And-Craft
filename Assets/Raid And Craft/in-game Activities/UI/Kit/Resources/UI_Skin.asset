@@ -1,0 +1,52 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 22da028a49bde7e42aef71ce70d537cc, type: 3}
+  m_Name: UI_Skin
+  m_EditorClassIdentifier: 
+  panelFrame: {fileID: 21300000, guid: d2f5ebbdf46f21648b5468349d95480a, type: 3}
+  panelInset: {fileID: 21300000, guid: ad0940222134edc478c66baff856c71a, type: 3}
+  panelHeader: {fileID: 21300000, guid: fe1f17c206023c845b3db8488d37db70, type: 3}
+  tooltipBg: {fileID: 21300000, guid: c6341ff1561d9a7449f6e3c0d7fd24c6, type: 3}
+  divider: {fileID: 21300000, guid: a610a8993248780478d6c5c645666742, type: 3}
+  buttonNormal: {fileID: 21300000, guid: 93c89883d01f822468cba11466feee38, type: 3}
+  buttonHover: {fileID: 21300000, guid: 4332b5b16d8f84e468434545ef55785a, type: 3}
+  buttonPressed: {fileID: 21300000, guid: f4ae8ac11a4a4a24da76bbf99fccd2b9, type: 3}
+  buttonDisabled: {fileID: 21300000, guid: fab11a33687f18f479a1d425f1acd99f, type: 3}
+  closeNormal: {fileID: 21300000, guid: 1414a6554b851fe4e92533d42cf62361, type: 3}
+  closeHover: {fileID: 21300000, guid: f75462dc3f371a24da04f3b3e4cd7874, type: 3}
+  closePressed: {fileID: 21300000, guid: 63f36e93e15338041a66077d60424d0a, type: 3}
+  tabOn: {fileID: 21300000, guid: c89185df8f8ba7540bb9e77fe8cf4fda, type: 3}
+  tabOff: {fileID: 21300000, guid: 2b50af7ebe4638148889847674c6b585, type: 3}
+  slotNormal: {fileID: 21300000, guid: 00fc2675cd215a3408ca1803c78357fd, type: 3}
+  slotHover: {fileID: 21300000, guid: 20e3c8683870d544dbf82b9dd5b27f7a, type: 3}
+  slotSelected: {fileID: 21300000, guid: af56b50e56f2b9b4ebdd4c18c8ccb22b, type: 3}
+  slotLocked: {fileID: 21300000, guid: 62b82b983c48fcb4b9ac8227c5a7fad2, type: 3}
+  cell: {fileID: 21300000, guid: 328ca8f5858825d468efe75a100f87a1, type: 3}
+  cellHover: {fileID: 21300000, guid: 742e6d4da503cbc4e861dc48eac82f13, type: 3}
+  cellDropOk: {fileID: 21300000, guid: f1332056f24175944b01b712e7cd6e6b, type: 3}
+  cellDropBad: {fileID: 21300000, guid: 546259ac550133e49b95460150f0af28, type: 3}
+  itemBack: {fileID: 21300000, guid: 6bb8db4f8bf87be4e9e406f83b2dc2dd, type: 3}
+  scrollTrack: {fileID: 21300000, guid: 5a2b4c227425bc143a3fc9d3660bad7a, type: 3}
+  scrollHandle: {fileID: 21300000, guid: edc61c558f18e6740ae13fd2c03774ae, type: 3}
+  barBg: {fileID: 21300000, guid: d27cdc0d7b7edbb4b87957a53b64e304, type: 3}
+  barFill: {fileID: 21300000, guid: 6c2ea86c58121af4388932348122ce95, type: 3}
+  inputField: {fileID: 21300000, guid: d3b8fb93351997d4a9514112af4a5e9c, type: 3}
+  checkboxOff: {fileID: 21300000, guid: 15c3fe77d60dceb468b8f650c2d60b92, type: 3}
+  checkboxOn: {fileID: 21300000, guid: 5867ec8802ff50d49967f8273d96b6ff, type: 3}
+  textPrimary: {r: 0.93, g: 0.94, b: 0.96, a: 1}
+  textSecondary: {r: 0.62, g: 0.67, b: 0.76, a: 1}
+  accent: {r: 0.86, g: 0.74, b: 0.42, a: 1}
+  good: {r: 0.35, g: 0.85, b: 0.45, a: 1}
+  bad: {r: 0.92, g: 0.3, b: 0.3, a: 1}
+  health: {r: 0.86, g: 0.15, b: 0.18, a: 1}
+  mana: {r: 0.22, g: 0.45, b: 0.95, a: 1}
+  experience: {r: 0.95, g: 0.78, b: 0.25, a: 1}

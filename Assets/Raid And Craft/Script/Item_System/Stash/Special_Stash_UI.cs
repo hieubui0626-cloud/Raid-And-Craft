@@ -62,6 +62,8 @@ public class Special_Stash_UI : MonoBehaviour
 
     [Header("Màu / Sprite (trống = màu phẳng)")]
     [SerializeField] private Sprite cellSprite;
+    [Tooltip("Sprite nút tab lớn/nhỏ (trống = màu phẳng).")]
+    [SerializeField] private Sprite tabSprite;
     [SerializeField] private Color cellColor = new Color(0.16f, 0.16f, 0.16f, 1f);
     [SerializeField] private Color tabOnColor = new Color(0.45f, 0.45f, 0.45f, 1f);
     [SerializeField] private Color tabOffColor = new Color(0.08f, 0.08f, 0.08f, 1f);
@@ -269,6 +271,11 @@ public class Special_Stash_UI : MonoBehaviour
         var go = new GameObject("Tab_" + label, typeof(RectTransform));
         go.transform.SetParent(parent, false);
         var img = go.AddComponent<Image>();
+        if (tabSprite != null)
+        {
+            img.sprite = tabSprite;
+            img.type = tabSprite.border != Vector4.zero ? Image.Type.Sliced : Image.Type.Simple;
+        }
         img.color = tabOffColor;
         go.AddComponent<Button>().onClick.AddListener(onClick);
         var le = go.AddComponent<LayoutElement>();

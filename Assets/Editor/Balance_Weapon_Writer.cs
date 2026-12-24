@@ -17,7 +17,7 @@ public static class Balance_Weapon_Writer
     private static readonly Dictionary<string, (Weapon_Kind kind, string template)> KnownKeys =
         new Dictionary<string, (Weapon_Kind, string)>
         {
-            { "crossbow", (Weapon_Kind.Crossbow, "bow") },
+            { "arquebus", (Weapon_Kind.Arquebus, "bow") },
             { "bow", (Weapon_Kind.Bow, "bow") },
             { "wrist_bow", (Weapon_Kind.Wrist_Bow, "bow") },
             { "wand", (Weapon_Kind.Wand, "wand") },

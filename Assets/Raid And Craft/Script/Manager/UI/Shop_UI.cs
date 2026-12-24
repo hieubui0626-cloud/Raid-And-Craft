@@ -396,12 +396,7 @@ public class Shop_UI : MonoBehaviour
             icon.raycastTarget = false;
             UI_Builder.Stretch((RectTransform)iconObject.transform);
         }
-        else
-        {
-            TextMeshProUGUI label = UI_Builder.CreateText("Name", go.transform, 13f, TextAlignmentOptions.Center);
-            label.text = item.DisplayName;
-            UI_Builder.Stretch((RectTransform)label.transform, 2f);
-        }
+        // Không vẽ tên vật phẩm trong ô (hay tràn): nhận diện bằng icon, tên hiện ở tooltip khi rê chuột.
 
         // Giá ở góc dưới trái.
         slot.PriceText = UI_Builder.CreateText("Price", go.transform, 14f, TextAlignmentOptions.BottomLeft, true);

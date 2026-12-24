@@ -2,12 +2,15 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
+using UnityEngine.UI;
 
 /// <summary>
 /// Cho phép kéo một panel UI bằng cách GIỮ chuột trái và rê. Gắn lên CHÍNH panel (object có RectTransform, bật lúc mở bằng hotkey).
 /// - Chỉ kéo khi bấm vào phần "trống" của panel; bấm vào nút, ô lưới, thanh cuộn... thì không kéo (các thành phần đó tự xử lý click).
 /// - Header Height &gt; 0: chỉ kéo được ở dải đó (tính từ mép trên panel, đơn vị pixel canvas). 0 = kéo ở bất kỳ chỗ trống nào.
-/// - Panel luôn bị giữ trong màn hình; bấm vào panel thì nó nổi lên trên các panel cùng Canvas (Bring To Front).
+/// - Panel luôn bị giữ trong màn hình. Bấm vào bất kỳ chỗ nào của panel (kể cả nút, ô lưới) hoặc vừa mở thì panel nổi lên trên các panel khác,
+///   kể cả panel nằm ở Canvas khác (mỗi panel cấp cao có Canvas con Override Sorting, thứ tự 30..59, dưới Pause 60, tooltip 110+).
+/// - Close On Escape: bấm Esc thì đóng panel (qua UI_Escape: một lần Esc đóng mọi panel đang mở). Panel có Esc riêng (Craft, Shop, Stash...) để tắt.
 /// - Không kéo khi đang cầm vật phẩm trên con trỏ.
 /// Dùng polling chuột thay vì IDragHandler để không cướp click của các nút/ô con.
 /// </summary>
@@ -23,6 +26,17 @@ public class UI_Draggable_Panel : MonoBehaviour
     [SerializeField] private bool clampToScreen = true;
     [SerializeField] private bool bringToFront = true;
 
+    [Tooltip("Nổi lên trên cả panel ở Canvas khác bằng Canvas con Override Sorting. Tắt cho panel nằm trong panel khác (lưới Relic...) hoặc popup của bản đồ.")]
+    [SerializeField] private bool floatAboveCanvases = true;
+
+    [Tooltip("Bấm Esc thì đóng (SetActive false) panel này. Chỉ bật cho panel không có Esc riêng (Inventory, Character Overview...).")]
+    [SerializeField] private bool closeOnEscape = false;
+
+    private const int BaseSortingOrder = 30;
+    private const int MaxSlots = 29;
+    private static readonly List<UI_Draggable_Panel> OpenStack = new List<UI_Draggable_Panel>();
+    private Canvas panelCanvas;
+
     private static readonly List<RaycastResult> Results = new List<RaycastResult>();
 
     private Canvas canvas;
@@ -34,15 +48,68 @@ public class UI_Draggable_Panel : MonoBehaviour
         if (target == null) target = transform as RectTransform;
     }
 
+    private void OnEnable()
+    {
+        if (target == null) target = transform as RectTransform;
+        if (bringToFront && target != null) BringToFront(); // panel vừa mở nổi lên trên cùng
+    }
+
     private void OnDisable()
     {
         dragging = false;
+        OpenStack.Remove(this);
+        Renumber();
+    }
+
+    private void OnDestroy()
+    {
+        OpenStack.Remove(this);
+    }
+
+    // Panel cấp cao (không nằm trong một UI_Draggable_Panel khác) mới có Canvas con riêng.
+    private bool IsTopLevel => transform.parent == null || transform.parent.GetComponentInParent<UI_Draggable_Panel>() == null;
+
+    private void BringToFront()
+    {
+        target.SetAsLastSibling();
+        if (!floatAboveCanvases || !IsTopLevel) return;
+
+        if (panelCanvas == null)
+        {
+            panelCanvas = target.GetComponent<Canvas>();
+            if (panelCanvas == null) panelCanvas = target.gameObject.AddComponent<Canvas>();
+            panelCanvas.overrideSorting = true;
+            if (target.GetComponent<GraphicRaycaster>() == null) target.gameObject.AddComponent<GraphicRaycaster>();
+        }
+
+        OpenStack.Remove(this);
+        OpenStack.Add(this);
+        Renumber();
+    }
+
+    // Panel mở sau/bấm sau nằm trên: thứ tự 30..58 trong OpenStack (dưới Pause 60, tooltip 110+, vật phẩm đang cầm 120).
+    private static void Renumber()
+    {
+        for (int i = 0; i < OpenStack.Count; i++)
+        {
+            UI_Draggable_Panel p = OpenStack[i];
+            if (p == null || p.panelCanvas == null) continue;
+            p.panelCanvas.sortingOrder = BaseSortingOrder + Mathf.Min(i, MaxSlots - 1);
+        }
     }
 
     private void Update()
     {
         Mouse mouse = Mouse.current;
-        if (mouse == null || target == null) return;
+        if (target == null) return;
+
+        if (closeOnEscape && target.gameObject.activeInHierarchy && UI_Escape.ClosePressed())
+        {
+            target.gameObject.SetActive(false);
+            return;
+        }
+
+        if (mouse == null) return;
 
         if (mouse.leftButton.wasPressedThisFrame) TryBegin(mouse.position.ReadValue());
 
@@ -59,7 +126,7 @@ public class UI_Draggable_Panel : MonoBehaviour
         lastMouse = now;
         if (delta == Vector2.zero) return;
 
-        if (canvas == null) canvas = GetComponentInParent<Canvas>();
+        if (canvas == null) { canvas = GetComponentInParent<Canvas>(); if (canvas != null) canvas = canvas.rootCanvas; }
         float scale = canvas != null ? Mathf.Max(0.0001f, canvas.scaleFactor) : 1f;
 
         target.anchoredPosition += delta / scale;
@@ -68,8 +135,6 @@ public class UI_Draggable_Panel : MonoBehaviour
 
     private void TryBegin(Vector2 screen)
     {
-        if (Item_Drag_Controller.IsHoldingItem) return;
-
         EventSystem eventSystem = EventSystem.current;
         if (eventSystem == null) return;
 
@@ -77,21 +142,25 @@ public class UI_Draggable_Panel : MonoBehaviour
         eventSystem.RaycastAll(new PointerEventData(eventSystem) { position = screen }, Results);
         if (Results.Count == 0) return;
 
-        // Phần tử trên cùng dưới con trỏ phải thuộc panel này và không tự xử lý click/kéo.
+        // Phần tử trên cùng dưới con trỏ phải thuộc panel này.
         GameObject top = Results[0].gameObject;
         if (!top.transform.IsChildOf(target)) return;
+
+        // Bấm vào bất cứ đâu trên panel (kể cả nút, ô lưới) đều đưa panel lên trên.
+        if (bringToFront) BringToFront();
+
+        // Chỉ kéo khi bấm vào phần trống (không tự xử lý click/kéo) và không đang cầm vật phẩm.
+        if (Item_Drag_Controller.IsHoldingItem) return;
         if (IsInteractive(top, target)) return;
 
         if (headerHeight > 0f)
         {
-            if (canvas == null) canvas = GetComponentInParent<Canvas>();
+            if (canvas == null) { canvas = GetComponentInParent<Canvas>(); if (canvas != null) canvas = canvas.rootCanvas; }
             float scale = canvas != null ? canvas.scaleFactor : 1f;
             var corners = new Vector3[4];
             target.GetWorldCorners(corners); // 1 = trên-trái
             if (screen.y < corners[1].y - headerHeight * scale) return;
         }
-
-        if (bringToFront) target.SetAsLastSibling();
 
         dragging = true;
         lastMouse = screen;

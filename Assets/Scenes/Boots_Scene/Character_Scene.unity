@@ -465,7 +465,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 93c89883d01f822468cba11466feee38, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -935,7 +935,7 @@ GameObject:
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &671163191
 RectTransform:
   m_ObjectHideFlags: 0
@@ -1020,7 +1020,7 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 10905, guid: 0000000000000000f000000000000000, type: 0}
+  m_Sprite: {fileID: 21300000, guid: 93c89883d01f822468cba11466feee38, type: 3}
   m_Type: 1
   m_PreserveAspect: 0
   m_FillCenter: 1
@@ -1105,7 +1105,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_fontColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -1604,7 +1604,7 @@ MonoBehaviour:
   m_fontColor32:
     serializedVersion: 2
     rgba: 4281479730
-  m_fontColor: {r: 0.19607843, g: 0.19607843, b: 0.19607843, a: 1}
+  m_fontColor: {r: 0.93, g: 0.94, b: 0.96, a: 1}
   m_enableVertexGradient: 0
   m_colorMode: 3
   m_fontColorGradient:
@@ -2418,6 +2418,10 @@ MonoBehaviour:
   nameInput: {fileID: 963983042}
   createConfirmButton: {fileID: 1714051688}
   createCancelButton: {fileID: 4850721664732846969}
+  deletePanel: {fileID: 0}
+  deleteMessageText: {fileID: 0}
+  deleteConfirmButton: {fileID: 0}
+  deleteCancelButton: {fileID: 0}
   statusText: {fileID: 0}
 --- !u!1 &2051723519
 GameObject:
@@ -2746,6 +2750,22 @@ PrefabInstance:
     - target: {fileID: 7191546334915074692, guid: 145b4ac2a77871441b1a147bdedd2227, type: 3}
       propertyPath: m_LocalEulerAnglesHint.z
       value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8968671489819766611, guid: 145b4ac2a77871441b1a147bdedd2227, type: 3}
+      propertyPath: m_Enabled
+      value: 0
+      objectReference: {fileID: 0}
+    - target: {fileID: 8968671489819766611, guid: 145b4ac2a77871441b1a147bdedd2227, type: 3}
+      propertyPath: m_fontColor.b
+      value: 0.96
+      objectReference: {fileID: 0}
+    - target: {fileID: 8968671489819766611, guid: 145b4ac2a77871441b1a147bdedd2227, type: 3}
+      propertyPath: m_fontColor.g
+      value: 0.94
+      objectReference: {fileID: 0}
+    - target: {fileID: 8968671489819766611, guid: 145b4ac2a77871441b1a147bdedd2227, type: 3}
+      propertyPath: m_fontColor.r
+      value: 0.93
       objectReference: {fileID: 0}
     m_RemovedComponents: []
     m_RemovedGameObjects: []

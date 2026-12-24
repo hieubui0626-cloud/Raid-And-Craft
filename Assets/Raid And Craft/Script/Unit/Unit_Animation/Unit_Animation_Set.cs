@@ -134,6 +134,13 @@ public class Unit_Action_Clip
              "Tính từ lúc skill sẵn sàng lại, nên vũ khí chậm / bị giảm Action Speed vẫn xen kẽ được.")]
     [Min(0.1f)] public float alternateResetTime = 1f;
 
+    [Tooltip("Bật: đòn liên tiếp NỐI LIỀN nhau. Hết clip thì giữ khung cuối chờ đòn kế (tới hết hồi chiêu + Alternate Reset Time), " +
+             "không đánh tiếp hoặc bắt đầu di chuyển thì mới về thế thủ. Dùng khi khung cuối clip này = khung đầu clip kế. " +
+             "Bỏ qua Exit Time. Cần Build lại Controller.")]
+    public bool chainHold;
+    [Tooltip("Thời gian (giây) chuyển từ khung cuối đang giữ về thế thủ khi hết chuỗi.")]
+    [Min(0f)] public float chainBlendOut = 0.25f;
+
     [Header("Hướng quét XY (Arc Sweep, thử nghiệm)")]
     [Tooltip("Bật: hướng quét lấy từ Start → End bên dưới thay cho Sweep Order của Delivery.\n" +
              "Toạ độ theo nhân vật: X = trái (-1) → phải (+1), Y = gần (0) → xa (1), tính theo tầm đánh.")]
@@ -147,6 +154,16 @@ public class Unit_Action_Clip
     [Min(0f)] public float sweepDelay;
     [Tooltip("Thời gian quét (giây, theo clip ở tốc độ 1) cho đòn này. 0 = lấy Sweep Duration của Delivery (vũ khí / skill).")]
     [Min(0f)] public float sweepDuration;
+    [Tooltip("Bật: biến thể B dùng Delay / Duration riêng bên dưới (hai clip vung ở thời điểm khác nhau). Tắt = dùng chung với A.")]
+    public bool alternateOwnSweep;
+    [Min(0f)] public float alternateSweepDelay;
+    [Min(0f)] public float alternateSweepDuration;
+
+    /// <summary>Sweep Delay của biến thể đang đánh (0 = A, 1 = B).</summary>
+    public float GetSweepDelay(int variant) => alternate && alternateOwnSweep && variant == 1 ? alternateSweepDelay : sweepDelay;
+
+    /// <summary>Sweep Duration của biến thể đang đánh (0 = A, 1 = B).</summary>
+    public float GetSweepDuration(int variant) => alternate && alternateOwnSweep && variant == 1 ? alternateSweepDuration : sweepDuration;
 
     /// <summary>Đưa giá trị 0 / ngoài khoảng (phần tử list mới tạo) về mặc định.</summary>
     public void Sanitize()

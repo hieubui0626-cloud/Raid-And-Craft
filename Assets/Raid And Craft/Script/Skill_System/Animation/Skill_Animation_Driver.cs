@@ -16,6 +16,7 @@ using UnityEngine;
 ///   Bool    Skill_Channeling     true suốt giai đoạn kéo dài
 ///   Trigger Skill_Recovery       hậu cast
 ///   Trigger Skill_Interrupt      bị ngắt giữa chừng
+///   Bool    Skill_Chain_Hold     true = đang đánh / giữ khung cuối chờ đòn kế (Chain Hold trong dòng Action)
 ///
 /// Animation Event: thêm event tên "Skill_Fire" vào đúng khung hình ra đòn của clip, và skill bật
 /// "Fire On Animation Event" thì hiệu ứng chạy đúng khung đó. Driver PHẢI nằm cùng GameObject với Animator
@@ -40,6 +41,7 @@ public class Skill_Animation_Driver : MonoBehaviour
     [SerializeField] private string recoveryTrigger = "Skill_Recovery";
     [SerializeField] private string interruptTrigger = "Skill_Interrupt";
     [SerializeField] private string variantParam = "Skill_Variant";
+    [SerializeField] private string chainHoldParam = "Skill_Chain_Hold";
 
     [Tooltip("Bộ animation (Alternate, hướng quét XY). Trống = lấy từ Unit_Locomotion_Animator cùng GameObject.")]
     [SerializeField] private Unit_Animation_Set animationSet;
@@ -57,6 +59,16 @@ public class Skill_Animation_Driver : MonoBehaviour
         }
     }
 
+    /// <summary>Đổi bộ animation lúc chạy (Weapon_Animation_Switcher gọi SAU khi đã đổi Animator Controller).</summary>
+    public void SetAnimationSet(Unit_Animation_Set set)
+    {
+        animationSet = set;
+        available = null; // Controller mới: đọc lại danh sách tham số
+        lastVariantSkill = null;
+        CurrentVariant = 0;
+        ReleaseChain();
+    }
+
     /// <summary>Biến thể của lần thi triển hiện tại: 0 = A, 1 = B (Alternate trong dòng Action).</summary>
     public int CurrentVariant { get; private set; }
 
@@ -66,6 +78,18 @@ public class Skill_Animation_Driver : MonoBehaviour
     private Skill_Data lastVariantSkill;
     private float variantChainUntil = -999f;
     private int variantHash;
+
+    // Chain Hold: giữ khung cuối của đòn vừa đánh tới chainHoldUntil; di chuyển sau khi clip xong thì thả sớm.
+    private const float ChainReleaseSpeed = 0.5f;
+    private bool chainHolding;
+    private float chainClipEnd, chainHoldUntil;
+    private int chainHoldHash;
+
+    // Clip ngắn hơn hồi chiêu: sau đoạn vung, phần thu đòn được kéo chậm cho vừa tới đòn kế (không đứng khựng ở khung cuối).
+    // Đoạn vung giữ nguyên tốc độ nên thời điểm gây sát thương không đổi.
+    private const float ChainMinTailRate = 0.25f;
+    private float chainTailStart, chainTailSpeed; // chainTailSpeed = 0: không cần kéo
+    private Unit_Locomotion_Animator locomotion;
 
     private int typeHash, speedHash, startHash, windupHash, castHash, channelingHash, recoveryHash, interruptHash;
     private HashSet<int> available;
@@ -85,6 +109,8 @@ public class Skill_Animation_Driver : MonoBehaviour
         recoveryHash = Animator.StringToHash(recoveryTrigger);
         interruptHash = Animator.StringToHash(interruptTrigger);
         variantHash = Animator.StringToHash(variantParam);
+        chainHoldHash = Animator.StringToHash(chainHoldParam);
+        locomotion = GetComponent<Unit_Locomotion_Animator>();
     }
 
     private void OnEnable()
@@ -101,6 +127,23 @@ public class Skill_Animation_Driver : MonoBehaviour
 
         caster.OnStateChanged -= HandleStateChanged;
         caster.OnSkillInterrupted -= HandleInterrupted;
+        chainHolding = false;
+    }
+
+    private void Update()
+    {
+        if (!chainHolding) return;
+
+        if (chainTailSpeed > 0f && Time.time >= chainTailStart)
+        {
+            SetFloat(speedHash, chainTailSpeed);
+            chainTailSpeed = 0f;
+        }
+
+        if (Time.time < chainClipEnd) return;
+
+        bool moving = locomotion != null && locomotion.Velocity.magnitude > ChainReleaseSpeed;
+        if (moving || Time.time >= chainHoldUntil) ReleaseChain();
     }
 
     // Gắn vào Animation Event tên "Skill_Fire" (xem mô tả class).
@@ -133,6 +176,7 @@ public class Skill_Animation_Driver : MonoBehaviour
         {
             ResetTriggers();
             UpdateVariant(skill, type);
+            UpdateChainHold(skill, type);
             SessionStartTime = Time.time;
         }
 
@@ -167,6 +211,7 @@ public class Skill_Animation_Driver : MonoBehaviour
         if (caster.ResolveAnimation(skill) == Skill_Animation_Type.None) return;
 
         ResetTriggers();
+        ReleaseChain();
         SetBool(channelingHash, false);
         SetTrigger(interruptHash);
     }
@@ -202,6 +247,48 @@ public class Skill_Animation_Driver : MonoBehaviour
 
         lastVariantSkill = skill;
         SetInt(variantHash, CurrentVariant);
+    }
+
+    // Chain Hold: giữ khung cuối tới khi hết hồi chiêu + Alternate Reset Time (cùng mốc với lúc biến thể quay về A).
+    private void UpdateChainHold(Skill_Data skill, Skill_Animation_Type type)
+    {
+        Unit_Animation_Set set = AnimationSet;
+        Unit_Action_Clip action = set != null ? set.FindAction(type) : null;
+        if (action == null || !action.chainHold)
+        {
+            ReleaseChain();
+            return;
+        }
+
+        AnimationClip clip = CurrentVariant == 1 && action.alternateClip != null ? action.alternateClip : action.clip;
+        float speed = action.baseSpeed * (skill.animationConfig.scaleSpeedWithActionSpeed ? caster.ActionSpeedMultiplier : 1f);
+        float length = clip != null ? clip.length / Mathf.Max(0.05f, speed) : 0f;
+        float interval = caster.GetCooldownDuration(skill);
+        if (float.IsInfinity(interval)) interval = 0f;
+
+        chainClipEnd = Time.time + length;
+        chainHoldUntil = Mathf.Max(chainClipEnd, Time.time + interval + action.alternateResetTime);
+
+        // Kéo phần thu đòn: từ lúc quét xong (Sweep Delay + Duration) tới hết clip phải lấp vừa thời gian còn lại của hồi chiêu.
+        chainTailSpeed = 0f;
+        float sweepDuration = action.GetSweepDuration(CurrentVariant);
+        float swingEnd = (action.GetSweepDelay(CurrentVariant) + sweepDuration) / Mathf.Max(0.05f, speed);
+        if (sweepDuration > 0f && swingEnd < length && interval > length)
+        {
+            float rate = Mathf.Max(ChainMinTailRate, (length - swingEnd) / (interval - swingEnd));
+            chainTailStart = Time.time + swingEnd;
+            chainTailSpeed = speed / action.baseSpeed * rate;
+        }
+
+        chainHolding = true;
+        SetBool(chainHoldHash, true);
+    }
+
+    private void ReleaseChain()
+    {
+        chainHolding = false;
+        chainTailSpeed = 0f;
+        if (animator != null && animator.runtimeAnimatorController != null) SetBool(chainHoldHash, false);
     }
 
     private void ResetTriggers()

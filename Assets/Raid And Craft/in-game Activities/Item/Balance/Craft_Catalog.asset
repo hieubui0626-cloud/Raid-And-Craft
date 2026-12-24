@@ -154,8 +154,8 @@ MonoBehaviour:
     otherCount: 6
     coin: 90
   weapons:
-  - key: crossbow
-    displayName: Crossbow
+  - key: arquebus
+    displayName: Arquebus
     kind: 12
     hand: 2
     weaponClass: 4

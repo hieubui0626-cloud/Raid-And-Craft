@@ -15,8 +15,11 @@ using UnityEngine;
 /// </summary>
 public class Player_Animation_Import : AssetPostprocessor
 {
-    private const string TargetPath =
-        "Assets/Raid And Craft/in-game Activities/Unit/Player/Model/Animation/Player_One_Hand_Animations.fbx";
+    private static readonly string[] TargetPaths =
+    {
+        "Assets/Raid And Craft/in-game Activities/Unit/Player/Model/Animation/Player_One_Hand_Animations.fbx",
+        "Assets/Raid And Craft/in-game Activities/Unit/Player/Model/DarkFantasy/Player_DarkFantasy_One_Hand_Animations.fbx",
+    };
 
     private static readonly string[] LoopClips =
     {
@@ -36,12 +39,12 @@ public class Player_Animation_Import : AssetPostprocessor
 
     private void OnPreprocessModel()
     {
-        if (assetPath != TargetPath) return;
+        if (!TargetPaths.Contains(assetPath)) return;
         var mi = (ModelImporter)assetImporter;
         if (!mi.importSettingsMissing && !forceReapply) return;
 
         mi.animationType = ModelImporterAnimationType.Human;
-        mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
+        if (mi.sourceAvatar == null) mi.avatarSetup = ModelImporterAvatarSetup.CreateFromThisModel;
         mi.importAnimation = true;
         mi.resampleCurves = true;
         mi.importCameras = false;
@@ -51,7 +54,7 @@ public class Player_Animation_Import : AssetPostprocessor
 
     private void OnPreprocessAnimation()
     {
-        if (assetPath != TargetPath) return;
+        if (!TargetPaths.Contains(assetPath)) return;
         var mi = (ModelImporter)assetImporter;
         if (mi.clipAnimations != null && mi.clipAnimations.Length > 0 && !forceReapply) return;
 
@@ -79,6 +82,11 @@ public class Player_Animation_Import : AssetPostprocessor
 
     [MenuItem("RAC/Animation/Reapply One_Hand Import Settings")]
     private static void Reapply()
+    {
+        foreach (string path in TargetPaths) Reapply(path);
+    }
+
+    private static void Reapply(string TargetPath)
     {
         var mi = AssetImporter.GetAtPath(TargetPath) as ModelImporter;
         if (mi == null)
