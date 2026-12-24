@@ -133,7 +133,7 @@ public class Player_Controller : MonoBehaviour
         }
 
         // Đặt camera vào đúng vị trí ngay từ đầu để không bị trượt từ xa vào.
-        mainCamera.transform.position = player.transform.position + cameraOffset;
+        mainCamera.transform.position = CameraTargetPosition();
 
         // Skill cho phép vừa đi vừa thi triển thì giảm tốc độ: áp lại tốc độ mỗi khi skill đổi giai đoạn.
         caster = player.GetComponent<Skill_Caster>();
@@ -376,6 +376,12 @@ public class Player_Controller : MonoBehaviour
         }
     }
 
+    // cameraOffset tính theo hướng nhìn ngang của camera: camera của Scene xoay (W_0-1 xoay 45 độ) thì Player vẫn nằm giữa màn hình.
+    private Vector3 CameraTargetPosition()
+    {
+        return player.transform.position + Quaternion.Euler(0f, mainCamera.transform.eulerAngles.y, 0f) * cameraOffset;
+    }
+
     private void FollowPlayerWithCamera()
     {
         // Đổi Scene: camera cũ bị huỷ (Scene mới có Main Camera riêng). Player hoặc camera đã huỷ thì dừng/tìm lại, không báo lỗi mỗi frame.
@@ -386,7 +392,7 @@ public class Player_Controller : MonoBehaviour
             if (mainCamera == null) return;
         }
 
-        Vector3 targetPosition = player.transform.position + cameraOffset;
+        Vector3 targetPosition = CameraTargetPosition();
 
         // Làm mượt không phụ thuộc framerate (Lerp với speed * deltaTime thì phụ thuộc).
         float t = 1f - Mathf.Exp(-cameraSmoothSpeed * Time.deltaTime);

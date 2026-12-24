@@ -209,6 +209,7 @@ public class W01_V61_Builder : EditorWindow
         BuildRiver(root);
         PlaceGameplay(gameplay, terrain);
         if (full) { PlaceModels(root); BuildFx(root); }
+        W01_Wet_Ground_Builder.Apply(terrain, root, true);   // sau khi đặt model: vũng nước, bùn, vết bánh
 
         Env_Look_Builder.ApplyToScene(Env_Look_Builder.GetOrCreateNightRain());
         BakeNavMesh(root, variant);
@@ -371,23 +372,7 @@ public class W01_V61_Builder : EditorWindow
         var go = new GameObject("River"); go.transform.SetParent(root, false);
         go.AddComponent<MeshFilter>().sharedMesh = saved;
         var mr = go.AddComponent<MeshRenderer>();
-        mr.sharedMaterial = RapidWater(); mr.shadowCastingMode = ShadowCastingMode.Off;
-    }
-
-    static Material RapidWater()
-    {
-        string path = DataDir + "/M_W01v61_Rapid_Water.mat";
-        var mat = AssetDatabase.LoadAssetAtPath<Material>(path);
-        if (mat != null) return mat;
-        var src = AssetDatabase.LoadAssetAtPath<Material>("Assets/Package/WaterWorks/Materials/SSR_Water.mat");
-        if (src == null) { Log("Không thấy WaterWorks/SSR_Water.mat, hãy gán material nước cho River bằng tay."); return null; }
-        mat = new Material(src);
-        void Set(string n, float x) { if (mat.HasProperty(n)) mat.SetFloat(n, x); }
-        Set("_Speed", 0.8f); Set("_Wave_Speed", 5f); Set("_NormalStrength", 0.35f); Set("_Normal_Strength", 0.35f);   // chảy xiết hơn bản gốc
-        if (mat.HasProperty("_Color")) mat.SetColor("_Color", new Color(0.05f, 0.10f, 0.14f, 1f));
-        if (mat.HasProperty("_Edge_Color")) mat.SetColor("_Edge_Color", new Color(0.20f, 0.30f, 0.36f, 1f));
-        AssetDatabase.CreateAsset(mat, path);
-        return mat;
+        mr.sharedMaterial = W01_River_Builder.GetOrCreateMaterial(); mr.shadowCastingMode = ShadowCastingMode.Off;
     }
 
     // ---- gameplay
@@ -564,6 +549,7 @@ public class W01_V61_Builder : EditorWindow
             var pr = rain.GetComponent<ParticleSystemRenderer>();
             pr.renderMode = ParticleSystemRenderMode.Stretch; pr.velocityScale = 0.035f; pr.lengthScale = 1f;
             rain.gameObject.AddComponent<Env_Camera_Follow_FX>();
+            W01_Rain_Builder.Apply(rain);
             var clip = AssetDatabase.LoadAssetAtPath<AudioClip>(DataDir + "/Amb_Rain_Loop_03.ogg");
             if (clip != null)
             {
