@@ -10,9 +10,9 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 2e1dba41727df994fbb85c4933122f77, type: 3}
-  m_Name: Recipe_Weapon_Scepter_2H
+  m_Name: Recipe_Weapon_Cudgel_2H
   m_EditorClassIdentifier: 
-  recipeId: Recipe_Weapon_Scepter_2H
+  recipeId: Recipe_Weapon_Cudgel_2H
   blueprint: {fileID: 11400000, guid: 01a386cb368127c4b9abc6bc4f0f0d17, type: 2}
   requirements:
   - family: {fileID: 11400000, guid: 41123107c9cdbf9489abe03d0c3a9e95, type: 2}

@@ -361,7 +361,7 @@ public static class Craft_Catalog_Generator
             case Weapon_Kind.Wrist_Bow: return "Bow";
             case Weapon_Kind.Staff:
             case Weapon_Kind.Wand:
-            case Weapon_Kind.Scepter: return "Staff";
+            case Weapon_Kind.Cudgel: return "Staff";
             case Weapon_Kind.Shield: return "Shield";
             default: return "Sword";
         }

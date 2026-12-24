@@ -453,8 +453,8 @@ MonoBehaviour:
     coin: 120
     template: {fileID: 0}
     gridSize: {x: 2, y: 4}
-  - key: scepter
-    displayName: Scepter
+  - key: cudgel
+    displayName: Cudgel
     kind: 17
     hand: 2
     weaponClass: 2
@@ -747,8 +747,8 @@ MonoBehaviour:
     coin: 120
     template: {fileID: 0}
     gridSize: {x: 1, y: 3}
-  - key: scepter_1H
-    displayName: Scepter (1H)
+  - key: cudgel_1H
+    displayName: Cudgel (1H)
     kind: 17
     hand: 1
     weaponClass: 1
