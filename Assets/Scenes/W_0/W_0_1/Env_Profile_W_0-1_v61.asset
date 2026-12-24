@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 846114431b72cd34d95c0d10552e6356, type: 3}
+  m_Name: Env_Profile_W_0-1_v61
+  m_EditorClassIdentifier: 
+  rootName: Env_Generated
+  pathObject: W01_Built/Walkable
+  area:
+    serializedVersion: 2
+    x: -68
+    y: -43
+    width: 136
+    height: 86
+  groundY: 0
+  exclusions: []
+  avoidPaths:
+  - W01_Built/Cliffs
+  - W01_Built/Bridge
+  - W01_Built/Trees
+  - W01_Built/Rocks
+  - W01_Built/Banks
+  - W01_Built/Deadwood
+  - W01_Built/Placeholder_Props
+  - W01_Gameplay
+  avoidRadius: 1.4
+  layers:
+  - name: "C\xE2y th\u1EA5p - s\xE1t l\u1ED1i \u0111i"
+    enabled: 1
+    category: 1
+    tags: 
+    count: 250
+    scale: {x: 1.2, y: 2}
+    distanceFromPath: {x: 0.6, y: 6}
+    farDensity: 0.8
+    spacing: 1.2
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    yOffset: 0
+    snapToGround: 1
+    randomYaw: 1
+    seed: 11
+  - name: "C\xE2y th\u1EA5p - xa"
+    enabled: 1
+    category: 1
+    tags: 
+    count: 200
+    scale: {x: 1.2, y: 2}
+    distanceFromPath: {x: 6, y: 40}
+    farDensity: 0.3
+    spacing: 1.5
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    yOffset: 0
+    snapToGround: 1
+    randomYaw: 1
+    seed: 12
+  - name: "\u0110\xE1 vi\u1EC1n"
+    enabled: 1
+    category: 2
+    tags: 
+    count: 40
+    scale: {x: 1, y: 1.8}
+    distanceFromPath: {x: 1, y: 9}
+    farDensity: 1
+    spacing: 2.5
+    customArea: 0
+    areaOverride:
+      serializedVersion: 2
+      x: -40
+      y: -40
+      width: 80
+      height: 80
+    hole:
+      serializedVersion: 2
+      x: 0
+      y: 0
+      width: 0
+      height: 0
+    yOffset: 0
+    snapToGround: 1
+    randomYaw: 1
+    seed: 13

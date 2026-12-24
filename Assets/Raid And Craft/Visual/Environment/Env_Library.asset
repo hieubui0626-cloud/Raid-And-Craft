@@ -613,6 +613,506 @@ MonoBehaviour:
     lod0Tris: 80
     lodCount: 1
     size: {x: 1.0000001, y: 2, z: 1.0000002}
+  - id: NatBoulder01
+    category: 2
+    prefab: {fileID: 6446882142996873359, guid: 28fbd64a39cd29946adb2c1b8fa39fb6, type: 3}
+    tags: w01,nat,cliff,natboulder01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 1.2807425, y: 0.99807405, z: 1.8306389}
+  - id: NatNamaqualandCliff01
+    category: 2
+    prefab: {fileID: 4268411987779989126, guid: 1713c09e7c66e9e4cb407f1560da6ec8, type: 3}
+    tags: w01,nat,cliff,natnamaqualandcliff01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 7000
+    lodCount: 3
+    size: {x: 8.506157, y: 4.9631596, z: 4.37767}
+  - id: NatRockFace01
+    category: 2
+    prefab: {fileID: 7001246106941146347, guid: cc2f802001d43e74e9423f0fdb824172, type: 3}
+    tags: w01,nat,cliff,natrockface01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 6999
+    lodCount: 3
+    size: {x: 7.1600676, y: 4.9819117, z: 5.7406416}
+  - id: NatRockFace02
+    category: 2
+    prefab: {fileID: 356692587544469241, guid: f72ed338151176b49ac265f1be7ca127, type: 3}
+    tags: w01,nat,cliff,natrockface02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 6999
+    lodCount: 3
+    size: {x: 5.2460876, y: 4.7346935, z: 3.1287985}
+  - id: NatRockMossSet01_VarA
+    category: 2
+    prefab: {fileID: 5633175210151831552, guid: 536aff1868cf72d4888505c26fe71464, type: 3}
+    tags: w01,nat,cliff,natrockmossset01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2200
+    lodCount: 3
+    size: {x: 2.235452, y: 1.4721566, z: 3.3615725}
+  - id: NatRockMossSet01_VarB
+    category: 2
+    prefab: {fileID: 1830313822474962860, guid: 83c928084a0800c4ab50e9647fd05035, type: 3}
+    tags: w01,nat,cliff,natrockmossset01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2200
+    lodCount: 3
+    size: {x: 2.6496196, y: 1.2615516, z: 3.2651858}
+  - id: NatRockMossSet01_VarC
+    category: 2
+    prefab: {fileID: 7759475474901349946, guid: 9398d0486bca31e4b8c42f91c50584e7, type: 3}
+    tags: w01,nat,cliff,natrockmossset01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2200
+    lodCount: 3
+    size: {x: 2.105788, y: 1.0990764, z: 2.074312}
+  - id: NatRockMossSet01_VarD
+    category: 2
+    prefab: {fileID: 2859553643007644823, guid: 180a761c25fff3c4295756b4586ef200, type: 3}
+    tags: w01,nat,cliff,natrockmossset01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2199
+    lodCount: 3
+    size: {x: 2.1297004, y: 1.7703427, z: 1.9656421}
+  - id: NatRockMossSet01_VarE
+    category: 2
+    prefab: {fileID: 4481603177638687439, guid: a3ae87ff57a85f74cac4dda62272eebf, type: 3}
+    tags: w01,nat,cliff,natrockmossset01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2200
+    lodCount: 3
+    size: {x: 1.8184311, y: 1.211501, z: 3.006713}
+  - id: NatRockMossSet01_VarF
+    category: 2
+    prefab: {fileID: 56303403652486736, guid: 0fd3e158963225c45bf24656381ea261, type: 3}
+    tags: w01,nat,cliff,natrockmossset01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 2200
+    lodCount: 3
+    size: {x: 2.1268177, y: 1.2572945, z: 2.7567716}
+  - id: NatRockMossSet02_VarA
+    category: 2
+    prefab: {fileID: 1266879552108990769, guid: 87e78ad5fc630994fb5519437a2ac9ea, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 1.692475, y: 0.74596953, z: 1.2169801}
+  - id: NatRockMossSet02_VarB
+    category: 2
+    prefab: {fileID: 4541815949078289053, guid: 230fa36b7d6bbe148a71d6611a037dc9, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 1.2092087, y: 0.52081096, z: 0.98520035}
+  - id: NatRockMossSet02_VarC
+    category: 2
+    prefab: {fileID: 8498585434948872810, guid: 524a11d100a389e44bb84fda7abc0087, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 1.6270965, y: 0.60786426, z: 1.0147576}
+  - id: NatRockMossSet02_VarD
+    category: 2
+    prefab: {fileID: 4762366940609321673, guid: 70745290a0e5e7c4fb9c283ec5a4bd8d, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 2.2011213, y: 0.77021474, z: 1.5510908}
+  - id: NatRockMossSet02_VarE
+    category: 2
+    prefab: {fileID: 4623438587120358047, guid: 7adaef493f0373e4ebf940eccc16b341, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 1.9531354, y: 1.3036203, z: 1.5252651}
+  - id: NatRockMossSet02_VarF
+    category: 2
+    prefab: {fileID: 3363718101676346308, guid: 9a87d3ea09555c24ca193f08f87713d5, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1499
+    lodCount: 3
+    size: {x: 1.5703441, y: 0.73268163, z: 1.4484528}
+  - id: NatRockMossSet02_VarG
+    category: 2
+    prefab: {fileID: 8307027201581583735, guid: ff03dc264b65afd4696002494aec4644, type: 3}
+    tags: w01,nat,cliff,natrockmossset02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatRock
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 2.0971475, y: 1.2559451, z: 1.1390712}
+  - id: NatDeadTreeTrunk
+    category: 3
+    prefab: {fileID: 4103850984600691272, guid: 94bd872b248c7164b9ffe561fd7bf5bf, type: 3}
+    tags: w01,nat,deadwood,natdeadtreetrunk
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 2000
+    lodCount: 3
+    size: {x: 3.0458934, y: 0.2906718, z: 0.27650675}
+  - id: NatDeadTreeTrunk02
+    category: 3
+    prefab: {fileID: 5734352396080665352, guid: eb771a5c0e1f9ed489ac1b7cdac58dff, type: 3}
+    tags: w01,nat,deadwood,natdeadtreetrunk02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 3500
+    lodCount: 3
+    size: {x: 4.053192, y: 1.0538981, z: 1.0488061}
+  - id: NatDryBranchesMedium01_VarA
+    category: 3
+    prefab: {fileID: 8332677596215971360, guid: c7c247d32bab7c145877cbe72ab3f726, type: 3}
+    tags: w01,nat,deadwood,natdrybranchesmedium01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 1499
+    lodCount: 3
+    size: {x: 0.32358867, y: 0.34112176, z: 1.2981601}
+  - id: NatDryBranchesMedium01_VarB
+    category: 3
+    prefab: {fileID: 3116640339188602644, guid: 3ced6d512b3006f4ebd7b186133ecf78, type: 3}
+    tags: w01,nat,deadwood,natdrybranchesmedium01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 0.14937916, y: 0.14152126, z: 1.0387028}
+  - id: NatDryBranchesMedium01_VarC
+    category: 3
+    prefab: {fileID: 5143751418659522745, guid: cef2564a4d7be4a4fb1535dff91b21aa, type: 3}
+    tags: w01,nat,deadwood,natdrybranchesmedium01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 1500
+    lodCount: 3
+    size: {x: 0.12935835, y: 0.14230761, z: 0.7754737}
+  - id: NatLogBridge
+    category: 3
+    prefab: {fileID: 8952934540905381155, guid: 55fd8304e094d284a9e27c26b96a868d, type: 3}
+    tags: w01,nat,deadwood,natlogbridge
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 34960
+    lodCount: 3
+    size: {x: 17.397923, y: 0.68495524, z: 3.5214002}
+  - id: NatPineRoots_VarA
+    category: 3
+    prefab: {fileID: 867339848964988891, guid: 8332571751eb7d54d939a629fc37ec87, type: 3}
+    tags: w01,nat,deadwood,natpineroots
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 2499
+    lodCount: 3
+    size: {x: 1.7412469, y: 0.14217816, z: 0.82668114}
+  - id: NatPineRoots_VarB
+    category: 3
+    prefab: {fileID: 8495581803292523341, guid: 7a8721440df413048873e271573fedb0, type: 3}
+    tags: w01,nat,deadwood,natpineroots
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 2500
+    lodCount: 3
+    size: {x: 1.6293497, y: 0.14792557, z: 0.99332315}
+  - id: NatRootCluster01
+    category: 3
+    prefab: {fileID: 1590037203168109532, guid: e81fdfadc20a1ca4281d8bdfb47b73ab, type: 3}
+    tags: w01,nat,deadwood,natrootcluster01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 4000
+    lodCount: 3
+    size: {x: 4.1211658, y: 1.5046341, z: 2.6828954}
+  - id: NatTreeStump01
+    category: 3
+    prefab: {fileID: 5545551416064257882, guid: 94c332c87e7f188428a81035e283e5af, type: 3}
+    tags: w01,nat,deadwood,nattreestump01
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 3000
+    lodCount: 3
+    size: {x: 1.4231123, y: 0.573211, z: 1.5912851}
+  - id: NatTreeStump02
+    category: 3
+    prefab: {fileID: 1281965414600045882, guid: 3aaa6afda2c1d494b9e7fa7ba0322509, type: 3}
+    tags: w01,nat,deadwood,nattreestump02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatLog
+    enabled: 1
+    lod0Tris: 3000
+    lodCount: 3
+    size: {x: 1.5216877, y: 0.5223651, z: 1.3928013}
+  - id: NatBigTree_VarA
+    category: 0
+    prefab: {fileID: 4159611018970831083, guid: cc24d4e1e0815f949913b3a0516267ad, type: 3}
+    tags: w01,nat,deadtree,natbigtree
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatTree
+    enabled: 1
+    lod0Tris: 1833
+    lodCount: 3
+    size: {x: 5.180632, y: 12.23014, z: 3.9348807}
+  - id: NatBigTree_VarB
+    category: 0
+    prefab: {fileID: 6578907108997745565, guid: 44d5dcb24b391b3449571cfaf3d0bbc9, type: 3}
+    tags: w01,nat,deadtree,natbigtree
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatTree
+    enabled: 1
+    lod0Tris: 1793
+    lodCount: 3
+    size: {x: 3.8949234, y: 11.959587, z: 6.2840943}
+  - id: NatBigTree_VarC
+    category: 0
+    prefab: {fileID: 54586901943057896, guid: ed9513feb89c6fd41b3c4e73496d0905, type: 3}
+    tags: w01,nat,deadtree,natbigtree
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatTree
+    enabled: 1
+    lod0Tris: 1833
+    lodCount: 3
+    size: {x: 5.5024114, y: 11.830758, z: 5.5373216}
+  - id: NatFern02_VarA
+    category: 1
+    prefab: {fileID: 2942110163113347145, guid: 41c789053b6073a42a3fc81528b6cfea, type: 3}
+    tags: w01,nat,fern,natfern02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatPlant
+    enabled: 1
+    lod0Tris: 784
+    lodCount: 2
+    size: {x: 0.5519418, y: 0.2868047, z: 0.6134223}
+  - id: NatFern02_VarB
+    category: 1
+    prefab: {fileID: 6482706863191993542, guid: 600fffb44137e3245be54c901d13a24a, type: 3}
+    tags: w01,nat,fern,natfern02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatPlant
+    enabled: 1
+    lod0Tris: 2000
+    lodCount: 2
+    size: {x: 0.9897493, y: 0.4276966, z: 0.89392006}
+  - id: NatFern02_VarC
+    category: 1
+    prefab: {fileID: 577123669427572652, guid: 0d3637f8bbff3c949969e5f9ceda7def, type: 3}
+    tags: w01,nat,fern,natfern02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatPlant
+    enabled: 1
+    lod0Tris: 1999
+    lodCount: 2
+    size: {x: 0.8744501, y: 0.34902203, z: 0.7652273}
+  - id: NatFern02_VarD
+    category: 1
+    prefab: {fileID: 1228127171405805939, guid: c95307d3561bdba46a2acef6f061af5e, type: 3}
+    tags: w01,nat,fern,natfern02
+    scaleRange: {x: 1, y: 1}
+    pack: W01_NatPlant
+    enabled: 1
+    lod0Tris: 816
+    lodCount: 2
+    size: {x: 0.5727833, y: 0.2130887, z: 0.5932794}
+  - id: W01_Banner
+    category: 5
+    prefab: {fileID: 7053146565652986787, guid: 20caf0353c5fbdf48b0d824e779fa0e1, type: 3}
+    tags: w01,w01_banner
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 288
+    lodCount: 1
+    size: {x: 0.9000075, y: 3.5000076, z: 0.118735194}
+  - id: W01_Barrel
+    category: 5
+    prefab: {fileID: 7560774694517104741, guid: 48eb43c9ecf349d44858ddfea59fd34c, type: 3}
+    tags: w01,w01_barrel
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 304
+    lodCount: 1
+    size: {x: 0.6600026, y: 1.0000025, z: 0.64345497}
+  - id: W01_Bridge
+    category: 5
+    prefab: {fileID: 7484552807013078440, guid: 9d0ad35ba4006d84583a391a73fef2ad, type: 3}
+    tags: w01,w01_bridge
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 2588
+    lodCount: 2
+    size: {x: 8.067338, y: 2.4537346, z: 2.7852318}
+  - id: W01_Camp_Gate
+    category: 5
+    prefab: {fileID: 4544649654517537121, guid: cd8d46a5300a4ca468b83d1dbb0c4e19, type: 3}
+    tags: w01,w01_camp_gate
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 688
+    lodCount: 2
+    size: {x: 5.400014, y: 4.6050563, z: 0.3363421}
+  - id: W01_Campfire
+    category: 5
+    prefab: {fileID: 2275868670887823090, guid: 604134ccf0d2ef74ea38dfafbb582b9b, type: 3}
+    tags: w01,w01_campfire
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 1246
+    lodCount: 1
+    size: {x: 1.5257633, y: 0.56785464, z: 1.4972306}
+  - id: W01_Crate
+    category: 5
+    prefab: {fileID: 2249880069151472592, guid: 6f6bcee6f041c6c4295ae759df87b3c9, type: 3}
+    tags: w01,w01_crate
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 660
+    lodCount: 1
+    size: {x: 0.8600023, y: 0.80000234, z: 0.86000234}
+  - id: W01_Grave_A
+    category: 5
+    prefab: {fileID: 5214144402925905959, guid: dcd80a6cc95115546a8b1e3c0c282a97, type: 3}
+    tags: w01,w01_grave_a
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 92
+    lodCount: 1
+    size: {x: 0.55614614, y: 0.9525459, z: 0.14130849}
+  - id: W01_Grave_B
+    category: 5
+    prefab: {fileID: 7281235788839745962, guid: 0d7cbcb2930c02e47a9045e353b24525, type: 3}
+    tags: w01,w01_grave_b
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 88
+    lodCount: 1
+    size: {x: 0.6516399, y: 0.93550336, z: 0.3235526}
+  - id: W01_Grave_C
+    category: 5
+    prefab: {fileID: 5455514585072378150, guid: 302d0c4507d4a684e9091a31a5b99cfe, type: 3}
+    tags: w01,w01_grave_c
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 164
+    lodCount: 1
+    size: {x: 0.91943973, y: 0.5775092, z: 0.5720323}
+  - id: W01_Log_Bench
+    category: 5
+    prefab: {fileID: 592412660532310238, guid: 312f1cec9071294459a1bf9d5e38490a, type: 3}
+    tags: w01,w01_log_bench
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 244
+    lodCount: 1
+    size: {x: 1.8000034, y: 0.4054333, z: 0.3991792}
+  - id: W01_Palisade
+    category: 5
+    prefab: {fileID: 8039055017080664015, guid: 11d1aa90120ded14aba3d2623b6ec318, type: 3}
+    tags: w01,w01_palisade
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 1380
+    lodCount: 2
+    size: {x: 3.0047617, y: 3.2306385, z: 0.47602814}
+  - id: W01_Shrine
+    category: 5
+    prefab: {fileID: 2312500980696516410, guid: bd70ea0897b4f5f45b5ee1265caf390f, type: 3}
+    tags: w01,w01_shrine
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 940
+    lodCount: 2
+    size: {x: 3.6929061, y: 3.5075028, z: 2.8148441}
+  - id: W01_Tent_A
+    category: 5
+    prefab: {fileID: 5318879578942648426, guid: de1cf57430dd3ef4e80f9e67a6340ef4, type: 3}
+    tags: w01,w01_tent_a
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 790
+    lodCount: 2
+    size: {x: 5.14801, y: 2.1500099, z: 2.7312975}
+  - id: W01_Tent_B
+    category: 5
+    prefab: {fileID: 2306481326059153774, guid: 69d0100713e3486489eb3eb5fcc8f429, type: 3}
+    tags: w01,w01_tent_b
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 787
+    lodCount: 2
+    size: {x: 5.14801, y: 2.1500099, z: 2.7312975}
+  - id: W01_Watchtower
+    category: 5
+    prefab: {fileID: 673307755798688335, guid: da4e5cec019bda743bd50380c98cd56a, type: 3}
+    tags: w01,w01_watchtower
+    scaleRange: {x: 1, y: 1}
+    pack: W01_Prop
+    enabled: 1
+    lod0Tris: 3476
+    lodCount: 3
+    size: {x: 3.9000175, y: 7.0980005, z: 3.9420671}
   packsFolder: Assets/Raid And Craft/Visual/Environment/Packs
   prefabFolder: Assets/Raid And Craft/Visual/Environment/Prefabs
   foliageShader: RAC/Env/Foliage_Wind

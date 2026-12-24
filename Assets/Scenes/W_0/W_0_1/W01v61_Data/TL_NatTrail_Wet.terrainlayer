@@ -1,0 +1,23 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!1953259897 &8574412962073106934
+TerrainLayer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_Name: TL_NatTrail_Wet
+  m_DiffuseTexture: {fileID: 2800000, guid: a6c41a3446a56a84e8d9b169f98302ba, type: 3}
+  m_NormalMapTexture: {fileID: 2800000, guid: 82c9c5d422335f04fbab926ce58f1b87, type: 3}
+  m_MaskMapTexture: {fileID: 2800000, guid: 803d3a2ddc4bc1a49ba775957e4c516f, type: 3}
+  m_TileSize: {x: 3.5, y: 3.5}
+  m_TileOffset: {x: 0, y: 0}
+  m_Specular: {r: 0, g: 0, b: 0, a: 0}
+  m_Metallic: 0
+  m_Smoothness: 0.35
+  m_NormalScale: 1
+  m_DiffuseRemapMin: {x: 0, y: 0, z: 0, w: 0}
+  m_DiffuseRemapMax: {x: 0.95, y: 0.95, z: 0.988, w: 1}
+  m_MaskMapRemapMin: {x: 0, y: 0, z: 0, w: 0.3}
+  m_MaskMapRemapMax: {x: 1, y: 1, z: 1, w: 0.85}
+  m_SmoothnessSource: 1

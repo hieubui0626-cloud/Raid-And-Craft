@@ -93,6 +93,26 @@ public static class Env_Look_Builder
         Debug.Log("[Env] Đã tạo 3 preset Look trong " + Folder);
     }
 
+    /// <summary>Preset đêm mưa lạnh cho W_0-1: tối, ngả xanh lam, sương gần, chỗ sáng là ma trơi / phép. Đã có thì giữ nguyên bản bạn chỉnh.</summary>
+    public static Env_Look_Profile GetOrCreateNightRain()
+    {
+        const string name = "Look_Night_Rain_Cold";
+        var existing = AssetDatabase.LoadAssetAtPath<Env_Look_Profile>($"{Folder}/{name}.asset");
+        if (existing != null) return existing;
+        Env_Library.EnsureFolder(Folder);
+        var vol = MakeVolume(name, vp => Post(vp, 0.8f, 0.9f, 0.7f, 0.35f, 14f, -18f, new Color(0.86f, 0.94f, 1f), -18f, 0f,
+            new Vector4(0.82f, 0.95f, 1.14f, 0f), new Vector4(0.92f, 1.0f, 1.10f, 0f), 0.4f, 0.5f));
+        var p = MakeProfile(name, vol, x =>
+        {
+            x.description = "Đêm mưa trong rừng: ánh trăng xanh yếu, nền tối lạnh, sương gần. Nguồn sáng chính là ma trơi, đom đóm và phép.";
+            x.sunColor = new Color(0.52f, 0.68f, 1f); x.sunIntensity = 1.1f; x.sunAngle = new Vector2(52f, -40f); x.shadowStrength = 0.8f; x.shadowDistance = 35f;
+            x.ambientSky = new Color(0.22f, 0.32f, 0.48f); x.ambientEquator = new Color(0.15f, 0.21f, 0.30f); x.ambientGround = new Color(0.06f, 0.08f, 0.11f);
+            x.fog = true; x.fogColor = new Color(0.05f, 0.08f, 0.13f); x.fogStart = 16f; x.fogEnd = 58f;
+        });
+        AssetDatabase.SaveAssets();
+        return p;
+    }
+
     /// <summary>Gắn profile vào scene đang mở (tạo Env_Look nếu chưa có). Trả về director.</summary>
     public static Env_Look_Director ApplyToScene(Env_Look_Profile profile)
     {
