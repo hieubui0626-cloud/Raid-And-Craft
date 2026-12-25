@@ -1,4 +1,5 @@
 using System;
+using UnityEngine;
 
 /// <summary>
 /// Cổng báo kết quả đòn đánh toàn game. Mọi thứ gây sát thương (Skill_Caster, Skill_Projectile...)
@@ -13,5 +14,24 @@ public static class Combat_Events
     public static void Report(Character_Stats attacker, Character_Stats target, Damage_Result result)
     {
         OnAnyAttackResolved?.Invoke(attacker, target, result);
+    }
+
+    /// <summary>
+    /// Đạn vừa rời tay: (bên bắn, cách ra đòn, vị trí, hướng bay). Chỉ để làm hiệu ứng.
+    /// Cách ra đòn là của vũ khí đã bắn (Weapon_Data.attackDelivery) hoặc của skill: so tham chiếu để biết vũ khí nào.
+    /// </summary>
+    public static event Action<Character_Stats, Skill_Delivery, Vector3, Vector3> OnProjectileLaunched;
+
+    /// <summary>Đạn chạm mục tiêu (không tính bị né) hoặc vật cản: (bên bắn, cách ra đòn, điểm chạm, hướng bay).</summary>
+    public static event Action<Character_Stats, Skill_Delivery, Vector3, Vector3> OnProjectileImpact;
+
+    public static void ReportProjectileLaunched(Character_Stats owner, Skill_Delivery delivery, Vector3 position, Vector3 direction)
+    {
+        OnProjectileLaunched?.Invoke(owner, delivery, position, direction);
+    }
+
+    public static void ReportProjectileImpact(Character_Stats owner, Skill_Delivery delivery, Vector3 position, Vector3 direction)
+    {
+        OnProjectileImpact?.Invoke(owner, delivery, position, direction);
     }
 }

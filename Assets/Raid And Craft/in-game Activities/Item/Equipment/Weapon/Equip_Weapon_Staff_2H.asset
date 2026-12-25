@@ -131,7 +131,7 @@ MonoBehaviour:
     maxTargets: 5
     sweepDuration: 0.25
     sweepOrder: 0
-    projectilePrefab: {fileID: 0}
+    projectilePrefab: {fileID: 1996104851365074662, guid: cd03080f901275647aa71c6b5bb401b2, type: 3}
     projectileSpeed: 15
     projectileLifetime: 0.94
     projectileSpeedFalloff: 2.5

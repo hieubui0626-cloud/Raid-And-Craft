@@ -37,6 +37,33 @@ public class Player_Animation_Import : AssetPostprocessor
 
     private static bool forceReapply;
 
+    /// <summary>Clip bắn nỏ cổ tay: có curve ngắm cho Wrist_Bow_Visual.</summary>
+    public const string WristBowClip = "One_Hand_Attack_Wrist_Bow_Shoot";
+
+    // Theo khung của clip (dài 30 khung): nâng tay 0-6, ngắm 6-10, bắn ở 10, giật 11-16, hạ tay từ 20.
+    // Đổi động tác trong Blender thì sửa lại các mốc này.
+    private const float WristBowFrames = 30f;
+
+    public static ClipAnimationInfoCurve[] WristBowAimCurves()
+    {
+        return new[]
+        {
+            Curve(Arquebus_Visual.AimParameter, (0, 0f), (3, 0f), (6, 1f), (19, 1f), (23, 0f), (30, 0f)),
+            Curve(Arquebus_Visual.PitchParameter, (0, 3f), (10, 3f), (11, 14f), (12, 28f), (13, 23f), (14, 12f), (15, 6f), (17, 4f), (20, 3f), (30, 3f)),
+        };
+    }
+
+    private static ClipAnimationInfoCurve Curve(string parameter, params (int frame, float value)[] points)
+    {
+        var curve = new AnimationCurve(points.Select(p => new Keyframe(p.frame / WristBowFrames, p.value)).ToArray());
+        for (int i = 0; i < points.Length; i++)
+        {
+            AnimationUtility.SetKeyLeftTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+            AnimationUtility.SetKeyRightTangentMode(curve, i, AnimationUtility.TangentMode.Linear);
+        }
+        return new ClipAnimationInfoCurve { name = parameter, curve = curve };
+    }
+
     private void OnPreprocessModel()
     {
         if (!TargetPaths.Contains(assetPath)) return;
@@ -76,6 +103,8 @@ public class Player_Animation_Import : AssetPostprocessor
             c.keepOriginalPositionY = true;
             c.lockRootPositionXZ = true;
             c.keepOriginalPositionXZ = true;
+
+            if (name == WristBowClip) c.curves = WristBowAimCurves();
         }
         mi.clipAnimations = clips;
     }

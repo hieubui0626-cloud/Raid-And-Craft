@@ -14,6 +14,7 @@ public class Skill_Projectile : MonoBehaviour
     private const float DefaultRadius = 0.25f;
 
     private Character_Stats owner;
+    private Skill_Delivery delivery;
     private Damage_Info info;
     private Vector3 direction;
     private float speed;
@@ -26,6 +27,9 @@ public class Skill_Projectile : MonoBehaviour
     private LayerMask obstacleMask;
     private bool launched;
     private bool finished;
+
+    /// <summary>Giây còn bay trước khi tự biến mất (phần hình ảnh dùng để mờ dần, không tắt phụt).</summary>
+    public float RemainingTime => launched ? Mathf.Max(0f, lifetime - elapsed) : float.MaxValue;
 
     private readonly HashSet<Character_Stats> alreadyHit = new HashSet<Character_Stats>();
 
@@ -69,6 +73,7 @@ public class Skill_Projectile : MonoBehaviour
                        LayerMask targetMask, LayerMask obstacleMask)
     {
         this.owner = owner;
+        this.delivery = delivery;
         this.info = info;
         this.direction = direction.normalized;
         this.targetMask = targetMask;
@@ -81,7 +86,8 @@ public class Skill_Projectile : MonoBehaviour
         remainingHits = Mathf.Max(0, delivery.pierce) + 1;
         launched = true;
 
-        Destroy(gameObject, delivery.projectileLifetime);
+        Destroy(gameObject, delivery.projectileLifetime + 1f); // dự phòng: bình thường Update kết thúc đúng lifetime
+        Combat_Events.ReportProjectileLaunched(owner, delivery, transform.position, this.direction);
     }
 
     private void Update()
@@ -90,6 +96,11 @@ public class Skill_Projectile : MonoBehaviour
 
         float dt = Time.deltaTime;
         elapsed += dt;
+        if (elapsed >= lifetime)
+        {
+            Finish();
+            return;
+        }
         transform.position += direction * (speed * SpeedFactor(elapsed / lifetime) * dt);
     }
 
@@ -121,6 +132,7 @@ public class Skill_Projectile : MonoBehaviour
             if (target == null)
             {
                 // Layer mục tiêu nhưng không có chỉ số (vật thể không phá được): coi như vật cản.
+                ReportImpact(other);
                 Finish();
                 return;
             }
@@ -129,19 +141,32 @@ public class Skill_Projectile : MonoBehaviour
 
             Damage_Result result = target.TakeDamage(info);
             Combat_Events.Report(owner, target, result);
+            if (result.outcome == Damage_Outcome.Hit || result.outcome == Damage_Outcome.Blocked) ReportImpact(other);
 
             remainingHits--;
             if (remainingHits <= 0) Finish();
         }
         else if ((obstacleMask.value & layerBit) != 0)
         {
+            ReportImpact(other);
             Finish();
         }
+    }
+
+    // Điểm chạm = điểm trên bề mặt Collider gần viên đạn nhất. Collider vừa bị tắt (mục tiêu chết), Terrain và
+    // MeshCollider lõm không tính được ClosestPoint: dùng vị trí viên đạn.
+    private void ReportImpact(Collider other)
+    {
+        Vector3 from = transform.position - direction * 0.5f, point = transform.position;
+        bool canUse = other.enabled && !(other is TerrainCollider) && !(other is MeshCollider mesh && !mesh.convex);
+        if (canUse) point = other.ClosestPoint(from);
+        Combat_Events.ReportProjectileImpact(owner, delivery, point, direction);
     }
 
     private void Finish()
     {
         finished = true;
+        if (TryGetComponent(out Projectile_Visual visual)) visual.Release(); // để vệt bay tan nốt, không mất cùng viên đạn
         Destroy(gameObject);
     }
 }

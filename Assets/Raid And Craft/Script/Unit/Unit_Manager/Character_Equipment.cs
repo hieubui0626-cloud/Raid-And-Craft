@@ -105,7 +105,8 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
                 ? Equipment_Slot.OffHand
                 : Equipment_Slot.MainHand;
 
-        Item_Instance oppositeWeapon = GetEquipped(oppositeSlot);
+        // Phải là Source của lần áp hiện tại (record.Source), không phải Item_Instance: modifier gắn theo Source đó.
+        object oppositeSource = GetAttackWeaponSource(oppositeSlot);
 
         attack = new Skill_Weapon_Attack(
             w.attackDelivery,
@@ -115,11 +116,35 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
             w.Archetype,
             w.WeaponClass,
             w.attackSources,
-            oppositeWeapon,
+            oppositeSource,
             sourceSlot
 );
 
         return true;
+    }
+
+    // Source modifier của vũ khí đánh được ở ô này. Null nếu trống, bị khoá, hoặc là Shield (Shield không ra đòn nên chỉ số luôn tính).
+    private object GetAttackWeaponSource(Equipment_Slot slot)
+    {
+        Item_Instance item = GetEquipped(slot);
+        if (item == null || !(item.Base is Weapon_Data w) || !w.CanAttackFromSlot(slot)) return null;
+        return applied.TryGetValue(item, out Applied_Item record) ? record.Source : null;
+    }
+
+    /// <summary>
+    /// Action Speed thực tế. Một vũ khí / tay không: đúng chỉ số ActionSpeed.
+    /// Dual wield: tốc độ hai vũ khí KHÔNG nhân dồn, xem Combat_Formulas.DualWieldActionSpeed.
+    /// </summary>
+    public float GetActionSpeed()
+    {
+        object main = GetAttackWeaponSource(Equipment_Slot.MainHand);
+        object off = GetAttackWeaponSource(Equipment_Slot.OffHand);
+
+        if (main == null || off == null) return stats.GetValue(Player_Stat_Type.ActionSpeed);
+
+        return Combat_Formulas.DualWieldActionSpeed(
+            stats.GetValueExcludingSource(Player_Stat_Type.ActionSpeed, off),
+            stats.GetValueExcludingSource(Player_Stat_Type.ActionSpeed, main));
     }
 
     public bool TryGetWeaponAttack(out Skill_Weapon_Attack attack)
@@ -136,6 +161,8 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
     {
         return TryBuildWeaponAttack(sourceSlot, out attack);
     }
+
+    public void ResetAlternateWeaponAttack() => nextAlternateIsOffHand = false;
 
     public bool TryGetAlternateWeaponAttack(
         out Skill_Weapon_Attack attack)

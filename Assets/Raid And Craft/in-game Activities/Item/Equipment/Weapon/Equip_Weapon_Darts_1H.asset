@@ -148,14 +148,14 @@ MonoBehaviour:
   attackMode: 0
   weaponClass: 0
   attackDelivery:
-    type: 0
+    type: 1
     range: 2.5
     arcAngle: 90
     maxTargets: 3
     sweepDuration: 0.25
     sweepOrder: 0
-    projectilePrefab: {fileID: 0}
-    projectileSpeed: 15
+    projectilePrefab: {fileID: 5261430897027293843, guid: 40d63b63d79d2784481d0b8e5c63e646, type: 3}
+    projectileSpeed: 20
     projectileLifetime: 1.5
     projectileSpeedFalloff: 1.6
     pierce: 0

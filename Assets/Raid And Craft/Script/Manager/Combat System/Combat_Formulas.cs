@@ -52,6 +52,13 @@ public static class Combat_Formulas
     /// </summary>
     public const float ArmorFactor = 10f;
 
+    /// <summary>
+    /// Dual wield (hai tay đều là vũ khí đánh được): Action Speed nhân thêm 1 + giá trị này.
+    /// Mỗi đòn chỉ dùng chỉ số của MỘT vũ khí nên bù bằng tốc độ, để DPS ngang vũ khí 2 tay cùng loại
+    /// (2 tay: đòn nặng, tầm xa hơn; dual: đòn nhanh, thêm một món có Affix/Influ).
+    /// </summary>
+    public const float DualWieldActionSpeedBonus = 0.20f;
+
     // ------------------------------------------------------------------
     // CÔNG THỨC THÀNH PHẦN (thuần, dễ test)
     // ------------------------------------------------------------------
@@ -229,11 +236,20 @@ public static class Combat_Formulas
         }
     }
 
-    /// <summary>Số giây giữa hai đòn đánh = 1 / ActionSpeed (ActionSpeed tính theo số hành động mỗi giây).</summary>
-    public static float ActionInterval(Character_Stats stats)
+    /// <summary>
+    /// Action Speed khi dual wield. Mỗi giá trị vào là Action Speed đã bỏ vũ khí tay kia.
+    /// Hai tay đánh luân phiên nên lấy trung bình điều hoà (= thời gian trung bình mỗi đòn), rồi nhân bonus dual wield.
+    /// </summary>
+    public static float DualWieldActionSpeed(float mainSpeed, float offSpeed)
     {
-        float speed = stats.GetValue(Player_Stat_Type.ActionSpeed);
-        return speed > 0f ? 1f / speed : float.PositiveInfinity;
+        if (mainSpeed <= 0f || offSpeed <= 0f) return 0f;
+        return 2f / (1f / mainSpeed + 1f / offSpeed) * (1f + DualWieldActionSpeedBonus);
+    }
+
+    /// <summary>Số giây giữa hai đòn đánh = 1 / Action Speed (số hành động mỗi giây).</summary>
+    public static float ActionInterval(float actionSpeed)
+    {
+        return actionSpeed > 0f ? 1f / actionSpeed : float.PositiveInfinity;
     }
 
     // ------------------------------------------------------------------
@@ -432,13 +448,13 @@ public static class Combat_Formulas
         Damage_Roll roll)
     {
         info = attacker.ApplyDamageConversionAndExtra(info, excludedSource);
-        info.accuracy = attacker.GetValue(Player_Stat_Type.Accuracy);
+        info.accuracy = attacker.GetValueExcludingSource(Player_Stat_Type.Accuracy, excludedSource);
 
         if (roll == Damage_Roll.Random &&
-            Random.value < CritProbability(attacker.GetValue(Player_Stat_Type.CriticalChance)))
+            Random.value < CritProbability(attacker.GetValueExcludingSource(Player_Stat_Type.CriticalChance, excludedSource)))
         {
             info.isCritical = true;
-            info = info.Scaled(CritMultiplier(attacker.GetValue(Player_Stat_Type.CriticalDamage)));
+            info = info.Scaled(CritMultiplier(attacker.GetValueExcludingSource(Player_Stat_Type.CriticalDamage, excludedSource)));
         }
 
         return info;

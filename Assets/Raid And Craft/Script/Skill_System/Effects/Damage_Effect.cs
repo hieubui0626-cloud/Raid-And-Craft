@@ -319,6 +319,7 @@ public class Damage_Effect : Skill_Effect
         public Damage_Info min;
         public Damage_Info max;
         public Skill_Delivery delivery;
+        public object excludedSource; // vũ khí tay kia (dual wield)
     }
 
     public override void Describe(
@@ -337,14 +338,14 @@ public class Damage_Effect : Skill_Effect
             return;
         }
 
-        float crit = Combat_Formulas.CritMultiplier(
-            stats.GetValue(Player_Stat_Type.CriticalDamage));
         float averageSum = 0f;
 
         foreach (Preview_Hit hit in hits)
         {
             float min = hit.min.TotalRaw;
             float max = hit.max.TotalRaw;
+            float crit = Combat_Formulas.CritMultiplier(
+                stats.GetValueExcludingSource(Player_Stat_Type.CriticalDamage, hit.excludedSource));
             averageSum += (min + max) * 0.5f;
 
             if (max <= 0f)
@@ -421,7 +422,8 @@ public class Damage_Effect : Skill_Effect
                     : weapon.SourceSlot == Skill_Weapon_Source_Slot.MainHand ? " (Main)" : " (Off)",
                 min = BuildWeaponDamageInfo(stats, skill, weapon, flatScale, Combat_Formulas.Damage_Roll.Min),
                 max = BuildWeaponDamageInfo(stats, skill, weapon, flatScale, Combat_Formulas.Damage_Roll.Max),
-                delivery = weapon.Delivery
+                delivery = weapon.Delivery,
+                excludedSource = weapon.ExcludedStatSource
             });
         }
 
@@ -705,12 +707,10 @@ public class Damage_Effect : Skill_Effect
     {
         Skill_Caster caster = context.Caster;
 
-        Vector3 spawnPosition = caster.transform.TransformPoint(
-            caster.MuzzleOffset
-        );
+        Vector3 spawnPosition = GetProjectileOrigin(context, d, out Vector3 direction);
 
         Quaternion rotation = Quaternion.LookRotation(
-            context.Direction
+            direction
         );
 
         Skill_Projectile projectile = d.projectilePrefab != null
@@ -727,10 +727,48 @@ public class Damage_Effect : Skill_Effect
         projectile.Launch(
             context.Stats,
             info,
-            context.Direction,
+            direction,
             d,
             caster.TargetMask,
             caster.ObstacleMask
         );
+    }
+
+    // Đạn ngắm ít nhất xa chừng này (m): con trỏ ở sát người thì đường đạn không bị bẻ xéo.
+    private const float MinConvergeDistance = 1.5f;
+    private const float OriginProbeRadius = 0.2f;
+
+    /// <summary>
+    /// Chỗ đạn xuất phát và hướng bay (ngang). Vũ khí có điểm bắn riêng (IProjectile_Origin) thì đạn ra từ tay / đầu nòng
+    /// và chụm về điểm nhắm, nên lệch sang bên vài chục cm vẫn trúng chỗ con trỏ. Không có thì như cũ: Muzzle Offset, bay thẳng.
+    /// </summary>
+    private static Vector3 GetProjectileOrigin(Skill_Context context, Skill_Delivery d, out Vector3 direction)
+    {
+        Skill_Caster caster = context.Caster;
+        direction = context.Direction;
+
+        IProjectile_Origin source = context.IsTriggered ? null : caster.GetComponentInChildren<IProjectile_Origin>();
+        if (source == null || !source.TryGetProjectileOrigin(d, out Vector3 origin))
+            return caster.transform.TransformPoint(caster.MuzzleOffset);
+
+        // Đứng sát quái hoặc tường, tay / nòng súng có thể đã xuyên qua: lùi đạn về phía người để vẫn chạm.
+        Vector3 body = caster.transform.position;
+        body.y = origin.y;
+        Vector3 reach = origin - body;
+        float distance = reach.magnitude;
+        int mask = caster.TargetMask | caster.ObstacleMask;
+        if (Physics.CheckSphere(body, OriginProbeRadius, mask, QueryTriggerInteraction.Ignore))
+            origin = body;
+        else if (distance > 0.01f && Physics.SphereCast(body, OriginProbeRadius, reach / distance, out RaycastHit hit,
+                     distance, mask, QueryTriggerInteraction.Ignore))
+            origin = body + reach / distance * hit.distance;
+
+        Vector3 aim = context.AimPoint - body;
+        aim.y = 0f;
+        Vector3 converge = body + context.Direction * Mathf.Max(MinConvergeDistance, Vector3.Dot(aim, context.Direction));
+        Vector3 toAim = converge - origin;
+        toAim.y = 0f;
+        if (toAim.sqrMagnitude > 0.01f) direction = toAim.normalized;
+        return origin;
     }
 }
