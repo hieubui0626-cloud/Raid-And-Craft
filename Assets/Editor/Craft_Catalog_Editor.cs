@@ -302,6 +302,7 @@ public static class Craft_Catalog_Generator
         item.weaponKind = row.kind;
         item.handType = row.hand;
         item.weaponClass = row.weaponClass;
+        item.damageMultiplier = 1f; // sức mạnh đã nằm trong dòng sát thương (Weight Map); không giữ hệ số riêng của mẫu
         ApplyAttackMode(item, row);
         SetupEquippable(catalog, item, id, row.displayName, Equipment_Slot.MainHand, row.gridSize, stats, fixedLines,
             row.magic ? "MagicDamage" : "PhysicalDamage");

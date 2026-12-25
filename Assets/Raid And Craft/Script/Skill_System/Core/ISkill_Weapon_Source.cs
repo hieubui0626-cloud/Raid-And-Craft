@@ -30,6 +30,11 @@ public interface ISkill_Weapon_Source
     /// </summary>
     bool TryGetAlternateWeaponAttack(
         out Skill_Weapon_Attack attack);
+
+    /// <summary>
+    /// Action Speed thực tế (số hành động mỗi giây). Dual wield: mỗi tay tính theo tốc độ vũ khí của tay đó.
+    /// </summary>
+    float GetActionSpeed();
 }
 
 public readonly struct Skill_Weapon_Attack
@@ -47,7 +52,7 @@ public readonly struct Skill_Weapon_Attack
     public readonly Skill_Animation_Type Animation;
 
     /// <summary>
-    /// Modifier source của vũ khí đối diện cần loại trừ.
+    /// Modifier source của vũ khí đối diện cần loại trừ (sát thương, chí mạng, Accuracy, tốc độ). Null = không dual wield.
     /// </summary>
     public readonly object ExcludedStatSource;
 

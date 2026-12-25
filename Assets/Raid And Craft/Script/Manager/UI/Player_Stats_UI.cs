@@ -374,32 +374,22 @@ public class Player_Stats_UI : MonoBehaviour
 
         if (mainCarriesDamage)
         {
-            Item_Instance offHand =
-                player_Equipment.GetEquipped(
-                    Equipment_Slot.OffHand
-                );
-
             sb.AppendLine(
                 BuildWeaponDamageLine(
                     "    Main Hand",
                     damageType,
-                    offHand
+                    mainAttack.ExcludedStatSource
                 )
             );
         }
 
         if (offCarriesDamage)
         {
-            Item_Instance mainHand =
-                player_Equipment.GetEquipped(
-                    Equipment_Slot.MainHand
-                );
-
             sb.AppendLine(
                 BuildWeaponDamageLine(
                     "    Off Hand",
                     damageType,
-                    mainHand
+                    offAttack.ExcludedStatSource
                 )
             );
         }
@@ -517,13 +507,17 @@ public class Player_Stats_UI : MonoBehaviour
                 return $"  Mana Regen: <color=#FFFFFF>{FormatValue(stat.Value)}</color> per second";
 
             case Player_Stat_Type.ActionSpeed:
-                return $"  Action Speed: <color=#FFFFFF>{FormatValue(stat.Value)}</color> per second";
+                // Dual wield: tốc độ thực tế, không phải hai vũ khí nhân dồn.
+                return $"  Action Speed: <color=#FFFFFF>{FormatValue(player_Equipment != null ? player_Equipment.GetActionSpeed() : stat.Value)}</color> per second";
 
             case Player_Stat_Type.CriticalChance:
-                return $"  Critical Chance: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+                return $"  Critical Chance: <color=#FFFFFF>{PerHandValue(stat, "%")}</color>";
 
             case Player_Stat_Type.CriticalDamage:
-                return $"  Critical Damage: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
+                return $"  Critical Damage: <color=#FFFFFF>{PerHandValue(stat, "%")}</color>";
+
+            case Player_Stat_Type.Accuracy:
+                return $"  Accuracy: <color=#FFFFFF>{PerHandValue(stat, "")}</color>";
 
             case Player_Stat_Type.MagicResistance:
                 return $"  Magic Resistance: <color=#FFFFFF>{FormatValue(stat.Value)}%</color>";
@@ -590,6 +584,21 @@ public class Player_Stats_UI : MonoBehaviour
                 return $"  {SplitCamelCase(stat.Type.ToString())}: <color=#FFFFFF>{FormatValue(stat.Value)}</color>";
             
         }
+    }
+
+    // Dual wield: chỉ số tính riêng từng tay, hai tay khác nhau thì hiện "Main / Off".
+    private string PerHandValue(Player_Stat stat, string unit)
+    {
+        if (player_Equipment != null &&
+            player_Equipment.TryGetWeaponAttack(Skill_Weapon_Source_Slot.MainHand, out Skill_Weapon_Attack main) &&
+            player_Equipment.TryGetWeaponAttack(Skill_Weapon_Source_Slot.OffHand, out Skill_Weapon_Attack off))
+        {
+            string mainText = FormatValue(stat.GetValueExcludingSource(main.ExcludedStatSource)) + unit;
+            string offText = FormatValue(stat.GetValueExcludingSource(off.ExcludedStatSource)) + unit;
+            return mainText == offText ? mainText : $"{mainText} / {offText}";
+        }
+
+        return FormatValue(stat.Value) + unit;
     }
 
     private static string SplitCamelCase(string input)
