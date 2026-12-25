@@ -8,3 +8,13 @@ Rules:
 - Read graphify-out/GRAPH_REPORT.md only for broad architecture review or when query/path/explain do not surface enough context.
 - After modifying code, run `graphify update .` to keep the graph current (AST-only, no API cost).
 - A committed graphify-out/graph.json is rewritten whole on every build, so a large diff to it in a pull request is expected. Do not flag it as churn or suggest skipping the graph rebuild or its hooks.
+
+## Visual
+
+Áp dụng cho mọi việc tạo hoặc sửa model, texture, material, VFX, scene, ánh sáng, icon, UI:
+
+1. Đọc `Docs/Visual/visual_style.md` trước khi làm.
+2. Asset mới phải có concept được user duyệt trước khi dựng.
+3. Trước khi bàn giao hoặc mở PR, chạy skill `visual-check` và gửi user ảnh so sánh cùng bảng chấm.
+4. Ghi phiếu check vào `Docs/Visual/Checks/` và commit cùng asset. GitHub báo lỗi nếu thiếu.
+5. Còn mục LỆCH thì chưa bàn giao. Chỉ merge sau khi user đã duyệt ảnh.
