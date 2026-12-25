@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 092d9a20dd3e12d4287736a30203c32c, type: 3}
+  m_Name: Boss_ThienLoc_Power_Effect_Strike
+  m_EditorClassIdentifier: 
+  damageSource: {fileID: 11400000, guid: c485cb9d166439841a2bb449de749b95, type: 2}
+  strikes:
+  - time: 1.3666668
+    shape: 1
+    anchor: 1
+    forward: 1.6
+    size: 1.6
+    length: 8.5
+    angle: 110
+    travel: 0.5
+    damageScale: 1
+    telegraphFrom: 0.10000001
+    hint: 3
+    impact: 2
+  reach: 6.5
+  ailment: {fileID: 0}
+  ailmentChance: 100
+  slow: 0
+  slowDuration: 2.5
+  theme: {fileID: 11400000, guid: bf4a0fecbcde22846b7feee5f005f614, type: 2}
+  dustMaterial: {fileID: 2100000, guid: 5167c49f49bda0d4ea5696f53377d4e7, type: 2}
+  dustColor: {r: 0.28, g: 0.32, b: 0.22, a: 0.5}
+  spikeMaterial: {fileID: 2100000, guid: d2f82c28cf2a2204ea27c2fb048f2b42, type: 2}
+  spikeHeight: 0.95

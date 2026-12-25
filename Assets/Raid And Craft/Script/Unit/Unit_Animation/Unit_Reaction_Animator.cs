@@ -29,6 +29,7 @@ public class Unit_Reaction_Animator : MonoBehaviour
 
     private bool hasDead, hasHit, hasStunned;
     private float lastHealth;
+    private float lastMaxHealth;
     private float nextHitTime;
 
     private void Awake()
@@ -43,6 +44,7 @@ public class Unit_Reaction_Animator : MonoBehaviour
     {
         if (stats == null) return;
         lastHealth = stats.CurrentHealth;
+        lastMaxHealth = stats.MaxHealth;
         stats.OnDeath += HandleDeath;
         stats.OnRevive += HandleRevive;
         stats.OnVitalsChanged += HandleVitals;
@@ -88,9 +90,13 @@ public class Unit_Reaction_Animator : MonoBehaviour
         float lost = lastHealth - health;
         lastHealth = health;
 
-        if (!hasHit || stats.IsDead || lost <= 0f) return;
-        if (Time.time < nextHitTime) return;
+        // Max Health vừa đổi (level Scene, modifier, trang bị): máu tụt theo tỉ lệ, không phải trúng đòn.
         float max = stats.MaxHealth;
+        bool maxChanged = !Mathf.Approximately(max, lastMaxHealth);
+        lastMaxHealth = max;
+
+        if (!hasHit || stats.IsDead || lost <= 0f || maxChanged) return;
+        if (Time.time < nextHitTime) return;
         if (max > 0f && lost < max * hitThresholdPercent * 0.01f) return;
 
         nextHitTime = Time.time + hitCooldown;

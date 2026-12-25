@@ -1,0 +1,114 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4185c9ce9b364732820cbafd9e2b4154, type: 3}
+  m_Name: Boss_ThienLoc_Animation_Set
+  m_EditorClassIdentifier: 
+  idle: {fileID: -7520654299895523526, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  combatIdle: {fileID: -5971921316873407286, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  combatHoldTime: 5
+  combatRelaxTime: 0.6
+  runForward: {fileID: 3952789268639335594, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  runBackward: {fileID: -802399908719824469, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  strafeLeft: {fileID: -6342396170590983517, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  strafeRight: {fileID: -4191636801768569824, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  referenceRunSpeed: 4.26
+  blendDirections: 1
+  hitReactLayer: 1
+  useActionMask: 0
+  splitLegsWhileMoving: 0
+  humanoidFootIK: 0
+  death: {fileID: -4547831878919555044, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  hitReact: {fileID: 4450519826490091564, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  hitReactWeight: 0.6
+  stunLoop: {fileID: 9103934484208009192, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+  actionMask: {fileID: 0}
+  actionBlendIn: 0.08
+  actionBlendOut: 0.25
+  actions:
+  - type: 1
+    clip: {fileID: 6860884224095373997, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: -2526951759898545384, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+    alternateResetTime: 1.2
+    chainHold: 1
+    chainBlendOut: 0.3
+    useSweepPath: 1
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.36666667
+    sweepDuration: 0.1
+    alternateOwnSweep: 1
+    alternateSweepDelay: 0.35
+    alternateSweepDuration: 0.1
+  - type: 2
+    clip: {fileID: -4067640263804275536, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.92
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 1.3666667
+    sweepDuration: 0.05
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 8
+    clip: {fileID: 3600802603563813259, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.92
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 2
+    sweepDuration: 0.05
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 5
+    clip: {fileID: -1882271941223025988, guid: 23059d80cfc447649b21bacf8dd28de6, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.92
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0
+    sweepDuration: 0
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  referenceModel: {fileID: 0}
+  builtController: {fileID: 9100000, guid: 0b6bda7705b5ff245a5c1ee1c8fbb959, type: 2}

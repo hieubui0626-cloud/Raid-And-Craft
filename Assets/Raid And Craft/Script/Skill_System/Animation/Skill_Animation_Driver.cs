@@ -132,6 +132,7 @@ public class Skill_Animation_Driver : MonoBehaviour
 
     private void Update()
     {
+        ReleaseWhenMoving();
         if (!chainHolding) return;
 
         if (chainTailSpeed > 0f && Time.time >= chainTailStart)
@@ -144,6 +145,25 @@ public class Skill_Animation_Driver : MonoBehaviour
 
         bool moving = locomotion != null && locomotion.Velocity.magnitude > ChainReleaseSpeed;
         if (moving || Time.time >= chainHoldUntil) ReleaseChain();
+    }
+
+    // Bộ không tách chân (thú bốn chân): đánh xong mà bắt đầu chạy hoặc xoay người thì clip đánh nhường ngay cho clip chạy.
+    // Không thì cả thân còn diễn nốt phần thu đòn trong lúc bị kéo đi, chân trượt trên đất.
+    private const float MoveOutBlend = 0.15f, MoveOutSpeed = 0.35f, MoveOutTurn = 35f;
+    private static readonly int EmptyStateHash = Animator.StringToHash("Empty");
+
+    private void ReleaseWhenMoving()
+    {
+        if (caster == null || caster.IsBusy || locomotion == null || animator == null) return;
+        if (locomotion.Velocity.sqrMagnitude < MoveOutSpeed * MoveOutSpeed && Mathf.Abs(locomotion.TurnSpeed) < MoveOutTurn) return;
+        Unit_Animation_Set set = AnimationSet;
+        if (set == null || set.splitLegsWhileMoving) return;
+
+        int layer = animator.GetLayerIndex("Action");
+        if (layer < 0 || animator.IsInTransition(layer)) return;
+        if (animator.GetCurrentAnimatorStateInfo(layer).shortNameHash == EmptyStateHash || !animator.HasState(layer, EmptyStateHash)) return;
+        ReleaseChain();
+        animator.CrossFadeInFixedTime(EmptyStateHash, MoveOutBlend, layer);
     }
 
     // Gắn vào Animation Event tên "Skill_Fire" (xem mô tả class).

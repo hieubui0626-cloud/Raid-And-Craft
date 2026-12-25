@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a46cc6d3bb3134480efd543ca1a4a0, type: 3}
+  m_Name: Boss_ThienLoc_Power
+  m_EditorClassIdentifier: 
+  skillId: Boss_ThienLoc_Power
+  displayName: Thorn Wave
+  icon: {fileID: 0}
+  description: "D\u1EADm m\xF3ng, s\xF3ng r\u1EC5 gai ch\u1EA1y th\u1EB3ng ra tr\u01B0\u1EDBc."
+  category: 0
+  weaponRequirement:
+    mode: 0
+    allowedClasses: 
+    allowUnarmed: 1
+  attackMode: 4
+  flatDamageDistribution: 0
+  useSkillDamageConfiguration: 0
+  damageEntries: []
+  manaCost: 20
+  usesActionSpeed: 0
+  cooldown: 8
+  faceAimDirection: 1
+  timing:
+    windupTime: 1.3666668
+    fireOnAnimationEvent: 0
+    recoveryTime: 0.78333336
+    scaleWithActionSpeed: 0
+    windupLock: 7
+    channelLock: 7
+    recoveryLock: 7
+    allowMovement: 0
+    movementSpeedPenalty: 30
+    followCursorWhileChanneling: 0
+    followDeadZone: 2.5
+    followRampDistance: 1.5
+    followMode: 0
+    anchorDeadZonePixels: 15
+    anchorMaxRadiusPixels: 120
+    anchorRecenterSpeed: 0
+    interruptible: 1
+  animationConfig:
+    animationType: 2
+    useWeaponAnimation: 0
+    scaleSpeedWithActionSpeed: 0
+  effects:
+  - {fileID: 11400000, guid: 86849945c14bcc441af9d601a3385f6d, type: 2}

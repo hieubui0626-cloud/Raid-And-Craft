@@ -1,0 +1,38 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 092d9a20dd3e12d4287736a30203c32c, type: 3}
+  m_Name: Boss_DaiHung_Special_Effect_Strike
+  m_EditorClassIdentifier: 
+  damageSource: {fileID: 11400000, guid: 67b504614c38c0340a344946d5f77087, type: 2}
+  strikes:
+  - time: 0.9666667
+    shape: 1
+    anchor: 2
+    forward: 1.9
+    size: 1.1
+    length: 6
+    angle: 110
+    travel: 0.43333337
+    damageScale: 1
+    telegraphFrom: 0
+    hint: 4
+    impact: 1
+  reach: 2.6
+  ailment: {fileID: 0}
+  ailmentChance: 100
+  slow: 0
+  slowDuration: 2.5
+  theme: {fileID: 11400000, guid: bf4a0fecbcde22846b7feee5f005f614, type: 2}
+  dustMaterial: {fileID: 2100000, guid: 5167c49f49bda0d4ea5696f53377d4e7, type: 2}
+  dustColor: {r: 0.35, g: 0.32, b: 0.28, a: 0.5}
+  spikeMaterial: {fileID: 0}
+  spikeHeight: 0.8

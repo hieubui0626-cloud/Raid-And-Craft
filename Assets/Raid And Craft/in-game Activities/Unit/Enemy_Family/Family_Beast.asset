@@ -20,6 +20,12 @@ MonoBehaviour:
   - prefab: {fileID: 4996071713311873612, guid: 6a640c9a143b8f64cb1e758d92c4a265, type: 3}
     weight: 1
   bosses:
-  - prefab: {fileID: 3579974491909684297, guid: 902afe36fe2c33c45809b89f68319d8e, type: 3}
+  - prefab: {fileID: 331497006949876303, guid: 47ddfa7a5e44cf7499183bb9ad23566b, type: 3}
+    weight: 1
+    minRank: 1
+  - prefab: {fileID: 3524040483084883187, guid: a070a071f0f1ae3498adc1cb4923d9e3, type: 3}
+    weight: 1
+    minRank: 1
+  - prefab: {fileID: 6199354236253865330, guid: a163a19116003614c9a8f1e81ee1b9b3, type: 3}
     weight: 1
     minRank: 1

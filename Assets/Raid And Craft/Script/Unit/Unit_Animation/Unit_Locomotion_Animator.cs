@@ -67,9 +67,16 @@ public class Unit_Locomotion_Animator : MonoBehaviour
     private float combatValue, combatTimer;
     private Vector3 lastPosition;
     private Vector3 smoothedVelocity;
+    private float lastYaw, smoothedTurn;
 
     /// <summary>Vận tốc thế giới đã làm mượt (m/s). Dùng cho lớp procedural sau này (nghiêng người, Foot IK).</summary>
     public Vector3 Velocity => smoothedVelocity;
+
+    // Thú bốn chân xoay tại chỗ: hai chân trước quét ngang quanh thân ở bán kính này (m), chân bước theo clip đi ngang.
+    private const float TurnStepRadius = 1.3f, TurnStepMin = 20f;
+
+    /// <summary>Tốc độ xoay đã làm mượt (độ/giây, + = sang phải).</summary>
+    public float TurnSpeed => smoothedTurn;
 
     /// <summary>Bộ animation đang dùng (Skill_Animation_Driver đọc để biết Alternate / hướng quét).</summary>
     public Unit_Animation_Set AnimationSet => animationSet;
@@ -105,8 +112,9 @@ public class Unit_Locomotion_Animator : MonoBehaviour
 
     private void OnEnable()
     {
-        if (root != null) lastPosition = root.position;
+        if (root != null) { lastPosition = root.position; lastYaw = root.eulerAngles.y; }
         smoothedVelocity = Vector3.zero;
+        smoothedTurn = 0f;
     }
 
     private void CacheParameters()
@@ -177,6 +185,12 @@ public class Unit_Locomotion_Animator : MonoBehaviour
 
         float speed = smoothedVelocity.magnitude;
         Vector3 local = speed < idleThreshold ? Vector3.zero : root.InverseTransformDirection(smoothedVelocity);
+
+        float yaw = root.eulerAngles.y;
+        smoothedTurn = Mathf.Lerp(smoothedTurn, Mathf.Clamp(Mathf.DeltaAngle(lastYaw, yaw) / dt, -400f, 400f), k);
+        lastYaw = yaw;
+        if (speed < idleThreshold && Mathf.Abs(smoothedTurn) > TurnStepMin && animationSet != null && !animationSet.splitLegsWhileMoving)
+            local = new Vector3(smoothedTurn * Mathf.Deg2Rad * TurnStepRadius, 0f, 0f);
         Vector3 normalized = Vector3.ClampMagnitude(local / referenceRunSpeed, 1f);
 
         // Không trộn: dồn hướng về trục gần nhất (tiến / lùi / trái / phải) để chỉ một clip chạy.

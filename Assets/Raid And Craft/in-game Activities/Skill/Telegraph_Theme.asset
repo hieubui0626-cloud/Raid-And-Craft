@@ -1,0 +1,31 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 6b1fa70489d610b409c1feb1f355af69, type: 3}
+  m_Name: Telegraph_Theme
+  m_EditorClassIdentifier: 
+  showOutline: 0
+  outlineColor: {r: 0.5, g: 0.68, b: 0.85, a: 0.42}
+  outlineWidth: 0.045
+  outlineMaterial: {fileID: 2100000, guid: 19b50f2474e1a7d439aa0f351cbb7d0f, type: 2}
+  windMaterial: {fileID: 2100000, guid: e7f953a896ce52b4f9f64dac5ef86a3f, type: 2}
+  windColor: {r: 0.5, g: 0.62, b: 0.76, a: 1}
+  mistMaterial: {fileID: 2100000, guid: 4298862a6c09b284390bb9e704fe027d, type: 2}
+  mistColor: {r: 0.36, g: 0.43, b: 0.52, a: 0.28}
+  mistDensity: 2.2
+  leafMaterial: {fileID: 2100000, guid: 6bb77ee764b4eaf4aaf763fc71392e13, type: 2}
+  leafColorA: {r: 0.52, g: 0.56, b: 0.27, a: 1}
+  leafColorB: {r: 0.42, g: 0.33, b: 0.17, a: 1}
+  leafDensity: 4
+  crackMaterial: {fileID: 2100000, guid: aef702083f70cbf47b5399a863e5bb7e, type: 2}
+  crackColor: {r: 0.4, g: 0.5, b: 0.63, a: 0.95}
+  crackHold: 2
+  crackFade: 0.9

@@ -66,6 +66,12 @@ public class Enemy_AI : MonoBehaviour
     [Tooltip("Cứ mỗi khoảng này (giây) mới tính lại đường đi, tránh tính đường mỗi frame.")]
     [SerializeField] private float repathInterval = 0.2f;
 
+    [Tooltip("Tốc độ xoay về phía Player (độ/giây). 0 = xoay tức thời. Đặt thấp cho quái to: Player vòng ra sau lưng được.\nXoay mãi chưa kịp thì nhanh dần tới gấp đôi, để chạy vòng tròn không khoá được boss.")]
+    [Min(0f)] [SerializeField] private float turnSpeed = 0f;
+
+    [Tooltip("Phải nhìn về Player lệch không quá góc này mới ra đòn (chỉ dùng khi Turn Speed > 0). Đòn đánh theo hướng đang nhìn.")]
+    [Range(1f, 90f)] [SerializeField] private float castAngle = 12f;
+
     [Tooltip("Về tới chỗ xuất hiện thì hồi đầy máu/mana (tránh người chơi kéo Enemy ra rồi bỏ chạy để Enemy yếu đi).")]
     [SerializeField] private bool restoreOnReturn = true;
 
@@ -75,6 +81,7 @@ public class Enemy_AI : MonoBehaviour
     private Character_Stats stats;
     private Skill_Caster caster;
     private NavMeshAgent agent;
+    private Unit_Attack_Lunge lunge; // tuỳ chọn: lao tới khi đánh
 
     private State state = State.Idle;
     private Vector3 spawnPosition;
@@ -89,8 +96,14 @@ public class Enemy_AI : MonoBehaviour
     private readonly List<Skill_Data> candidates = new List<Skill_Data>();
 
     private const float ReturnArriveDistance = 0.5f;
+    private const float TurnFirstAngle = 60f;  // lệch hơn góc này thì xoay tại chỗ rồi mới chạy
+    private const float TurnBoostTime = 2f;    // xoay liên tục bấy lâu thì đạt tốc độ gấp đôi
+    private float turningTime;
 
     public bool AlwaysHunt { get; set; }
+
+    /// <summary>Mục tiêu đang đuổi (Unit_Attack_Lunge dùng để biết phải lao bao xa).</summary>
+    public Character_Stats Target => target;
 
     /// <summary>Thêm skill lúc chạy (Boss_Signature gọi khi vào phase). Bỏ qua nếu null hoặc đã có.</summary>
     public void AddSkill(Skill_Data skill)
@@ -103,6 +116,8 @@ public class Enemy_AI : MonoBehaviour
         stats = GetComponent<Character_Stats>();
         caster = GetComponent<Skill_Caster>();
         agent = GetComponent<NavMeshAgent>();
+        lunge = GetComponent<Unit_Attack_Lunge>();
+        if (turnSpeed > 0f) agent.angularSpeed = turnSpeed;
     }
 
     private void OnValidate()
@@ -159,7 +174,16 @@ public class Enemy_AI : MonoBehaviour
         if (stat.Type == Player_Stat_Type.MovementSpeed) ApplyMovementSpeed();
     }
 
-    private void HandleSkillStateChanged(Skill_State state, Skill_Data skill) => ApplyMovementSpeed();
+    private void HandleSkillStateChanged(Skill_State state, Skill_Data skill)
+    {
+        ApplyMovementSpeed();
+
+        // Vừa bắt đầu đòn: dừng ngay, không trôi theo đà chạy.
+        if (state == Skill_State.Idle || !caster.IsMovementLocked || agent == null || !agent.enabled || !agent.isOnNavMesh) return;
+        if (!agent.hasPath && agent.velocity.sqrMagnitude < 0.01f) return;
+        agent.ResetPath();
+        agent.velocity = Vector3.zero;
+    }
 
     // Skill bật Allow Movement thì tốc độ giảm theo Movement Speed Penalty trong lúc thi triển.
     private void ApplyMovementSpeed()
@@ -188,6 +212,14 @@ public class Enemy_AI : MonoBehaviour
     {
         if (stats.IsDead || !agent.isOnNavMesh) return;
         if (caster.IsControlled) return; // Freeze...: đứng yên, không quay, không cast
+
+        // Đang ra đòn: đứng hẳn lại. Không thì Player chạy ra khỏi tầm là đuổi theo ngay trong lúc diễn đòn, thân trượt trên đất.
+        // (Quãng lao tới của đòn do Unit_Attack_Lunge lo; skill bật Allow Movement không khoá di chuyển nên vẫn vừa đi vừa đánh.)
+        if (caster.IsMovementLocked)
+        {
+            StopMoving();
+            return;
+        }
 
         switch (state)
         {
@@ -222,12 +254,20 @@ public class Enemy_AI : MonoBehaviour
             return;
         }
 
+        // Vừa đánh xong mà đang đứng lồng vào Player: bước lùi ra rồi mới tính đòn kế.
+        if (lunge != null && lunge.StepBack())
+        {
+            StopMoving();
+            FaceTarget();
+            return;
+        }
+
         Skill_Data skill = SelectSkill();
 
         if (skill != null)
         {
             // Đã có skill định dùng: đuổi tới khi vào tầm của skill đó rồi mới thi triển.
-            if (distance > caster.GetReach(skill))
+            if (distance > StartReach(skill))
             {
                 MoveTo(target.transform.position);
                 return;
@@ -236,7 +276,7 @@ public class Enemy_AI : MonoBehaviour
             StopMoving();
             FaceTarget();
 
-            if (Time.time >= nextCastTime && caster.TryCast(skill, target.transform.position))
+            if (Time.time >= nextCastTime && AngleTo(target.transform.position) <= castAngle && caster.TryCast(skill, AimPoint(distance)))
             {
                 nextCastTime = Time.time + minTimeBetweenCasts;
                 currentSkill = null; // Dùng xong: lần sau chọn lại.
@@ -329,13 +369,16 @@ public class Enemy_AI : MonoBehaviour
         return candidates.Count > 0 ? candidates[Random.Range(0, candidates.Count)] : null;
     }
 
+    // Khoảng cách bắt đầu ra đòn = tầm của skill + quãng lao tới (nếu có Unit_Attack_Lunge).
+    private float StartReach(Skill_Data skill) => caster.GetReach(skill) + (lunge != null ? lunge.ExtraReach(skill) : 0f);
+
     private float ShortestReach()
     {
         float shortest = float.PositiveInfinity;
         foreach (Skill_Data s in skills)
         {
             if (s == null) continue;
-            shortest = Mathf.Min(shortest, caster.GetReach(s));
+            shortest = Mathf.Min(shortest, StartReach(s));
         }
 
         // Danh sách rỗng: không có tầm nào, cứ áp sát.
@@ -348,6 +391,13 @@ public class Enemy_AI : MonoBehaviour
 
     private void MoveTo(Vector3 destination)
     {
+        // Quái xoay chậm mà đích ở sau lưng: xoay lại đã, không chạy giật lùi.
+        if (turnSpeed > 0f && !agent.hasPath && AngleTo(destination) > TurnFirstAngle)
+        {
+            Face(destination);
+            return;
+        }
+
         if (Time.time < nextRepathTime) return;
 
         agent.SetDestination(destination);
@@ -369,12 +419,41 @@ public class Enemy_AI : MonoBehaviour
 
     private void FaceTarget()
     {
-        Vector3 direction = target.transform.position - transform.position;
+        if (caster.IsRotationLocked) return; // đang gồng / ra đòn: giữ hướng, Player né được
+
+        Face(target.transform.position);
+    }
+
+    private void Face(Vector3 point)
+    {
+        Vector3 direction = point - transform.position;
         direction.y = 0f;
         if (direction.sqrMagnitude < 0.0001f) return;
 
-        transform.rotation = Quaternion.LookRotation(direction);
+        Quaternion goal = Quaternion.LookRotation(direction);
+        if (turnSpeed <= 0f)
+        {
+            transform.rotation = goal;
+            return;
+        }
+
+        turningTime = AngleTo(point) > castAngle ? turningTime + Time.deltaTime : 0f;
+        float boost = 1f + Mathf.Clamp01(turningTime / TurnBoostTime);
+        transform.rotation = Quaternion.RotateTowards(transform.rotation, goal, turnSpeed * boost * Time.deltaTime);
     }
+
+    // Xoay tức thời (turnSpeed = 0) thì luôn coi như đang nhìn thẳng.
+    private float AngleTo(Vector3 point)
+    {
+        if (turnSpeed <= 0f) return 0f;
+        Vector3 direction = point - transform.position;
+        direction.y = 0f;
+        return direction.sqrMagnitude < 0.0001f ? 0f : Vector3.Angle(transform.forward, direction);
+    }
+
+    // Skill_Caster xoay người về điểm nhắm lúc bắt đầu đòn. Quái xoay chậm thì nhắm theo hướng đang nhìn để không bị quay phắt.
+    private Vector3 AimPoint(float distance) =>
+        turnSpeed <= 0f ? target.transform.position : transform.position + transform.forward * Mathf.Max(0.5f, distance);
 
     // Chọn Enemy trong Scene để thấy vòng phát hiện (vàng) và vòng bỏ cuộc (xám).
     private void OnDrawGizmosSelected()
