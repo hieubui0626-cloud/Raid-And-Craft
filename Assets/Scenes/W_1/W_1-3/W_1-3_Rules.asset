@@ -10,10 +10,10 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: a6bc037e45c00b949a4843166c95aee2, type: 3}
-  m_Name: Scene_Rules_Farming_04
+  m_Name: W_1-3_Rules
   m_EditorClassIdentifier: 
-  minLevel: 31
-  maxLevel: 40
+  minLevel: 21
+  maxLevel: 30
   bossRushOf: {fileID: 0}
   expMultiplier: 1
   coinMultiplier: 1
