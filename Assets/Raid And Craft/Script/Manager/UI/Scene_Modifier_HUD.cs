@@ -77,7 +77,7 @@ public class Scene_Modifier_HUD : MonoBehaviour
         if (showTotals && v != null)
         {
             sb.Append("\n\n<b>TỔNG</b>");
-            sb.Append($"\n  Level quái: {v.Level}   Tier đồ: {v.MainTier}{Cap(v.IsTierCapped)}");
+            sb.Append($"\n  Level quái: {v.Level}{Cap(v.IsLevelCapped)}   Tier đồ: {v.MainTier}{Cap(v.IsTierCapped)}");
             sb.Append($"\n  EXP x{v.ExpMultiplier:0.##}{Cap(v.IsRewardCapped(v.expBonus))}   Coin x{v.CoinMultiplier:0.##}{Cap(v.IsRewardCapped(v.coinBonus))}");
             sb.Append($"\n  Tỉ lệ rơi x{v.DropChanceMultiplier:0.##}{Cap(v.IsRewardCapped(v.dropChanceBonus))}   Số lượng rơi x{v.DropCountMultiplier:0.##}{Cap(v.IsRewardCapped(v.dropCountBonus))}");
         }

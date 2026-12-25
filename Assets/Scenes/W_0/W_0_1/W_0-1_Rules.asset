@@ -12,7 +12,9 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: a6bc037e45c00b949a4843166c95aee2, type: 3}
   m_Name: W_0-1_Rules
   m_EditorClassIdentifier: 
-  sceneLevel: 1
+  minLevel: 1
+  maxLevel: 1
+  bossRushOf: {fileID: 0}
   expMultiplier: 1.5
   coinMultiplier: 1
   enemyHealthPercent: 60
