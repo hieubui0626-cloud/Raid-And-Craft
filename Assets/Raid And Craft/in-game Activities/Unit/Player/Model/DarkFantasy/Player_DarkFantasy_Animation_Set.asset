@@ -162,7 +162,26 @@ MonoBehaviour:
     sweepStart: {x: 0, y: 0}
     sweepEnd: {x: 0, y: 1}
     mirror: 0
-    sweepDelay: 0
+    sweepDelay: 0.42
+    sweepDuration: 0.1
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  - type: 3
+    clip: {fileID: 800019065025874248, guid: 763c6f1d96aa0c14582d1f81fc9f0778, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 0.35
+    chainHold: 1
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.33333334
     sweepDuration: 0
     alternateOwnSweep: 0
     alternateSweepDelay: 0

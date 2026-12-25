@@ -434,6 +434,7 @@ public class Unit_Animation_Set_Editor : Editor
             AnimatorStateTransition endLoop = loop.AddTransition(empty);
             endLoop.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
             Configure(endLoop, set.actionBlendOut, false);
+            endLoop.interruptionSource = TransitionInterruptionSource.Source; // ra đòn ngay sau khi hết kênh: không chờ
         }
 
         if (row == 0 && warn)
@@ -466,6 +467,8 @@ public class Unit_Animation_Set_Editor : Editor
         exit.exitTime = action.exitTime;
         exit.AddCondition(AnimatorConditionMode.IfNot, 0f, "Skill_Channeling");
         Configure(exit, set.actionBlendOut, false, keepExitTime: true);
+        // Như trên: ra đòn tiếp đúng lúc đang chuyển ra thì vào đòn ngay, không bị trễ hoặc mất động tác.
+        exit.interruptionSource = TransitionInterruptionSource.Source;
     }
 
     private static void Configure(AnimatorStateTransition t, float duration, bool toSelf, bool keepExitTime = false)
