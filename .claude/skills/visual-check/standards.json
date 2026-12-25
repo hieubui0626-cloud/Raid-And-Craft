@@ -1,0 +1,36 @@
+{
+ "default_look": "night_rain_cold",
+ "looks": {
+  "neutral": {"sun_color": [1, 0.96, 0.9], "sun_energy": 4.0, "sun_angle": [45, 35], "ambient": [0.35, 0.36, 0.38]},
+  "night_rain_cold": {"sun_color": [0.23, 0.42, 1], "sun_energy": 4.4, "sun_angle": [52, -40], "ambient": [0.13, 0.16, 0.2]}
+ },
+ "game_camera": {"up": 10, "back": 10, "fov": 35},
+ "reference_model": {
+  "model": "Assets/Raid And Craft/in-game Activities/Unit/Player/Model/DarkFantasy/Player_DarkFantasy_Model.fbx",
+  "texture_prefix": "Assets/Raid And Craft/in-game Activities/Unit/Player/Model/DarkFantasy/Textures/T_Player",
+  "height": 1.7
+ },
+ "model_types": {
+  "creep": {"height": 1.2, "tris": {"label": "Số tris", "max": 4000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
+  "elite": {"height": 1.6, "tris": {"label": "Số tris", "max": 8000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
+  "boss": {"height": 3.0, "tris": {"label": "Số tris", "max": 25000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
+  "weapon": {"height": 1.2, "tris": {"label": "Số tris", "max": 3000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
+  "prop": {"height": 1.5, "tris": {"label": "Số tris", "max": 5000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
+  "player": {"height": 1.7, "tris": {"label": "Số tris", "max": 15000}, "texture_max": {"label": "Cỡ texture", "max": 2048}}
+ },
+ "texture": {
+  "luma_mean": {"label": "Độ sáng trung bình", "min": 0.12, "max": 0.42},
+  "luma_p95": {"label": "Vùng sáng nhất (p95)", "max": 0.62},
+  "sat_mean": {"label": "Độ bão hoà trung bình", "max": 0.55},
+  "vivid_pct": {"label": "Diện tích màu rực (%)", "max": 2.0},
+  "grain": {"label": "Chi tiết bề mặt"},
+  "metallic_mean": {"label": "Metallic trung bình"},
+  "smooth_mean": {"label": "Smoothness trung bình"}
+ },
+ "shot_tolerance": {
+  "luma_mean": {"label": "Độ sáng trung bình", "tol": 0.06},
+  "luma_p95": {"label": "Vùng sáng nhất (p95)", "tol": 0.12},
+  "sat_mean": {"label": "Độ bão hoà trung bình", "tol": 0.15},
+  "cool": {"label": "Độ lạnh (xanh trừ đỏ)", "tol": 0.2}
+ }
+}
