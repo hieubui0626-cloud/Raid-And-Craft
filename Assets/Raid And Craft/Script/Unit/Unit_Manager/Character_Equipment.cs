@@ -137,6 +137,8 @@ public class Character_Equipment : MonoBehaviour, ISkill_Weapon_Source
         return TryBuildWeaponAttack(sourceSlot, out attack);
     }
 
+    public void ResetAlternateWeaponAttack() => nextAlternateIsOffHand = false;
+
     public bool TryGetAlternateWeaponAttack(
         out Skill_Weapon_Attack attack)
     {

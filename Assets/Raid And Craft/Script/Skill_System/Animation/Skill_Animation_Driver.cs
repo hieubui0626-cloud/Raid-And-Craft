@@ -241,6 +241,8 @@ public class Skill_Animation_Driver : MonoBehaviour
         {
             bool chain = skill == lastVariantSkill && Time.time <= variantChainUntil;
             CurrentVariant = chain ? 1 - CurrentVariant : 0;
+            // Chuỗi bắt đầu lại từ đòn A (tay phải): sát thương luân phiên cũng bắt đầu lại từ vũ khí tay phải.
+            if (!chain && caster != null && caster.WeaponSource != null) caster.WeaponSource.ResetAlternateWeaponAttack();
             float interval = caster != null ? caster.GetCooldownDuration(skill) : 0f;
             variantChainUntil = Time.time + Mathf.Max(0f, interval) + action.alternateResetTime;
         }

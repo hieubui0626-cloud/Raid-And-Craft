@@ -25,6 +25,9 @@ public interface ISkill_Weapon_Source
         Skill_Weapon_Source_Slot sourceSlot,
         out Skill_Weapon_Attack attack);
 
+    /// <summary>Đòn luân phiên kế tiếp bắt đầu lại từ tay phải (MainHand). Gọi khi chuỗi đòn bắt đầu lại từ đầu.</summary>
+    void ResetAlternateWeaponAttack();
+
     /// <summary>
     /// Lấy dữ liệu tấn công kế tiếp theo cơ chế Alternate.
     /// </summary>

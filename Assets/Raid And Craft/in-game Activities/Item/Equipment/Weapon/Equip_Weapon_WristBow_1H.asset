@@ -177,8 +177,8 @@ MonoBehaviour:
     maxTargets: 3
     sweepDuration: 0.25
     sweepOrder: 0
-    projectilePrefab: {fileID: 0}
-    projectileSpeed: 10
+    projectilePrefab: {fileID: 179412173459297020, guid: 3a5ba250c3e0c4d469768310423d0ebc, type: 3}
+    projectileSpeed: 20
     projectileLifetime: 0.6
     projectileSpeedFalloff: 1.6
     pierce: 0
