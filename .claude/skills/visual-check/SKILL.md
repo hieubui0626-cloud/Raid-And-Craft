@@ -47,7 +47,20 @@ Mở `sheet.png` xem thật rồi chấm từng mục ĐẠT hoặc LỆCH, kèm
 Có mục LỆCH, kể cả số đo, thì sửa rồi chạy lại từ bước 2. Sau 3 vòng vẫn lệch thì dừng và báo user.
 Không sửa `standards.json` để cho qua. Nếu nghĩ ngưỡng sai, nói với user và để user quyết.
 
-## 4. Bàn giao
+## 4. Ghi phiếu check
+
+GitHub báo lỗi khi PR có file visual mà thiếu phiếu, hoặc file đã đổi sau khi check. Phiếu chỉ có chữ và số, không có ảnh.
+Chạy `visual_check.py` trên đúng file nằm trong `Assets/`, rồi:
+
+```
+python .claude/skills/visual-check/scripts/visual_record.py write --name Unit_Enemy_X --out <thư mục tạm> --covers <file visual khác thuộc cùng asset, ví dụ .mat> --review "ĐẠT: lý do mục 1" --review "ĐẠT: lý do mục 2" ... (đủ 6)
+```
+
+Commit phiếu `Docs/Visual/Checks/<name>.json` cùng asset. Thử trước khi push: `visual_record.py check --base origin/main`.
+Sửa asset thì check và ghi phiếu lại. Chỉ dùng `--user-exception "lý do"` cho mục LỆCH khi user đã đồng ý.
+Chỉ user được quyết định bỏ qua cả bước này, bằng dòng `Visual-check: bỏ qua - <lý do>` trong mô tả PR.
+
+## 5. Bàn giao
 
 - Gửi user `sheet.png`, bảng số đo và bảng chấm 6 mục. Ghi rõ mục nào là đo, mục nào là Claude nhận xét.
 - Nói rõ: render Blender chỉ mô phỏng gần đúng ánh sáng Unity (không có sương, mưa, post). User cần xem lại trong Unity.

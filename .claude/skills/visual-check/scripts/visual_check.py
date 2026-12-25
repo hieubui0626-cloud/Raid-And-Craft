@@ -352,6 +352,13 @@ def judge(stats, limits):
     return rows, ok
 
 
+def save_result(out, kind, stats, ok, inputs):
+    """visual_record.py turns this into the record that GitHub checks."""
+    data = {"kind": kind, "measured_ok": bool(ok), "stats": {k: round(v, 4) for k, v in stats.items()},
+            "inputs": sorted({str(Path(p).resolve()) for p in inputs})}
+    (out / "result.json").write_text(json.dumps(data, indent=1), encoding="utf-8")
+
+
 def report(title, rows, ok, notes, path):
     fmt = lambda v: v if isinstance(v, str) else (f"{v:,.0f}" if abs(v) >= 100 else f"{v:.3g}")
     lines = [f"# {title}", "", "| Mục | Đo được | Ngưỡng | Kết quả |", "|---|---|---|---|"]
@@ -375,7 +382,9 @@ def cmd_model(a, out):
     height = a.height or kind["height"]
     if not a.height:
         notes.append(f"chưa đưa --height, tạm dùng {height} m")
-    (out / "stats.json").write_text(json.dumps(stats, indent=1), encoding="utf-8")
+    textures = [tex_file(p, s) for _, _, _, p in slots(meshes, a.tex) if p
+                for s in ("BaseColor", "Normal", "MetallicSmoothness", "Emission")]
+    save_result(out, a.type, stats, ok, [a.model] + [p for p in textures if p])
     report(f"visual-check: {a.model.stem} ({a.type})", rows, ok, notes, out / "report.md")
     if a.no_render:
         return ok
@@ -438,7 +447,7 @@ def cmd_shot(a, out):
     else:
         notes.append("không có --ref nên chỉ in số, không chấm")
         rows, ok = [(k, v, {}, "") for k, v in stats.items()], True
-    (out / "stats.json").write_text(json.dumps(stats, indent=1), encoding="utf-8")
+    save_result(out, "shot", stats, ok, [])
     report(f"visual-check: {a.image.name}", rows, ok, notes, out / "report.md")
     return ok
 
@@ -464,6 +473,8 @@ def main():
     a = p.parse_args(argv)
     out = a.out.resolve()
     out.mkdir(parents=True, exist_ok=True)
+    for old in ("sheet.png", "result.json", "report.md"):
+        (out / old).unlink(missing_ok=True)
     ok = cmd_model(a, out) if a.cmd == "model" else cmd_shot(a, out)
     sys.exit(0 if ok else 1)
 

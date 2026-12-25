@@ -16,4 +16,5 @@ Rules:
 1. Đọc `Docs/Visual/visual_style.md` trước khi làm.
 2. Asset mới phải có concept được user duyệt trước khi dựng.
 3. Trước khi bàn giao hoặc mở PR, chạy skill `visual-check` và gửi user ảnh so sánh cùng bảng chấm.
-4. Còn mục LỆCH thì chưa bàn giao. Chỉ merge sau khi user đã duyệt ảnh.
+4. Ghi phiếu check vào `Docs/Visual/Checks/` và commit cùng asset. GitHub báo lỗi nếu thiếu.
+5. Còn mục LỆCH thì chưa bàn giao. Chỉ merge sau khi user đã duyệt ảnh.
