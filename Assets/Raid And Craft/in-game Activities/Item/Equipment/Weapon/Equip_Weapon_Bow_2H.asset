@@ -195,5 +195,5 @@ MonoBehaviour:
     projectileSpeedFalloff: 1.6
     pierce: 0
   attackAnimation: 3
-  damageMultiplier: 1.5
+  damageMultiplier: 1
   attackSources: 

@@ -135,6 +135,10 @@ public class Skill_Caster : MonoBehaviour
 
     public bool IsCastLocked => (CurrentLock & Skill_Lock.Casting) != 0;
 
+    // Có vũ khí: hỏi WeaponSource để dual wield không nhân dồn tốc độ của hai vũ khí.
+    private float ActionSpeed =>
+        WeaponSource != null ? WeaponSource.GetActionSpeed() : stats.GetValue(Player_Stat_Type.ActionSpeed);
+
     /// <summary>Hệ số tốc độ theo ActionSpeed (gốc = 1; tối thiểu 0.1 để tránh chia cho 0).</summary>
     public float ActionSpeedMultiplier
     {
@@ -142,8 +146,7 @@ public class Skill_Caster : MonoBehaviour
         {
             if (stats == null) return 1f;
 
-            float interval = Combat_Formulas.ActionInterval(stats);
-            return float.IsInfinity(interval) ? 0.1f : Mathf.Max(0.1f, 1f / interval);
+            return Mathf.Max(0.1f, ActionSpeed);
         }
     }
 
@@ -192,7 +195,7 @@ public class Skill_Caster : MonoBehaviour
     public float GetCooldownDuration(Skill_Data skill)
     {
         if (skill == null || stats == null) return 0f;
-        return skill.usesActionSpeed ? Combat_Formulas.ActionInterval(stats) : skill.cooldown;
+        return skill.usesActionSpeed ? Combat_Formulas.ActionInterval(ActionSpeed) : skill.cooldown;
     }
 
     public bool CanCast(Skill_Data skill)

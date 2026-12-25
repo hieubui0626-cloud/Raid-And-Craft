@@ -319,6 +319,7 @@ public class Damage_Effect : Skill_Effect
         public Damage_Info min;
         public Damage_Info max;
         public Skill_Delivery delivery;
+        public object excludedSource; // vũ khí tay kia (dual wield)
     }
 
     public override void Describe(
@@ -337,14 +338,14 @@ public class Damage_Effect : Skill_Effect
             return;
         }
 
-        float crit = Combat_Formulas.CritMultiplier(
-            stats.GetValue(Player_Stat_Type.CriticalDamage));
         float averageSum = 0f;
 
         foreach (Preview_Hit hit in hits)
         {
             float min = hit.min.TotalRaw;
             float max = hit.max.TotalRaw;
+            float crit = Combat_Formulas.CritMultiplier(
+                stats.GetValueExcludingSource(Player_Stat_Type.CriticalDamage, hit.excludedSource));
             averageSum += (min + max) * 0.5f;
 
             if (max <= 0f)
@@ -421,7 +422,8 @@ public class Damage_Effect : Skill_Effect
                     : weapon.SourceSlot == Skill_Weapon_Source_Slot.MainHand ? " (Main)" : " (Off)",
                 min = BuildWeaponDamageInfo(stats, skill, weapon, flatScale, Combat_Formulas.Damage_Roll.Min),
                 max = BuildWeaponDamageInfo(stats, skill, weapon, flatScale, Combat_Formulas.Damage_Roll.Max),
-                delivery = weapon.Delivery
+                delivery = weapon.Delivery,
+                excludedSource = weapon.ExcludedStatSource
             });
         }
 
