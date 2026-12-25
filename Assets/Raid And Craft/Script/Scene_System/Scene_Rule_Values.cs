@@ -3,14 +3,14 @@ using UnityEngine;
 
 /// <summary>
 /// Quy chế Scene SAU KHI áp modifier (dữ liệu chạy, không lưu). Scene_Info dựng ra từ Scene_Rules gốc + danh sách Scene_Rule_Modifier.
-/// Modifier chỉ cần chỉnh các field public ở đây; mọi bonus CỘNG DỒN (phần thưởng có trần theo Scene_Rules, phần khó không trần).
+/// Modifier chỉ cần chỉnh các field public ở đây; mọi bonus CỘNG DỒN (phần thưởng và level có trần theo Scene_Rules, phần khó khác không trần).
 /// Enemy_Reward / Enemy_Scene_Level chỉ đọc lớp này, nên thêm modifier mới không phải sửa code quái.
 /// </summary>
 public class Scene_Rule_Values
 {
     public Scene_Rules Base { get; }
 
-    /// <summary>Cộng vào level Scene (âm = giảm). Level cuối tối thiểu 1. Không có trần.</summary>
+    /// <summary>Cộng vào level sàn của Scene (Rank Farming và modifier). Dùng Level để lấy giá trị đã kẹp trong sàn/trần của Scene_Rules.</summary>
     public int levelOffset;
 
     /// <summary>Cộng vào tier chính của món rơi (trước trần). Dùng TierOffset để lấy giá trị đã kẹp theo Scene_Rules.</summary>
@@ -44,7 +44,11 @@ public class Scene_Rule_Values
         Base = baseRules;
     }
 
-    public int Level => Mathf.Max(1, Base.SceneLevel + levelOffset);
+    /// <summary>Level quái hiện tại, luôn nằm trong [sàn, trần] của Scene.</summary>
+    public int Level => Mathf.Clamp(Base.MinLevel + levelOffset, Base.MinLevel, Base.MaxLevel);
+
+    /// <summary>Level đã chạm trần của Scene chưa (để HUD báo). Scene level cố định thì không báo.</summary>
+    public bool IsLevelCapped => Base.MaxLevel > Base.MinLevel && Level >= Base.MaxLevel;
 
     /// <summary>Tier offset sau trần của Scene (Max Tier Offset).</summary>
     public int TierOffset => Mathf.Min(tierOffset, Base.MaxTierOffset);

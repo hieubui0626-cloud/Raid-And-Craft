@@ -1,7 +1,7 @@
 using UnityEngine;
 
 /// <summary>
-/// Đặt level cho quái theo quy chế của Scene (Scene_Rules.SceneLevel). Gắn lên Enemy cùng Character_Level.
+/// Đặt level cho quái theo quy chế của Scene (Scene_Rule_Values.Level: sàn + Rank + modifier, không vượt trần). Gắn lên Enemy cùng Character_Level.
 /// Chạy ở Start (sau mọi Awake, kể cả Scene_Info) rồi hồi đầy máu/mana theo chỉ số mới. Scene không có Rules thì giữ level đã đặt ở prefab.
 /// Chỉ số tăng theo cấp lấy từ Level_Config của chính Enemy (ô Config của Character_Level).
 /// </summary>

@@ -91,7 +91,7 @@ public class Map_Node_Tooltip_UI : MonoBehaviour
         // Base không có quái nên bỏ Level/nguyên liệu (chỉ hiện nếu bạn cố ý gán Scene_Rules cho Base).
         if (node.type == Map_Node_Type.Instance || values != null)
         {
-            sb.Append("\nLevel: ").Append(values != null ? values.Level.ToString() : "?").Append('\n');
+            sb.Append("\nLevel: ").Append(LevelText(values)).Append('\n');
             AppendMaterials(values);
         }
 
@@ -103,6 +103,14 @@ public class Map_Node_Tooltip_UI : MonoBehaviour
         // Đặt vị trí ngay để khung không nhấp nháy ở chỗ cũ một frame.
         UnityEngine.UI.LayoutRebuilder.ForceRebuildLayoutImmediate(panel);
         FollowCursor();
+    }
+
+    /// <summary>Khoảng level của node: "11 - 20"; Boss Rush / level cố định chỉ hiện một số.</summary>
+    private static string LevelText(Scene_Rule_Values values)
+    {
+        if (values == null) return "?";
+        int max = values.Base.MaxLevel;
+        return values.Level < max ? $"{values.Level} - {max}" : max.ToString();
     }
 
     private void AppendMaterials(Scene_Rule_Values values)

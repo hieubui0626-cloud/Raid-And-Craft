@@ -1,6 +1,7 @@
 using System;
 using System.Collections.Generic;
 using UnityEngine;
+using UnityEngine.Serialization;
 
 /// <summary>Một họ nguyên liệu mà Scene cho phép rơi, kèm trọng số (họ nào nhiều trọng số hơn thì rơi nhiều hơn).</summary>
 [Serializable]
@@ -44,16 +45,25 @@ public struct Rank_Rule
 /// Scene quyết định cho quái ở đó: level, hệ số EXP, những họ nguyên liệu có thể rơi và tier của món rơi.
 /// Nhờ vậy CÙNG MỘT loại quái rơi đồ khác nhau tuỳ Scene: quái chỉ khai báo "rơi nguyên liệu với xác suất/số lượng này" (Enemy_Reward),
 /// Scene chọn cụ thể rơi họ nào, tier nào.
-/// - Level quái = Scene Level (cố định mỗi Scene): Enemy_Scene_Level đặt level cho quái lúc xuất hiện.
-/// - Tier chính của món rơi = 1 + (Scene Level - 1) / Levels Per Tier; mỗi lần rơi có thể lệch lên/xuống một bậc theo xác suất.
+/// - Level quái nằm trong [Min Level, Max Level]: Farming bắt đầu ở sàn, mỗi Rank tăng thêm, chạm trần thì đứng yên (Rank và modifier vẫn tiếp tục).
+///   Enemy_Scene_Level đặt level cho quái lúc xuất hiện.
+/// - Scene Boss Rush gắn với một Scene Farming (Boss Rush Of): mọi quái lấy level TRẦN của Scene Farming đó.
+/// - Tier chính của món rơi = 1 + (level hiện tại - 1) / Levels Per Tier; mỗi lần rơi có thể lệch lên/xuống một bậc theo xác suất.
 /// Một asset dùng chung được cho nhiều Scene cùng cấp.
 /// </summary>
 [CreateAssetMenu(menuName = "RAC/Scene/Scene Rules", fileName = "Scene_Rules")]
 public class Scene_Rules : ScriptableObject
 {
     [Header("Cấp độ và EXP")]
-    [Tooltip("Level của mọi quái trong Scene này, đồng thời là cơ sở tính tier của món rơi.")]
-    [SerializeField, Min(1)] private int sceneLevel = 1;
+    [Tooltip("Level SÀN: level quái ở Rank 1, đồng thời là cơ sở tính tier của món rơi.")]
+    [FormerlySerializedAs("sceneLevel")]
+    [SerializeField, Min(1)] private int minLevel = 1;
+
+    [Tooltip("Level TRẦN: lên Rank (hoặc modifier cộng level) không đẩy quái vượt mức này. Bằng Min Level = level cố định.")]
+    [SerializeField, Min(1)] private int maxLevel = 10;
+
+    [Tooltip("Chỉ dùng cho Scene Boss Rush: kéo Scene_Rules của Scene Farming mà nó gắn vào. Mọi quái lấy level TRẦN của Scene đó, bỏ qua Min/Max Level ở trên. Trống = dùng Min/Max Level.")]
+    [SerializeField] private Scene_Rules bossRushOf;
 
     [Tooltip("Nhân với EXP gốc của quái (Enemy_Reward) khi hạ quái trong Scene này.")]
     [SerializeField, Min(0f)] private float expMultiplier = 1f;
@@ -122,7 +132,16 @@ public class Scene_Rules : ScriptableObject
     [Tooltip("Xác suất một món rơi thấp hơn tier chính 1 bậc. Còn lại rơi đúng tier chính.")]
     [SerializeField, Range(0f, 1f)] private float lowerTierChance = 0.15f;
 
-    public int SceneLevel => Mathf.Max(1, sceneLevel);
+    /// <summary>Level sàn của Scene. Boss Rush gắn với Scene Farming thì sàn = trần của Scene Farming.</summary>
+    public int MinLevel => bossRushOf != null ? bossRushOf.OwnMaxLevel : OwnMinLevel;
+
+    /// <summary>Level trần của Scene (không thấp hơn sàn).</summary>
+    public int MaxLevel => bossRushOf != null ? bossRushOf.OwnMaxLevel : OwnMaxLevel;
+
+    // Số khai báo trên chính asset này; chỉ tra một bậc nên gán vòng cũng không lặp vô hạn.
+    private int OwnMinLevel => Mathf.Max(1, minLevel);
+    private int OwnMaxLevel => Mathf.Max(OwnMinLevel, maxLevel);
+
     public float ExpMultiplier => expMultiplier;
     public float CoinMultiplier => coinMultiplier;
     public float EnemyHealthPercent => Mathf.Max(1f, enemyHealthPercent);
@@ -153,6 +172,13 @@ public class Scene_Rules : ScriptableObject
         return Rank_Rule.Neutral(rank);
     }
 
-    /// <summary>Tier chính của món rơi theo level Scene (tối thiểu 1).</summary>
-    public int MainTier => 1 + (SceneLevel - 1) / Mathf.Max(1, levelsPerTier);
+    private void OnValidate()
+    {
+        if (maxLevel < minLevel) maxLevel = minLevel;
+        if (bossRushOf == this)
+        {
+            Debug.LogWarning($"[{nameof(Scene_Rules)}] '{name}': Boss Rush Of không thể trỏ tới chính nó.", this);
+            bossRushOf = null;
+        }
+    }
 }
