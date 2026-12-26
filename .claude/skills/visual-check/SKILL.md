@@ -23,7 +23,7 @@ Model Player để so nằm trong Git LFS: `git lfs pull --include "Assets/Raid 
 python .claude/skills/visual-check/scripts/visual_check.py model Boss.fbx --type boss --height 3 --tex Cloth=Tex/Boss_Cloth --tex Tex/Boss_Body --out <thư mục tạm>
 ```
 
-`--type`: creep, elite, boss, player, weapon, prop. Kết quả: `report.md`, `sheet.png` (asset cạnh Player: sáng trung tính, sáng đêm mưa, góc camera game).
+`--type`: creep, elite, boss, player, weapon, prop. `elite` là model quái thường ở cỡ lớn hơn, cùng ngân sách với `creep`. Kết quả: `report.md`, `sheet.png` (asset cạnh Player: sáng trung tính, sáng đêm mưa, góc camera game).
 
 **Scene, ánh sáng, VFX, UI**: cần ảnh chụp trong game. Không tự chụp được thì xin user một ảnh Game view.
 

@@ -35,14 +35,16 @@ Ngưỡng số nằm ở `.claude/skills/visual-check/standards.json`. Sửa s�
 | Loại | Tris tối đa | Texture | Nguồn |
 |---|---|---|---|
 | Quái thường | 4.000 | 2K | [Đề xuất] |
-| Elite | 8.000 | 2K | [Đề xuất] |
+| Elite | như quái thường | như quái thường | [Chốt] dùng lại model quái thường |
 | Boss | 25.000 | 2K | [Đề xuất] |
 | Player | 15.000 | 2K | [Đề xuất] |
 | Vũ khí | 3.000 | 2K | [Đề xuất] |
 | Đạo cụ | 5.000 | 2K | [Đề xuất] |
 
 [Đo] Đang có: Player 7.324 (gồm 2 vũ khí mẫu), SkullCat 11.590, Tiger Ghoul 11.760, Đại Hùng 13.430, Thiên Lộc 15.258.
-SkullCat đang vượt mức quái thường và elite: cần quyết định giảm mesh hay nới mức.
+SkullCat đang vượt mức quái thường: cần quyết định giảm mesh hay nới mức.
+
+[Chốt] Elite không có model riêng: là quái thường được buff, phóng to hơn và thêm chút hiệu ứng.
 
 ## 4. Ánh sáng và camera
 

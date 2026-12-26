@@ -1,0 +1,35 @@
+{
+ "date": "2026-12-26",
+ "kind": "creep",
+ "passed": true,
+ "user_exception": null,
+ "stats": {
+  "tris": 3976.0,
+  "texture_max": 2048.0,
+  "luma_mean": 0.3664,
+  "luma_p95": 0.5604,
+  "sat_mean": 0.1406,
+  "vivid_pct": 0.0665,
+  "grain": 0.0895,
+  "metallic_mean": 0.0,
+  "smooth_mean": 0.1581,
+  "smooth_p95": 0.1961
+ },
+ "review": [
+  "ĐẠT: lông xám sáng gần tông áo Player, cùng độ chi tiết",
+  "ĐẠT: lông lì, không bóng nhựa, không viền vẽ",
+  "ĐẠT: ở góc camera game nhận ra dáng sói rõ",
+  "ĐẠT: độ sáng trong ngưỡng, chỉ mắt đỏ phát sáng",
+  "ĐẠT: sói hoang, không hoạ tiết văn hoá, không trùng ý tưởng 3 boss Beast",
+  "ĐẠT: không thấy lỗ, đường nối UV hay texture vỡ trong ảnh so sánh"
+ ],
+ "sheet_sha256": "bb8ac35991d9fe12815ea26e5eb2e2c2b395e0706042c869303bbdb2ac307b73",
+ "files": {
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_Lang_Emission.png": "5f93317d4d4752708272ada31c2771f85155089e",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_Lang_MetallicSmoothness.png": "f2c66a1fc6d7e91a01eb3a0be27439e84f426f22",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_Lang_Normal.png": "3f2f925a7b382378653a0a9b6f6f738cd3c40edd",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_SonLang_BaseColor.png": "bbdc21fe48570c4c3761a8ea3e81bf38709afebd",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Unit_Enemy_Beast_Lang_Rigged.fbx": "07e44f7c81077d94d9f35c817663476a37c02281",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/M_Enemy_SonLang_Body.mat": "6cc2b2512d66c095fc5839ac4e7f094a0fca214a"
+ }
+}
