@@ -1,0 +1,34 @@
+{
+ "date": "2026-12-26",
+ "kind": "prop",
+ "passed": true,
+ "user_exception": null,
+ "stats": {
+  "tris": 280.0,
+  "texture_max": 512.0,
+  "luma_mean": 0.3543,
+  "luma_p95": 0.4274,
+  "sat_mean": 0.078,
+  "vivid_pct": 0.0,
+  "grain": 0.0134,
+  "metallic_mean": 0.0,
+  "smooth_mean": 0.1467,
+  "smooth_p95": 0.1686
+ },
+ "review": [
+  "ĐẠT: đá xám có vết nứt, cùng độ chi tiết với đồ của Player",
+  "ĐẠT: bề mặt đá nhám, không bóng",
+  "ĐẠT: đường kính 0,2 m, nhỏ nhưng vẫn thấy ở góc camera game",
+  "ĐẠT: xám trung tính, độ sáng trong ngưỡng",
+  "ĐẠT: đá tự nhiên, không hoạ tiết",
+  "ĐẠT: không thấy lỗ hay đường nối UV"
+ ],
+ "sheet_sha256": "dd2537d15ab2e82c619a217bf9ad607c7269c9be28e3f96584bcd4b15742d5d8",
+ "files": {
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Rock/LamHau_Rock.fbx": "5cf9f389f1c230a4ec50c65d30252fc91dd245ae",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Rock/T_LamHau_Rock_BaseColor.png": "6efabeff4d2fa2c16e66bb1aff19447da4c9710b",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Rock/T_LamHau_Rock_MetallicSmoothness.png": "5fdee267fced5e8f4d03c5bb054eaaeb73f6f5ed",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Rock/T_LamHau_Rock_Normal.png": "6d66725db5c8ac5ad049becc16fd1929c5221a04",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Rock/M_LamHau_Rock.mat": "02bd4be1353f6db3bc23ee09bdcbc918aafd3067"
+ }
+}

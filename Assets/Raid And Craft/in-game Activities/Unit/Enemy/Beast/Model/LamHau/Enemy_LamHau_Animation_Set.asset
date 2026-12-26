@@ -1,0 +1,76 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4185c9ce9b364732820cbafd9e2b4154, type: 3}
+  m_Name: Enemy_LamHau_Animation_Set
+  m_EditorClassIdentifier: 
+  idle: {fileID: -4045400739072592489, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  combatIdle: {fileID: -3736676463337218816, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  combatHoldTime: 5
+  combatRelaxTime: 0.6
+  runForward: {fileID: 409141857265581238, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  runBackward: {fileID: -396571213717508904, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  strafeLeft: {fileID: 2993455116925880077, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  strafeRight: {fileID: -5806718283058833291, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  referenceRunSpeed: 4.23
+  blendDirections: 1
+  hitReactLayer: 1
+  useActionMask: 0
+  splitLegsWhileMoving: 0
+  humanoidFootIK: 0
+  death: {fileID: -7070117424820842444, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  hitReact: {fileID: 8805127029080017673, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  hitReactWeight: 0.6
+  stunLoop: {fileID: -2597300289162105677, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+  actionMask: {fileID: 0}
+  actionBlendIn: 0.08
+  actionBlendOut: 0.25
+  actions:
+  - type: 1
+    clip: {fileID: -648464519810486076, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.85
+    alternate: 1
+    alternateClip: {fileID: -4030509574873733867, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+    alternateResetTime: 1.6
+    chainHold: 1
+    chainBlendOut: 0.3
+    useSweepPath: 1
+    sweepStart: {x: 1, y: 0.5}
+    sweepEnd: {x: -1, y: 0.5}
+    mirror: 0
+    sweepDelay: 0.43333334
+    sweepDuration: 0.1
+    alternateOwnSweep: 1
+    alternateSweepDelay: 0.43333334
+    alternateSweepDuration: 0.1
+  - type: 5
+    clip: {fileID: -1614580167118808714, guid: ec6af2551ca6af98df5c07cbd470df7b, type: 3}
+    channelLoop: {fileID: 0}
+    baseSpeed: 1
+    exitTime: 0.92
+    alternate: 0
+    alternateClip: {fileID: 0}
+    alternateResetTime: 1
+    chainHold: 0
+    chainBlendOut: 0.25
+    useSweepPath: 0
+    sweepStart: {x: -1, y: 0.5}
+    sweepEnd: {x: 1, y: 0.5}
+    mirror: 0
+    sweepDelay: 1.0333333
+    sweepDuration: 0.05
+    alternateOwnSweep: 0
+    alternateSweepDelay: 0
+    alternateSweepDuration: 0
+  referenceModel: {fileID: 0}
+  builtController: {fileID: 9100000, guid: 6736f936396829c7de3d2c1a4ea48980, type: 2}

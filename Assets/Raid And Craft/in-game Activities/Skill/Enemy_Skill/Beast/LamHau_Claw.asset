@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a46cc6d3bb3134480efd543ca1a4a0, type: 3}
+  m_Name: LamHau_Claw
+  m_EditorClassIdentifier: 
+  skillId: LamHau_Claw
+  displayName: Claw
+  icon: {fileID: 0}
+  description: "C\xE0o n\u1ed1i ti\u1ebfp hai tay."
+  category: 0
+  weaponRequirement:
+    mode: 0
+    allowedClasses: 
+    allowUnarmed: 1
+  attackMode: 4
+  flatDamageDistribution: 0
+  useSkillDamageConfiguration: 0
+  damageEntries: []
+  manaCost: 0
+  usesActionSpeed: 1
+  cooldown: 1
+  faceAimDirection: 1
+  timing:
+    windupTime: 0.43333334
+    fireOnAnimationEvent: 0
+    recoveryTime: 0.49
+    scaleWithActionSpeed: 1
+    windupLock: 7
+    channelLock: 7
+    recoveryLock: 7
+    allowMovement: 0
+    movementSpeedPenalty: 30
+    followCursorWhileChanneling: 0
+    followDeadZone: 2.5
+    followRampDistance: 1.5
+    followMode: 0
+    anchorDeadZonePixels: 15
+    anchorMaxRadiusPixels: 120
+    anchorRecenterSpeed: 0
+    interruptible: 1
+  animationConfig:
+    animationType: 1
+    useWeaponAnimation: 0
+    scaleSpeedWithActionSpeed: 1
+  effects:
+  - {fileID: 11400000, guid: a3a39e823f30785035f55e949c1bef83, type: 2}

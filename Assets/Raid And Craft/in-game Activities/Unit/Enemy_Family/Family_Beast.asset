@@ -15,6 +15,10 @@ MonoBehaviour:
   familyId: Beast
   displayName: Feral Beast
   creeps:
+  - prefab: {fileID: 5830457432178206011, guid: deab98123a2a9ad0c0ad983b5230a473, type: 3}
+    weight: 1
+  - prefab: {fileID: 9163721582026683414, guid: 1c27c0da60ea99eab16fa9d3351c0732, type: 3}
+    weight: 2
   - prefab: {fileID: 2893816978186472900, guid: 20b700bfccaec4045a27a6d31a26b239, type: 3}
     weight: 2
   - prefab: {fileID: 4996071713311873612, guid: 6a640c9a143b8f64cb1e758d92c4a265, type: 3}
