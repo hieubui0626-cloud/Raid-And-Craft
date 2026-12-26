@@ -1,0 +1,55 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 93a46cc6d3bb3134480efd543ca1a4a0, type: 3}
+  m_Name: Boss_SonLam_Attack
+  m_EditorClassIdentifier: 
+  skillId: Boss_SonLam_Attack
+  displayName: Serpent Strike
+  icon: {fileID: 0}
+  description: "\u0110\xF2n c\u1EE7a S\u01A1n L\xE2m Thi\xEAn V\u01B0\u01A1ng (Serpent_Boss t\u1EF1 ra \u0111\xF2n)."
+  category: 0
+  weaponRequirement:
+    mode: 0
+    allowedClasses: 
+    allowUnarmed: 1
+  attackMode: 4
+  flatDamageDistribution: 0
+  useSkillDamageConfiguration: 0
+  damageEntries: []
+  manaCost: 0
+  usesActionSpeed: 0
+  cooldown: 7
+  faceAimDirection: 1
+  timing:
+    windupTime: 1.2156862
+    fireOnAnimationEvent: 0
+    recoveryTime: 0.9490197
+    scaleWithActionSpeed: 0
+    windupLock: 7
+    channelLock: 7
+    recoveryLock: 7
+    allowMovement: 0
+    movementSpeedPenalty: 30
+    followCursorWhileChanneling: 0
+    followDeadZone: 2.5
+    followRampDistance: 1.5
+    followMode: 0
+    anchorDeadZonePixels: 15
+    anchorMaxRadiusPixels: 120
+    anchorRecenterSpeed: 0
+    interruptible: 1
+  animationConfig:
+    animationType: 2
+    useWeaponAnimation: 0
+    scaleSpeedWithActionSpeed: 0
+  effects:
+  - {fileID: 11400000, guid: 47c70c5a839d566f9fc0d3b5a4c602c0, type: 2}

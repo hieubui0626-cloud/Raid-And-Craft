@@ -93,6 +93,16 @@ public class Player_Controller : MonoBehaviour
     [Tooltip("Độ mượt khi Camera đuổi theo Player (càng nhỏ càng mượt, càng lớn càng nhanh)")]
     [SerializeField] private float cameraSmoothSpeed = 5f;
 
+    // Khung hình riêng của một trận (boss khổng lồ...), chuyển dần từ Camera Offset thường.
+    private const float CameraOffsetBlend = 1.8f;
+    private Vector3? cameraOverride;
+    private Vector3 currentCameraOffset;
+
+    /// <summary>Tạm thay Camera Offset (sàn đấu boss gọi). Nhớ ClearCameraOverride khi trận kết thúc.</summary>
+    public void SetCameraOverride(Vector3 offset) => cameraOverride = offset;
+
+    public void ClearCameraOverride() => cameraOverride = null;
+
     [Header("Chỉ số (tuỳ chọn)")]
     [Tooltip("Bỏ trống thì tự lấy Character_Stats trên Player. Có thì tốc độ di chuyển lấy từ chỉ số MovementSpeed và Player đứng yên khi chết.")]
     [SerializeField] private Character_Stats stats;
@@ -133,6 +143,7 @@ public class Player_Controller : MonoBehaviour
         }
 
         // Đặt camera vào đúng vị trí ngay từ đầu để không bị trượt từ xa vào.
+        currentCameraOffset = cameraOverride ?? cameraOffset;
         mainCamera.transform.position = CameraTargetPosition();
 
         // Skill cho phép vừa đi vừa thi triển thì giảm tốc độ: áp lại tốc độ mỗi khi skill đổi giai đoạn.
@@ -379,7 +390,7 @@ public class Player_Controller : MonoBehaviour
     // cameraOffset tính theo hướng nhìn ngang của camera: camera của Scene xoay (W_0-1 xoay 45 độ) thì Player vẫn nằm giữa màn hình.
     private Vector3 CameraTargetPosition()
     {
-        return player.transform.position + Quaternion.Euler(0f, mainCamera.transform.eulerAngles.y, 0f) * cameraOffset;
+        return player.transform.position + Quaternion.Euler(0f, mainCamera.transform.eulerAngles.y, 0f) * currentCameraOffset;
     }
 
     private void FollowPlayerWithCamera()
@@ -392,6 +403,7 @@ public class Player_Controller : MonoBehaviour
             if (mainCamera == null) return;
         }
 
+        currentCameraOffset = Vector3.Lerp(currentCameraOffset, cameraOverride ?? cameraOffset, 1f - Mathf.Exp(-CameraOffsetBlend * Time.deltaTime));
         Vector3 targetPosition = CameraTargetPosition();
 
         // Làm mượt không phụ thuộc framerate (Lerp với speed * deltaTime thì phụ thuộc).
