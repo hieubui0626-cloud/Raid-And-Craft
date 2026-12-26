@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-26",
+ "kind": "creep",
+ "passed": true,
+ "user_exception": null,
+ "stats": {
+  "tris": 3976.0,
+  "texture_max": 2048.0,
+  "luma_mean": 0.1459,
+  "luma_p95": 0.3128,
+  "sat_mean": 0.1319,
+  "vivid_pct": 0.0665,
+  "grain": 0.1659,
+  "metallic_mean": 0.0,
+  "smooth_mean": 0.1581,
+  "smooth_p95": 0.1961
+ },
+ "review": [
+  "ĐẠT: lông, da và mắt cùng độ chi tiết với Player, tỉ lệ cao tới ngang ngực",
+  "ĐẠT: lông xám đen lì, không bóng nhựa, không viền vẽ",
+  "ĐẠT: ở góc camera game vẫn nhận ra dáng sói, đầu và đuôi; màu tối nên nổi ít hơn Sơn Lang",
+  "ĐẠT: chỉ mắt đỏ phát sáng, diện tích màu rực 0,07%",
+  "ĐẠT: sói hoang, không hoạ tiết văn hoá, không trùng ý tưởng 3 boss Beast",
+  "ĐẠT: không thấy lỗ, đường nối UV hay texture vỡ trong ảnh so sánh và khi chạy 13 clip trong Blender"
+ ],
+ "sheet_sha256": "ddaabf81f9d7878c885619bed2bced5599f80abbac455eec3228b561294e52aa",
+ "files": {
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_DaLang_BaseColor.png": "2d127e2256574e91bb65c0089092c6b7b0a3d9f1",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_Lang_Emission.png": "5f93317d4d4752708272ada31c2771f85155089e",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_Lang_MetallicSmoothness.png": "f2c66a1fc6d7e91a01eb3a0be27439e84f426f22",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Textures/T_Unit_Enemy_Beast_Lang_Normal.png": "3f2f925a7b382378653a0a9b6f6f738cd3c40edd",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Unit_Enemy_Beast_Lang_Rigged.fbx": "07e44f7c81077d94d9f35c817663476a37c02281",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/M_Enemy_DaLang_Body.mat": "804cbf048c5cd66252efc6f0914c7a97110a058d",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/Lang/Unit_Enemy_Beast_Lang_Animations.fbx": "056e4b9dc93c5c63ff3d9be45bc00d06ffd967d5"
+ }
+}

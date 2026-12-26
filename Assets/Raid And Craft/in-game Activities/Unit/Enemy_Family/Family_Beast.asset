@@ -19,6 +19,10 @@ MonoBehaviour:
     weight: 2
   - prefab: {fileID: 4996071713311873612, guid: 6a640c9a143b8f64cb1e758d92c4a265, type: 3}
     weight: 1
+  - prefab: {fileID: 6048969971745864959, guid: f1caf566b7129327cbd8232c9208269e, type: 3}
+    weight: 2
+  - prefab: {fileID: 3905841209081818377, guid: 07de587716b84075757afb0ed9c3bd1d, type: 3}
+    weight: 2
   bosses:
   - prefab: {fileID: 331497006949876303, guid: 47ddfa7a5e44cf7499183bb9ad23566b, type: 3}
     weight: 1
