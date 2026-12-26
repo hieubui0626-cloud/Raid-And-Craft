@@ -12,7 +12,7 @@
  },
  "model_types": {
   "creep": {"height": 1.2, "tris": {"label": "Số tris", "max": 4000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
-  "elite": {"height": 1.6, "tris": {"label": "Số tris", "max": 8000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
+  "elite": {"height": 1.6, "tris": {"label": "Số tris", "max": 4000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
   "boss": {"height": 3.0, "tris": {"label": "Số tris", "max": 25000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
   "weapon": {"height": 1.2, "tris": {"label": "Số tris", "max": 3000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
   "prop": {"height": 1.5, "tris": {"label": "Số tris", "max": 5000}, "texture_max": {"label": "Cỡ texture", "max": 2048}},
