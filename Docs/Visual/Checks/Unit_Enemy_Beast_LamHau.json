@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-26",
+ "kind": "creep",
+ "passed": true,
+ "user_exception": null,
+ "stats": {
+  "tris": 3986.0,
+  "texture_max": 2048.0,
+  "luma_mean": 0.2347,
+  "luma_p95": 0.3624,
+  "sat_mean": 0.2801,
+  "vivid_pct": 0.05,
+  "grain": 0.11,
+  "metallic_mean": 0.0,
+  "smooth_mean": 0.1612,
+  "smooth_p95": 0.1843
+ },
+ "review": [
+  "ĐẠT: da và lông cùng độ chi tiết với Player, cao ngang ngực Player",
+  "ĐẠT: da nhăn, lông xám nâu lì, không bóng nhựa, không viền vẽ",
+  "ĐẠT: góc camera game vẫn nhận ra dáng khỉ gầy bò bốn chân và mắt đỏ giữa mặt",
+  "ĐẠT: chỉ một mắt đỏ phát sáng, diện tích màu rực 0,05%",
+  "ĐẠT: khỉ hoang, không hoạ tiết văn hoá, không trùng ý tưởng 3 boss Beast",
+  "ĐẠT: không thấy lỗ, đường nối UV hay texture vỡ trong ảnh so sánh và trong ảnh kiểm tra các clip"
+ ],
+ "sheet_sha256": "b49fb08dbd9bcbcf7930db888b049eb34761b166f0b4ccd4236fa1d15ec3a15b",
+ "files": {
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Textures/T_Unit_Enemy_Beast_LamHau_BaseColor.png": "16fedc1b19d5c8baacb2e0cec2dfb2cdf48b753b",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Textures/T_Unit_Enemy_Beast_LamHau_Emission.png": "fc0a8f3b43a2fd0eb19f4df63b2ec02c781dd374",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Textures/T_Unit_Enemy_Beast_LamHau_MetallicSmoothness.png": "44058d754c1d83ba93eccacec1601db7ed957f98",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Textures/T_Unit_Enemy_Beast_LamHau_Normal.png": "569569dad8c2fdeecd4d6df0dfb05b15ee2bd286",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Unit_Enemy_Beast_LamHau_Rigged.fbx": "c5b48371e2278814581d98e3c1093d673b5ebb75",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/M_Enemy_LamHau_Body.mat": "2e5efd7a7423747d862654e1a2760154471b1997",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/LamHau/Unit_Enemy_Beast_LamHau_Animations.fbx": "8a924a41400aebbe631508299ca43a6cb16d0a87"
+ }
+}

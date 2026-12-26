@@ -1,0 +1,36 @@
+{
+ "date": "2026-12-26",
+ "kind": "creep",
+ "passed": true,
+ "user_exception": null,
+ "stats": {
+  "tris": 3980.0,
+  "texture_max": 2048.0,
+  "luma_mean": 0.2112,
+  "luma_p95": 0.3916,
+  "sat_mean": 0.1807,
+  "vivid_pct": 0.0045,
+  "grain": 0.0996,
+  "metallic_mean": 0.0,
+  "smooth_mean": 0.1643,
+  "smooth_p95": 0.2157
+ },
+ "review": [
+  "ĐẠT: lông, da và đá cùng độ chi tiết với Player, cao hơn và to ngang gấp đôi Player",
+  "ĐẠT: lông lì, mảng đá xám nhám, không bóng nhựa, không viền vẽ",
+  "ĐẠT: góc camera game nhận ra dáng khỉ đột và mảng đá ở cẳng tay, vai",
+  "ĐẠT: mảng đá sáng nhất vẫn trong ngưỡng, chỉ mắt đỏ phát sáng",
+  "ĐẠT: khỉ đột hoang, không hoạ tiết văn hoá, mảng đá không trùng gai lưng Đại Hùng",
+  "ĐẠT: không thấy lỗ, đường nối UV hay texture vỡ trong ảnh so sánh và trong ảnh kiểm tra các clip"
+ ],
+ "sheet_sha256": "bf316a7ffd1ea797f72e17f7eb29a9116d4d00f7cf926a7fcd39ad010e9e55b5",
+ "files": {
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/Textures/T_Unit_Enemy_Beast_ThachHau_BaseColor.png": "8f5bb8e8cbab9d11827f8f159387a862f8086f6f",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/Textures/T_Unit_Enemy_Beast_ThachHau_Emission.png": "dbff73e6ce68ba516a2a70a5ab2357040870c862",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/Textures/T_Unit_Enemy_Beast_ThachHau_MetallicSmoothness.png": "910a04da247e669bf9f2db1d84e3f5538825c20f",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/Textures/T_Unit_Enemy_Beast_ThachHau_Normal.png": "aaf3219cc4e3b0b8ab4f0b6f8649bf8fe1f26642",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/Unit_Enemy_Beast_ThachHau_Rigged.fbx": "b36f713ed066b29aad9bcc3b44ce3f97d402ed8a",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/M_Enemy_ThachHau_Body.mat": "44aa168e21f07a2bb42c8b57436f2e8dbb2d871d",
+  "Assets/Raid And Craft/in-game Activities/Unit/Enemy/Beast/Model/ThachHau/Unit_Enemy_Beast_ThachHau_Animations.fbx": "da507e60e94f0a65abb8349d7fcf140459382de7"
+ }
+}
